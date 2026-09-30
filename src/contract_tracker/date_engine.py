@@ -1,0 +1,61 @@
+from dataclasses import dataclass
+from datetime import date, timedelta
+from typing import Literal
+
+from dateutil.relativedelta import relativedelta
+
+from contract_tracker.models import ContractTerms
+
+
+@dataclass(frozen=True)
+class CalendarEvent:
+    date: date
+    kind: Literal["warning", "deadline", "end"]
+    title: str
+
+
+WARNING_DAYS = 14
+RENEWAL_PERIODS = 1
+
+
+def calendar_events(terms: ContractTerms) -> list[CalendarEvent]:
+    counterparty = terms.counterparty_name
+    if not terms.auto_renews:
+        end = last_valid_day(terms.effective_date, terms.initial_term_months)
+        return [CalendarEvent(date=end, kind="end", title=f"Avtal med {counterparty} löper ut")]
+
+    assert terms.notice_period is not None and terms.renewal_term_months is not None
+    notice = (
+        relativedelta(months=terms.notice_period.value)
+        if terms.notice_period.unit == "months"
+        else relativedelta(days=terms.notice_period.value)
+    )
+    period_lengths = [terms.initial_term_months] + [terms.renewal_term_months] * RENEWAL_PERIODS
+
+    events: list[CalendarEvent] = []
+    elapsed_months = 0
+    for months in period_lengths:
+        elapsed_months += months
+        deadline = last_valid_day(terms.effective_date, elapsed_months) - notice
+        if deadline < terms.effective_date:
+            raise ValueError("notice period is not shorter than the initial term")
+        events.append(
+            CalendarEvent(
+                date=deadline - timedelta(days=WARNING_DAYS),
+                kind="warning",
+                title=f"Om {WARNING_DAYS} dagar: sista dagen att säga upp avtal med {counterparty}",
+            )
+        )
+        events.append(
+            CalendarEvent(
+                date=deadline,
+                kind="deadline",
+                title=f"Sista dagen att säga upp avtal med {counterparty}",
+            )
+        )
+    return events
+
+
+def last_valid_day(effective_date: date, elapsed_months: int) -> date:
+    # Anchored to effective_date so month-end clipping does not drift across periods.
+    return effective_date + relativedelta(months=elapsed_months) - timedelta(days=1)
