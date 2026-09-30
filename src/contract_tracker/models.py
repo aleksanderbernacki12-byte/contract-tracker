@@ -28,7 +28,10 @@ class ExtractedTerms(BaseModel):
         description="Length of the initial fixed term in months."
     )
     notice_period: NoticePeriod | None = Field(
-        description="Notice period required to terminate, in the unit stated in the contract."
+        description=(
+            "Notice required to terminate the contract at the end of a term, in the unit stated in the "
+            "contract. Not notice for early termination or rescission."
+        )
     )
     auto_renews: bool | None = Field(
         description="True if the contract renews automatically unless terminated."
