@@ -1,0 +1,27 @@
+[project]
+name = "contract-tracker"
+version = "0.1.0"
+description = "Spike: contract term extraction and termination-deadline engine"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2",
+    "python-dateutil>=2.9",
+    "pypdf>=5",
+    "icalendar>=6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "mypy>=1.11", "types-python-dateutil"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
