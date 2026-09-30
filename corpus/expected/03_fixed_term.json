@@ -1,0 +1,15 @@
+{
+  "counterparty_name": "Konsultfirman Lindqvist & Berg AB",
+  "effective_date": "2026-11-01",
+  "initial_term_months": 12,
+  "notice_period": {
+    "value": 1,
+    "unit": "months"
+  },
+  "auto_renews": false,
+  "renewal_term_months": null,
+  "milestone_keywords": [],
+  "expected_deadline": "2027-10-31",
+  "needs_review": false,
+  "note": "Tidsbestämt, ingen förlängning: deadline = slutdatum. En månads varsel gäller förtida avbrytande och påverkar inte datumet."
+}

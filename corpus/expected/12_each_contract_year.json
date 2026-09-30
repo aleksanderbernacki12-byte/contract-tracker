@@ -1,0 +1,15 @@
+{
+  "counterparty_name": "Gröna Ytor Trädgårdsskötsel AB",
+  "effective_date": "2026-07-01",
+  "initial_term_months": 12,
+  "notice_period": {
+    "value": 3,
+    "unit": "months"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [],
+  "expected_deadline": "2027-03-30",
+  "needs_review": false,
+  "note": "'Tills vidare, uppsägning vid varje avtalsårs utgång' modelleras som 12 + 12 månader. Null på löptid ger granskning, inte tyst fel."
+}

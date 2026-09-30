@@ -1,0 +1,15 @@
+{
+  "counterparty_name": "Tryggbevakning Norr AB",
+  "effective_date": "2026-10-31",
+  "initial_term_months": 24,
+  "notice_period": {
+    "value": 3,
+    "unit": "months"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [],
+  "expected_deadline": "2028-07-30",
+  "needs_review": false,
+  "note": "Start den 31:a: sista dag 2028-10-30, minus 3 månader."
+}

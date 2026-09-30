@@ -1,0 +1,15 @@
+{
+  "counterparty_name": "Klimatservice i Uppsala AB",
+  "effective_date": "2025-10-01",
+  "initial_term_months": 36,
+  "notice_period": {
+    "value": 6,
+    "unit": "months"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [],
+  "expected_deadline": "2028-03-30",
+  "needs_review": false,
+  "note": "Tilläggsavtalet ersätter §6: 6 månader gäller, inte 3."
+}

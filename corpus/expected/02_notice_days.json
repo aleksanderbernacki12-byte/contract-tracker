@@ -1,0 +1,15 @@
+{
+  "counterparty_name": "Nordisk IT-drift AB",
+  "effective_date": "2026-04-01",
+  "initial_term_months": 24,
+  "notice_period": {
+    "value": 60,
+    "unit": "days"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [],
+  "expected_deadline": "2028-01-31",
+  "needs_review": false,
+  "note": "Uppsägning i dagar. Förlängning anges som 'ett (1) år' = 12 månader. 'Betalningsvillkor 30 dagar' är distraktor."
+}

@@ -1,0 +1,15 @@
+{
+  "counterparty_name": "Städbolaget Glans AB",
+  "effective_date": "2026-01-01",
+  "initial_term_months": 36,
+  "notice_period": {
+    "value": 3,
+    "unit": "months"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [],
+  "expected_deadline": "2028-09-30",
+  "needs_review": false,
+  "note": "Grundfallet ur planen."
+}

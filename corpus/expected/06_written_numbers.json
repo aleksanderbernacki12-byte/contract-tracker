@@ -1,0 +1,15 @@
+{
+  "counterparty_name": "Fastsys Sverige AB",
+  "effective_date": "2026-03-01",
+  "initial_term_months": 24,
+  "notice_period": {
+    "value": 6,
+    "unit": "months"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [],
+  "expected_deadline": "2027-08-29",
+  "needs_review": false,
+  "note": "'tjugofyra månader' utan siffror och datum i text. Sista dag är skottdagen 2028-02-29."
+}

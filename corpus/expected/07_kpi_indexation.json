@@ -1,0 +1,17 @@
+{
+  "counterparty_name": "Hisservice Mälardalen AB",
+  "effective_date": "2026-07-01",
+  "initial_term_months": 36,
+  "notice_period": {
+    "value": 3,
+    "unit": "months"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [
+    "KPI"
+  ],
+  "expected_deadline": "2029-03-30",
+  "needs_review": false,
+  "note": "KPI-indexering varje 1 januari från 2027 ska bli ett ekonomiskt åtagande."
+}

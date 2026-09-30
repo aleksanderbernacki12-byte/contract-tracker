@@ -1,0 +1,29 @@
+AVTAL OM IT-SUPPORT OCH DRIFT
+
+Mellan Fastighets AB Exempelgården, org.nr 559900-0001 ("Kunden"), och Nordisk IT-drift AB,
+org.nr 559900-0203 ("Leverantören"), har följande avtal träffats.
+
+1. Tjänster
+Leverantören tillhandahåller användarsupport, drift av Kundens servrar samt övervakning av nätverk.
+
+2. Servicenivåer
+Incidenter med prioritet 1 ska åtgärdas inom fyra (4) timmar. Incidenter med prioritet 2 ska åtgärdas
+inom två (2) arbetsdagar. Tillgängligheten för driftade system ska uppgå till minst 99,5 procent per
+kalendermånad.
+
+3. Ersättning
+Fast månadsavgift om 22 000 kronor exklusive moms. Betalningsvillkor 30 dagar netto.
+
+4. Sekretess
+Parterna förbinder sig att inte röja konfidentiell information. Sekretessåtagandet gäller under
+avtalstiden och fem (5) år därefter.
+
+5. Avtalstid och uppsägning
+Avtalet gäller från och med den 1 april 2026 och tjugofyra (24) månader framåt. Avtalet förlängs därefter
+med ett (1) år i taget om inte någon av parterna skriftligen säger upp det senast sextio (60) dagar före
+avtalstidens slut.
+
+6. Tvist
+Tvist med anledning av detta avtal ska avgöras av allmän domstol med Stockholms tingsrätt som första instans.
+
+Göteborg den 20 mars 2026

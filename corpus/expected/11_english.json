@@ -1,0 +1,15 @@
+{
+  "counterparty_name": "Cloudline Software Ltd",
+  "effective_date": "2027-01-15",
+  "initial_term_months": 12,
+  "notice_period": {
+    "value": 30,
+    "unit": "days"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [],
+  "expected_deadline": "2027-12-15",
+  "needs_review": false,
+  "note": "Engelskt avtal. Sista dag 2028-01-14 minus 30 dagar."
+}
