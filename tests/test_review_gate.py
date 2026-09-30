@@ -1,0 +1,106 @@
+from datetime import date
+from typing import Any
+
+from contract_tracker.models import ExtractedTerms
+from contract_tracker.review_gate import review
+
+SOURCE = """§ 4 Avtalstid
+Avtalet löper i 36 månader från
+den 1 januari 2026 och förlängs därefter med 12 månader åt gången
+om det inte sägs upp senast tre månader före avtalstidens utgång."""
+
+QUOTE = (
+    "Avtalet löper i 36 månader från den 1 januari 2026 och förlängs därefter med 12 månader "
+    "åt gången om det inte sägs upp senast tre månader före avtalstidens utgång."
+)
+
+TODAY = date(2026, 6, 1)
+
+
+def make_extracted(**overrides: Any) -> ExtractedTerms:
+    fields: dict[str, Any] = {
+        "counterparty_name": "Städbolaget AB",
+        "effective_date": date(2026, 1, 1),
+        "initial_term_months": 36,
+        "notice_period": {"value": 3, "unit": "months"},
+        "auto_renews": True,
+        "renewal_term_months": 12,
+        "termination_clause_quote": QUOTE,
+        "financial_milestones": [],
+        "extraction_confidence": 0.95,
+    }
+    return ExtractedTerms.model_validate({**fields, **overrides})
+
+
+def test_clean_extraction_passes() -> None:
+    decision = review(make_extracted(), SOURCE, TODAY)
+    assert not decision.needs_review
+    assert decision.reasons == []
+
+
+def test_missing_required_field_needs_review() -> None:
+    decision = review(make_extracted(effective_date=None), SOURCE, TODAY)
+    assert decision.needs_review
+    assert any("effective_date" in reason for reason in decision.reasons)
+
+
+def test_auto_renewal_without_notice_period_needs_review() -> None:
+    decision = review(make_extracted(notice_period=None), SOURCE, TODAY)
+    assert decision.needs_review
+
+
+def test_quote_not_in_source_needs_review() -> None:
+    decision = review(
+        make_extracted(termination_clause_quote="Avtalet löper i 24 månader."), SOURCE, TODAY
+    )
+    assert decision.needs_review
+    assert any("quote" in reason for reason in decision.reasons)
+
+
+def test_quote_matches_despite_different_whitespace() -> None:
+    decision = review(make_extracted(termination_clause_quote=f"  {QUOTE}\n"), SOURCE, TODAY)
+    assert not decision.needs_review
+
+
+def test_confidence_below_threshold_needs_review() -> None:
+    decision = review(make_extracted(extraction_confidence=0.84), SOURCE, TODAY)
+    assert decision.needs_review
+
+
+def test_confidence_at_threshold_passes() -> None:
+    decision = review(make_extracted(extraction_confidence=0.85), SOURCE, TODAY)
+    assert not decision.needs_review
+
+
+def test_passed_deadline_needs_review() -> None:
+    decision = review(make_extracted(), SOURCE, date(2028, 10, 1))
+    assert decision.needs_review
+
+
+def test_passed_end_of_fixed_term_contract_needs_review() -> None:
+    extracted = make_extracted(auto_renews=False, notice_period=None, renewal_term_months=None)
+    decision = review(extracted, SOURCE, date(2029, 1, 1))
+    assert decision.needs_review
+
+
+def test_notice_not_shorter_than_term_needs_review() -> None:
+    decision = review(make_extracted(notice_period={"value": 36, "unit": "months"}), SOURCE, TODAY)
+    assert decision.needs_review
+
+
+def test_effective_date_more_than_ten_years_ahead_needs_review() -> None:
+    decision = review(make_extracted(effective_date=date(2036, 6, 2)), SOURCE, TODAY)
+    assert decision.needs_review
+
+
+def test_effective_date_more_than_ten_years_ago_needs_review() -> None:
+    # Long term keeps the deadline in the future so only the age rule applies.
+    extracted = make_extracted(effective_date=date(2016, 5, 31), initial_term_months=180)
+    decision = review(extracted, SOURCE, TODAY)
+    assert decision.needs_review
+
+
+def test_all_failed_checks_are_reported() -> None:
+    extracted = make_extracted(termination_clause_quote="Påhittad klausul.", extraction_confidence=0.5)
+    decision = review(extracted, SOURCE, TODAY)
+    assert len(decision.reasons) == 2
