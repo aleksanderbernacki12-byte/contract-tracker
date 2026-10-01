@@ -75,3 +75,13 @@ Råsvaren från tre körningar med det tidigare schemat finns i git-historiken (
 **Beslut:** en uppsägningsdeadline som infaller på en ledig dag flyttas till föregående vardag. Lediga dagar är lördag, söndag, svenska helgdagar samt midsommar-, jul- och nyårsafton. Kalendern kommer från paketet `holidays`, med kategorierna `PUBLIC` och `DE_FACTO`. Flytten sker bara bakåt, eftersom tvivelsfall ger det tidigare datumet. Varningen räknas från det flyttade datumet. Slutdatum för tidsbestämda avtal flyttas inte, eftersom de inte kräver någon åtgärd.
 
 Facit ändrades för fem avtal: 01 (lördag), 04 (Kristi himmelsfärdsdag), 05 och 06 (söndag) och 07 (långfredagen till skärtorsdag). De sparade svaren räknades om med `evaluate.py --report-only` utan nya anrop. Resultatet blev 0 tysta fel och 10/10 exakt rätt deadline.
+
+## Uppföljning 2026-10-01: förlängningsoptioner
+
+Det första riktiga avtalet vi läste, ett offentligt ramavtal (avtal E), visade ett glapp: köparen fick förlänga ett år, men bara om det meddelades senast sex månader före avtalets slut. Schemat kunde inte uttrycka det. Ett ok med bara slutdatum hade missat den enda dag som krävde en åtgärd.
+
+- **Schemat:** fältet `extension_option` beskriver vem som har optionen (`us`, `counterparty` eller `both`), förlängningens längd och sista dag att meddela, uttryckt som en uppsägningsperiod. En option kan inte kombineras med automatisk förlängning. Utan angiven tid för meddelandet går avtalet till granskning.
+- **Motorn:** ger en varning, sista dagen att utnyttja optionen (flyttad till närmast föregående vardag) och slutdatum. Optioner rullas inte vidare. När sista dagen har passerat vet vi inte om optionen användes, och grinden skickar avtalet till granskning.
+- **Korpusen:** nytt syntetiskt avtal 13, ett ramavtal med option 1+1 år.
+
+Kontrollkörning, 1 × 13 avtal: **0 tysta fel**, 11/11 exakt rätt deadline och 13/13 rätt värde i varje fält, även `extension_option`. Modellen hittade inga optioner i de tolv avtal som saknar dem.
