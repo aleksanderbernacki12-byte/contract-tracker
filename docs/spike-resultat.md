@@ -1,0 +1,58 @@
+# Spike-resultat: avtalsextraktion + datummotor
+
+**Datum:** 2026-10-01
+**Beslut:** **GO**, med villkoren under "Krav för nästa delprojekt". Spiken visar att kedjan AI-extraktion → granskningsgrind → datummotor fungerar på våra egna kantfall. Den visar inte att kedjan klarar riktiga avtal.
+
+## Vad som testades
+
+Tolv syntetiska avtal (`corpus/`): elva svenska och ett engelskt. Facit skrevs för hand innan någon AI kördes. Varje avtal extraherades tre gånger med Opus via `claude -p --json-schema`, totalt 36 körningar. Därefter gick resultatet genom granskningsgrinden och datummotorn med referensdatum 2026-10-01.
+
+Huvudmåttet var **tysta fel**: grinden släpper igenom avtalet men deadline är fel. Ett avtal som enligt facit ska till granskning räknas som tyst fel om grinden säger ok.
+
+## Resultat
+
+| Mått | Resultat |
+|---|---|
+| **Tysta fel** | **0 / 36** |
+| Exakt rätt deadline | 30 / 30 |
+| Rätt värde per fält (alla sju fälten) | 36 / 36 vardera |
+| Grindens recall | 6 / 6 |
+| Grindens precision | 6 / 9 |
+| Variation mellan körningarna | Ingen i fälten, ±0,05 i säkerhet |
+
+Råsvaren ligger i `results/evaluation.json`. Kör `python scripts/evaluate.py --report-only` för att få rapporten utan nya anrop.
+
+## Vad som skyddade i de svåra fallen
+
+| Avtal | Risk | Vad som fångade det |
+|---|---|---|
+| 08 motstridig uppsägningstid | Modellen väljer §5 (3 mån) och citerar den ordagrant. Citatkontrollen släpper då igenom avtalet. | Promptregeln "motstridigt värde → null" plus säkerhet 0,70–0,75. Utan promptregeln hade bara säkerheten skyddat. |
+| 09 uppsägningstid saknas | Hävningsklausulens 30 dagar tolkas som uppsägningstid. | Schemadefinitionen (bara uppsägning vid periodens slut) plus strukturkontrollen (förlängning utan uppsägningstid). Säkerheten var **exakt 0,85** och hade klarat tröskeln. |
+| 10 tilläggsavtal | Den gamla uppsägningstiden används. | Promptregeln "tilläggsavtal går före". Rätt i 3/3. |
+| 03 förtida avbrytande | Varselklausulen tolkas som förlängningsvillkor. | Rätt i 3/3, men säkerheten var bara 0,87–0,90. |
+
+Slutsats: **modellens egen säkerhet räcker inte som skydd.** Det som gjorde jobbet var strukturkontrollerna och promptreglerna. Säkerheten fungerade som ett andra lager för avtal 08, men låg på gränsen för avtal 09.
+
+## Avvikelser, lästa manuellt
+
+- **Avtal 12 ("tills vidare, uppsägning vid varje avtalsårs utgång")** gick till granskning i alla tre körningarna, trots att alla fält var rätt. Säkerheten låg på 0,6–0,7. Det är de tre falsklarmen bakom precisionen 6 av 9. Det kostar en manuell granskning men ger aldrig fel datum.
+- **KPI-indexeringen** i avtal 07 hittades i alla körningar med rätt datum. Inga påhittade åtaganden förekom i de andra avtalen. Beskrivningarna skrevs dock **på engelska** trots svenska avtal.
+
+## Förbehåll
+
+1. **Syntetiska avtal.** Vi skrev både avtalen och facit, så resultatet gäller bara de kantfall vi själva tänkte på.
+2. **Prompten skrevs med kännedom om korpusen.** Reglerna om motstridiga klausuler och om hävning formulerades allmänt, men korpusen var känd när de skrevs. En testmängd som ingen sett i förväg saknas.
+3. **Bara textfiler.** PDF-läsningen via `pypdf` är inte testad mot riktiga PDF:er. Inskannade avtal utan textlager stöds inte alls.
+4. **Kalenderimporten** av `.ics` är kontrollerad på filnivå (heldagshändelser, `DTSTART;VALUE=DATE`) men inte importerad i Kalender.app.
+
+## Krav för nästa delprojekt
+
+1. **Validering mot riktiga avtal innan någon kund kopplas på.** 20–30 avidentifierade avtal, varav några PDF:er och några inskannade. Facit ska skrivas av någon som inte har sett prompten.
+2. **Rullande deadlines.** Motorn räknar i dag bara fram den första avtalsperioden och den första förlängningen. Grinden flaggar en passerad deadline. Ett avtal som redan har förlängts ska i stället få nästa kommande deadline.
+3. **Ett uttryckligt fält för tvetydigheter i schemat**, till exempel `ambiguities: list[str]`. Då kan modellen peka ut motstridiga klausuler direkt, i stället för att det bara syns som `null` plus låg säkerhet.
+4. **Säkerhetströskeln behöver kalibreras på riktiga avtal**, eller tas bort som grind. Den gav falsklarm på avtal 12 och låg på gränsen för avtal 09.
+5. **Ekonomiska åtaganden beskrivs på kundens språk.**
+6. **Produktion via API, inte `claude -p`.** `extract_terms` byts mot `client.messages.parse()` med API-nyckel. En SaaS får inte köras på ett personligt abonnemang.
+7. **Vår part per kund.** I dag skickas vårt företagsnamn som argument. I produktion ska det komma från kundens organisationsuppgifter, gärna organisationsnummer.
+8. **Kalender-UID per avtal.** Dagens UID härleds från händelsens innehåll. Om ett avtal ändras ligger den gamla händelsen kvar. Med avtals-ID i UID kan händelser uppdateras och tas bort.
+9. **Öppen fråga: helgdagar.** En deadline som infaller på en lördag eller söndag flyttas inte i dag. Försiktigast vore att flytta den till föregående vardag. Det behöver beslutas.
