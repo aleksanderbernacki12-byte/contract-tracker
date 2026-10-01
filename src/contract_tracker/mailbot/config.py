@@ -16,6 +16,9 @@ class MailbotConfig:
     extractor: Literal["cli", "api"]
     database_path: Path
     poll_interval_seconds: int
+    # The account to log in to; differs from bot_address when the bot uses a plus alias of a personal Gmail.
+    login_address: str
+    imap_folder: str
 
 
 def load_config(path: Path) -> MailbotConfig:
@@ -31,6 +34,8 @@ def load_config(path: Path) -> MailbotConfig:
         # Relative to the config file so launchd's working directory does not matter.
         database_path=path.parent / raw["database_path"],
         poll_interval_seconds=int(raw["poll_interval_seconds"]),
+        login_address=raw.get("login_address", raw["bot_address"]),
+        imap_folder=raw.get("imap_folder", "INBOX"),
     )
 
 

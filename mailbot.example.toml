@@ -1,5 +1,9 @@
 # Copy to mailbot.toml (git-ignored) and fill in
 bot_address = "avtalsbevakning.demo@gmail.com"
+# Optional, for a plus alias on a personal Gmail such as "dittnamn+avtal@gmail.com":
+# log in to the base account and read only the label a Gmail filter puts the alias's mail in.
+# login_address = "dittnamn@gmail.com"   # default: bot_address; also the Keychain account
+# imap_folder = "Avtal"                  # default: "INBOX"
 operator_address = "din.adress@example.com"
 # Exact addresses, or "@domain.se" for a whole domain
 allowed_senders = ["din.adress@example.com"]

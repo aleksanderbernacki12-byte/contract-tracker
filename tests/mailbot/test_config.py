@@ -36,3 +36,23 @@ def test_subdomain_is_not_allowed_by_domain_entry() -> None:
 
 def test_unknown_sender_is_not_allowed() -> None:
     assert not is_allowed("stranger@gmail.com", ("anna@kund.se", "@exempelgarden.se"))
+
+
+def test_login_address_and_folder_default_to_bot_address_and_inbox(tmp_path: Path) -> None:
+    path = tmp_path / "mailbot.toml"
+    path.write_text(EXAMPLE)
+    config = load_config(path)
+    assert config.login_address == "bot@example.com"
+    assert config.imap_folder == "INBOX"
+
+
+def test_plus_alias_logs_in_to_the_base_account(tmp_path: Path) -> None:
+    path = tmp_path / "mailbot.toml"
+    path.write_text(
+        EXAMPLE.replace('"bot@example.com"', '"bot+avtal@example.com"')
+        + 'login_address = "bot@example.com"\nimap_folder = "Avtal"\n'
+    )
+    config = load_config(path)
+    assert config.bot_address == "bot+avtal@example.com"
+    assert config.login_address == "bot@example.com"
+    assert config.imap_folder == "Avtal"

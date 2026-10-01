@@ -14,17 +14,17 @@ def build_extractor(config: MailbotConfig) -> Extractor:
     if config.extractor == "api":
         from contract_tracker.api_extraction import build_api_extractor
 
-        return build_api_extractor(config.bot_address)
+        return build_api_extractor(config.login_address)
     return ClaudeCliExtractor()
 
 
 def build_bot(config: MailbotConfig) -> Bot:
-    password = keychain_secret(GMAIL_KEYCHAIN_SERVICE, config.bot_address)
+    password = keychain_secret(GMAIL_KEYCHAIN_SERVICE, config.login_address)
     return Bot(
         config,
-        ImapMailSource(config.bot_address, password),
+        ImapMailSource(config.login_address, password, config.imap_folder),
         build_extractor(config),
-        SmtpMailSender(config.bot_address, password),
+        SmtpMailSender(config.bot_address, config.login_address, password),
         Store(config.database_path),
     )
 

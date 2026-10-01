@@ -42,12 +42,13 @@ def build_mime(mail: OutgoingMail, sender_address: str) -> EmailMessage:
 
 
 class SmtpMailSender:
-    def __init__(self, address: str, password: str) -> None:
+    def __init__(self, address: str, login_address: str, password: str) -> None:
         self.address = address
+        self.login_address = login_address
         self.password = password
 
     def send(self, mail: OutgoingMail) -> None:
         recipients = [mail.to] + ([mail.bcc] if mail.bcc else [])
         with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT) as smtp:
-            smtp.login(self.address, self.password)
+            smtp.login(self.login_address, self.password)
             smtp.send_message(build_mime(mail, self.address), to_addrs=recipients)

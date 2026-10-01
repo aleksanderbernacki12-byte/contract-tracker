@@ -64,7 +64,7 @@ class FakeSource:
 
 
 def make_bot(tmp_path: Path, extractor: FakeExtractor | None = None) -> tuple[Bot, FakeSender]:
-    config = MailbotConfig("bot@example.com", "op@example.com", ("@kund.se",), "cli", tmp_path / "db.sqlite3", 60)
+    config = MailbotConfig("bot@example.com", "op@example.com", ("@kund.se",), "cli", tmp_path / "db.sqlite3", 60, "bot@example.com", "INBOX")
     sender = FakeSender()
     bot = Bot(
         config, FakeSource([MAIL]), extractor or FakeExtractor(), sender, Store(config.database_path),

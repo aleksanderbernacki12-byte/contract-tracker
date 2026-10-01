@@ -62,16 +62,17 @@ def attachment_of(part: EmailMessage) -> Attachment:
 
 
 class ImapMailSource:
-    def __init__(self, address: str, password: str) -> None:
+    def __init__(self, address: str, password: str, folder: str) -> None:
         self.address = address
         self.password = password
+        self.folder = folder
 
     def fetch_new(self) -> list[IncomingMail]:
         # Re-reads the last week every poll; the store decides what is new. BODY.PEEK leaves Gmail's read flags alone.
         since = (date.today() - timedelta(days=LOOKBACK_DAYS)).strftime("%d-%b-%Y")
         with imaplib.IMAP4_SSL(IMAP_HOST) as imap:
             imap.login(self.address, self.password)
-            imap.select("INBOX", readonly=True)
+            imap.select(f'"{self.folder}"', readonly=True)
             _, data = imap.search(None, "SINCE", since)
             mails = []
             for number in data[0].split():

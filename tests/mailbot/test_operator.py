@@ -12,7 +12,7 @@ from tests.mailbot.test_bot import GOOD_TERMS, FakeExtractor, FakeSender, FakeSo
 
 
 def bot_with_waiting_contract(tmp_path: Path) -> tuple[Bot, FakeSender, int]:
-    config = MailbotConfig("bot@example.com", "op@example.com", ("@kund.se",), "cli", tmp_path / "db.sqlite3", 60)
+    config = MailbotConfig("bot@example.com", "op@example.com", ("@kund.se",), "cli", tmp_path / "db.sqlite3", 60, "bot@example.com", "INBOX")
     sender = FakeSender()
     bot = Bot(
         config, FakeSource([]), FakeExtractor(), sender, Store(config.database_path), today=lambda: date(2026, 10, 1)

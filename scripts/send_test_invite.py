@@ -15,7 +15,8 @@ def main() -> None:
     parser.add_argument("--config", type=Path, default=Path("mailbot.toml"))
     arguments = parser.parse_args()
     config = load_config(arguments.config)
-    sender = SmtpMailSender(config.bot_address, keychain_secret(GMAIL_KEYCHAIN_SERVICE, config.bot_address))
+    password = keychain_secret(GMAIL_KEYCHAIN_SERVICE, config.login_address)
+    sender = SmtpMailSender(config.bot_address, config.login_address, password)
     event = CalendarEvent(
         date=date(2027, 3, 15), kind="deadline", title="TEST: sista dagen att säga upp avtal med Testbolaget AB"
     )
