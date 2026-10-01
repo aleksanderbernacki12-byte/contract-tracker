@@ -15,10 +15,10 @@ class CalendarEvent:
 
 
 WARNING_DAYS = 14
-RENEWAL_PERIODS = 1
+UPCOMING_PERIODS = 2
 
 
-def calendar_events(terms: ContractTerms) -> list[CalendarEvent]:
+def calendar_events(terms: ContractTerms, today: date) -> list[CalendarEvent]:
     counterparty = terms.counterparty_name
     if not terms.auto_renews:
         end = last_valid_day(terms.effective_date, terms.initial_term_months)
@@ -30,15 +30,21 @@ def calendar_events(terms: ContractTerms) -> list[CalendarEvent]:
         if terms.notice_period.unit == "months"
         else relativedelta(days=terms.notice_period.value)
     )
-    period_lengths = [terms.initial_term_months] + [terms.renewal_term_months] * RENEWAL_PERIODS
+
+    def deadline_after(elapsed_months: int) -> date:
+        return last_valid_day(terms.effective_date, elapsed_months) - notice
+
+    if deadline_after(terms.initial_term_months) < terms.effective_date:
+        raise ValueError("notice period is not shorter than the initial term")
+
+    elapsed_months = terms.initial_term_months
+    while deadline_after(elapsed_months) < today:
+        elapsed_months += terms.renewal_term_months
 
     events: list[CalendarEvent] = []
-    elapsed_months = 0
-    for months in period_lengths:
-        elapsed_months += months
-        deadline = last_valid_day(terms.effective_date, elapsed_months) - notice
-        if deadline < terms.effective_date:
-            raise ValueError("notice period is not shorter than the initial term")
+    for _ in range(UPCOMING_PERIODS):
+        deadline = deadline_after(elapsed_months)
+        elapsed_months += terms.renewal_term_months
         events.append(
             CalendarEvent(
                 date=deadline - timedelta(days=WARNING_DAYS),

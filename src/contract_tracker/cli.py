@@ -29,7 +29,7 @@ def main() -> None:
             print(f"  - {reason}")
         sys.exit(2)
 
-    events = calendar_events(ContractTerms.model_validate(extracted.model_dump()))
+    events = calendar_events(ContractTerms.model_validate(extracted.model_dump()), date.today())
     print()
     for event in events:
         print(f"{event.date}  {event.title}")

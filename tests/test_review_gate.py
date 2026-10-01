@@ -72,9 +72,9 @@ def test_confidence_at_threshold_passes() -> None:
     assert not decision.needs_review
 
 
-def test_passed_deadline_needs_review() -> None:
+def test_passed_first_deadline_of_renewing_contract_rolls_forward() -> None:
     decision = review(make_extracted(), SOURCE, date(2028, 10, 1))
-    assert decision.needs_review
+    assert not decision.needs_review
 
 
 def test_passed_end_of_fixed_term_contract_needs_review() -> None:

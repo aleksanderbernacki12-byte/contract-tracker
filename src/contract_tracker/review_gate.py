@@ -50,7 +50,7 @@ def plausibility_problems(terms: ContractTerms, today: date) -> list[str]:
         problems.append(f"effective_date {terms.effective_date} more than {MAX_YEARS_FROM_TODAY} years from today")
 
     try:
-        events = calendar_events(terms)
+        events = calendar_events(terms, today)
     except ValueError as error:
         problems.append(str(error))
         return problems

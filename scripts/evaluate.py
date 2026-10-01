@@ -30,7 +30,7 @@ COMPARED_FIELDS = [
 
 def first_deadline(extracted: ExtractedTerms) -> date | None:
     try:
-        events = calendar_events(ContractTerms.model_validate(extracted.model_dump()))
+        events = calendar_events(ContractTerms.model_validate(extracted.model_dump()), REFERENCE_DATE)
     except (ValidationError, ValueError):
         return None
     return min(event.date for event in events if event.kind in ("deadline", "end"))
