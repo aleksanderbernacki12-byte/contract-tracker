@@ -12,3 +12,4 @@ corpus-real/
 mailbot.toml
 *.sqlite3
 logs/
+*.sqlite3.lock

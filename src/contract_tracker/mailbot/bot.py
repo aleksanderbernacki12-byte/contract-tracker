@@ -1,3 +1,4 @@
+import fcntl
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -41,8 +42,11 @@ class Bot:
             time.sleep(self.config.poll_interval_seconds)
 
     def run_once(self) -> None:
-        for mail in self.source.fetch_new():
-            self.process(mail)
+        # The launchd loop and a manual `once` share the database; the lock keeps them from answering a mail twice.
+        with open(f"{self.config.database_path}.lock", "w") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            for mail in self.source.fetch_new():
+                self.process(mail)
 
     def should_handle(self, mail: IncomingMail) -> bool:
         if mail.sender_address == self.config.bot_address.lower():

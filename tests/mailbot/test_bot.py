@@ -1,3 +1,5 @@
+import threading
+import time
 from dataclasses import replace
 from datetime import date
 from pathlib import Path
@@ -142,3 +144,25 @@ def test_notes_reach_the_customer_without_review(tmp_path: Path) -> None:
     bot.process(MAIL)
     assert sender.sent[0].bcc is None
     assert "Priserna är fasta" in sender.sent[0].body
+
+
+class SlowExtractor(FakeExtractor):
+    def extract(self, contract_text: str, sender: SenderContext) -> ExtractedTerms:
+        time.sleep(0.3)
+        return super().extract(contract_text, sender)
+
+
+def test_parallel_bot_processes_do_not_answer_the_same_mail_twice(tmp_path: Path) -> None:
+    senders: list[FakeSender] = []
+
+    def poll() -> None:
+        bot, sender = make_bot(tmp_path, SlowExtractor())
+        senders.append(sender)
+        bot.run_once()
+
+    threads = [threading.Thread(target=poll) for _ in range(2)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    assert sum(len(sender.sent) for sender in senders) == 3
