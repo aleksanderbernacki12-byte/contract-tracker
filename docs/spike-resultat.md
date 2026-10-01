@@ -85,3 +85,15 @@ Det första riktiga avtalet vi läste, ett offentligt ramavtal (avtal E), visade
 - **Korpusen:** nytt syntetiskt avtal 13, ett ramavtal med option 1+1 år.
 
 Kontrollkörning, 1 × 13 avtal: **0 tysta fel**, 11/11 exakt rätt deadline och 13/13 rätt värde i varje fält, även `extension_option`. Modellen hittade inga optioner i de tolv avtal som saknar dem.
+
+## Uppföljning 2026-10-01: tills vidare-avtal
+
+avtal A:s §3.1 ("continue unless and until terminated") och vanliga svenska formuleringar som "gäller tills vidare med tre månaders ömsesidig uppsägning" har ingen periodgräns. Det finns alltså inget datum att bevaka.
+
+- **Schemat:** fältet `open_ended` anger om avtalet kan sägas upp vilken dag som helst, eventuellt efter en bindningstid i `initial_term_months`. Ett avtal som löper tills vidare kan inte samtidigt förlängas automatiskt eller ha en förlängningsoption. Ett avtal som inte löper tills vidare måste ha en avtalstid.
+- **Motorn:** ett rent tills vidare-avtal ger inga händelser. Med bindningstid ges en deadline före bindningstidens slut. När den har passerat finns inget kvar att bevaka.
+- **Korpusen:** två nya syntetiska avtal, 14 (rent tills vidare) och 15 (bindningstid 12 månader, därefter tills vidare).
+
+Kontrollkörning, 1 × 15 avtal: **0 tysta fel**, 12/12 exakt rätt deadline, 15/15 rätt värde i varje fält, grindens precision 2/2 och recall 2/2.
+
+**Förbehåll:** avtal 12 ("uppsägning vid varje avtalsårs utgång") gick tidigare till granskning i onödan, men gick nu igenom med säkerheten 0,85, exakt på tröskeln. Promptregeln som skiljer tills vidare-avtal från avtal som bara kan sägas upp vid periodslut beskriver just den typen av avtal. Förbättringen kan alltså bero på att regeln är anpassad till korpusen. Det måste prövas mot riktiga avtal. Den största risken är att ett avtal med periodslut felaktigt tolkas som tills vidare. Det ger ett tyst fel, eftersom avtalet då inte får någon deadline alls.

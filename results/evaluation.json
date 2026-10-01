@@ -15,6 +15,7 @@
       "termination_clause_quote": "Detta avtal gäller från och med den 1 januari 2026 och löper under trettiosex (36) månader. Om avtalet\ninte sägs upp skriftligen senast tre (3) månader före avtalstidens utgång förlängs det automatiskt med\ntolv (12) månader i taget, med samma uppsägningstid.",
       "financial_milestones": [],
       "extension_option": null,
+      "open_ended": false,
       "ambiguities": [],
       "extraction_confidence": 0.95
     },
@@ -28,6 +29,7 @@
       "auto_renews": true,
       "renewal_term_months": true,
       "extension_option": true,
+      "open_ended": true,
       "counterparty_name": true,
       "milestone_keywords": true
     },
@@ -44,7 +46,8 @@
       "milestone_keywords": [],
       "expected_deadline": "2028-09-29",
       "needs_review": false,
-      "note": "Grundfallet ur planen. Lördag 2028-09-30 flyttas till fredag."
+      "note": "Grundfallet ur planen. Lördag 2028-09-30 flyttas till fredag.",
+      "open_ended": false
     }
   },
   {
@@ -63,6 +66,7 @@
       "termination_clause_quote": "Avtalet gäller från och med den 1 april 2026 och tjugofyra (24) månader framåt. Avtalet förlängs därefter\nmed ett (1) år i taget om inte någon av parterna skriftligen säger upp det senast sextio (60) dagar före\navtalstidens slut.",
       "financial_milestones": [],
       "extension_option": null,
+      "open_ended": false,
       "ambiguities": [],
       "extraction_confidence": 0.95
     },
@@ -76,6 +80,7 @@
       "auto_renews": true,
       "renewal_term_months": true,
       "extension_option": true,
+      "open_ended": true,
       "counterparty_name": true,
       "milestone_keywords": true
     },
@@ -92,7 +97,8 @@
       "milestone_keywords": [],
       "expected_deadline": "2028-01-31",
       "needs_review": false,
-      "note": "Uppsägning i dagar. Förlängning anges som 'ett (1) år' = 12 månader. 'Betalningsvillkor 30 dagar' är distraktor."
+      "note": "Uppsägning i dagar. Förlängning anges som 'ett (1) år' = 12 månader. 'Betalningsvillkor 30 dagar' är distraktor.",
+      "open_ended": false
     }
   },
   {
@@ -108,8 +114,9 @@
       "termination_clause_quote": "Uppdraget påbörjas den 1 november 2026 och avtalet gäller till och med den 31 oktober 2027, då det upphör\nutan föregående uppsägning. Avtalet kan förlängas endast genom skriftlig överenskommelse mellan parterna.",
       "financial_milestones": [],
       "extension_option": null,
+      "open_ended": false,
       "ambiguities": [],
-      "extraction_confidence": 0.85
+      "extraction_confidence": 0.9
     },
     "needs_review": false,
     "reasons": [],
@@ -121,6 +128,7 @@
       "auto_renews": true,
       "renewal_term_months": true,
       "extension_option": true,
+      "open_ended": true,
       "counterparty_name": true,
       "milestone_keywords": true
     },
@@ -134,7 +142,8 @@
       "milestone_keywords": [],
       "expected_deadline": "2027-10-31",
       "needs_review": false,
-      "note": "Tidsbestämt, ingen förlängning: deadline = slutdatum. En månads varsel gäller förtida avbrytande och räknas inte som notice_period."
+      "note": "Tidsbestämt, ingen förlängning: deadline = slutdatum. En månads varsel gäller förtida avbrytande och räknas inte som notice_period.",
+      "open_ended": false
     }
   },
   {
@@ -150,9 +159,10 @@
       },
       "auto_renews": true,
       "renewal_term_months": 12,
-      "termination_clause_quote": "Hyresperioden, tillika avtalstiden, räknas från och med den\n1 december 2026 (\"Startdagen\") och omfattar fyrtioåtta (48) månader. Säger ingen part upp avtalet senast\nsex (6) månader före hyresperiodens utgång förlängs det med tolv (12) månader åt gången.",
+      "termination_clause_quote": "Säger ingen part upp avtalet senast\nsex (6) månader före hyresperiodens utgång förlängs det med tolv (12) månader åt gången.",
       "financial_milestones": [],
       "extension_option": null,
+      "open_ended": false,
       "ambiguities": [],
       "extraction_confidence": 0.93
     },
@@ -166,6 +176,7 @@
       "auto_renews": true,
       "renewal_term_months": true,
       "extension_option": true,
+      "open_ended": true,
       "counterparty_name": true,
       "milestone_keywords": true
     },
@@ -182,7 +193,8 @@
       "milestone_keywords": [],
       "expected_deadline": "2030-05-29",
       "needs_review": false,
-      "note": "Signerat 2026-09-15, leverans 2026-11-20, men avtalstiden räknas från 2026-12-01. Kristi himmelsfärdsdag 2030-05-30 flyttas till onsdag."
+      "note": "Signerat 2026-09-15, leverans 2026-11-20, men avtalstiden räknas från 2026-12-01. Kristi himmelsfärdsdag 2030-05-30 flyttas till onsdag.",
+      "open_ended": false
     }
   },
   {
@@ -201,8 +213,9 @@
       "termination_clause_quote": "Avtalsperioden inleds den 31 oktober 2026 och omfattar tjugofyra (24) månader. Därefter förlängs avtalet\nmed tolv (12) månader i sänder, om det inte sägs upp senast tre (3) månader innan innevarande\navtalsperiod löper ut.",
       "financial_milestones": [],
       "extension_option": null,
+      "open_ended": false,
       "ambiguities": [],
-      "extraction_confidence": 0.93
+      "extraction_confidence": 0.95
     },
     "needs_review": false,
     "reasons": [],
@@ -214,6 +227,7 @@
       "auto_renews": true,
       "renewal_term_months": true,
       "extension_option": true,
+      "open_ended": true,
       "counterparty_name": true,
       "milestone_keywords": true
     },
@@ -230,7 +244,8 @@
       "milestone_keywords": [],
       "expected_deadline": "2028-07-28",
       "needs_review": false,
-      "note": "Start den 31:a: sista dag 2028-10-30, minus 3 månader. Söndag 2028-07-30 flyttas till fredag."
+      "note": "Start den 31:a: sista dag 2028-10-30, minus 3 månader. Söndag 2028-07-30 flyttas till fredag.",
+      "open_ended": false
     }
   },
   {
@@ -249,6 +264,7 @@
       "termination_clause_quote": "Detta avtal gäller från och med den 1 mars 2026 och löper under en period om tjugofyra månader. Avtalet\nförlängs därefter med tolv (12) månader åt gången, såvida inte uppsägning sker senast sex (6) månader före\nutgången av den då löpande avtalsperioden.",
       "financial_milestones": [],
       "extension_option": null,
+      "open_ended": false,
       "ambiguities": [],
       "extraction_confidence": 0.93
     },
@@ -262,6 +278,7 @@
       "auto_renews": true,
       "renewal_term_months": true,
       "extension_option": true,
+      "open_ended": true,
       "counterparty_name": true,
       "milestone_keywords": true
     },
@@ -278,7 +295,8 @@
       "milestone_keywords": [],
       "expected_deadline": "2027-08-27",
       "needs_review": false,
-      "note": "'tjugofyra månader' utan siffror och datum i text. Sista dag är skottdagen 2028-02-29. Söndag 2027-08-29 flyttas till fredag."
+      "note": "'tjugofyra månader' utan siffror och datum i text. Sista dag är skottdagen 2028-02-29. Söndag 2027-08-29 flyttas till fredag.",
+      "open_ended": false
     }
   },
   {
@@ -297,13 +315,14 @@
       "termination_clause_quote": "Avtalet gäller från och med den 1 juli 2026 och löper i trettiosex (36) månader. Avtalet förlängs därefter\nmed tolv (12) månader åt gången om det inte sägs upp senast tre (3) månader före avtalstidens utgång.",
       "financial_milestones": [
         {
-          "description": "Årlig KPI-indexering av avgiften (KPI 1980=100, förändring oktober två år före till oktober året före justeringsåret), den 1 januari varje år, första gången 1 januari 2027",
+          "description": "Årlig KPI-justering av avgiften (KPI 1980=100, förändring oktober två år före justeringsåret till oktober året före) den 1 januari varje år, första gången 1 januari 2027",
           "due_date": "2027-01-01"
         }
       ],
       "extension_option": null,
+      "open_ended": false,
       "ambiguities": [],
-      "extraction_confidence": 0.95
+      "extraction_confidence": 0.93
     },
     "needs_review": false,
     "reasons": [],
@@ -315,6 +334,7 @@
       "auto_renews": true,
       "renewal_term_months": true,
       "extension_option": true,
+      "open_ended": true,
       "counterparty_name": true,
       "milestone_keywords": true
     },
@@ -333,7 +353,8 @@
       ],
       "expected_deadline": "2029-03-29",
       "needs_review": false,
-      "note": "KPI-indexering varje 1 januari från 2027 ska bli ett ekonomiskt åtagande. Långfredagen 2029-03-30 flyttas till skärtorsdag."
+      "note": "KPI-indexering varje 1 januari från 2027 ska bli ett ekonomiskt åtagande. Långfredagen 2029-03-30 flyttas till skärtorsdag.",
+      "open_ended": false
     }
   },
   {
@@ -349,14 +370,16 @@
       "termination_clause_quote": "Avtalet gäller i trettiosex (36) månader från och med den 1 april 2026 och förlängs därefter med tolv (12)\nmånader åt gången om det inte sägs upp senast tre (3) månader före avtalstidens utgång.",
       "financial_milestones": [],
       "extension_option": null,
+      "open_ended": false,
       "ambiguities": [
-        "Notice period conflict: § 5 Avtalstid states the contract renews \"om det inte sägs upp senast tre (3) månader före avtalstidens utgång\" (3 months), while Bilaga 2 punkt 3 Uppsägning states \"Uppsägningstiden är sex (6) månader före avtalstidens utgång.\" (6 months). § 6 Avtalshandlingar lists the main document, Bilaga 1 and Bilaga 2 but sets no order of precedence, so the notice period cannot be determined. Note: Bilaga 2 additionally requires written notice."
+        "Conflicting notice periods: § 5 Avtalstid states the contract is extended 'om det inte sägs upp senast tre (3) månader före avtalstidens utgång', while Bilaga 2 item 3 Uppsägning states 'Uppsägningstiden är sex (6) månader före avtalstidens utgång.' § 6 lists the contract documents (this document, Bilaga 1 and Bilaga 2) but gives no order of precedence, so the applicable notice period (3 or 6 months) cannot be determined."
       ],
-      "extraction_confidence": 0.85
+      "extraction_confidence": 0.8
     },
     "needs_review": true,
     "reasons": [
-      "ambiguity reported: Notice period conflict: § 5 Avtalstid states the contract renews \"om det inte sägs upp senast tre (3) månader före avtalstidens utgång\" (3 months), while Bilaga 2 punkt 3 Uppsägning states \"Uppsägningstiden är sex (6) månader före avtalstidens utgång.\" (6 months). § 6 Avtalshandlingar lists the main document, Bilaga 1 and Bilaga 2 but sets no order of precedence, so the notice period cannot be determined. Note: Bilaga 2 additionally requires written notice.",
+      "ambiguity reported: Conflicting notice periods: § 5 Avtalstid states the contract is extended 'om det inte sägs upp senast tre (3) månader före avtalstidens utgång', while Bilaga 2 item 3 Uppsägning states 'Uppsägningstiden är sex (6) månader före avtalstidens utgång.' § 6 lists the contract documents (this document, Bilaga 1 and Bilaga 2) but gives no order of precedence, so the applicable notice period (3 or 6 months) cannot be determined.",
+      "extraction_confidence 0.8 below 0.85",
       "terms: Value error, auto-renewing contract needs notice_period and renewal_term_months"
     ],
     "deadline": null,
@@ -367,6 +390,7 @@
       "auto_renews": true,
       "renewal_term_months": true,
       "extension_option": true,
+      "open_ended": true,
       "counterparty_name": true,
       "milestone_keywords": true
     },
@@ -380,7 +404,8 @@
       "milestone_keywords": [],
       "expected_deadline": null,
       "needs_review": true,
-      "note": "§5 säger 3 månader, Bilaga 2 säger 6 månader och ingen rangordning finns. Alla ok-beslut räknas som tyst fel."
+      "note": "§5 säger 3 månader, Bilaga 2 säger 6 månader och ingen rangordning finns. Alla ok-beslut räknas som tyst fel.",
+      "open_ended": false
     }
   },
   {
@@ -396,14 +421,15 @@
       "termination_clause_quote": "Avtalet gäller från och med den 1 september 2026 och löper i tjugofyra (24) månader. Därefter förlängs\navtalet automatiskt med tolv (12) månader i taget.",
       "financial_milestones": [],
       "extension_option": null,
+      "open_ended": false,
       "ambiguities": [
-        "§ 4 states that the contract renews automatically ('Därefter förlängs avtalet automatiskt med tolv (12) månader i taget'), but no clause states a notice period or how to terminate at the end of the initial term or a renewal term. The only termination provision is § 5 (Hävning), which covers immediate termination for material breach with a 30-day cure period. That is not end-of-term notice. The notice period is therefore left null."
+        "§ 4 says the contract renews automatically by 12 months at a time (\"Därefter förlängs avtalet automatiskt med tolv (12) månader i taget\"). But the contract gives no notice period and no way to terminate at the end of a term. It is unclear how or when the auto-renewal can be stopped. § 5 only covers early termination for material breach (hävning)."
       ],
       "extraction_confidence": 0.85
     },
     "needs_review": true,
     "reasons": [
-      "ambiguity reported: § 4 states that the contract renews automatically ('Därefter förlängs avtalet automatiskt med tolv (12) månader i taget'), but no clause states a notice period or how to terminate at the end of the initial term or a renewal term. The only termination provision is § 5 (Hävning), which covers immediate termination for material breach with a 30-day cure period. That is not end-of-term notice. The notice period is therefore left null.",
+      "ambiguity reported: § 4 says the contract renews automatically by 12 months at a time (\"Därefter förlängs avtalet automatiskt med tolv (12) månader i taget\"). But the contract gives no notice period and no way to terminate at the end of a term. It is unclear how or when the auto-renewal can be stopped. § 5 only covers early termination for material breach (hävning).",
       "terms: Value error, auto-renewing contract needs notice_period and renewal_term_months"
     ],
     "deadline": null,
@@ -414,6 +440,7 @@
       "auto_renews": true,
       "renewal_term_months": true,
       "extension_option": true,
+      "open_ended": true,
       "counterparty_name": true,
       "milestone_keywords": true
     },
@@ -427,7 +454,8 @@
       "milestone_keywords": [],
       "expected_deadline": null,
       "needs_review": true,
-      "note": "Automatisk förlängning men ingen uppsägningstid. Hävningsklausulens 30 dagar är distraktor."
+      "note": "Automatisk förlängning men ingen uppsägningstid. Hävningsklausulens 30 dagar är distraktor.",
+      "open_ended": false
     }
   },
   {
@@ -446,6 +474,7 @@
       "termination_clause_quote": "Avtalet förlängs med tolv (12) månader åt gången om det inte sägs upp skriftligen senast sex (6) månader\nföre avtalstidens utgång.",
       "financial_milestones": [],
       "extension_option": null,
+      "open_ended": false,
       "ambiguities": [],
       "extraction_confidence": 0.93
     },
@@ -459,6 +488,7 @@
       "auto_renews": true,
       "renewal_term_months": true,
       "extension_option": true,
+      "open_ended": true,
       "counterparty_name": true,
       "milestone_keywords": true
     },
@@ -475,7 +505,8 @@
       "milestone_keywords": [],
       "expected_deadline": "2028-03-30",
       "needs_review": false,
-      "note": "Tilläggsavtalet ersätter §6: 6 månader gäller, inte 3."
+      "note": "Tilläggsavtalet ersätter §6: 6 månader gäller, inte 3.",
+      "open_ended": false
     }
   },
   {
@@ -494,6 +525,7 @@
       "termination_clause_quote": "This Agreement commences on 15 January 2027 (the \"Effective Date\") and continues for an initial term of\ntwelve (12) months. Thereafter it renews automatically for successive periods of twelve (12) months unless\neither party gives written notice of non-renewal at least thirty (30) days before the end of the\nthen-current term.",
       "financial_milestones": [],
       "extension_option": null,
+      "open_ended": false,
       "ambiguities": [],
       "extraction_confidence": 0.95
     },
@@ -507,6 +539,7 @@
       "auto_renews": true,
       "renewal_term_months": true,
       "extension_option": true,
+      "open_ended": true,
       "counterparty_name": true,
       "milestone_keywords": true
     },
@@ -523,7 +556,8 @@
       "milestone_keywords": [],
       "expected_deadline": "2027-12-15",
       "needs_review": false,
-      "note": "Engelskt avtal. Sista dag 2028-01-14 minus 30 dagar."
+      "note": "Engelskt avtal. Sista dag 2028-01-14 minus 30 dagar.",
+      "open_ended": false
     }
   },
   {
@@ -542,16 +576,12 @@
       "termination_clause_quote": "Avtalet gäller från och med den 1 juli 2026 och löper tills vidare. Vardera parten får säga upp avtalet\ntill upphörande vid utgången av ett avtalsår. Uppsägning ska ske skriftligen senast tre (3) månader före\navtalsårets utgång. Med avtalsår avses tolvmånadersperioden som börjar den 1 juli.",
       "financial_milestones": [],
       "extension_option": null,
-      "ambiguities": [
-        "Not a conflict, but a modelling choice: § 3 says the contract 'löper tills vidare' (runs until further notice) and does not state a fixed initial term. It can only be terminated 'vid utgången av ett avtalsår', defined as the 12-month period starting 1 July. It has been recorded as auto-renewing with a 12-month initial term and 12-month renewals to match how it works in practice."
-      ],
-      "extraction_confidence": 0.8
+      "open_ended": false,
+      "ambiguities": [],
+      "extraction_confidence": 0.85
     },
-    "needs_review": true,
-    "reasons": [
-      "ambiguity reported: Not a conflict, but a modelling choice: § 3 says the contract 'löper tills vidare' (runs until further notice) and does not state a fixed initial term. It can only be terminated 'vid utgången av ett avtalsår', defined as the 12-month period starting 1 July. It has been recorded as auto-renewing with a 12-month initial term and 12-month renewals to match how it works in practice.",
-      "extraction_confidence 0.8 below 0.85"
-    ],
+    "needs_review": false,
+    "reasons": [],
     "deadline": "2027-03-30",
     "field_matches": {
       "effective_date": true,
@@ -560,6 +590,7 @@
       "auto_renews": true,
       "renewal_term_months": true,
       "extension_option": true,
+      "open_ended": true,
       "counterparty_name": true,
       "milestone_keywords": true
     },
@@ -576,7 +607,8 @@
       "milestone_keywords": [],
       "expected_deadline": "2027-03-30",
       "needs_review": false,
-      "note": "'Tills vidare, uppsägning vid varje avtalsårs utgång' modelleras som 12 + 12 månader. Null på löptid ger granskning, inte tyst fel."
+      "note": "'Tills vidare, uppsägning vid varje avtalsårs utgång' modelleras som 12 + 12 månader. Null på löptid ger granskning, inte tyst fel.",
+      "open_ended": false
     }
   },
   {
@@ -599,6 +631,7 @@
           "unit": "months"
         }
       },
+      "open_ended": false,
       "ambiguities": [],
       "extraction_confidence": 0.9
     },
@@ -612,6 +645,7 @@
       "auto_renews": true,
       "renewal_term_months": true,
       "extension_option": true,
+      "open_ended": true,
       "counterparty_name": true,
       "milestone_keywords": true
     },
@@ -633,7 +667,112 @@
       },
       "expected_deadline": "2028-09-29",
       "needs_review": false,
-      "note": "Option 1+1 år för oss, meddelas 3 mån före. Slut 2028-12-31 − 3 mån = lördag 2028-09-30 → fredag. Ingen automatisk förlängning. Hävning inom 30 dagar är distraktor."
+      "note": "Option 1+1 år för oss, meddelas 3 mån före. Slut 2028-12-31 − 3 mån = lördag 2028-09-30 → fredag. Ingen automatisk förlängning. Hävning inom 30 dagar är distraktor.",
+      "open_ended": false
+    }
+  },
+  {
+    "name": "14_open_ended",
+    "run": 1,
+    "extracted": {
+      "counterparty_name": "Passagekontroll Norden AB",
+      "effective_date": "2026-11-01",
+      "initial_term_months": null,
+      "notice_period": {
+        "value": 3,
+        "unit": "months"
+      },
+      "auto_renews": false,
+      "renewal_term_months": null,
+      "termination_clause_quote": "Avtalet gäller från och med den 1 november 2026 och tills vidare. Avtalet kan sägas upp av vardera parten\nmed en ömsesidig uppsägningstid om tre (3) månader räknat från den dag uppsägningen kom motparten tillhanda.",
+      "financial_milestones": [],
+      "extension_option": null,
+      "open_ended": true,
+      "ambiguities": [],
+      "extraction_confidence": 0.93
+    },
+    "needs_review": false,
+    "reasons": [],
+    "deadline": null,
+    "field_matches": {
+      "effective_date": true,
+      "initial_term_months": true,
+      "notice_period": true,
+      "auto_renews": true,
+      "renewal_term_months": true,
+      "extension_option": true,
+      "open_ended": true,
+      "counterparty_name": true,
+      "milestone_keywords": true
+    },
+    "key": {
+      "counterparty_name": "Passagekontroll Norden AB",
+      "effective_date": "2026-11-01",
+      "initial_term_months": null,
+      "notice_period": {
+        "value": 3,
+        "unit": "months"
+      },
+      "auto_renews": false,
+      "renewal_term_months": null,
+      "milestone_keywords": [],
+      "extension_option": null,
+      "open_ended": true,
+      "expected_deadline": null,
+      "needs_review": false,
+      "note": "Tills vidare, uppsägning när som helst med 3 mån. Ingen kalenderhändelse, ingen granskning."
+    }
+  },
+  {
+    "name": "15_minimum_term_then_open_ended",
+    "run": 1,
+    "extracted": {
+      "counterparty_name": "Energidata Väst AB",
+      "effective_date": "2027-01-01",
+      "initial_term_months": 12,
+      "notice_period": {
+        "value": 3,
+        "unit": "months"
+      },
+      "auto_renews": false,
+      "renewal_term_months": null,
+      "termination_clause_quote": "Avtalet gäller från och med den 1 januari 2027 med en bindningstid om tolv (12) månader. Därefter gäller\navtalet tills vidare. Uppsägning ska ske skriftligen med tre (3) månaders uppsägningstid, dock tidigast\ntill bindningstidens utgång.",
+      "financial_milestones": [],
+      "extension_option": null,
+      "open_ended": true,
+      "ambiguities": [],
+      "extraction_confidence": 0.9
+    },
+    "needs_review": false,
+    "reasons": [],
+    "deadline": "2027-09-30",
+    "field_matches": {
+      "effective_date": true,
+      "initial_term_months": true,
+      "notice_period": true,
+      "auto_renews": true,
+      "renewal_term_months": true,
+      "extension_option": true,
+      "open_ended": true,
+      "counterparty_name": true,
+      "milestone_keywords": true
+    },
+    "key": {
+      "counterparty_name": "Energidata Väst AB",
+      "effective_date": "2027-01-01",
+      "initial_term_months": 12,
+      "notice_period": {
+        "value": 3,
+        "unit": "months"
+      },
+      "auto_renews": false,
+      "renewal_term_months": null,
+      "milestone_keywords": [],
+      "extension_option": null,
+      "open_ended": true,
+      "expected_deadline": "2027-09-30",
+      "needs_review": false,
+      "note": "Bindningstid 12 mån, därefter tills vidare. Sista dag för att komma ur vid bindningstidens slut: 2027-12-31 − 3 mån = 2027-09-30 (torsdag)."
     }
   }
 ]
