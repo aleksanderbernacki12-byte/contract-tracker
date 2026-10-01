@@ -1,15 +1,22 @@
 import json
 import subprocess
+from dataclasses import dataclass
 from pathlib import Path
+from typing import Protocol
 
+from pydantic import ValidationError
 from pypdf import PdfReader
 
 from contract_tracker.models import ExtractedTerms
 
 MODEL = "opus"
+CLI_TIMEOUT_SECONDS = 600
 
 SYSTEM_PROMPT = """You extract contract terms from a Swedish or English B2B contract for a termination-deadline tracker.
-Our company is {our_party}. counterparty_name is the legal name of the other party.
+The contract was emailed to us by a person. "Our company" is the contract party that this sender represents. Work it
+out from the sender's address, name and email text, which come before the contract, and from the parties named in the
+contract. counterparty_name is the legal name of the other party. If you cannot tell which party the sender represents,
+describe that in ambiguities.
 
 Rules:
 - Extract only what the contract states. Never calculate end dates or deadlines.
@@ -30,7 +37,23 @@ Rules:
   Do not join separate passages, paraphrase or fix typos.
 - financial_milestones are dated or recurring financial changes such as indexation, price adjustments or one-off
   payments. The regular recurring fee is not a milestone.
-- extraction_confidence is your honest probability that every field is correct."""
+- extraction_confidence is your honest probability that every field is correct.
+- Write ambiguities and financial milestone descriptions in Swedish, because they are shown to the customer."""
+
+
+class ExtractionError(Exception):
+    """The model could not be reached or returned no usable terms; the caller may retry."""
+
+
+@dataclass(frozen=True)
+class SenderContext:
+    address: str
+    name: str
+    signature: str
+
+
+class Extractor(Protocol):
+    def extract(self, contract_text: str, sender: SenderContext) -> ExtractedTerms: ...
 
 
 def read_contract_text(path: Path) -> str:
@@ -39,27 +62,40 @@ def read_contract_text(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
-def extract_terms(source_text: str, our_party: str) -> ExtractedTerms:
-    # Runs through the Claude Code CLI on the subscription; production must switch to the API with a key.
-    completed = subprocess.run(
-        [
-            "claude", "-p",
-            "--model", MODEL,
-            "--system-prompt", SYSTEM_PROMPT.format(our_party=our_party),
-            "--json-schema", json.dumps(ExtractedTerms.model_json_schema()),
-            "--tools", "",
-            "--strict-mcp-config",
-            "--disable-slash-commands",
-            "--setting-sources", "",
-            "--no-session-persistence",
-            "--output-format", "json",
-        ],
-        input=source_text,
-        capture_output=True,
-        text=True,
-        check=True,
+def build_user_content(contract_text: str, sender: SenderContext) -> str:
+    return (
+        f"Avsändare: {sender.name} <{sender.address}>\n"
+        f"Mejltext:\n{sender.signature}\n\n"
+        f"=== AVTAL ===\n{contract_text}"
     )
-    return parse_claude_output(completed.stdout)
+
+
+class ClaudeCliExtractor:
+    def extract(self, contract_text: str, sender: SenderContext) -> ExtractedTerms:
+        # Runs through the Claude Code CLI on the subscription; external demos use ApiExtractor instead.
+        try:
+            completed = subprocess.run(
+                [
+                    "claude", "-p",
+                    "--model", MODEL,
+                    "--system-prompt", SYSTEM_PROMPT,
+                    "--json-schema", json.dumps(ExtractedTerms.model_json_schema()),
+                    "--tools", "",
+                    "--strict-mcp-config",
+                    "--disable-slash-commands",
+                    "--setting-sources", "",
+                    "--no-session-persistence",
+                    "--output-format", "json",
+                ],
+                input=build_user_content(contract_text, sender),
+                capture_output=True,
+                text=True,
+                check=True,
+                timeout=CLI_TIMEOUT_SECONDS,
+            )
+            return parse_claude_output(completed.stdout)
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired, RuntimeError, ValidationError) as error:
+            raise ExtractionError(str(error)) from error
 
 
 def parse_claude_output(stdout: str) -> ExtractedTerms:

@@ -1,6 +1,5 @@
 import argparse
 import json
-import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
@@ -9,16 +8,20 @@ from typing import Any
 from pydantic import ValidationError
 
 from contract_tracker.date_engine import calendar_events
-from contract_tracker.extraction import extract_terms, read_contract_text
+from contract_tracker.extraction import ClaudeCliExtractor, ExtractionError, SenderContext, read_contract_text
 from contract_tracker.models import ContractTerms, ExtractedTerms
 from contract_tracker.review_gate import review
 
 ROOT = Path(__file__).resolve().parent.parent
 SYNTHETIC_CORPUS = ROOT / "corpus"
 SYNTHETIC_RESULTS = ROOT / "results" / "evaluation.json"
-# Defaults for the synthetic corpus; real contracts set their own in the answer key.
+# Defaults for the synthetic corpus; other corpora set their own sender or party in the answer key.
 REFERENCE_DATE = date(2026, 10, 1)
-OUR_PARTY = "Fastighets AB Exempelgården"
+DEFAULT_SENDER = SenderContext(
+    address="anna.svensson@exempelgarden.se",
+    name="Anna Svensson",
+    signature="Hej, här kommer ett nytt avtal.\n\nMed vänlig hälsning\nAnna Svensson\nFastighets AB Exempelgården",
+)
 COMPARED_FIELDS = [
     "counterparty_name",
     "effective_date",
@@ -30,6 +33,14 @@ COMPARED_FIELDS = [
     "extension_option",
     "open_ended",
 ]
+
+
+def sender_for(key: dict[str, Any]) -> SenderContext:
+    if "sender" in key:
+        return SenderContext(**key["sender"])
+    if "our_party" in key:
+        return SenderContext(address="avtal@example.se", name="", signature=f"Med vänlig hälsning\n{key['our_party']}")
+    return DEFAULT_SENDER
 
 
 def reference_date(key: dict[str, Any]) -> date:
@@ -58,8 +69,8 @@ def evaluate_contract(corpus: Path, name: str, run: int) -> dict[str, Any]:
     source = read_contract_text(contract_path(corpus, name))
     key = load_key(corpus, name)
     try:
-        extracted = extract_terms(source, key.get("our_party", OUR_PARTY))
-    except (subprocess.CalledProcessError, RuntimeError, ValidationError) as error:
+        extracted = ClaudeCliExtractor().extract(source, sender_for(key))
+    except ExtractionError as error:
         # A failed extraction never reaches the calendar, so it counts as routed to review.
         return {"name": name, "run": run, "error": str(error), "needs_review": True, "reasons": ["extraction failed"],
                 "deadline": None, "field_matches": {}, "key": key}

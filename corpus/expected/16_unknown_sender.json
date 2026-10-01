@@ -1,0 +1,15 @@
+{
+  "sender": {"address": "kalle.k1987@gmail.com", "name": "", "signature": "Se bifogat."},
+  "counterparty_name": null,
+  "effective_date": "2027-02-01",
+  "initial_term_months": 24,
+  "notice_period": {"value": 3, "unit": "months"},
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [],
+  "extension_option": null,
+  "open_ended": false,
+  "expected_deadline": null,
+  "needs_review": true,
+  "note": "Privat Gmail-adress utan signatur: det går inte att avgöra om avsändaren är föreningen eller leverantören, alltså vilken part som är motpart."
+}

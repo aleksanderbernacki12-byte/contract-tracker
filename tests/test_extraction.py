@@ -3,7 +3,7 @@ from datetime import date
 
 import pytest
 
-from contract_tracker.extraction import parse_claude_output
+from contract_tracker.extraction import ExtractionError, SenderContext, build_user_content, parse_claude_output
 
 STRUCTURED = {
     "counterparty_name": "Städbolaget Glans AB",
@@ -31,3 +31,16 @@ def test_cli_error_raises() -> None:
     stdout = json.dumps({"is_error": True, "result": "rate limited"})
     with pytest.raises(RuntimeError, match="rate limited"):
         parse_claude_output(stdout)
+
+
+def test_user_content_carries_sender_and_contract() -> None:
+    sender = SenderContext(address="anna@exempelgarden.se", name="Anna Svensson", signature="Mvh Anna\nExempelgården")
+    content = build_user_content("§ 4 Avtalstid", sender)
+    assert "anna@exempelgarden.se" in content
+    assert "Anna Svensson" in content
+    assert "Mvh Anna" in content
+    assert content.index("Mvh Anna") < content.index("§ 4 Avtalstid")
+
+
+def test_extraction_error_is_an_exception() -> None:
+    assert issubclass(ExtractionError, Exception)

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from contract_tracker.calendar_export import to_ics
 from contract_tracker.date_engine import calendar_events
-from contract_tracker.extraction import extract_terms, read_contract_text
+from contract_tracker.extraction import ClaudeCliExtractor, SenderContext, read_contract_text
 from contract_tracker.models import ContractTerms
 from contract_tracker.review_gate import review
 
@@ -13,14 +13,16 @@ from contract_tracker.review_gate import review
 def main() -> None:
     parser = argparse.ArgumentParser(prog="python -m contract_tracker")
     parser.add_argument("contract", type=Path, help="Contract as .txt or .pdf")
-    parser.add_argument("--our-party", default="Fastighets AB Exempelgården")
+    parser.add_argument("--sender-address", default="anna.svensson@exempelgarden.se")
+    parser.add_argument("--sender-signature", default="Med vänlig hälsning\nAnna Svensson\nFastighets AB Exempelgården")
     parser.add_argument("--contract-id", help="Stable id for calendar UIDs. Defaults to the file name")
     parser.add_argument("--output", type=Path, help="Defaults to <contract name>.ics in the current directory")
     arguments = parser.parse_args()
     contract: Path = arguments.contract
 
     source_text = read_contract_text(contract)
-    extracted = extract_terms(source_text, arguments.our_party)
+    sender = SenderContext(address=arguments.sender_address, name="", signature=arguments.sender_signature)
+    extracted = ClaudeCliExtractor().extract(source_text, sender)
     print(extracted.model_dump_json(indent=2, exclude={"termination_clause_quote"}))
 
     decision = review(extracted, source_text, date.today())
