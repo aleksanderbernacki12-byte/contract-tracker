@@ -8,6 +8,7 @@ dependencies = [
     "python-dateutil>=2.9",
     "pypdf>=5",
     "icalendar>=6",
+    "holidays>=0.80",
 ]
 
 [project.optional-dependencies]

@@ -24,16 +24,16 @@ def make_terms(**overrides: Any) -> ContractTerms:
     return ContractTerms.model_validate({**fields, **overrides})
 
 
-def test_base_case_deadline_is_last_valid_day_minus_notice() -> None:
+def test_base_case_deadline_is_last_valid_day_minus_notice_moved_off_saturday() -> None:
     events = calendar_events(make_terms(), BEFORE_START)
     assert events[:2] == [
         CalendarEvent(
-            date=date(2028, 9, 16),
+            date=date(2028, 9, 15),
             kind="warning",
             title="Om 14 dagar: sista dagen att säga upp avtal med Städbolaget AB",
         ),
         CalendarEvent(
-            date=date(2028, 9, 30),
+            date=date(2028, 9, 29),
             kind="deadline",
             title="Sista dagen att säga upp avtal med Städbolaget AB",
         ),
@@ -51,7 +51,8 @@ def test_notice_in_days_counts_calendar_days() -> None:
 
 def test_start_on_31st_clips_deadline_to_month_end() -> None:
     terms = make_terms(effective_date=date(2026, 5, 31), initial_term_months=12)
-    assert deadlines(calendar_events(terms, BEFORE_START))[0] == date(2027, 2, 28)
+    # Clipped to Sunday 2027-02-28, then moved to Friday.
+    assert deadlines(calendar_events(terms, BEFORE_START))[0] == date(2027, 2, 26)
 
 
 def test_deadline_can_land_on_leap_day() -> None:
@@ -79,10 +80,10 @@ def test_fixed_term_contract_gives_only_end_event() -> None:
 def test_auto_renewal_covers_initial_term_and_first_renewal() -> None:
     events = calendar_events(make_terms(), BEFORE_START)
     assert [(event.date, event.kind) for event in events] == [
-        (date(2028, 9, 16), "warning"),
-        (date(2028, 9, 30), "deadline"),
-        (date(2029, 9, 16), "warning"),
-        (date(2029, 9, 30), "deadline"),
+        (date(2028, 9, 15), "warning"),
+        (date(2028, 9, 29), "deadline"),
+        (date(2029, 9, 14), "warning"),
+        (date(2029, 9, 28), "deadline"),
     ]
 
 
@@ -108,17 +109,17 @@ def test_notice_not_shorter_than_initial_term_is_rejected(notice_period: dict[st
 
 def test_passed_deadline_rolls_to_next_renewal_period() -> None:
     events = calendar_events(make_terms(), date(2028, 10, 1))
-    assert deadlines(events) == [date(2029, 9, 30), date(2030, 9, 30)]
+    assert deadlines(events) == [date(2029, 9, 28), date(2030, 9, 30)]
 
 
 def test_deadline_today_is_still_upcoming() -> None:
-    events = calendar_events(make_terms(), date(2028, 9, 30))
-    assert deadlines(events)[0] == date(2028, 9, 30)
+    events = calendar_events(make_terms(), date(2028, 9, 29))
+    assert deadlines(events)[0] == date(2028, 9, 29)
 
 
 def test_rolls_across_many_renewal_periods() -> None:
     events = calendar_events(make_terms(), date(2035, 1, 1))
-    assert deadlines(events) == [date(2035, 9, 30), date(2036, 9, 30)]
+    assert deadlines(events) == [date(2035, 9, 28), date(2036, 9, 30)]
 
 
 def test_fixed_term_end_is_not_rolled() -> None:
@@ -129,3 +130,15 @@ def test_fixed_term_end_is_not_rolled() -> None:
 def test_too_long_notice_is_rejected_even_after_rolling() -> None:
     with pytest.raises(ValueError):
         calendar_events(make_terms(notice_period={"value": 36, "unit": "months"}), date(2035, 1, 1))
+
+
+def test_deadline_on_public_holiday_moves_to_previous_working_day() -> None:
+    # 2030-05-30 is Kristi himmelsfärdsdag.
+    terms = make_terms(effective_date=date(2026, 12, 1), initial_term_months=48, notice_period={"value": 6, "unit": "months"})
+    assert deadlines(calendar_events(terms, BEFORE_START))[0] == date(2030, 5, 29)
+
+
+def test_deadline_moves_past_consecutive_days_off() -> None:
+    # Juldagen 2027-12-25 (Saturday) -> julafton -> Thursday 2027-12-23.
+    terms = make_terms(effective_date=date(2027, 3, 26), initial_term_months=12)
+    assert deadlines(calendar_events(terms, BEFORE_START))[0] == date(2027, 12, 23)

@@ -46,6 +46,10 @@ def evaluate_contract(name: str, run: int) -> dict[str, Any]:
         return {"name": name, "run": run, "error": str(error), "needs_review": True, "reasons": ["extraction failed"],
                 "deadline": None, "field_matches": {}, "key": key}
 
+    return score(name, run, extracted, source, key)
+
+
+def score(name: str, run: int, extracted: ExtractedTerms, source: str, key: dict[str, Any]) -> dict[str, Any]:
     decision = review(extracted, source, REFERENCE_DATE)
     deadline = first_deadline(extracted)
     return {
@@ -58,6 +62,14 @@ def evaluate_contract(name: str, run: int) -> dict[str, Any]:
         "field_matches": field_matches(extracted, key),
         "key": key,
     }
+
+
+def rescore(result: dict[str, Any]) -> dict[str, Any]:
+    key = json.loads((CORPUS / "expected" / f"{result['name']}.json").read_text(encoding="utf-8"))
+    if "extracted" not in result:
+        return {**result, "key": key}
+    source = read_contract_text(CORPUS / f"{result['name']}.txt")
+    return score(result["name"], result["run"], ExtractedTerms.model_validate(result["extracted"]), source, key)
 
 
 def field_matches(extracted: ExtractedTerms, key: dict[str, Any]) -> dict[str, bool]:
@@ -113,11 +125,15 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--only", nargs="*", help="Contract names without extension")
-    parser.add_argument("--report-only", action="store_true", help="Re-report saved results without calling Claude")
+    parser.add_argument(
+        "--report-only",
+        action="store_true",
+        help="Re-score saved extractions with the current engine, gate and answer keys without calling Claude",
+    )
     arguments = parser.parse_args()
 
     if arguments.report_only:
-        report(json.loads(RESULTS.read_text(encoding="utf-8")))
+        report([rescore(result) for result in json.loads(RESULTS.read_text(encoding="utf-8"))])
         return
 
     names = arguments.only or sorted(path.stem for path in CORPUS.glob("*.txt"))

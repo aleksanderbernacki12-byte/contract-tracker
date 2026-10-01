@@ -3,6 +3,8 @@ from datetime import date, timedelta
 from typing import Literal
 
 from dateutil.relativedelta import relativedelta
+from holidays.constants import DE_FACTO, PUBLIC
+from holidays.countries.sweden import Sweden
 
 from contract_tracker.models import ContractTerms
 
@@ -16,6 +18,8 @@ class CalendarEvent:
 
 WARNING_DAYS = 14
 UPCOMING_PERIODS = 2
+# DE_FACTO adds midsommarafton, julafton and nyårsafton, which Swedish businesses treat as days off.
+SWEDISH_DAYS_OFF = Sweden(categories=(PUBLIC, DE_FACTO))
 
 
 def calendar_events(terms: ContractTerms, today: date) -> list[CalendarEvent]:
@@ -32,7 +36,7 @@ def calendar_events(terms: ContractTerms, today: date) -> list[CalendarEvent]:
     )
 
     def deadline_after(elapsed_months: int) -> date:
-        return last_valid_day(terms.effective_date, elapsed_months) - notice
+        return previous_working_day(last_valid_day(terms.effective_date, elapsed_months) - notice)
 
     if deadline_after(terms.initial_term_months) < terms.effective_date:
         raise ValueError("notice period is not shorter than the initial term")
@@ -65,3 +69,10 @@ def calendar_events(terms: ContractTerms, today: date) -> list[CalendarEvent]:
 def last_valid_day(effective_date: date, elapsed_months: int) -> date:
     # Anchored to effective_date so month-end clipping does not drift across periods.
     return effective_date + relativedelta(months=elapsed_months) - timedelta(days=1)
+
+
+def previous_working_day(day: date) -> date:
+    # Moving earlier, never later, keeps the deadline conservative.
+    while not SWEDISH_DAYS_OFF.is_working_day(day):
+        day -= timedelta(days=1)
+    return day

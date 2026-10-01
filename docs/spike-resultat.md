@@ -69,3 +69,9 @@ Kontrollkörning, 1 × 12 avtal: **0 tysta fel**, 10/10 exakt rätt deadline och
 - **Avtal 12** går fortfarande till granskning, men nu med en begriplig motivering: "tills vidare" har tolkats som 12 + 12 månader. Den som granskar ser alltså vilken tolkning som gjorts, inte bara en låg säkerhet.
 
 Råsvaren från tre körningar med det tidigare schemat finns i git-historiken (commit 3cecb5a). `results/evaluation.json` innehåller nu kontrollkörningen.
+
+## Uppföljning 2026-10-01: helgregeln (krav 9) beslutad och genomförd
+
+**Beslut:** en uppsägningsdeadline som infaller på en ledig dag flyttas till föregående vardag. Lediga dagar är lördag, söndag, svenska helgdagar samt midsommar-, jul- och nyårsafton. Kalendern kommer från paketet `holidays`, med kategorierna `PUBLIC` och `DE_FACTO`. Flytten sker bara bakåt, eftersom tvivelsfall ger det tidigare datumet. Varningen räknas från det flyttade datumet. Slutdatum för tidsbestämda avtal flyttas inte, eftersom de inte kräver någon åtgärd.
+
+Facit ändrades för fem avtal: 01 (lördag), 04 (Kristi himmelsfärdsdag), 05 och 06 (söndag) och 07 (långfredagen till skärtorsdag). De sparade svaren räknades om med `evaluate.py --report-only` utan nya anrop. Resultatet blev 0 tysta fel och 10/10 exakt rätt deadline.
