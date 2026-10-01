@@ -28,6 +28,8 @@ def review(extracted: ExtractedTerms, source_text: str, today: date) -> ReviewDe
     if quote is not None and normalize_whitespace(quote) not in normalize_whitespace(source_text):
         reasons.append("termination_clause_quote not found verbatim in source text")
 
+    reasons.extend(f"ambiguity reported: {ambiguity}" for ambiguity in extracted.ambiguities)
+
     if extracted.extraction_confidence < CONFIDENCE_THRESHOLD:
         reasons.append(f"extraction_confidence {extracted.extraction_confidence} below {CONFIDENCE_THRESHOLD}")
 

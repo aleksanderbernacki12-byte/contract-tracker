@@ -45,6 +45,12 @@ class ExtractedTerms(BaseModel):
     financial_milestones: list[FinancialMilestone] = Field(
         description="Price indexations, payment milestones and similar financial commitments."
     )
+    ambiguities: list[str] = Field(
+        description=(
+            "Each place where the contract is unclear or contradicts itself about start date, term, renewal "
+            "or notice, quoting the conflicting clauses. Empty list if there is none."
+        )
+    )
     extraction_confidence: float = Field(
         ge=0, le=1, description="Your confidence that every extracted field is correct."
     )

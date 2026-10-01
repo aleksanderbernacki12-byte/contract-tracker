@@ -27,6 +27,7 @@ def make_extracted(**overrides: Any) -> ExtractedTerms:
         "renewal_term_months": 12,
         "termination_clause_quote": QUOTE,
         "financial_milestones": [],
+        "ambiguities": [],
         "extraction_confidence": 0.95,
     }
     return ExtractedTerms.model_validate({**fields, **overrides})
@@ -104,3 +105,10 @@ def test_all_failed_checks_are_reported() -> None:
     extracted = make_extracted(termination_clause_quote="Påhittad klausul.", extraction_confidence=0.5)
     decision = review(extracted, SOURCE, TODAY)
     assert len(decision.reasons) == 2
+
+
+def test_reported_ambiguity_needs_review() -> None:
+    ambiguity = "§ 5 anger 3 månaders uppsägning men Bilaga 2 anger 6 månader"
+    decision = review(make_extracted(ambiguities=[ambiguity]), SOURCE, TODAY)
+    assert decision.needs_review
+    assert any(ambiguity in reason for reason in decision.reasons)

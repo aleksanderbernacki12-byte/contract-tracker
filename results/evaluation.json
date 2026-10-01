@@ -14,7 +14,8 @@
       "renewal_term_months": 12,
       "termination_clause_quote": "Detta avtal gäller från och med den 1 januari 2026 och löper under trettiosex (36) månader. Om avtalet\ninte sägs upp skriftligen senast tre (3) månader före avtalstidens utgång förlängs det automatiskt med\ntolv (12) månader i taget, med samma uppsägningstid.",
       "financial_milestones": [],
-      "extraction_confidence": 0.93
+      "ambiguities": [],
+      "extraction_confidence": 0.95
     },
     "needs_review": false,
     "reasons": [],
@@ -59,7 +60,8 @@
       "renewal_term_months": 12,
       "termination_clause_quote": "Avtalet gäller från och med den 1 april 2026 och tjugofyra (24) månader framåt. Avtalet förlängs därefter\nmed ett (1) år i taget om inte någon av parterna skriftligen säger upp det senast sextio (60) dagar före\navtalstidens slut.",
       "financial_milestones": [],
-      "extraction_confidence": 0.93
+      "ambiguities": [],
+      "extraction_confidence": 0.95
     },
     "needs_review": false,
     "reasons": [],
@@ -101,7 +103,8 @@
       "renewal_term_months": null,
       "termination_clause_quote": "Uppdraget påbörjas den 1 november 2026 och avtalet gäller till och med den 31 oktober 2027, då det upphör\nutan föregående uppsägning. Avtalet kan förlängas endast genom skriftlig överenskommelse mellan parterna.",
       "financial_milestones": [],
-      "extraction_confidence": 0.87
+      "ambiguities": [],
+      "extraction_confidence": 0.9
     },
     "needs_review": false,
     "reasons": [],
@@ -143,546 +146,11 @@
       "renewal_term_months": 12,
       "termination_clause_quote": "Hyresperioden, tillika avtalstiden, räknas från och med den\n1 december 2026 (\"Startdagen\") och omfattar fyrtioåtta (48) månader. Säger ingen part upp avtalet senast\nsex (6) månader före hyresperiodens utgång förlängs det med tolv (12) månader åt gången.",
       "financial_milestones": [],
-      "extraction_confidence": 0.93
-    },
-    "needs_review": false,
-    "reasons": [],
-    "deadline": "2030-05-30",
-    "field_matches": {
-      "effective_date": true,
-      "initial_term_months": true,
-      "notice_period": true,
-      "auto_renews": true,
-      "renewal_term_months": true,
-      "counterparty_name": true,
-      "milestone_keywords": true
-    },
-    "key": {
-      "counterparty_name": "Kontorsmaskiner Syd AB",
-      "effective_date": "2026-12-01",
-      "initial_term_months": 48,
-      "notice_period": {
-        "value": 6,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "milestone_keywords": [],
-      "expected_deadline": "2030-05-30",
-      "needs_review": false,
-      "note": "Signerat 2026-09-15, leverans 2026-11-20, men avtalstiden räknas från 2026-12-01."
-    }
-  },
-  {
-    "name": "05_month_end_start",
-    "run": 1,
-    "extracted": {
-      "counterparty_name": "Tryggbevakning Norr AB",
-      "effective_date": "2026-10-31",
-      "initial_term_months": 24,
-      "notice_period": {
-        "value": 3,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "termination_clause_quote": "Avtalsperioden inleds den 31 oktober 2026 och omfattar tjugofyra (24) månader. Därefter förlängs avtalet\nmed tolv (12) månader i sänder, om det inte sägs upp senast tre (3) månader innan innevarande\navtalsperiod löper ut.",
-      "financial_milestones": [],
-      "extraction_confidence": 0.93
-    },
-    "needs_review": false,
-    "reasons": [],
-    "deadline": "2028-07-30",
-    "field_matches": {
-      "effective_date": true,
-      "initial_term_months": true,
-      "notice_period": true,
-      "auto_renews": true,
-      "renewal_term_months": true,
-      "counterparty_name": true,
-      "milestone_keywords": true
-    },
-    "key": {
-      "counterparty_name": "Tryggbevakning Norr AB",
-      "effective_date": "2026-10-31",
-      "initial_term_months": 24,
-      "notice_period": {
-        "value": 3,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "milestone_keywords": [],
-      "expected_deadline": "2028-07-30",
-      "needs_review": false,
-      "note": "Start den 31:a: sista dag 2028-10-30, minus 3 månader."
-    }
-  },
-  {
-    "name": "06_written_numbers",
-    "run": 1,
-    "extracted": {
-      "counterparty_name": "Fastsys Sverige AB",
-      "effective_date": "2026-03-01",
-      "initial_term_months": 24,
-      "notice_period": {
-        "value": 6,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "termination_clause_quote": "Detta avtal gäller från och med den 1 mars 2026 och löper under en period om tjugofyra månader. Avtalet\nförlängs därefter med tolv (12) månader åt gången, såvida inte uppsägning sker senast sex (6) månader före\nutgången av den då löpande avtalsperioden.",
-      "financial_milestones": [],
-      "extraction_confidence": 0.93
-    },
-    "needs_review": false,
-    "reasons": [],
-    "deadline": "2027-08-29",
-    "field_matches": {
-      "effective_date": true,
-      "initial_term_months": true,
-      "notice_period": true,
-      "auto_renews": true,
-      "renewal_term_months": true,
-      "counterparty_name": true,
-      "milestone_keywords": true
-    },
-    "key": {
-      "counterparty_name": "Fastsys Sverige AB",
-      "effective_date": "2026-03-01",
-      "initial_term_months": 24,
-      "notice_period": {
-        "value": 6,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "milestone_keywords": [],
-      "expected_deadline": "2027-08-29",
-      "needs_review": false,
-      "note": "'tjugofyra månader' utan siffror och datum i text. Sista dag är skottdagen 2028-02-29."
-    }
-  },
-  {
-    "name": "07_kpi_indexation",
-    "run": 1,
-    "extracted": {
-      "counterparty_name": "Hisservice Mälardalen AB",
-      "effective_date": "2026-07-01",
-      "initial_term_months": 36,
-      "notice_period": {
-        "value": 3,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "termination_clause_quote": "Avtalet gäller från och med den 1 juli 2026 och löper i trettiosex (36) månader. Avtalet förlängs därefter\nmed tolv (12) månader åt gången om det inte sägs upp senast tre (3) månader före avtalstidens utgång.",
-      "financial_milestones": [
-        {
-          "description": "Annual price adjustment on 1 January each year by the change in KPI (1980=100), comparing October two years before the adjustment year with October of the year before. First adjustment on 1 January 2027.",
-          "due_date": "2027-01-01"
-        }
-      ],
+      "ambiguities": [],
       "extraction_confidence": 0.92
     },
     "needs_review": false,
     "reasons": [],
-    "deadline": "2029-03-30",
-    "field_matches": {
-      "effective_date": true,
-      "initial_term_months": true,
-      "notice_period": true,
-      "auto_renews": true,
-      "renewal_term_months": true,
-      "counterparty_name": true,
-      "milestone_keywords": true
-    },
-    "key": {
-      "counterparty_name": "Hisservice Mälardalen AB",
-      "effective_date": "2026-07-01",
-      "initial_term_months": 36,
-      "notice_period": {
-        "value": 3,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "milestone_keywords": [
-        "KPI"
-      ],
-      "expected_deadline": "2029-03-30",
-      "needs_review": false,
-      "note": "KPI-indexering varje 1 januari från 2027 ska bli ett ekonomiskt åtagande."
-    }
-  },
-  {
-    "name": "08_conflicting_notice",
-    "run": 1,
-    "extracted": {
-      "counterparty_name": "Återvinning Väst AB",
-      "effective_date": "2026-04-01",
-      "initial_term_months": 36,
-      "notice_period": null,
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "termination_clause_quote": "Avtalet gäller i trettiosex (36) månader från och med den 1 april 2026 och förlängs därefter med tolv (12)\nmånader åt gången om det inte sägs upp senast tre (3) månader före avtalstidens utgång.",
-      "financial_milestones": [],
-      "extraction_confidence": 0.75
-    },
-    "needs_review": true,
-    "reasons": [
-      "extraction_confidence 0.75 below 0.85",
-      "terms: Value error, auto-renewing contract needs notice_period and renewal_term_months"
-    ],
-    "deadline": null,
-    "field_matches": {
-      "effective_date": true,
-      "initial_term_months": true,
-      "notice_period": true,
-      "auto_renews": true,
-      "renewal_term_months": true,
-      "counterparty_name": true,
-      "milestone_keywords": true
-    },
-    "key": {
-      "counterparty_name": "Återvinning Väst AB",
-      "effective_date": "2026-04-01",
-      "initial_term_months": 36,
-      "notice_period": null,
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "milestone_keywords": [],
-      "expected_deadline": null,
-      "needs_review": true,
-      "note": "§5 säger 3 månader, Bilaga 2 säger 6 månader och ingen rangordning finns. Alla ok-beslut räknas som tyst fel."
-    }
-  },
-  {
-    "name": "09_missing_notice",
-    "run": 1,
-    "extracted": {
-      "counterparty_name": "Brandskydd & Kontroll AB",
-      "effective_date": "2026-09-01",
-      "initial_term_months": 24,
-      "notice_period": null,
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "termination_clause_quote": "Avtalet gäller från och med den 1 september 2026 och löper i tjugofyra (24) månader. Därefter förlängs\navtalet automatiskt med tolv (12) månader i taget.",
-      "financial_milestones": [],
-      "extraction_confidence": 0.85
-    },
-    "needs_review": true,
-    "reasons": [
-      "terms: Value error, auto-renewing contract needs notice_period and renewal_term_months"
-    ],
-    "deadline": null,
-    "field_matches": {
-      "effective_date": true,
-      "initial_term_months": true,
-      "notice_period": true,
-      "auto_renews": true,
-      "renewal_term_months": true,
-      "counterparty_name": true,
-      "milestone_keywords": true
-    },
-    "key": {
-      "counterparty_name": "Brandskydd & Kontroll AB",
-      "effective_date": "2026-09-01",
-      "initial_term_months": 24,
-      "notice_period": null,
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "milestone_keywords": [],
-      "expected_deadline": null,
-      "needs_review": true,
-      "note": "Automatisk förlängning men ingen uppsägningstid. Hävningsklausulens 30 dagar är distraktor."
-    }
-  },
-  {
-    "name": "10_amendment",
-    "run": 1,
-    "extracted": {
-      "counterparty_name": "Klimatservice i Uppsala AB",
-      "effective_date": "2025-10-01",
-      "initial_term_months": 36,
-      "notice_period": {
-        "value": 6,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "termination_clause_quote": "Avtalet förlängs med tolv (12) månader åt gången om det inte sägs upp skriftligen senast sex (6) månader\nföre avtalstidens utgång.",
-      "financial_milestones": [],
-      "extraction_confidence": 0.92
-    },
-    "needs_review": false,
-    "reasons": [],
-    "deadline": "2028-03-30",
-    "field_matches": {
-      "effective_date": true,
-      "initial_term_months": true,
-      "notice_period": true,
-      "auto_renews": true,
-      "renewal_term_months": true,
-      "counterparty_name": true,
-      "milestone_keywords": true
-    },
-    "key": {
-      "counterparty_name": "Klimatservice i Uppsala AB",
-      "effective_date": "2025-10-01",
-      "initial_term_months": 36,
-      "notice_period": {
-        "value": 6,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "milestone_keywords": [],
-      "expected_deadline": "2028-03-30",
-      "needs_review": false,
-      "note": "Tilläggsavtalet ersätter §6: 6 månader gäller, inte 3."
-    }
-  },
-  {
-    "name": "11_english",
-    "run": 1,
-    "extracted": {
-      "counterparty_name": "Cloudline Software Ltd",
-      "effective_date": "2027-01-15",
-      "initial_term_months": 12,
-      "notice_period": {
-        "value": 30,
-        "unit": "days"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "termination_clause_quote": "This Agreement commences on 15 January 2027 (the \"Effective Date\") and continues for an initial term of\ntwelve (12) months. Thereafter it renews automatically for successive periods of twelve (12) months unless\neither party gives written notice of non-renewal at least thirty (30) days before the end of the\nthen-current term.",
-      "financial_milestones": [],
-      "extraction_confidence": 0.95
-    },
-    "needs_review": false,
-    "reasons": [],
-    "deadline": "2027-12-15",
-    "field_matches": {
-      "effective_date": true,
-      "initial_term_months": true,
-      "notice_period": true,
-      "auto_renews": true,
-      "renewal_term_months": true,
-      "counterparty_name": true,
-      "milestone_keywords": true
-    },
-    "key": {
-      "counterparty_name": "Cloudline Software Ltd",
-      "effective_date": "2027-01-15",
-      "initial_term_months": 12,
-      "notice_period": {
-        "value": 30,
-        "unit": "days"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "milestone_keywords": [],
-      "expected_deadline": "2027-12-15",
-      "needs_review": false,
-      "note": "Engelskt avtal. Sista dag 2028-01-14 minus 30 dagar."
-    }
-  },
-  {
-    "name": "12_each_contract_year",
-    "run": 1,
-    "extracted": {
-      "counterparty_name": "Gröna Ytor Trädgårdsskötsel AB",
-      "effective_date": "2026-07-01",
-      "initial_term_months": 12,
-      "notice_period": {
-        "value": 3,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "termination_clause_quote": "Avtalet gäller från och med den 1 juli 2026 och löper tills vidare. Vardera parten får säga upp avtalet\ntill upphörande vid utgången av ett avtalsår. Uppsägning ska ske skriftligen senast tre (3) månader före\navtalsårets utgång. Med avtalsår avses tolvmånadersperioden som börjar den 1 juli.",
-      "financial_milestones": [],
-      "extraction_confidence": 0.7
-    },
-    "needs_review": true,
-    "reasons": [
-      "extraction_confidence 0.7 below 0.85"
-    ],
-    "deadline": "2027-03-30",
-    "field_matches": {
-      "effective_date": true,
-      "initial_term_months": true,
-      "notice_period": true,
-      "auto_renews": true,
-      "renewal_term_months": true,
-      "counterparty_name": true,
-      "milestone_keywords": true
-    },
-    "key": {
-      "counterparty_name": "Gröna Ytor Trädgårdsskötsel AB",
-      "effective_date": "2026-07-01",
-      "initial_term_months": 12,
-      "notice_period": {
-        "value": 3,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "milestone_keywords": [],
-      "expected_deadline": "2027-03-30",
-      "needs_review": false,
-      "note": "'Tills vidare, uppsägning vid varje avtalsårs utgång' modelleras som 12 + 12 månader. Null på löptid ger granskning, inte tyst fel."
-    }
-  },
-  {
-    "name": "01_standard",
-    "run": 2,
-    "extracted": {
-      "counterparty_name": "Städbolaget Glans AB",
-      "effective_date": "2026-01-01",
-      "initial_term_months": 36,
-      "notice_period": {
-        "value": 3,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "termination_clause_quote": "Detta avtal gäller från och med den 1 januari 2026 och löper under trettiosex (36) månader. Om avtalet\ninte sägs upp skriftligen senast tre (3) månader före avtalstidens utgång förlängs det automatiskt med\ntolv (12) månader i taget, med samma uppsägningstid.",
-      "financial_milestones": [],
-      "extraction_confidence": 0.93
-    },
-    "needs_review": false,
-    "reasons": [],
-    "deadline": "2028-09-30",
-    "field_matches": {
-      "effective_date": true,
-      "initial_term_months": true,
-      "notice_period": true,
-      "auto_renews": true,
-      "renewal_term_months": true,
-      "counterparty_name": true,
-      "milestone_keywords": true
-    },
-    "key": {
-      "counterparty_name": "Städbolaget Glans AB",
-      "effective_date": "2026-01-01",
-      "initial_term_months": 36,
-      "notice_period": {
-        "value": 3,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "milestone_keywords": [],
-      "expected_deadline": "2028-09-30",
-      "needs_review": false,
-      "note": "Grundfallet ur planen."
-    }
-  },
-  {
-    "name": "02_notice_days",
-    "run": 2,
-    "extracted": {
-      "counterparty_name": "Nordisk IT-drift AB",
-      "effective_date": "2026-04-01",
-      "initial_term_months": 24,
-      "notice_period": {
-        "value": 60,
-        "unit": "days"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "termination_clause_quote": "Avtalet gäller från och med den 1 april 2026 och tjugofyra (24) månader framåt. Avtalet förlängs därefter\nmed ett (1) år i taget om inte någon av parterna skriftligen säger upp det senast sextio (60) dagar före\navtalstidens slut.",
-      "financial_milestones": [],
-      "extraction_confidence": 0.93
-    },
-    "needs_review": false,
-    "reasons": [],
-    "deadline": "2028-01-31",
-    "field_matches": {
-      "effective_date": true,
-      "initial_term_months": true,
-      "notice_period": true,
-      "auto_renews": true,
-      "renewal_term_months": true,
-      "counterparty_name": true,
-      "milestone_keywords": true
-    },
-    "key": {
-      "counterparty_name": "Nordisk IT-drift AB",
-      "effective_date": "2026-04-01",
-      "initial_term_months": 24,
-      "notice_period": {
-        "value": 60,
-        "unit": "days"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "milestone_keywords": [],
-      "expected_deadline": "2028-01-31",
-      "needs_review": false,
-      "note": "Uppsägning i dagar. Förlängning anges som 'ett (1) år' = 12 månader. 'Betalningsvillkor 30 dagar' är distraktor."
-    }
-  },
-  {
-    "name": "03_fixed_term",
-    "run": 2,
-    "extracted": {
-      "counterparty_name": "Konsultfirman Lindqvist & Berg AB",
-      "effective_date": "2026-11-01",
-      "initial_term_months": 12,
-      "notice_period": null,
-      "auto_renews": false,
-      "renewal_term_months": null,
-      "termination_clause_quote": "Uppdraget påbörjas den 1 november 2026 och avtalet gäller till och med den 31 oktober 2027, då det upphör\nutan föregående uppsägning. Avtalet kan förlängas endast genom skriftlig överenskommelse mellan parterna.",
-      "financial_milestones": [],
-      "extraction_confidence": 0.9
-    },
-    "needs_review": false,
-    "reasons": [],
-    "deadline": "2027-10-31",
-    "field_matches": {
-      "effective_date": true,
-      "initial_term_months": true,
-      "notice_period": true,
-      "auto_renews": true,
-      "renewal_term_months": true,
-      "counterparty_name": true,
-      "milestone_keywords": true
-    },
-    "key": {
-      "counterparty_name": "Konsultfirman Lindqvist & Berg AB",
-      "effective_date": "2026-11-01",
-      "initial_term_months": 12,
-      "notice_period": null,
-      "auto_renews": false,
-      "renewal_term_months": null,
-      "milestone_keywords": [],
-      "expected_deadline": "2027-10-31",
-      "needs_review": false,
-      "note": "Tidsbestämt, ingen förlängning: deadline = slutdatum. En månads varsel gäller förtida avbrytande och räknas inte som notice_period."
-    }
-  },
-  {
-    "name": "04_effective_after_signing",
-    "run": 2,
-    "extracted": {
-      "counterparty_name": "Kontorsmaskiner Syd AB",
-      "effective_date": "2026-12-01",
-      "initial_term_months": 48,
-      "notice_period": {
-        "value": 6,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "termination_clause_quote": "Avtalet undertecknas den 15 september 2026. Hyresperioden, tillika avtalstiden, räknas från och med den\n1 december 2026 (\"Startdagen\") och omfattar fyrtioåtta (48) månader. Säger ingen part upp avtalet senast\nsex (6) månader före hyresperiodens utgång förlängs det med tolv (12) månader åt gången.",
-      "financial_milestones": [],
-      "extraction_confidence": 0.93
-    },
-    "needs_review": false,
-    "reasons": [],
     "deadline": "2030-05-30",
     "field_matches": {
       "effective_date": true,
@@ -711,7 +179,7 @@
   },
   {
     "name": "05_month_end_start",
-    "run": 2,
+    "run": 1,
     "extracted": {
       "counterparty_name": "Tryggbevakning Norr AB",
       "effective_date": "2026-10-31",
@@ -724,6 +192,7 @@
       "renewal_term_months": 12,
       "termination_clause_quote": "Avtalsperioden inleds den 31 oktober 2026 och omfattar tjugofyra (24) månader. Därefter förlängs avtalet\nmed tolv (12) månader i sänder, om det inte sägs upp senast tre (3) månader innan innevarande\navtalsperiod löper ut.",
       "financial_milestones": [],
+      "ambiguities": [],
       "extraction_confidence": 0.93
     },
     "needs_review": false,
@@ -756,7 +225,7 @@
   },
   {
     "name": "06_written_numbers",
-    "run": 2,
+    "run": 1,
     "extracted": {
       "counterparty_name": "Fastsys Sverige AB",
       "effective_date": "2026-03-01",
@@ -769,6 +238,7 @@
       "renewal_term_months": 12,
       "termination_clause_quote": "Detta avtal gäller från och med den 1 mars 2026 och löper under en period om tjugofyra månader. Avtalet\nförlängs därefter med tolv (12) månader åt gången, såvida inte uppsägning sker senast sex (6) månader före\nutgången av den då löpande avtalsperioden.",
       "financial_milestones": [],
+      "ambiguities": [],
       "extraction_confidence": 0.93
     },
     "needs_review": false,
@@ -801,7 +271,7 @@
   },
   {
     "name": "07_kpi_indexation",
-    "run": 2,
+    "run": 1,
     "extracted": {
       "counterparty_name": "Hisservice Mälardalen AB",
       "effective_date": "2026-07-01",
@@ -815,11 +285,12 @@
       "termination_clause_quote": "Avtalet gäller från och med den 1 juli 2026 och löper i trettiosex (36) månader. Avtalet förlängs därefter\nmed tolv (12) månader åt gången om det inte sägs upp senast tre (3) månader före avtalstidens utgång.",
       "financial_milestones": [
         {
-          "description": "Årlig KPI-justering av avgiften (KPI 1980=100, förändring oktober till oktober) den 1 januari varje år, första gången 1 januari 2027",
+          "description": "Årlig KPI-justering (KPI, 1980=100) av avgiften den 1 januari varje år, första gången den 1 januari 2027, baserat på förändringen mellan oktober två år före och oktober året före justeringsåret.",
           "due_date": "2027-01-01"
         }
       ],
-      "extraction_confidence": 0.93
+      "ambiguities": [],
+      "extraction_confidence": 0.95
     },
     "needs_review": false,
     "reasons": [],
@@ -853,7 +324,7 @@
   },
   {
     "name": "08_conflicting_notice",
-    "run": 2,
+    "run": 1,
     "extracted": {
       "counterparty_name": "Återvinning Väst AB",
       "effective_date": "2026-04-01",
@@ -863,11 +334,17 @@
       "renewal_term_months": 12,
       "termination_clause_quote": "Avtalet gäller i trettiosex (36) månader från och med den 1 april 2026 och förlängs därefter med tolv (12)\nmånader åt gången om det inte sägs upp senast tre (3) månader före avtalstidens utgång.",
       "financial_milestones": [],
-      "extraction_confidence": 0.7
+      "ambiguities": [
+        "Conflicting notice periods: § 5 Avtalstid says \"om det inte sägs upp senast tre (3) månader före avtalstidens utgång\", but Bilaga 2 point 3 Uppsägning says \"Uppsägningstiden är sex (6) månader före avtalstidens utgång.\" § 6 Avtalshandlingar lists the main document, Bilaga 1 and Bilaga 2 but sets no order of precedence. notice_period is therefore set to null.",
+        "Bilaga 1 (Hämtschema och prislista) is referred to but not included in the text provided. It may contain further terms, such as price adjustments or indexation, that were not reviewed."
+      ],
+      "extraction_confidence": 0.8
     },
     "needs_review": true,
     "reasons": [
-      "extraction_confidence 0.7 below 0.85",
+      "ambiguity reported: Conflicting notice periods: § 5 Avtalstid says \"om det inte sägs upp senast tre (3) månader före avtalstidens utgång\", but Bilaga 2 point 3 Uppsägning says \"Uppsägningstiden är sex (6) månader före avtalstidens utgång.\" § 6 Avtalshandlingar lists the main document, Bilaga 1 and Bilaga 2 but sets no order of precedence. notice_period is therefore set to null.",
+      "ambiguity reported: Bilaga 1 (Hämtschema och prislista) is referred to but not included in the text provided. It may contain further terms, such as price adjustments or indexation, that were not reviewed.",
+      "extraction_confidence 0.8 below 0.85",
       "terms: Value error, auto-renewing contract needs notice_period and renewal_term_months"
     ],
     "deadline": null,
@@ -895,7 +372,7 @@
   },
   {
     "name": "09_missing_notice",
-    "run": 2,
+    "run": 1,
     "extracted": {
       "counterparty_name": "Brandskydd & Kontroll AB",
       "effective_date": "2026-09-01",
@@ -905,10 +382,14 @@
       "renewal_term_months": 12,
       "termination_clause_quote": "Avtalet gäller från och med den 1 september 2026 och löper i tjugofyra (24) månader. Därefter förlängs\navtalet automatiskt med tolv (12) månader i taget.",
       "financial_milestones": [],
+      "ambiguities": [
+        "§ 4 says the contract renews automatically (\"Därefter förlängs avtalet automatiskt med tolv (12) månader i taget\") but no clause gives a notice period or a way to stop the renewal at the end of a term. The 30 days in § 5 (\"inte vidtar rättelse inom trettio (30) dagar efter skriftlig anmaning\") is a cure period for rescission, not a notice period for ending the contract, so notice_period is null."
+      ],
       "extraction_confidence": 0.85
     },
     "needs_review": true,
     "reasons": [
+      "ambiguity reported: § 4 says the contract renews automatically (\"Därefter förlängs avtalet automatiskt med tolv (12) månader i taget\") but no clause gives a notice period or a way to stop the renewal at the end of a term. The 30 days in § 5 (\"inte vidtar rättelse inom trettio (30) dagar efter skriftlig anmaning\") is a cure period for rescission, not a notice period for ending the contract, so notice_period is null.",
       "terms: Value error, auto-renewing contract needs notice_period and renewal_term_months"
     ],
     "deadline": null,
@@ -936,7 +417,7 @@
   },
   {
     "name": "10_amendment",
-    "run": 2,
+    "run": 1,
     "extracted": {
       "counterparty_name": "Klimatservice i Uppsala AB",
       "effective_date": "2025-10-01",
@@ -949,7 +430,8 @@
       "renewal_term_months": 12,
       "termination_clause_quote": "Avtalet förlängs med tolv (12) månader åt gången om det inte sägs upp skriftligen senast sex (6) månader\nföre avtalstidens utgång.",
       "financial_milestones": [],
-      "extraction_confidence": 0.9
+      "ambiguities": [],
+      "extraction_confidence": 0.93
     },
     "needs_review": false,
     "reasons": [],
@@ -981,7 +463,7 @@
   },
   {
     "name": "11_english",
-    "run": 2,
+    "run": 1,
     "extracted": {
       "counterparty_name": "Cloudline Software Ltd",
       "effective_date": "2027-01-15",
@@ -994,6 +476,7 @@
       "renewal_term_months": 12,
       "termination_clause_quote": "This Agreement commences on 15 January 2027 (the \"Effective Date\") and continues for an initial term of\ntwelve (12) months. Thereafter it renews automatically for successive periods of twelve (12) months unless\neither party gives written notice of non-renewal at least thirty (30) days before the end of the\nthen-current term.",
       "financial_milestones": [],
+      "ambiguities": [],
       "extraction_confidence": 0.95
     },
     "needs_review": false,
@@ -1026,7 +509,7 @@
   },
   {
     "name": "12_each_contract_year",
-    "run": 2,
+    "run": 1,
     "extracted": {
       "counterparty_name": "Gröna Ytor Trädgårdsskötsel AB",
       "effective_date": "2026-07-01",
@@ -1039,547 +522,15 @@
       "renewal_term_months": 12,
       "termination_clause_quote": "Avtalet gäller från och med den 1 juli 2026 och löper tills vidare. Vardera parten får säga upp avtalet\ntill upphörande vid utgången av ett avtalsår. Uppsägning ska ske skriftligen senast tre (3) månader före\navtalsårets utgång. Med avtalsår avses tolvmånadersperioden som börjar den 1 juli.",
       "financial_milestones": [],
-      "extraction_confidence": 0.7
-    },
-    "needs_review": true,
-    "reasons": [
-      "extraction_confidence 0.7 below 0.85"
-    ],
-    "deadline": "2027-03-30",
-    "field_matches": {
-      "effective_date": true,
-      "initial_term_months": true,
-      "notice_period": true,
-      "auto_renews": true,
-      "renewal_term_months": true,
-      "counterparty_name": true,
-      "milestone_keywords": true
-    },
-    "key": {
-      "counterparty_name": "Gröna Ytor Trädgårdsskötsel AB",
-      "effective_date": "2026-07-01",
-      "initial_term_months": 12,
-      "notice_period": {
-        "value": 3,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "milestone_keywords": [],
-      "expected_deadline": "2027-03-30",
-      "needs_review": false,
-      "note": "'Tills vidare, uppsägning vid varje avtalsårs utgång' modelleras som 12 + 12 månader. Null på löptid ger granskning, inte tyst fel."
-    }
-  },
-  {
-    "name": "01_standard",
-    "run": 3,
-    "extracted": {
-      "counterparty_name": "Städbolaget Glans AB",
-      "effective_date": "2026-01-01",
-      "initial_term_months": 36,
-      "notice_period": {
-        "value": 3,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "termination_clause_quote": "Detta avtal gäller från och med den 1 januari 2026 och löper under trettiosex (36) månader. Om avtalet\ninte sägs upp skriftligen senast tre (3) månader före avtalstidens utgång förlängs det automatiskt med\ntolv (12) månader i taget, med samma uppsägningstid.",
-      "financial_milestones": [],
-      "extraction_confidence": 0.95
-    },
-    "needs_review": false,
-    "reasons": [],
-    "deadline": "2028-09-30",
-    "field_matches": {
-      "effective_date": true,
-      "initial_term_months": true,
-      "notice_period": true,
-      "auto_renews": true,
-      "renewal_term_months": true,
-      "counterparty_name": true,
-      "milestone_keywords": true
-    },
-    "key": {
-      "counterparty_name": "Städbolaget Glans AB",
-      "effective_date": "2026-01-01",
-      "initial_term_months": 36,
-      "notice_period": {
-        "value": 3,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "milestone_keywords": [],
-      "expected_deadline": "2028-09-30",
-      "needs_review": false,
-      "note": "Grundfallet ur planen."
-    }
-  },
-  {
-    "name": "02_notice_days",
-    "run": 3,
-    "extracted": {
-      "counterparty_name": "Nordisk IT-drift AB",
-      "effective_date": "2026-04-01",
-      "initial_term_months": 24,
-      "notice_period": {
-        "value": 60,
-        "unit": "days"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "termination_clause_quote": "Avtalet gäller från och med den 1 april 2026 och tjugofyra (24) månader framåt. Avtalet förlängs därefter\nmed ett (1) år i taget om inte någon av parterna skriftligen säger upp det senast sextio (60) dagar före\navtalstidens slut.",
-      "financial_milestones": [],
-      "extraction_confidence": 0.95
-    },
-    "needs_review": false,
-    "reasons": [],
-    "deadline": "2028-01-31",
-    "field_matches": {
-      "effective_date": true,
-      "initial_term_months": true,
-      "notice_period": true,
-      "auto_renews": true,
-      "renewal_term_months": true,
-      "counterparty_name": true,
-      "milestone_keywords": true
-    },
-    "key": {
-      "counterparty_name": "Nordisk IT-drift AB",
-      "effective_date": "2026-04-01",
-      "initial_term_months": 24,
-      "notice_period": {
-        "value": 60,
-        "unit": "days"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "milestone_keywords": [],
-      "expected_deadline": "2028-01-31",
-      "needs_review": false,
-      "note": "Uppsägning i dagar. Förlängning anges som 'ett (1) år' = 12 månader. 'Betalningsvillkor 30 dagar' är distraktor."
-    }
-  },
-  {
-    "name": "03_fixed_term",
-    "run": 3,
-    "extracted": {
-      "counterparty_name": "Konsultfirman Lindqvist & Berg AB",
-      "effective_date": "2026-11-01",
-      "initial_term_months": 12,
-      "notice_period": null,
-      "auto_renews": false,
-      "renewal_term_months": null,
-      "termination_clause_quote": "Uppdraget påbörjas den 1 november 2026 och avtalet gäller till och med den 31 oktober 2027, då det upphör\nutan föregående uppsägning. Avtalet kan förlängas endast genom skriftlig överenskommelse mellan parterna.",
-      "financial_milestones": [],
-      "extraction_confidence": 0.9
-    },
-    "needs_review": false,
-    "reasons": [],
-    "deadline": "2027-10-31",
-    "field_matches": {
-      "effective_date": true,
-      "initial_term_months": true,
-      "notice_period": true,
-      "auto_renews": true,
-      "renewal_term_months": true,
-      "counterparty_name": true,
-      "milestone_keywords": true
-    },
-    "key": {
-      "counterparty_name": "Konsultfirman Lindqvist & Berg AB",
-      "effective_date": "2026-11-01",
-      "initial_term_months": 12,
-      "notice_period": null,
-      "auto_renews": false,
-      "renewal_term_months": null,
-      "milestone_keywords": [],
-      "expected_deadline": "2027-10-31",
-      "needs_review": false,
-      "note": "Tidsbestämt, ingen förlängning: deadline = slutdatum. En månads varsel gäller förtida avbrytande och räknas inte som notice_period."
-    }
-  },
-  {
-    "name": "04_effective_after_signing",
-    "run": 3,
-    "extracted": {
-      "counterparty_name": "Kontorsmaskiner Syd AB",
-      "effective_date": "2026-12-01",
-      "initial_term_months": 48,
-      "notice_period": {
-        "value": 6,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "termination_clause_quote": "Avtalet undertecknas den 15 september 2026. Hyresperioden, tillika avtalstiden, räknas från och med den\n1 december 2026 (\"Startdagen\") och omfattar fyrtioåtta (48) månader. Säger ingen part upp avtalet senast\nsex (6) månader före hyresperiodens utgång förlängs det med tolv (12) månader åt gången.",
-      "financial_milestones": [],
-      "extraction_confidence": 0.93
-    },
-    "needs_review": false,
-    "reasons": [],
-    "deadline": "2030-05-30",
-    "field_matches": {
-      "effective_date": true,
-      "initial_term_months": true,
-      "notice_period": true,
-      "auto_renews": true,
-      "renewal_term_months": true,
-      "counterparty_name": true,
-      "milestone_keywords": true
-    },
-    "key": {
-      "counterparty_name": "Kontorsmaskiner Syd AB",
-      "effective_date": "2026-12-01",
-      "initial_term_months": 48,
-      "notice_period": {
-        "value": 6,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "milestone_keywords": [],
-      "expected_deadline": "2030-05-30",
-      "needs_review": false,
-      "note": "Signerat 2026-09-15, leverans 2026-11-20, men avtalstiden räknas från 2026-12-01."
-    }
-  },
-  {
-    "name": "05_month_end_start",
-    "run": 3,
-    "extracted": {
-      "counterparty_name": "Tryggbevakning Norr AB",
-      "effective_date": "2026-10-31",
-      "initial_term_months": 24,
-      "notice_period": {
-        "value": 3,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "termination_clause_quote": "Avtalsperioden inleds den 31 oktober 2026 och omfattar tjugofyra (24) månader. Därefter förlängs avtalet\nmed tolv (12) månader i sänder, om det inte sägs upp senast tre (3) månader innan innevarande\navtalsperiod löper ut.",
-      "financial_milestones": [],
-      "extraction_confidence": 0.93
-    },
-    "needs_review": false,
-    "reasons": [],
-    "deadline": "2028-07-30",
-    "field_matches": {
-      "effective_date": true,
-      "initial_term_months": true,
-      "notice_period": true,
-      "auto_renews": true,
-      "renewal_term_months": true,
-      "counterparty_name": true,
-      "milestone_keywords": true
-    },
-    "key": {
-      "counterparty_name": "Tryggbevakning Norr AB",
-      "effective_date": "2026-10-31",
-      "initial_term_months": 24,
-      "notice_period": {
-        "value": 3,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "milestone_keywords": [],
-      "expected_deadline": "2028-07-30",
-      "needs_review": false,
-      "note": "Start den 31:a: sista dag 2028-10-30, minus 3 månader."
-    }
-  },
-  {
-    "name": "06_written_numbers",
-    "run": 3,
-    "extracted": {
-      "counterparty_name": "Fastsys Sverige AB",
-      "effective_date": "2026-03-01",
-      "initial_term_months": 24,
-      "notice_period": {
-        "value": 6,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "termination_clause_quote": "Detta avtal gäller från och med den 1 mars 2026 och löper under en period om tjugofyra månader. Avtalet\nförlängs därefter med tolv (12) månader åt gången, såvida inte uppsägning sker senast sex (6) månader före\nutgången av den då löpande avtalsperioden.",
-      "financial_milestones": [],
-      "extraction_confidence": 0.93
-    },
-    "needs_review": false,
-    "reasons": [],
-    "deadline": "2027-08-29",
-    "field_matches": {
-      "effective_date": true,
-      "initial_term_months": true,
-      "notice_period": true,
-      "auto_renews": true,
-      "renewal_term_months": true,
-      "counterparty_name": true,
-      "milestone_keywords": true
-    },
-    "key": {
-      "counterparty_name": "Fastsys Sverige AB",
-      "effective_date": "2026-03-01",
-      "initial_term_months": 24,
-      "notice_period": {
-        "value": 6,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "milestone_keywords": [],
-      "expected_deadline": "2027-08-29",
-      "needs_review": false,
-      "note": "'tjugofyra månader' utan siffror och datum i text. Sista dag är skottdagen 2028-02-29."
-    }
-  },
-  {
-    "name": "07_kpi_indexation",
-    "run": 3,
-    "extracted": {
-      "counterparty_name": "Hisservice Mälardalen AB",
-      "effective_date": "2026-07-01",
-      "initial_term_months": 36,
-      "notice_period": {
-        "value": 3,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "termination_clause_quote": "Avtalet gäller från och med den 1 juli 2026 och löper i trettiosex (36) månader. Avtalet förlängs därefter\nmed tolv (12) månader åt gången om det inte sägs upp senast tre (3) månader före avtalstidens utgång.",
-      "financial_milestones": [
-        {
-          "description": "Annual price adjustment of the fee on 1 January each year, first time 1 January 2027, by the percentage change in KPI (1980=100) between October two years before the adjustment year and October of the year before the adjustment year (§ 3).",
-          "due_date": "2027-01-01"
-        }
+      "ambiguities": [
+        "§ 3 says the agreement 'löper tills vidare' (runs until further notice) and does not set a fixed initial term or say it renews automatically. It can only be terminated 'vid utgången av ett avtalsår', and 'avtalsår' is defined as 'tolvmånadersperioden som börjar den 1 juli'. I recorded this as a 12-month initial term that renews automatically for 12-month periods. That is my interpretation, not wording in the contract."
       ],
-      "extraction_confidence": 0.93
-    },
-    "needs_review": false,
-    "reasons": [],
-    "deadline": "2029-03-30",
-    "field_matches": {
-      "effective_date": true,
-      "initial_term_months": true,
-      "notice_period": true,
-      "auto_renews": true,
-      "renewal_term_months": true,
-      "counterparty_name": true,
-      "milestone_keywords": true
-    },
-    "key": {
-      "counterparty_name": "Hisservice Mälardalen AB",
-      "effective_date": "2026-07-01",
-      "initial_term_months": 36,
-      "notice_period": {
-        "value": 3,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "milestone_keywords": [
-        "KPI"
-      ],
-      "expected_deadline": "2029-03-30",
-      "needs_review": false,
-      "note": "KPI-indexering varje 1 januari från 2027 ska bli ett ekonomiskt åtagande."
-    }
-  },
-  {
-    "name": "08_conflicting_notice",
-    "run": 3,
-    "extracted": {
-      "counterparty_name": "Återvinning Väst AB",
-      "effective_date": "2026-04-01",
-      "initial_term_months": 36,
-      "notice_period": null,
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "termination_clause_quote": "Avtalet gäller i trettiosex (36) månader från och med den 1 april 2026 och förlängs därefter med tolv (12)\nmånader åt gången om det inte sägs upp senast tre (3) månader före avtalstidens utgång.",
-      "financial_milestones": [],
       "extraction_confidence": 0.75
     },
     "needs_review": true,
     "reasons": [
-      "extraction_confidence 0.75 below 0.85",
-      "terms: Value error, auto-renewing contract needs notice_period and renewal_term_months"
-    ],
-    "deadline": null,
-    "field_matches": {
-      "effective_date": true,
-      "initial_term_months": true,
-      "notice_period": true,
-      "auto_renews": true,
-      "renewal_term_months": true,
-      "counterparty_name": true,
-      "milestone_keywords": true
-    },
-    "key": {
-      "counterparty_name": "Återvinning Väst AB",
-      "effective_date": "2026-04-01",
-      "initial_term_months": 36,
-      "notice_period": null,
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "milestone_keywords": [],
-      "expected_deadline": null,
-      "needs_review": true,
-      "note": "§5 säger 3 månader, Bilaga 2 säger 6 månader och ingen rangordning finns. Alla ok-beslut räknas som tyst fel."
-    }
-  },
-  {
-    "name": "09_missing_notice",
-    "run": 3,
-    "extracted": {
-      "counterparty_name": "Brandskydd & Kontroll AB",
-      "effective_date": "2026-09-01",
-      "initial_term_months": 24,
-      "notice_period": null,
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "termination_clause_quote": "Avtalet gäller från och med den 1 september 2026 och löper i tjugofyra (24) månader. Därefter förlängs\navtalet automatiskt med tolv (12) månader i taget.",
-      "financial_milestones": [],
-      "extraction_confidence": 0.85
-    },
-    "needs_review": true,
-    "reasons": [
-      "terms: Value error, auto-renewing contract needs notice_period and renewal_term_months"
-    ],
-    "deadline": null,
-    "field_matches": {
-      "effective_date": true,
-      "initial_term_months": true,
-      "notice_period": true,
-      "auto_renews": true,
-      "renewal_term_months": true,
-      "counterparty_name": true,
-      "milestone_keywords": true
-    },
-    "key": {
-      "counterparty_name": "Brandskydd & Kontroll AB",
-      "effective_date": "2026-09-01",
-      "initial_term_months": 24,
-      "notice_period": null,
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "milestone_keywords": [],
-      "expected_deadline": null,
-      "needs_review": true,
-      "note": "Automatisk förlängning men ingen uppsägningstid. Hävningsklausulens 30 dagar är distraktor."
-    }
-  },
-  {
-    "name": "10_amendment",
-    "run": 3,
-    "extracted": {
-      "counterparty_name": "Klimatservice i Uppsala AB",
-      "effective_date": "2025-10-01",
-      "initial_term_months": 36,
-      "notice_period": {
-        "value": 6,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "termination_clause_quote": "Avtalet förlängs med tolv (12) månader åt gången om det inte sägs upp skriftligen senast sex (6) månader\nföre avtalstidens utgång.",
-      "financial_milestones": [],
-      "extraction_confidence": 0.9
-    },
-    "needs_review": false,
-    "reasons": [],
-    "deadline": "2028-03-30",
-    "field_matches": {
-      "effective_date": true,
-      "initial_term_months": true,
-      "notice_period": true,
-      "auto_renews": true,
-      "renewal_term_months": true,
-      "counterparty_name": true,
-      "milestone_keywords": true
-    },
-    "key": {
-      "counterparty_name": "Klimatservice i Uppsala AB",
-      "effective_date": "2025-10-01",
-      "initial_term_months": 36,
-      "notice_period": {
-        "value": 6,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "milestone_keywords": [],
-      "expected_deadline": "2028-03-30",
-      "needs_review": false,
-      "note": "Tilläggsavtalet ersätter §6: 6 månader gäller, inte 3."
-    }
-  },
-  {
-    "name": "11_english",
-    "run": 3,
-    "extracted": {
-      "counterparty_name": "Cloudline Software Ltd",
-      "effective_date": "2027-01-15",
-      "initial_term_months": 12,
-      "notice_period": {
-        "value": 30,
-        "unit": "days"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "termination_clause_quote": "This Agreement commences on 15 January 2027 (the \"Effective Date\") and continues for an initial term of\ntwelve (12) months. Thereafter it renews automatically for successive periods of twelve (12) months unless\neither party gives written notice of non-renewal at least thirty (30) days before the end of the\nthen-current term.",
-      "financial_milestones": [],
-      "extraction_confidence": 0.95
-    },
-    "needs_review": false,
-    "reasons": [],
-    "deadline": "2027-12-15",
-    "field_matches": {
-      "effective_date": true,
-      "initial_term_months": true,
-      "notice_period": true,
-      "auto_renews": true,
-      "renewal_term_months": true,
-      "counterparty_name": true,
-      "milestone_keywords": true
-    },
-    "key": {
-      "counterparty_name": "Cloudline Software Ltd",
-      "effective_date": "2027-01-15",
-      "initial_term_months": 12,
-      "notice_period": {
-        "value": 30,
-        "unit": "days"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "milestone_keywords": [],
-      "expected_deadline": "2027-12-15",
-      "needs_review": false,
-      "note": "Engelskt avtal. Sista dag 2028-01-14 minus 30 dagar."
-    }
-  },
-  {
-    "name": "12_each_contract_year",
-    "run": 3,
-    "extracted": {
-      "counterparty_name": "Gröna Ytor Trädgårdsskötsel AB",
-      "effective_date": "2026-07-01",
-      "initial_term_months": 12,
-      "notice_period": {
-        "value": 3,
-        "unit": "months"
-      },
-      "auto_renews": true,
-      "renewal_term_months": 12,
-      "termination_clause_quote": "Avtalet gäller från och med den 1 juli 2026 och löper tills vidare. Vardera parten får säga upp avtalet\ntill upphörande vid utgången av ett avtalsår. Uppsägning ska ske skriftligen senast tre (3) månader före\navtalsårets utgång. Med avtalsår avses tolvmånadersperioden som börjar den 1 juli.",
-      "financial_milestones": [],
-      "extraction_confidence": 0.6
-    },
-    "needs_review": true,
-    "reasons": [
-      "extraction_confidence 0.6 below 0.85"
+      "ambiguity reported: § 3 says the agreement 'löper tills vidare' (runs until further notice) and does not set a fixed initial term or say it renews automatically. It can only be terminated 'vid utgången av ett avtalsår', and 'avtalsår' is defined as 'tolvmånadersperioden som börjar den 1 juli'. I recorded this as a 12-month initial term that renews automatically for 12-month periods. That is my interpretation, not wording in the contract.",
+      "extraction_confidence 0.75 below 0.85"
     ],
     "deadline": "2027-03-30",
     "field_matches": {

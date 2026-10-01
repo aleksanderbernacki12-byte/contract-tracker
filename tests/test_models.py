@@ -14,6 +14,7 @@ COMPLETE = {
     "renewal_term_months": 12,
     "termination_clause_quote": "Avtalet löper i 36 månader.",
     "financial_milestones": [],
+    "ambiguities": [],
     "extraction_confidence": 0.95,
 }
 
@@ -51,3 +52,9 @@ def test_fixed_term_contract_needs_no_notice_or_renewal() -> None:
 def test_notice_period_unit_is_restricted() -> None:
     with pytest.raises(ValidationError):
         ContractTerms.model_validate({**COMPLETE, "notice_period": {"value": 3, "unit": "weeks"}})
+
+
+def test_extraction_requires_explicit_ambiguities() -> None:
+    incomplete = {key: value for key, value in COMPLETE.items() if key != "ambiguities"}
+    with pytest.raises(ValidationError):
+        ExtractedTerms.model_validate(incomplete)

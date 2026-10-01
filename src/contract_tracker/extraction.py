@@ -15,7 +15,8 @@ Rules:
 - Extract only what the contract states. Never calculate end dates or deadlines.
 - If a field is not stated, answer null. Never guess.
 - If the contract states a value inconsistently, for example two clauses or an appendix giving different notice
-  periods without a stated order of precedence, answer null for that field and lower extraction_confidence.
+  periods without a stated order of precedence, answer null for that field, describe the conflict in
+  ambiguities and lower extraction_confidence. A clause that an amendment explicitly replaces is not a conflict.
 - If an amendment replaces a clause, use the amended wording.
 - Convert years to months. Keep days as days.
 - termination_clause_quote must be copied character for character from one contiguous passage of the contract.

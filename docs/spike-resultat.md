@@ -56,3 +56,16 @@ Slutsats: **modellens egen säkerhet räcker inte som skydd.** Det som gjorde jo
 7. **Vår part per kund.** I dag skickas vårt företagsnamn som argument. I produktion ska det komma från kundens organisationsuppgifter, gärna organisationsnummer.
 8. **Kalender-UID per avtal.** Dagens UID härleds från händelsens innehåll. Om ett avtal ändras ligger den gamla händelsen kvar. Med avtals-ID i UID kan händelser uppdateras och tas bort.
 9. **Öppen fråga: helgdagar.** En deadline som infaller på en lördag eller söndag flyttas inte i dag. Försiktigast vore att flytta den till föregående vardag. Det behöver beslutas.
+
+## Uppföljning 2026-10-01: krav 2 och 3 genomförda
+
+- **Rullande deadlines (krav 2).** `calendar_events(terms, today)` hoppar fram till den första perioden vars deadline inte har passerat, och ger den perioden och nästa. Grinden flaggar inte längre en passerad deadline för avtal som förlängs automatiskt, utan bara för tidsbestämda avtal som redan har löpt ut.
+- **Fältet `ambiguities` (krav 3).** Om listan inte är tom går avtalet till granskning, med modellens förklaring som skäl.
+
+Kontrollkörning, 1 × 12 avtal: **0 tysta fel**, 10/10 exakt rätt deadline och 12/12 rätt värde i varje fält. Modellen rapporterade tvetydigheter **bara** i avtal 08, 09 och 12, och inga i de nio rena avtalen.
+
+- **Avtal 09 har nu två oberoende skydd.** Modellen förklarar att 30 dagar i hävningsklausulen är en rättelsefrist och inte en uppsägningstid. Tidigare fångades avtalet bara av strukturkontrollen.
+- **Avtal 08** pekar ut §5 mot Bilaga 2. Modellen noterar dessutom att Bilaga 1 saknas i texten.
+- **Avtal 12** går fortfarande till granskning, men nu med en begriplig motivering: "tills vidare" har tolkats som 12 + 12 månader. Den som granskar ser alltså vilken tolkning som gjorts, inte bara en låg säkerhet.
+
+Råsvaren från tre körningar med det tidigare schemat finns i git-historiken (commit 3cecb5a). `results/evaluation.json` innehåller nu kontrollkörningen.
