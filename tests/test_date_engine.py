@@ -19,6 +19,7 @@ def make_terms(**overrides: Any) -> ContractTerms:
         "renewal_term_months": 12,
         "termination_clause_quote": "Avtalet löper i 36 månader.",
         "financial_milestones": [],
+        "extension_option": None,
         "extraction_confidence": 0.95,
     }
     return ContractTerms.model_validate({**fields, **overrides})
@@ -142,3 +143,41 @@ def test_deadline_moves_past_consecutive_days_off() -> None:
     # Juldagen 2027-12-25 (Saturday) -> julafton -> Thursday 2027-12-23.
     terms = make_terms(effective_date=date(2027, 3, 26), initial_term_months=12)
     assert deadlines(calendar_events(terms, BEFORE_START))[0] == date(2027, 12, 23)
+
+
+def make_option_terms(holder: str) -> ContractTerms:
+    return make_terms(
+        effective_date=date(2027, 1, 1),
+        initial_term_months=24,
+        auto_renews=False,
+        notice_period=None,
+        renewal_term_months=None,
+        extension_option={"holder": holder, "extension_months": 12, "notice": {"value": 3, "unit": "months"}},
+    )
+
+
+def test_extension_option_gives_option_deadline_and_end() -> None:
+    assert calendar_events(make_option_terms("us"), BEFORE_START) == [
+        CalendarEvent(
+            date=date(2028, 9, 15),
+            kind="warning",
+            title="Om 14 dagar: sista dagen att meddela förlängning av avtal med Städbolaget AB",
+        ),
+        CalendarEvent(
+            date=date(2028, 9, 29),
+            kind="option_deadline",
+            title="Sista dagen att meddela förlängning av avtal med Städbolaget AB",
+        ),
+        CalendarEvent(date=date(2028, 12, 31), kind="end", title="Avtal med Städbolaget AB löper ut"),
+    ]
+
+
+def test_counterparty_option_names_who_decides() -> None:
+    events = calendar_events(make_option_terms("counterparty"), BEFORE_START)
+    [option] = [event for event in events if event.kind == "option_deadline"]
+    assert option.title == "Sista dagen för Städbolaget AB att meddela förlängning av avtalet"
+
+
+def test_option_deadline_is_not_rolled_forward() -> None:
+    events = calendar_events(make_option_terms("us"), date(2029, 6, 1))
+    assert [event.date for event in events if event.kind == "option_deadline"] == [date(2028, 9, 29)]

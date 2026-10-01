@@ -27,6 +27,7 @@ COMPARED_FIELDS = [
     "auto_renews",
     "renewal_term_months",
     "milestone_keywords",
+    "extension_option",
 ]
 
 
@@ -49,7 +50,7 @@ def first_deadline(extracted: ExtractedTerms, today: date) -> date | None:
         events = calendar_events(ContractTerms.model_validate(extracted.model_dump()), today)
     except (ValidationError, ValueError):
         return None
-    return min(event.date for event in events if event.kind in ("deadline", "end"))
+    return min(event.date for event in events if event.kind != "warning")
 
 
 def evaluate_contract(corpus: Path, name: str, run: int) -> dict[str, Any]:
@@ -91,7 +92,7 @@ def rescore(corpus: Path, result: dict[str, Any]) -> dict[str, Any]:
 def field_matches(extracted: ExtractedTerms, key: dict[str, Any]) -> dict[str, bool]:
     actual = extracted.model_dump(mode="json")
     matches = {
-        field: actual[field] == key[field]
+        field: actual[field] == key.get(field)
         for field in COMPARED_FIELDS
         if field not in ("counterparty_name", "milestone_keywords")
     }

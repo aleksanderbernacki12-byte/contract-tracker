@@ -1,0 +1,20 @@
+{
+  "counterparty_name": "Jourtjänst Mitt AB",
+  "effective_date": "2027-01-01",
+  "initial_term_months": 24,
+  "notice_period": null,
+  "auto_renews": false,
+  "renewal_term_months": null,
+  "milestone_keywords": [],
+  "extension_option": {
+    "holder": "us",
+    "extension_months": 12,
+    "notice": {
+      "value": 3,
+      "unit": "months"
+    }
+  },
+  "expected_deadline": "2028-09-29",
+  "needs_review": false,
+  "note": "Option 1+1 år för oss, meddelas 3 mån före. Slut 2028-12-31 − 3 mån = lördag 2028-09-30 → fredag. Ingen automatisk förlängning. Hävning inom 30 dagar är distraktor."
+}

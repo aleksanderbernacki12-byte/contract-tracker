@@ -57,7 +57,7 @@ def plausibility_problems(terms: ContractTerms, today: date) -> list[str]:
         problems.append(str(error))
         return problems
 
-    first_deadline = min(event.date for event in events if event.kind in ("deadline", "end"))
+    first_deadline = min(event.date for event in events if event.kind != "warning")
     if first_deadline < today:
         problems.append(f"first deadline {first_deadline} has already passed")
     return problems

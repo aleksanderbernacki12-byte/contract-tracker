@@ -15,6 +15,7 @@ STRUCTURED = {
     "termination_clause_quote": "Detta avtal gäller från och med den 1 januari 2026",
     "financial_milestones": [],
     "ambiguities": [],
+    "extension_option": None,
     "extraction_confidence": 0.9,
 }
 

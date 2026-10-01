@@ -19,6 +19,9 @@ Rules:
   ambiguities and lower extraction_confidence. A clause that an amendment explicitly replaces is not a conflict.
 - If an amendment replaces a clause, use the amended wording.
 - Convert years to months. Keep days as days.
+- A right for one party to extend a fixed-term contract by notifying the other party is not automatic
+  renewal. Set auto_renews to false and describe the right in extension_option. holder is "us" when our
+  company has the right.
 - termination_clause_quote must be copied character for character from one contiguous passage of the contract.
   Do not join separate passages, paraphrase or fix typos.
 - financial_milestones are dated or recurring financial changes such as indexation, price adjustments or one-off

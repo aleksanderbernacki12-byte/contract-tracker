@@ -15,6 +15,7 @@ COMPLETE = {
     "termination_clause_quote": "Avtalet löper i 36 månader.",
     "financial_milestones": [],
     "ambiguities": [],
+    "extension_option": None,
     "extraction_confidence": 0.95,
 }
 
@@ -56,5 +57,37 @@ def test_notice_period_unit_is_restricted() -> None:
 
 def test_extraction_requires_explicit_ambiguities() -> None:
     incomplete = {key: value for key, value in COMPLETE.items() if key != "ambiguities"}
+    with pytest.raises(ValidationError):
+        ExtractedTerms.model_validate(incomplete)
+
+
+FIXED_TERM_WITH_OPTION = {
+    **COMPLETE,
+    "auto_renews": False,
+    "notice_period": None,
+    "renewal_term_months": None,
+    "extension_option": {"holder": "us", "extension_months": 12, "notice": {"value": 6, "unit": "months"}},
+}
+
+
+def test_fixed_term_contract_can_have_extension_option() -> None:
+    terms = ContractTerms.model_validate(FIXED_TERM_WITH_OPTION)
+    assert terms.extension_option is not None
+    assert terms.extension_option.holder == "us"
+
+
+def test_extension_option_needs_notice() -> None:
+    option_without_notice = {"holder": "us", "extension_months": 12, "notice": None}
+    with pytest.raises(ValidationError):
+        ContractTerms.model_validate({**FIXED_TERM_WITH_OPTION, "extension_option": option_without_notice})
+
+
+def test_auto_renewal_combined_with_extension_option_is_rejected() -> None:
+    with pytest.raises(ValidationError):
+        ContractTerms.model_validate({**COMPLETE, "extension_option": FIXED_TERM_WITH_OPTION["extension_option"]})
+
+
+def test_extraction_requires_explicit_extension_option() -> None:
+    incomplete = {key: value for key, value in COMPLETE.items() if key != "extension_option"}
     with pytest.raises(ValidationError):
         ExtractedTerms.model_validate(incomplete)

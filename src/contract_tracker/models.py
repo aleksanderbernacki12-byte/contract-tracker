@@ -14,6 +14,18 @@ class FinancialMilestone(BaseModel):
     due_date: date | None
 
 
+class ExtensionOption(BaseModel):
+    holder: Literal["us", "counterparty", "both"] = Field(
+        description="Who may choose to extend: our company, the counterparty, or either party."
+    )
+    extension_months: int | None = Field(
+        description="Length of one extension in months. Null if not stated or given as a range."
+    )
+    notice: NoticePeriod | None = Field(
+        description="How long before the end of the term the extension must be notified. Null if not stated."
+    )
+
+
 class ExtractedTerms(BaseModel):
     """Schema sent to the model. Required fields are nullable without default so
     the model must answer null explicitly instead of guessing."""
@@ -45,6 +57,12 @@ class ExtractedTerms(BaseModel):
     financial_milestones: list[FinancialMilestone] = Field(
         description="Price indexations, payment milestones and similar financial commitments."
     )
+    extension_option: ExtensionOption | None = Field(
+        description=(
+            "A right for one party to extend a fixed-term contract by notifying the other party. This is not "
+            "automatic renewal. Null if there is no such option."
+        )
+    )
     ambiguities: list[str] = Field(
         description=(
             "Each place where the contract is unclear or contradicts itself about start date, term, renewal "
@@ -65,10 +83,16 @@ class ContractTerms(BaseModel):
     renewal_term_months: int | None = Field(gt=0)
     termination_clause_quote: str
     financial_milestones: list[FinancialMilestone]
+    extension_option: ExtensionOption | None
     extraction_confidence: float = Field(ge=0, le=1)
 
     @model_validator(mode="after")
     def require_renewal_terms(self) -> Self:
         if self.auto_renews and (self.notice_period is None or self.renewal_term_months is None):
             raise ValueError("auto-renewing contract needs notice_period and renewal_term_months")
+        if self.extension_option is not None:
+            if self.auto_renews:
+                raise ValueError("a contract cannot both renew automatically and have an extension option")
+            if self.extension_option.notice is None:
+                raise ValueError("extension option needs a notice period to give a deadline")
         return self

@@ -6,13 +6,13 @@ from dateutil.relativedelta import relativedelta
 from holidays.constants import DE_FACTO, PUBLIC
 from holidays.countries.sweden import Sweden
 
-from contract_tracker.models import ContractTerms
+from contract_tracker.models import ContractTerms, NoticePeriod
 
 
 @dataclass(frozen=True)
 class CalendarEvent:
     date: date
-    kind: Literal["warning", "deadline", "end"]
+    kind: Literal["warning", "deadline", "option_deadline", "end"]
     title: str
 
 
@@ -20,20 +20,29 @@ WARNING_DAYS = 14
 UPCOMING_PERIODS = 2
 # DE_FACTO adds midsommarafton, julafton and nyårsafton, which Swedish businesses treat as days off.
 SWEDISH_DAYS_OFF = Sweden(categories=(PUBLIC, DE_FACTO))
+OPTION_TITLES = {
+    "us": "Sista dagen att meddela förlängning av avtal med {counterparty}",
+    "counterparty": "Sista dagen för {counterparty} att meddela förlängning av avtalet",
+    "both": "Sista dagen för förlängning av avtal med {counterparty} (båda parter har option)",
+}
 
 
 def calendar_events(terms: ContractTerms, today: date) -> list[CalendarEvent]:
     counterparty = terms.counterparty_name
     if not terms.auto_renews:
         end = last_valid_day(terms.effective_date, terms.initial_term_months)
-        return [CalendarEvent(date=end, kind="end", title=f"Avtal med {counterparty} löper ut")]
+        end_event = CalendarEvent(date=end, kind="end", title=f"Avtal med {counterparty} löper ut")
+        option = terms.extension_option
+        if option is None:
+            return [end_event]
+        # Not rolled forward: once the option deadline passes we cannot know whether it was used.
+        assert option.notice is not None
+        option_deadline = previous_working_day(end - as_relativedelta(option.notice))
+        title = OPTION_TITLES[option.holder].format(counterparty=counterparty)
+        return [warning(option_deadline, title), CalendarEvent(option_deadline, "option_deadline", title), end_event]
 
     assert terms.notice_period is not None and terms.renewal_term_months is not None
-    notice = (
-        relativedelta(months=terms.notice_period.value)
-        if terms.notice_period.unit == "months"
-        else relativedelta(days=terms.notice_period.value)
-    )
+    notice = as_relativedelta(terms.notice_period)
 
     def deadline_after(elapsed_months: int) -> date:
         return previous_working_day(last_valid_day(terms.effective_date, elapsed_months) - notice)
@@ -49,20 +58,9 @@ def calendar_events(terms: ContractTerms, today: date) -> list[CalendarEvent]:
     for _ in range(UPCOMING_PERIODS):
         deadline = deadline_after(elapsed_months)
         elapsed_months += terms.renewal_term_months
-        events.append(
-            CalendarEvent(
-                date=deadline - timedelta(days=WARNING_DAYS),
-                kind="warning",
-                title=f"Om {WARNING_DAYS} dagar: sista dagen att säga upp avtal med {counterparty}",
-            )
-        )
-        events.append(
-            CalendarEvent(
-                date=deadline,
-                kind="deadline",
-                title=f"Sista dagen att säga upp avtal med {counterparty}",
-            )
-        )
+        title = f"Sista dagen att säga upp avtal med {counterparty}"
+        events.append(warning(deadline, title))
+        events.append(CalendarEvent(date=deadline, kind="deadline", title=title))
     return events
 
 
@@ -76,3 +74,12 @@ def previous_working_day(day: date) -> date:
     while not SWEDISH_DAYS_OFF.is_working_day(day):
         day -= timedelta(days=1)
     return day
+
+
+def as_relativedelta(notice: NoticePeriod) -> relativedelta:
+    return relativedelta(months=notice.value) if notice.unit == "months" else relativedelta(days=notice.value)
+
+
+def warning(deadline: date, deadline_title: str) -> CalendarEvent:
+    title = f"Om {WARNING_DAYS} dagar: {deadline_title[0].lower()}{deadline_title[1:]}"
+    return CalendarEvent(date=deadline - timedelta(days=WARNING_DAYS), kind="warning", title=title)

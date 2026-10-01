@@ -28,6 +28,7 @@ def make_extracted(**overrides: Any) -> ExtractedTerms:
         "termination_clause_quote": QUOTE,
         "financial_milestones": [],
         "ambiguities": [],
+        "extension_option": None,
         "extraction_confidence": 0.95,
     }
     return ExtractedTerms.model_validate({**fields, **overrides})
@@ -112,3 +113,15 @@ def test_reported_ambiguity_needs_review() -> None:
     decision = review(make_extracted(ambiguities=[ambiguity]), SOURCE, TODAY)
     assert decision.needs_review
     assert any(ambiguity in reason for reason in decision.reasons)
+
+
+def test_passed_option_deadline_needs_review() -> None:
+    extracted = make_extracted(
+        auto_renews=False,
+        notice_period=None,
+        renewal_term_months=None,
+        extension_option={"holder": "us", "extension_months": 12, "notice": {"value": 6, "unit": "months"}},
+    )
+    # Option deadline 2028-06-30 has passed but the contract only ends 2028-12-31.
+    decision = review(extracted, SOURCE, date(2028, 8, 1))
+    assert decision.needs_review
