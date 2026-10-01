@@ -99,3 +99,9 @@ Drift i molnet med en webhook från en e-posttjänst, Word-filer, OCR, flera kun
 
 - **Hur Gmail och Outlook visar inbjudningar** från ett vanligt Gmail-konto, och om båda visar "Acceptera" för `METHOD:REQUEST` utskickad via SMTP. Det prövas i första steget av implementationen, innan resten byggs ovanpå.
 - **Gmails gränser för SMTP-utskick.** De är inget problem i demoskala, men noteras inför molnversionen.
+
+## Resultat: inbjudningar (prövat 2026-10-01)
+
+Boten kör på ett plusalias av ett befintligt Gmail-konto (`…+avtal@gmail.com`), eftersom ett nytt Google-konto krävde ett telefonnummer som inte redan används. Ett Gmail-filter lägger aliasets mejl i etiketten "Avtal", och boten läser bara den mappen (`imap_folder`, `login_address` i `mailbot.toml`).
+
+`scripts/send_test_invite.py` till ett Hotmail-konto, läst i Outlook för iOS: inbjudan känns igen med OSA-knapp, hamnar som heldag den 15 mars 2027, påminnelsen ligger 14 dygn före och händelsen läggs in preliminärt innan mottagaren svarar. Organisatören visas som `+avtal`-adressen. Avsändarraden lyder "<kontot> Åt <+avtal-adressen>", eftersom Gmail anger det underliggande kontot som skickande konto. Det fungerar, men inför kunddemor ser en egen adress på en egen domän mer professionell ut.
