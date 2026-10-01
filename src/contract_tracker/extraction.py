@@ -38,7 +38,9 @@ Rules:
 - financial_milestones are dated or recurring financial changes such as indexation, price adjustments or one-off
   payments. The regular recurring fee is not a milestone.
 - extraction_confidence is your honest probability that every field is correct.
-- Write ambiguities and financial milestone descriptions in Swedish, because they are shown to the customer."""
+- Use ambiguities only for problems that prevent a reliable date. Put explanations of how you read clear clauses,
+  and reservations the customer should know, in notes instead.
+- Write ambiguities, notes and financial milestone descriptions in Swedish, because they are shown to the customer."""
 
 
 class ExtractionError(Exception):

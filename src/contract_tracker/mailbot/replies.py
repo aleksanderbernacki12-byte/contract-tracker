@@ -61,7 +61,9 @@ def summary_lines(terms: ContractTerms) -> list[str]:
     return lines
 
 
-def result_reply(thread: Thread, terms: ContractTerms, events: list[CalendarEvent]) -> OutgoingMail:
+def result_reply(
+    thread: Thread, terms: ContractTerms, events: list[CalendarEvent], notes: list[str]
+) -> OutgoingMail:
     actionable = actionable_events(events)
     if actionable:
         dates = "\n".join(f"- {swedish_date(event.date)}: {event.title}" for event in actionable)
@@ -69,10 +71,12 @@ def result_reply(thread: Thread, terms: ContractTerms, events: list[CalendarEven
     else:
         notice = notice_text(terms.notice_period) if terms.notice_period else "avtalad"
         dates = f"Inget datum att bevaka – avtalet kan sägas upp när som helst med {notice} varsel."
+    notes_section = "Att notera\n" + "\n".join(f"- {note}" for note in notes) + "\n\n" if notes else ""
     body = (
         f"Hej!\n\nVi har läst avtalet med {terms.counterparty_name}.\n\n"
         "Sammanfattning\n" + "\n".join(summary_lines(terms)) + "\n\n"
         f"Datum att bevaka\n{dates}\n\n"
+        f"{notes_section}"
         f"Underlag i avtalet:\n\"{terms.termination_clause_quote}\"\n\n{SIGNATURE}"
     )
     return OutgoingMail(

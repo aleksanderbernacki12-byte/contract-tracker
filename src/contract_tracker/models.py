@@ -72,8 +72,15 @@ class ExtractedTerms(BaseModel):
     )
     ambiguities: list[str] = Field(
         description=(
-            "Each place where the contract is unclear or contradicts itself about start date, term, renewal "
-            "or notice, quoting the conflicting clauses. Empty list if there is none."
+            "Only problems that prevent a reliable date: places where the contract is unclear, incomplete or "
+            "contradicts itself about start date, term, renewal, notice or extension, quoting the clauses. "
+            "Empty list if there is none."
+        )
+    )
+    notes: list[str] = Field(
+        description=(
+            "Explanations of how you read clear clauses and reservations the customer should know, such as a "
+            "start date that depends on a delivery. These do not stop a date from being set. Empty list if none."
         )
     )
     extraction_confidence: float = Field(

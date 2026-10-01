@@ -88,12 +88,14 @@ class Bot:
         contract_id = self.store.save_contract(
             mail.message_id, mail.sender_address, mail.subject, extracted.model_dump_json(), "ok", [], "sent",
         )
-        self.send_result(thread, terms, calendar_events(terms, self.today()), contract_id)
+        self.send_result(thread, terms, calendar_events(terms, self.today()), extracted.notes, contract_id)
         self.store.mark_done(mail.message_id)
 
-    def send_result(self, thread: Thread, terms: ContractTerms, events: list[CalendarEvent], contract_id: int) -> None:
+    def send_result(
+        self, thread: Thread, terms: ContractTerms, events: list[CalendarEvent], notes: list[str], contract_id: int
+    ) -> None:
         reference = f"ct-{contract_id}"
-        self.sender.send(result_reply(thread, terms, events))
+        self.sender.send(result_reply(thread, terms, events, notes))
         for invite in invite_mails(thread, events, reference, self.config.bot_address):
             self.sender.send(invite)
         for event in actionable_events(events):

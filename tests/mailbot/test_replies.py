@@ -37,7 +37,7 @@ def terms(**overrides: Any) -> ContractTerms:
 
 def test_result_reply_summarises_terms_dates_and_quote() -> None:
     contract = terms()
-    mail = result_reply(THREAD, contract, calendar_events(contract, TODAY))
+    mail = result_reply(THREAD, contract, calendar_events(contract, TODAY), [])
     assert mail.to == "anna@kund.se"
     assert mail.subject == "Re: Fwd: Avtal städ"
     assert mail.in_reply_to == "<abc@kund.se>"
@@ -49,7 +49,7 @@ def test_result_reply_summarises_terms_dates_and_quote() -> None:
 
 def test_open_ended_contract_says_there_is_nothing_to_guard() -> None:
     contract = terms(open_ended=True, initial_term_months=None, auto_renews=False, renewal_term_months=None)
-    mail = result_reply(THREAD, contract, calendar_events(contract, TODAY))
+    mail = result_reply(THREAD, contract, calendar_events(contract, TODAY), [])
     assert "Inget datum att bevaka" in mail.body
 
 
@@ -91,3 +91,15 @@ def test_unreadable_and_technical_error_replies() -> None:
     assert "saknade bilaga" in unreadable_reply(THREAD, "Mejlet saknade bilaga.").body
     error = technical_error_reply(THREAD, "op@example.com")
     assert error.bcc == "op@example.com" and "tekniskt fel" in error.body
+
+
+def test_result_reply_includes_notes() -> None:
+    contract = terms()
+    mail = result_reply(THREAD, contract, calendar_events(contract, TODAY), ["Go-Live kan flytta startdatumet."])
+    assert "Att notera" in mail.body
+    assert "Go-Live kan flytta startdatumet." in mail.body
+
+
+def test_result_reply_without_notes_has_no_notes_section() -> None:
+    contract = terms()
+    assert "Att notera" not in result_reply(THREAD, contract, calendar_events(contract, TODAY), []).body

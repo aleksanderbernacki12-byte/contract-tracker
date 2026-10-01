@@ -25,6 +25,7 @@ GOOD_TERMS: dict[str, Any] = {
     "extension_option": None,
     "open_ended": False,
     "ambiguities": [],
+    "notes": [],
     "extraction_confidence": 0.95,
 }
 MAIL = IncomingMail(
@@ -133,3 +134,11 @@ def test_auto_replies_and_own_mails_are_ignored(tmp_path: Path) -> None:
     bot.process(replace(MAIL, message_id="<2@x>", headers={"precedence": "bulk"}))
     bot.process(replace(MAIL, message_id="<3@x>", sender_address="bot@example.com"))
     assert sender.sent == []
+
+
+def test_notes_reach_the_customer_without_review(tmp_path: Path) -> None:
+    noted = {**GOOD_TERMS, "notes": ["Priserna är fasta de första 12 månaderna."]}
+    bot, sender = make_bot(tmp_path, FakeExtractor(noted))
+    bot.process(MAIL)
+    assert sender.sent[0].bcc is None
+    assert "Priserna är fasta" in sender.sent[0].body

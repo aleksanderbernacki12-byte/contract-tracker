@@ -15,6 +15,7 @@ COMPLETE = {
     "termination_clause_quote": "Avtalet löper i 36 månader.",
     "financial_milestones": [],
     "ambiguities": [],
+    "notes": [],
     "extension_option": None,
     "open_ended": False,
     "extraction_confidence": 0.95,
@@ -124,5 +125,11 @@ def test_open_ended_minimum_term_needs_notice() -> None:
 
 def test_extraction_requires_explicit_open_ended() -> None:
     incomplete = {key: value for key, value in COMPLETE.items() if key != "open_ended"}
+    with pytest.raises(ValidationError):
+        ExtractedTerms.model_validate(incomplete)
+
+
+def test_extraction_requires_explicit_notes() -> None:
+    incomplete = {key: value for key, value in COMPLETE.items() if key != "notes"}
     with pytest.raises(ValidationError):
         ExtractedTerms.model_validate(incomplete)

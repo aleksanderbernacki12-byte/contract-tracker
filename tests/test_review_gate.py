@@ -28,6 +28,7 @@ def make_extracted(**overrides: Any) -> ExtractedTerms:
         "termination_clause_quote": QUOTE,
         "financial_milestones": [],
         "ambiguities": [],
+        "notes": [],
         "extension_option": None,
         "open_ended": False,
         "extraction_confidence": 0.95,
@@ -131,4 +132,9 @@ def test_passed_option_deadline_needs_review() -> None:
 
 def test_open_ended_contract_without_deadline_passes() -> None:
     extracted = make_extracted(open_ended=True, initial_term_months=None, auto_renews=False, renewal_term_months=None)
+    assert not review(extracted, SOURCE, TODAY).needs_review
+
+
+def test_notes_do_not_trigger_review() -> None:
+    extracted = make_extracted(notes=["Priserna är fasta de första 12 månaderna."])
     assert not review(extracted, SOURCE, TODAY).needs_review
