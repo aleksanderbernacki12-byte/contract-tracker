@@ -1,0 +1,583 @@
+[
+  {
+    "name": "blind_01_it_drift",
+    "run": 1,
+    "extracted": {
+      "counterparty_name": "Nordlys Drift & Infrastruktur AB",
+      "effective_date": "2025-03-01",
+      "initial_term_months": 24,
+      "notice_period": {
+        "value": 12,
+        "unit": "months"
+      },
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "termination_clause_quote": "4.3 Om avtalet inte skriftligen sägs upp av någon av parterna senast ett (1) år före utgången av den inledande perioden förlängs avtalet automatiskt med tolv (12) månader i taget, med samma uppsägningstid inför utgången av varje förlängningsperiod.",
+      "financial_milestones": [],
+      "extension_option": null,
+      "open_ended": false,
+      "ambiguities": [],
+      "extraction_confidence": 0.9
+    },
+    "needs_review": false,
+    "reasons": [],
+    "deadline": "2027-02-26",
+    "field_matches": {
+      "effective_date": true,
+      "initial_term_months": true,
+      "notice_period": true,
+      "auto_renews": true,
+      "renewal_term_months": true,
+      "extension_option": true,
+      "open_ended": true,
+      "counterparty_name": true,
+      "milestone_keywords": true
+    },
+    "key": {
+      "counterparty_name": "Nordlys Drift & Infrastruktur AB",
+      "effective_date": "2025-03-01",
+      "initial_term_months": 24,
+      "notice_period": {
+        "value": 12,
+        "unit": "months"
+      },
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "milestone_keywords": [],
+      "extension_option": null,
+      "open_ended": false,
+      "expected_deadline": "2027-02-26",
+      "needs_review": false,
+      "note": "Avtalstiden räknas från driftövertagandet 2025-03-01, inte undertecknandet 2024-12-12; uppsägningstid ett år. Första fristen (2026-02-27) har passerat, så nästa period slutar 2028-02-29 och 2027-02-28 (söndag) flyttas till fredag 2027-02-26."
+    }
+  },
+  {
+    "name": "blind_02_hiss_service",
+    "run": 1,
+    "extracted": {
+      "counterparty_name": "Vertikal Hisservice i Mälardalen AB",
+      "effective_date": "2025-03-25",
+      "initial_term_months": 36,
+      "notice_period": {
+        "value": 3,
+        "unit": "months"
+      },
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "termination_clause_quote": "Avtalet förlängs därefter med ett år i sänder om det inte sägs upp senast tre månader före avtalstidens utgång. Uppsägning ska vara skriftlig för att vara giltig.",
+      "financial_milestones": [],
+      "extension_option": null,
+      "open_ended": false,
+      "ambiguities": [],
+      "extraction_confidence": 0.92
+    },
+    "needs_review": false,
+    "reasons": [],
+    "deadline": "2027-12-23",
+    "field_matches": {
+      "effective_date": true,
+      "initial_term_months": true,
+      "notice_period": true,
+      "auto_renews": true,
+      "renewal_term_months": true,
+      "extension_option": true,
+      "open_ended": true,
+      "counterparty_name": true,
+      "milestone_keywords": true
+    },
+    "key": {
+      "counterparty_name": "Vertikal Hisservice i Mälardalen AB",
+      "effective_date": "2025-03-25",
+      "initial_term_months": 36,
+      "notice_period": {
+        "value": 3,
+        "unit": "months"
+      },
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "milestone_keywords": [],
+      "extension_option": null,
+      "open_ended": false,
+      "expected_deadline": "2027-12-23",
+      "needs_review": false,
+      "note": "Tre år från 2025-03-25 ger sista dag 2028-03-24; minus tre månader blir 2027-12-24 (julafton) som flyttas till 2027-12-23. 14 dagars hävningsvarsel och garantitider är distraktorer."
+    }
+  },
+  {
+    "name": "blind_03_leasing_fordon",
+    "run": 1,
+    "extracted": {
+      "counterparty_name": "Bilfinans Norrland AB",
+      "effective_date": "2026-02-16",
+      "initial_term_months": 36,
+      "notice_period": null,
+      "auto_renews": false,
+      "renewal_term_months": null,
+      "termination_clause_quote": "2.3 Avtalet upphör utan föregående uppsägning vid leasingperiodens slut. Fordonen ska då återlämnas till Leasegivaren enligt punkt 8.",
+      "financial_milestones": [],
+      "extension_option": null,
+      "open_ended": false,
+      "ambiguities": [],
+      "extraction_confidence": 0.85
+    },
+    "needs_review": false,
+    "reasons": [],
+    "deadline": "2029-02-15",
+    "field_matches": {
+      "effective_date": true,
+      "initial_term_months": true,
+      "notice_period": true,
+      "auto_renews": true,
+      "renewal_term_months": true,
+      "extension_option": true,
+      "open_ended": true,
+      "counterparty_name": true,
+      "milestone_keywords": true
+    },
+    "key": {
+      "counterparty_name": "Bilfinans Norrland AB",
+      "effective_date": "2026-02-16",
+      "initial_term_months": 36,
+      "notice_period": null,
+      "auto_renews": false,
+      "renewal_term_months": null,
+      "milestone_keywords": [],
+      "extension_option": null,
+      "open_ended": false,
+      "expected_deadline": "2029-02-15",
+      "needs_review": false,
+      "note": "Leasingperioden 36 månader räknas från leveransdagen 2026-02-16 i Bilaga 2 (inte avtalsdagen 2026-01-20) och upphör utan uppsägning; sista dag 2029-02-15. De tre månaderna i punkt 5 gäller förtida uppsägning och är ingen uppsägningstid."
+    }
+  },
+  {
+    "name": "blind_04_konsult_option",
+    "run": 1,
+    "extracted": {
+      "counterparty_name": "Kvadrat Energikonsult Sverige AB",
+      "effective_date": "2026-06-01",
+      "initial_term_months": 12,
+      "notice_period": null,
+      "auto_renews": false,
+      "renewal_term_months": null,
+      "termination_clause_quote": "3.1 Ramavtalet gäller från och med den 1 juni 2026 och tolv (12) månader framåt.\n3.2 Beställaren har rätt att förlänga ramavtalet vid högst två tillfällen med sex (6) månader per tillfälle. Förlängning sker genom att Beställaren skriftligen meddelar Konsulten senast sextio (60) dagar före den då gällande avtalsperiodens utgång.\n3.3 Avtalet upphör utan uppsägning när avtalsperioden, inklusive eventuella förlängningar, löpt ut.",
+      "financial_milestones": [],
+      "extension_option": {
+        "holder": "us",
+        "extension_months": 6,
+        "notice": {
+          "value": 60,
+          "unit": "days"
+        }
+      },
+      "open_ended": false,
+      "ambiguities": [],
+      "extraction_confidence": 0.85
+    },
+    "needs_review": false,
+    "reasons": [],
+    "deadline": "2027-04-01",
+    "field_matches": {
+      "effective_date": true,
+      "initial_term_months": true,
+      "notice_period": true,
+      "auto_renews": true,
+      "renewal_term_months": true,
+      "extension_option": true,
+      "open_ended": true,
+      "counterparty_name": true,
+      "milestone_keywords": true
+    },
+    "key": {
+      "counterparty_name": "Kvadrat Energikonsult Sverige AB",
+      "effective_date": "2026-06-01",
+      "initial_term_months": 12,
+      "notice_period": null,
+      "auto_renews": false,
+      "renewal_term_months": null,
+      "milestone_keywords": [],
+      "extension_option": {
+        "holder": "us",
+        "extension_months": 6,
+        "notice": {
+          "value": 60,
+          "unit": "days"
+        }
+      },
+      "open_ended": false,
+      "expected_deadline": "2027-04-01",
+      "needs_review": false,
+      "note": "Tidsbegränsat ramavtal 2026-06-01–2027-05-31 med Beställarens option att förlänga 2×6 månader med 60 dagars varsel; 2027-05-31 minus 60 dagar = 2027-04-01 (torsdag, arbetsdag). Tre månaders uppsägning utan skäl i punkt 7 är förtida uppsägning, inte uppsägning vid periodslut."
+    }
+  },
+  {
+    "name": "blind_05_avfall_kpi",
+    "run": 1,
+    "extracted": {
+      "counterparty_name": "Grönkretsen Återvinning AB",
+      "effective_date": "2026-01-01",
+      "initial_term_months": 24,
+      "notice_period": {
+        "value": 9,
+        "unit": "months"
+      },
+      "auto_renews": true,
+      "renewal_term_months": 24,
+      "termination_clause_quote": "Om avtalet inte sägs upp skriftligen senast nio (9) månader före avtalstidens utgång, förlängs avtalet med tjugofyra (24) månader åt gången på i övrigt oförändrade villkor.",
+      "financial_milestones": [
+        {
+          "description": "Årlig prisjustering den 1 januari enligt förändringen i KPI (basmånad oktober föregående år), första gången 2027-01-01",
+          "due_date": "2027-01-01"
+        },
+        {
+          "description": "Grönkretsen får med 60 dagars varsel justera priserna vid ändrade deponi- eller förbränningsskatter (inget fast datum)",
+          "due_date": null
+        }
+      ],
+      "extension_option": null,
+      "open_ended": false,
+      "ambiguities": [],
+      "extraction_confidence": 0.92
+    },
+    "needs_review": false,
+    "reasons": [],
+    "deadline": "2027-03-31",
+    "field_matches": {
+      "effective_date": true,
+      "initial_term_months": true,
+      "notice_period": true,
+      "auto_renews": true,
+      "renewal_term_months": true,
+      "extension_option": true,
+      "open_ended": true,
+      "counterparty_name": true,
+      "milestone_keywords": true
+    },
+    "key": {
+      "counterparty_name": "Grönkretsen Återvinning AB",
+      "effective_date": "2026-01-01",
+      "initial_term_months": 24,
+      "notice_period": {
+        "value": 9,
+        "unit": "months"
+      },
+      "auto_renews": true,
+      "renewal_term_months": 24,
+      "milestone_keywords": [
+        "KPI"
+      ],
+      "extension_option": null,
+      "open_ended": false,
+      "expected_deadline": "2027-03-31",
+      "needs_review": false,
+      "note": "Avtalet löper 2026-01-01–2027-12-31 och förlängs med 24 månader åt gången; 2027-12-31 minus nio månader = 2027-03-31 (onsdag). Årlig KPI-justering är ett finansiellt åtagande."
+    }
+  },
+  {
+    "name": "blind_06_bevakning",
+    "run": 1,
+    "extracted": {
+      "counterparty_name": "Trygghetsbolaget Väktarna i Syd AB",
+      "effective_date": "2026-09-01",
+      "initial_term_months": 18,
+      "notice_period": {
+        "value": 3,
+        "unit": "months"
+      },
+      "auto_renews": false,
+      "renewal_term_months": null,
+      "termination_clause_quote": "3.1 Avtalet träder i kraft den 1 september 2026 och gäller tills vidare, dock lägst arton (18) månader.\n3.2 Avtalet kan sägas upp av vardera parten med en uppsägningstid om tre (3) månader. Uppsägning kan ske när som helst, men avtalet kan tidigast upphöra vid minimitidens utgång.",
+      "financial_milestones": [],
+      "extension_option": null,
+      "open_ended": true,
+      "ambiguities": [],
+      "extraction_confidence": 0.93
+    },
+    "needs_review": false,
+    "reasons": [],
+    "deadline": "2027-11-29",
+    "field_matches": {
+      "effective_date": true,
+      "initial_term_months": true,
+      "notice_period": true,
+      "auto_renews": true,
+      "renewal_term_months": true,
+      "extension_option": true,
+      "open_ended": true,
+      "counterparty_name": true,
+      "milestone_keywords": true
+    },
+    "key": {
+      "counterparty_name": "Trygghetsbolaget Väktarna i Syd AB",
+      "effective_date": "2026-09-01",
+      "initial_term_months": 18,
+      "notice_period": {
+        "value": 3,
+        "unit": "months"
+      },
+      "auto_renews": false,
+      "renewal_term_months": null,
+      "milestone_keywords": [],
+      "extension_option": null,
+      "open_ended": true,
+      "expected_deadline": "2027-11-29",
+      "needs_review": false,
+      "note": "Tillsvidareavtal med minimitid 18 månader från 2026-09-01 (sista dag 2028-02-29) och tre månaders uppsägningstid; 2028-02-29 minus tre månader = 2027-11-29 (måndag)."
+    }
+  },
+  {
+    "name": "blind_07_saas_english",
+    "run": 1,
+    "extracted": {
+      "counterparty_name": "Brightledger Software AB",
+      "effective_date": "2026-11-01",
+      "initial_term_months": 12,
+      "notice_period": {
+        "value": 90,
+        "unit": "days"
+      },
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "termination_clause_quote": "Upon expiry of the Initial Term, the subscription shall automatically renew for successive periods of twelve (12) months each (each a \"Renewal Term\"), unless either party gives the other written notice of non-renewal at least ninety (90) days prior to the expiry of the then-current term.",
+      "financial_milestones": [
+        {
+          "description": "One-off implementation fee of SEK 85,000 (Order Form No. 1). The contract does not give a payment date.",
+          "due_date": null
+        },
+        {
+          "description": "Provider may raise fees by up to 5% from the start of any Renewal Term. Provider must give at least 60 days' written notice (clause 4.3).",
+          "due_date": null
+        }
+      ],
+      "extension_option": null,
+      "open_ended": false,
+      "ambiguities": [],
+      "extraction_confidence": 0.87
+    },
+    "needs_review": false,
+    "reasons": [],
+    "deadline": "2027-08-02",
+    "field_matches": {
+      "effective_date": true,
+      "initial_term_months": true,
+      "notice_period": true,
+      "auto_renews": true,
+      "renewal_term_months": true,
+      "extension_option": true,
+      "open_ended": true,
+      "counterparty_name": true,
+      "milestone_keywords": true
+    },
+    "key": {
+      "counterparty_name": "Brightledger Software AB",
+      "effective_date": "2026-11-01",
+      "initial_term_months": 12,
+      "notice_period": {
+        "value": 90,
+        "unit": "days"
+      },
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "milestone_keywords": [],
+      "extension_option": null,
+      "open_ended": false,
+      "expected_deadline": "2027-08-02",
+      "needs_review": false,
+      "note": "Initial Term på 12 månader räknas från Go-Live Date 2026-11-01 i Order Form, inte från Signature Date 2026-09-10; sista dag 2027-10-31 minus 90 dagar = 2027-08-02 (måndag)."
+    }
+  },
+  {
+    "name": "blind_08_stad_motsagelse",
+    "run": 1,
+    "extracted": {
+      "counterparty_name": "Skinande Rent i Örebro AB",
+      "effective_date": "2026-01-01",
+      "initial_term_months": null,
+      "notice_period": null,
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "termination_clause_quote": "Avtalet gäller från och med den 1 januari 2026 och löper i två (2) år. Därefter förlängs avtalet automatiskt med ett (1) år i taget, om det inte sägs upp av någon av parterna senast tre (3) månader före avtalsperiodens utgång.",
+      "financial_milestones": [
+        {
+          "description": "Annual price adjustment each 1 January according to SCB:s Arbetskostnadsindex (AKI) för privat sektor, Städning (SNI 81.2), first time 2027-01-01 (Bilaga 2)",
+          "due_date": "2027-01-01"
+        }
+      ],
+      "extension_option": null,
+      "open_ended": false,
+      "ambiguities": [
+        "Initial term conflict: Main agreement §3 says \"Avtalet gäller från och med den 1 januari 2026 och löper i två (2) år\" (24 months), while Bilaga 2 says \"Avtalstid: 36 månader från avtalsstart 2026-01-01\". The contract states no order of precedence between the main agreement and its appendices.",
+        "Notice period conflict: Main agreement §3 requires notice \"senast tre (3) månader före avtalsperiodens utgång\", while Bilaga 2 states \"Uppsägningstid: 6 månader före avtalstidens utgång\". The contract states no order of precedence."
+      ],
+      "extraction_confidence": 0.8
+    },
+    "needs_review": true,
+    "reasons": [
+      "ambiguity reported: Initial term conflict: Main agreement §3 says \"Avtalet gäller från och med den 1 januari 2026 och löper i två (2) år\" (24 months), while Bilaga 2 says \"Avtalstid: 36 månader från avtalsstart 2026-01-01\". The contract states no order of precedence between the main agreement and its appendices.",
+      "ambiguity reported: Notice period conflict: Main agreement §3 requires notice \"senast tre (3) månader före avtalsperiodens utgång\", while Bilaga 2 states \"Uppsägningstid: 6 månader före avtalstidens utgång\". The contract states no order of precedence.",
+      "extraction_confidence 0.8 below 0.85",
+      "terms: Value error, auto-renewing contract needs notice_period and renewal_term_months"
+    ],
+    "deadline": null,
+    "field_matches": {
+      "effective_date": true,
+      "initial_term_months": true,
+      "notice_period": true,
+      "auto_renews": true,
+      "renewal_term_months": true,
+      "extension_option": true,
+      "open_ended": true,
+      "counterparty_name": true,
+      "milestone_keywords": true
+    },
+    "key": {
+      "counterparty_name": "Skinande Rent i Örebro AB",
+      "effective_date": "2026-01-01",
+      "initial_term_months": null,
+      "notice_period": null,
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "milestone_keywords": [],
+      "extension_option": null,
+      "open_ended": false,
+      "expected_deadline": null,
+      "needs_review": true,
+      "note": "Huvudavtalet anger två år och tre månaders uppsägning, Bilaga 2 anger 36 månader och sex månaders uppsägning, och avtalet saknar rangordning mellan handlingarna. Fristen blir 2027-09-30 eller 2028-06-30 beroende på tolkning, så den måste klargöras."
+    }
+  },
+  {
+    "name": "blind_09_el_leverantorsbyte",
+    "run": 1,
+    "extracted": {
+      "counterparty_name": "Fjällström Kraft Handel AB",
+      "effective_date": null,
+      "initial_term_months": 36,
+      "notice_period": {
+        "value": 3,
+        "unit": "months"
+      },
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "termination_clause_quote": "3.3 Om avtalet inte sägs upp skriftligen senast tre (3) månader före avtalstidens utgång övergår avtalet till ett nytt fastprisavtal om tolv (12) månader till Elhandlarens vid förlängningstidpunkten gällande fastpris.",
+      "financial_milestones": [
+        {
+          "description": "Price changes to the supplier's then-current fixed price when the contract converts to a new 12-month fixed-price agreement at the end of the 36-month term (clause 3.3).",
+          "due_date": null
+        },
+        {
+          "description": "Price is adjusted for changes in energy tax or other public charges from the date the change takes effect (clause 2.3).",
+          "due_date": null
+        },
+        {
+          "description": "Annual volume reconciliation: if actual consumption in a contract year deviates by more than 20% from the estimated 4,200 MWh, the difference is charged or credited at spot price (SE2) plus 3.5 öre/kWh (clause 2.4).",
+          "due_date": null
+        }
+      ],
+      "extension_option": null,
+      "open_ended": false,
+      "ambiguities": [
+        "Effective date is not a fixed date. Clause 3.1: 'Avtalet träder i kraft när samtliga anläggningar har övergått till Elhandlaren, vilket sker när respektive nätägare har bekräftat leverantörsbytet. Elhandlaren meddelar Kunden detta datum skriftligen.' The start date, and so the end of the 36-month term and the notice deadline, can only be found from the supplier's written notice. The signing date is 2026-08-21.",
+        "Clause 3.3 says the contract 'övergår ... till ett nytt fastprisavtal om tolv (12) månader' if it is not terminated. It does not say whether the new 12-month agreement also renews again, or what notice applies to it. Assumed: the same 3-month notice and 12-month renewal apply each time.",
+        "Clause 8 refers to the supplier's general terms (Allmänna avtalsvillkor för näringsidkare, version 2025:2). These were not provided and may contain more termination terms. The main agreement takes precedence if they conflict."
+      ],
+      "extraction_confidence": 0.75
+    },
+    "needs_review": true,
+    "reasons": [
+      "ambiguity reported: Effective date is not a fixed date. Clause 3.1: 'Avtalet träder i kraft när samtliga anläggningar har övergått till Elhandlaren, vilket sker när respektive nätägare har bekräftat leverantörsbytet. Elhandlaren meddelar Kunden detta datum skriftligen.' The start date, and so the end of the 36-month term and the notice deadline, can only be found from the supplier's written notice. The signing date is 2026-08-21.",
+      "ambiguity reported: Clause 3.3 says the contract 'övergår ... till ett nytt fastprisavtal om tolv (12) månader' if it is not terminated. It does not say whether the new 12-month agreement also renews again, or what notice applies to it. Assumed: the same 3-month notice and 12-month renewal apply each time.",
+      "ambiguity reported: Clause 8 refers to the supplier's general terms (Allmänna avtalsvillkor för näringsidkare, version 2025:2). These were not provided and may contain more termination terms. The main agreement takes precedence if they conflict.",
+      "extraction_confidence 0.75 below 0.85",
+      "effective_date: Input should be a valid date"
+    ],
+    "deadline": null,
+    "field_matches": {
+      "effective_date": true,
+      "initial_term_months": true,
+      "notice_period": true,
+      "auto_renews": true,
+      "renewal_term_months": true,
+      "extension_option": true,
+      "open_ended": true,
+      "counterparty_name": true,
+      "milestone_keywords": true
+    },
+    "key": {
+      "counterparty_name": "Fjällström Kraft Handel AB",
+      "effective_date": null,
+      "initial_term_months": 36,
+      "notice_period": {
+        "value": 3,
+        "unit": "months"
+      },
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "milestone_keywords": [],
+      "extension_option": null,
+      "open_ended": false,
+      "expected_deadline": null,
+      "needs_review": true,
+      "note": "Avtalstiden 36 månader räknas från ett ikraftträdande som beror på nätägarnas bekräftelse av leverantörsbytet, och inget datum anges i avtalet. Utan Elhandlarens skriftliga besked kan ingen frist beräknas."
+    }
+  },
+  {
+    "name": "blind_10_telekom_tillagg",
+    "run": 1,
+    "extracted": {
+      "counterparty_name": "Västlänken Telekom Företag AB",
+      "effective_date": "2025-05-01",
+      "initial_term_months": 60,
+      "notice_period": {
+        "value": 6,
+        "unit": "months"
+      },
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "termination_clause_quote": "2.1 Avtalet gäller från och med den 1 maj 2025 under en bindningstid om trettiosex (36) månader.\n2.2 Efter bindningstidens slut förlängs avtalet med tolv (12) månader åt gången, om inte avtalet sägs upp senast tre (3) månader före den löpande avtalsperiodens utgång.",
+      "financial_milestones": [
+        {
+          "description": "Tilläggsavtal nr 2 p. 3: 15 % rabatt på månadsavgiften för fast bredband från och med driftsättningen av Uppgraderingen (driftsättning beräknas till tredje kvartalet 2026, inget exakt datum angivet).",
+          "due_date": null
+        }
+      ],
+      "extension_option": null,
+      "open_ended": false,
+      "ambiguities": [
+        "Tilläggsavtal nr 2 p. 2: \"I samband med Uppgraderingen förlängs bindningstiden med tjugofyra (24) månader.\" Det framgår inte om förlängningen läggs till den ursprungliga bindningstiden på 36 månader från 1 maj 2025 (totalt 60 månader, vilket är det värde som angetts) eller om 24 månader räknas från driftsättningen av Uppgraderingen. Det är också oklart om förlängningen bara gäller när Uppgraderingen har driftsatts.",
+        "Tilläggsavtal nr 2 p. 2: \"Uppsägningstiden enligt punkt 2.2 i huvudavtalet ändras samtidigt till sex (6) månader.\" Ändringen ersätter de tre månaderna i huvudavtalet p. 2.2 men gäller \"samtidigt\" med Uppgraderingen. Uppgraderingen \"beräknas vara driftsatt under tredje kvartalet 2026\" och inget faktiskt driftsättningsdatum anges. Om Uppgraderingen inte har driftsatts kan uppsägningstiden fortfarande vara tre månader enligt huvudavtalet p. 2.2."
+      ],
+      "extraction_confidence": 0.6
+    },
+    "needs_review": true,
+    "reasons": [
+      "ambiguity reported: Tilläggsavtal nr 2 p. 2: \"I samband med Uppgraderingen förlängs bindningstiden med tjugofyra (24) månader.\" Det framgår inte om förlängningen läggs till den ursprungliga bindningstiden på 36 månader från 1 maj 2025 (totalt 60 månader, vilket är det värde som angetts) eller om 24 månader räknas från driftsättningen av Uppgraderingen. Det är också oklart om förlängningen bara gäller när Uppgraderingen har driftsatts.",
+      "ambiguity reported: Tilläggsavtal nr 2 p. 2: \"Uppsägningstiden enligt punkt 2.2 i huvudavtalet ändras samtidigt till sex (6) månader.\" Ändringen ersätter de tre månaderna i huvudavtalet p. 2.2 men gäller \"samtidigt\" med Uppgraderingen. Uppgraderingen \"beräknas vara driftsatt under tredje kvartalet 2026\" och inget faktiskt driftsättningsdatum anges. Om Uppgraderingen inte har driftsatts kan uppsägningstiden fortfarande vara tre månader enligt huvudavtalet p. 2.2.",
+      "extraction_confidence 0.6 below 0.85"
+    ],
+    "deadline": "2029-10-30",
+    "field_matches": {
+      "effective_date": true,
+      "initial_term_months": false,
+      "notice_period": false,
+      "auto_renews": true,
+      "renewal_term_months": true,
+      "extension_option": true,
+      "open_ended": true,
+      "counterparty_name": true,
+      "milestone_keywords": true
+    },
+    "key": {
+      "counterparty_name": "Västlänken Telekom Företag AB",
+      "effective_date": "2025-05-01",
+      "initial_term_months": null,
+      "notice_period": null,
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "milestone_keywords": [],
+      "extension_option": null,
+      "open_ended": false,
+      "expected_deadline": null,
+      "needs_review": true,
+      "note": "Tilläggsavtal nr 2 förlänger bindningstiden med 24 månader och ändrar uppsägningstiden till sex månader 'i samband med Uppgraderingen', men det är oklart om förlängningen läggs till ursprungligt slut (2028-04-30) eller räknas från driftsättningen, vars datum saknas. Enligt enbart huvudavtalet vore fristen 2028-01-28."
+    }
+  }
+]

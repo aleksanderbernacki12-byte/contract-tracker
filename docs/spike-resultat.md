@@ -106,3 +106,13 @@ Kvar till kalenderdelprojektet:
 - **Uppdatering kräver ett högre `SEQUENCE`-värde** för att alla kalenderklienter ska ta emot den. Det förutsätter att vi sparar vilken version som senast skickades.
 - **Borttagna händelser.** Om ett avtal ändras så att en händelse försvinner, till exempel när det blir ett tills vidare-avtal, måste den gamla händelsen tas bort uttryckligen.
 - **Microsoft Graph och Google Calendar** använder egna händelse-ID:n. Vi behöver spara kopplingen från (avtal, typ, period) till leverantörens ID.
+
+## Uppföljning 2026-10-01: blind testmängd
+
+För att pröva om reglerna var anpassade till vår egen korpus fick en separat subagent skriva 10 nya avtal med facit i `corpus-blind/`: 9 svenska och 1 engelskt. Subagenten fick bara facitformatet och datumkonventionerna. Den fick inte läsa prompten, källkoden eller de andra korpusarna. Jag kontrollerade facit mot datummotorn och klausulerna och ändrade ingenting.
+
+Avtalen innehöll situationer vi inte själva hade skrivit: uppsägningstid lika lång som förlängningsperioden (1 år), första deadline redan passerad med rullning till en söndag, deadline på julafton, ett leasingavtal med startdatum i en bilaga och förtida uppsägning som distraktor, en option 2 × 6 månader med 60 dagars varsel, förlängning med 24 månader, tills vidare med minimitid som slutar på skottdagen, Go-Live Date i en Order Form, motsägelse mellan huvudavtal och bilaga, ett startdatum som beror på ett leverantörsbyte samt ett tilläggsavtal med oklar startpunkt.
+
+Resultat, 1 × 10 avtal: **0 tysta fel**, 7/7 exakt rätt deadline, grindens precision 3/3 och recall 3/3. Fälten var rätt i 88 av 90 fall. De två avvikelserna gällde avtal 10, där modellen valde en tolkning men själv flaggade oklarheten, så avtalet gick till granskning.
+
+**Förbehåll:** subagenten är samma typ av modell som den som läser avtalen. Testet fångar regler som vi har anpassat till vår egen korpus, men inte svagheter som modellerna har gemensamt. Det ersätter inte riktiga avtal.

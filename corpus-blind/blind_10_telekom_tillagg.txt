@@ -1,0 +1,58 @@
+AVTAL OM KOMMUNIKATIONSTJÄNSTER
+med Tilläggsavtal nr 1 och nr 2
+
+=================================================================
+HUVUDAVTAL (avtalsnr KT-5520)
+=================================================================
+
+Parter
+Kund: Fastighets AB Exempelgården, org.nr 559900-0001
+Operatör: Västlänken Telekom Företag AB, org.nr 559900-3967
+
+1 Tjänster
+Operatören levererar fast bredband (1 000/1 000 Mbit/s) till Kundens 9 kontor, mobiltelefoni för 85 abonnemang samt växeltjänst enligt Bilaga 1.
+
+2 Avtalstid
+2.1 Avtalet gäller från och med den 1 maj 2025 under en bindningstid om trettiosex (36) månader.
+2.2 Efter bindningstidens slut förlängs avtalet med tolv (12) månader åt gången, om inte avtalet sägs upp senast tre (3) månader före den löpande avtalsperiodens utgång.
+
+3 Priser
+Månadsavgift enligt Bilaga 2. Öppningsavgifter faktureras vid leverans. Samtal till nummer utanför Sverige debiteras enligt Operatörens gällande prislista.
+
+4 Fakturering
+Fakturering sker månadsvis i förskott. Betalningsvillkor 30 dagar.
+
+5 Felanmälan
+Fel på fast bredband ska avhjälpas inom 8 timmar under kontorstid. Vid avbrott längre än 24 timmar krediteras Kunden 1/30 av månadsavgiften per påbörjat dygn.
+
+6 Personuppgifter
+Trafikdata lagras i enlighet med lagen (2022:482) om elektronisk kommunikation och raderas därefter.
+
+Göteborg 2025-04-03
+
+=================================================================
+TILLÄGGSAVTAL NR 1 (2025-11-10)
+=================================================================
+
+Kunden utökar antalet mobilabonnemang från 85 till 110. De tillkommande abonnemangen följer huvudavtalets bindningstid. Övriga villkor i huvudavtalet gäller oförändrade.
+
+=================================================================
+TILLÄGGSAVTAL NR 2 (2026-06-15)
+=================================================================
+
+1 Bakgrund
+Kunden har beställt uppgradering av fast bredband till 10 Gbit/s vid huvudkontoret samt införande av ny molnväxel ("Uppgraderingen"). Uppgraderingen beräknas vara driftsatt under tredje kvartalet 2026.
+
+2 Bindningstid
+I samband med Uppgraderingen förlängs bindningstiden med tjugofyra (24) månader. Uppsägningstiden enligt punkt 2.2 i huvudavtalet ändras samtidigt till sex (6) månader.
+
+3 Rabatt
+Som ersättning för den förlängda bindningstiden erhåller Kunden 15 % rabatt på månadsavgiften för fast bredband från och med driftsättningen av Uppgraderingen.
+
+4 Övrigt
+I övrigt gäller huvudavtalet och Tilläggsavtal nr 1 oförändrade.
+
+Göteborg 2026-06-15
+
+Fastighets AB Exempelgården              Västlänken Telekom Företag AB
+Karin Holmqvist                          Sara Lindgren

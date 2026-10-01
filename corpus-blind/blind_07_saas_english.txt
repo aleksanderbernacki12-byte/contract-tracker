@@ -1,0 +1,69 @@
+MASTER SUBSCRIPTION AGREEMENT
+
+This Master Subscription Agreement (the "Agreement") is entered into on 10 September 2026 (the "Signature Date") between:
+
+(1) Brightledger Software AB, a company incorporated in Sweden with registration number 559900-9013, having its registered office at Kungsgatan 12, 111 43 Stockholm ("Provider"); and
+
+(2) Fastighets AB Exempelgården, registration number 559900-0001 ("Customer").
+
+1. DEFINITIONS
+
+1.1 "Go-Live Date" means the date on which the Service is made available to Customer in the production environment, as specified in the Order Form.
+
+1.2 "Service" means Provider's cloud-based tenant and lease administration platform, as described in Schedule 1.
+
+1.3 "Subscription Term" means the Initial Term together with any Renewal Terms.
+
+1.4 "Business Day" means a day other than a Saturday, Sunday or public holiday in Sweden.
+
+2. IMPLEMENTATION
+
+2.1 Provider shall carry out data migration and configuration services during a period of approximately 45 days following the Signature Date. Implementation fees are set out in the Order Form.
+
+2.2 Customer shall provide test data no later than 15 Business Days after the Signature Date.
+
+3. TERM AND RENEWAL
+
+3.1 This Agreement enters into force on the Signature Date. The Initial Term of the subscription shall be twelve (12) months commencing on the Go-Live Date.
+
+3.2 Upon expiry of the Initial Term, the subscription shall automatically renew for successive periods of twelve (12) months each (each a "Renewal Term"), unless either party gives the other written notice of non-renewal at least ninety (90) days prior to the expiry of the then-current term.
+
+3.3 Either party may terminate this Agreement with immediate effect by written notice if the other party commits a material breach that is not remedied within thirty (30) days of written notice.
+
+4. FEES AND PAYMENT
+
+4.1 The annual subscription fee is SEK 264,000, invoiced annually in advance.
+
+4.2 Invoices are payable within forty-five (45) days of the invoice date.
+
+4.3 Provider may increase fees with effect from the start of any Renewal Term by giving no less than sixty (60) days' written notice, provided that any increase shall not exceed five per cent (5%).
+
+5. SERVICE LEVELS
+
+Provider shall use commercially reasonable efforts to make the Service available 99.5% of the time in each calendar month. Service credits are set out in Schedule 2 and are capped at 15% of the monthly fee.
+
+6. DATA PROTECTION
+
+Provider processes personal data on behalf of Customer in accordance with the Data Processing Agreement in Schedule 3. Upon termination, Provider shall make Customer Data available for export for thirty (30) days and shall thereafter delete it within a further sixty (60) days.
+
+7. LIMITATION OF LIABILITY
+
+Each party's aggregate liability under this Agreement shall not exceed the fees paid by Customer in the twelve (12) months preceding the event giving rise to the claim.
+
+8. GOVERNING LAW
+
+This Agreement is governed by Swedish law. Disputes shall be finally settled by arbitration under the SCC Rules for Expedited Arbitrations, seated in Stockholm.
+
+-----------------------------------------------------------------
+
+ORDER FORM No. 1
+
+Customer: Fastighets AB Exempelgården
+Edition: Brightledger Enterprise, up to 3,500 rental units
+Users: 40 named users
+Implementation fee: SEK 85,000 (one-off)
+Go-Live Date: 1 November 2026
+Support: Standard (Business Days 08:00–17:00 CET)
+
+Signed for Provider: Lisa Ekman, Chief Revenue Officer
+Signed for Customer: Karin Holmqvist, CEO

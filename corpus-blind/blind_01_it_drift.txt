@@ -1,0 +1,73 @@
+DRIFTAVTAL – IT-INFRASTRUKTUR
+Avtalsnummer: DA-2025-0117
+
+1. PARTER
+
+1.1 Fastighets AB Exempelgården, org.nr 559900-0001, Box 214, 411 05 Göteborg ("Kunden").
+
+1.2 Nordlys Drift & Infrastruktur AB, org.nr 559900-4471, Lindholmsallén 9, 417 55 Göteborg ("Leverantören").
+
+2. DEFINITIONER
+
+I detta avtal ska följande begrepp ha den innebörd som anges nedan.
+
+"Driftövertagandet" avser den tidpunkt då Leverantören övertar det fulla driftansvaret för Kundens IT-miljö enligt Bilaga 2 (Transitionsplan).
+
+"Arbetsdag" avser helgfri måndag till fredag, med undantag för midsommarafton, julafton och nyårsafton.
+
+"Servicefönster" avser tisdagar kl. 22.00–02.00.
+
+3. AVTALETS OMFATTNING
+
+3.1 Leverantören ska tillhandahålla drift, övervakning och förvaltning av Kundens serverhallar, nätverk och klientmiljö (cirka 140 arbetsplatser) i enlighet med Bilaga 1 (Tjänstebeskrivning).
+
+3.2 Leverantören ska uppfylla de servicenivåer som anges i Bilaga 3 (SLA), bland annat en tillgänglighet om 99,7 % per kalendermånad och en åtgärdstid om 4 timmar för incidenter med prioritet 1.
+
+4. AVTALSTID OCH UPPSÄGNING
+
+4.1 Avtalet undertecknas av parterna den 12 december 2024 men avtalstiden räknas från och med Driftövertagandet, vilket parterna gemensamt har fastställt till den 1 mars 2025.
+
+4.2 Avtalet gäller under en inledande period om tjugofyra (24) månader räknat från Driftövertagandet.
+
+4.3 Om avtalet inte skriftligen sägs upp av någon av parterna senast ett (1) år före utgången av den inledande perioden förlängs avtalet automatiskt med tolv (12) månader i taget, med samma uppsägningstid inför utgången av varje förlängningsperiod.
+
+4.4 Part får säga upp avtalet till omedelbart upphörande om motparten väsentligen bryter mot avtalet och inte vidtar rättelse inom trettio (30) dagar från skriftlig anmodan därom.
+
+4.5 Vid avtalets upphörande ska Leverantören under en avvecklingsperiod om högst sex (6) månader biträda Kunden vid överföring av driften till Kunden eller ny leverantör.
+
+5. PRISER OCH BETALNING
+
+5.1 Månadsavgiften uppgår till 186 000 kronor exklusive mervärdesskatt.
+
+5.2 Fakturering sker kvartalsvis i förskott. Betalning ska ske inom trettio (30) dagar från fakturadatum. Vid försenad betalning utgår dröjsmålsränta enligt räntelagen.
+
+5.3 Timdebiterat tilläggsarbete debiteras med 1 150 kronor per timme. Arbete utanför Arbetsdag debiteras med 50 % tillägg.
+
+6. ANSVARSBEGRÄNSNING
+
+Leverantörens sammanlagda skadeståndsansvar under ett kalenderår är begränsat till ett belopp motsvarande tolv (12) månadsavgifter. Ansvar för indirekt skada, såsom utebliven vinst, är uteslutet utom vid grov vårdslöshet eller uppsåt.
+
+7. PERSONUPPGIFTER
+
+Leverantören behandlar personuppgifter för Kundens räkning i enlighet med det personuppgiftsbiträdesavtal som utgör Bilaga 4. Personuppgiftsincidenter ska anmälas till Kunden utan onödigt dröjsmål och senast inom tjugofyra (24) timmar.
+
+8. SEKRETESS
+
+Parterna förbinder sig att inte röja konfidentiell information. Sekretessåtagandet gäller under avtalstiden och i fem (5) år därefter.
+
+9. FORCE MAJEURE
+
+Part är befriad från påföljd för underlåtenhet att fullgöra förpliktelse om underlåtenheten beror på omständighet utanför partens kontroll. Om fullgörandet förhindras under mer än tre (3) månader får vardera parten skriftligen frånträda avtalet.
+
+10. TVIST
+
+Tvist ska avgöras av allmän domstol med Göteborgs tingsrätt som första instans.
+
+Detta avtal har upprättats i två likalydande exemplar, av vilka parterna tagit var sitt.
+
+Göteborg den 12 december 2024
+
+Fastighets AB Exempelgården          Nordlys Drift & Infrastruktur AB
+
+_________________________            _________________________
+Karin Holmqvist, VD                   Mats Erlandsson, försäljningschef

@@ -1,0 +1,14 @@
+{
+  "counterparty_name": "Bilfinans Norrland AB",
+  "effective_date": "2026-02-16",
+  "initial_term_months": 36,
+  "notice_period": null,
+  "auto_renews": false,
+  "renewal_term_months": null,
+  "milestone_keywords": [],
+  "extension_option": null,
+  "open_ended": false,
+  "expected_deadline": "2029-02-15",
+  "needs_review": false,
+  "note": "Leasingperioden 36 månader räknas från leveransdagen 2026-02-16 i Bilaga 2 (inte avtalsdagen 2026-01-20) och upphör utan uppsägning; sista dag 2029-02-15. De tre månaderna i punkt 5 gäller förtida uppsägning och är ingen uppsägningstid."
+}

@@ -1,0 +1,17 @@
+{
+  "counterparty_name": "Nordlys Drift & Infrastruktur AB",
+  "effective_date": "2025-03-01",
+  "initial_term_months": 24,
+  "notice_period": {
+    "value": 12,
+    "unit": "months"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [],
+  "extension_option": null,
+  "open_ended": false,
+  "expected_deadline": "2027-02-26",
+  "needs_review": false,
+  "note": "Avtalstiden räknas från driftövertagandet 2025-03-01, inte undertecknandet 2024-12-12; uppsägningstid ett år. Första fristen (2026-02-27) har passerat, så nästa period slutar 2028-02-29 och 2027-02-28 (söndag) flyttas till fredag 2027-02-26."
+}

@@ -1,0 +1,17 @@
+{
+  "counterparty_name": "Vertikal Hisservice i Mälardalen AB",
+  "effective_date": "2025-03-25",
+  "initial_term_months": 36,
+  "notice_period": {
+    "value": 3,
+    "unit": "months"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [],
+  "extension_option": null,
+  "open_ended": false,
+  "expected_deadline": "2027-12-23",
+  "needs_review": false,
+  "note": "Tre år från 2025-03-25 ger sista dag 2028-03-24; minus tre månader blir 2027-12-24 (julafton) som flyttas till 2027-12-23. 14 dagars hävningsvarsel och garantitider är distraktorer."
+}

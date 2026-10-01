@@ -1,0 +1,17 @@
+{
+  "counterparty_name": "Brightledger Software AB",
+  "effective_date": "2026-11-01",
+  "initial_term_months": 12,
+  "notice_period": {
+    "value": 90,
+    "unit": "days"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [],
+  "extension_option": null,
+  "open_ended": false,
+  "expected_deadline": "2027-08-02",
+  "needs_review": false,
+  "note": "Initial Term på 12 månader räknas från Go-Live Date 2026-11-01 i Order Form, inte från Signature Date 2026-09-10; sista dag 2027-10-31 minus 90 dagar = 2027-08-02 (måndag)."
+}

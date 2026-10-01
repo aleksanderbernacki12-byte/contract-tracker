@@ -1,0 +1,21 @@
+{
+  "counterparty_name": "Kvadrat Energikonsult Sverige AB",
+  "effective_date": "2026-06-01",
+  "initial_term_months": 12,
+  "notice_period": null,
+  "auto_renews": false,
+  "renewal_term_months": null,
+  "milestone_keywords": [],
+  "extension_option": {
+    "holder": "us",
+    "extension_months": 6,
+    "notice": {
+      "value": 60,
+      "unit": "days"
+    }
+  },
+  "open_ended": false,
+  "expected_deadline": "2027-04-01",
+  "needs_review": false,
+  "note": "Tidsbegränsat ramavtal 2026-06-01–2027-05-31 med Beställarens option att förlänga 2×6 månader med 60 dagars varsel; 2027-05-31 minus 60 dagar = 2027-04-01 (torsdag, arbetsdag). Tre månaders uppsägning utan skäl i punkt 7 är förtida uppsägning, inte uppsägning vid periodslut."
+}

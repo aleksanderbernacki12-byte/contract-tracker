@@ -1,0 +1,17 @@
+{
+  "counterparty_name": "Fjällström Kraft Handel AB",
+  "effective_date": null,
+  "initial_term_months": 36,
+  "notice_period": {
+    "value": 3,
+    "unit": "months"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [],
+  "extension_option": null,
+  "open_ended": false,
+  "expected_deadline": null,
+  "needs_review": true,
+  "note": "Avtalstiden 36 månader räknas från ett ikraftträdande som beror på nätägarnas bekräftelse av leverantörsbytet, och inget datum anges i avtalet. Utan Elhandlarens skriftliga besked kan ingen frist beräknas."
+}
