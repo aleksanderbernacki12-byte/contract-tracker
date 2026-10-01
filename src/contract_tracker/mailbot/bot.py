@@ -1,0 +1,100 @@
+import time
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from datetime import date
+
+from contract_tracker.calendar_export import event_uid
+from contract_tracker.date_engine import CalendarEvent, calendar_events
+from contract_tracker.extraction import ExtractionError, Extractor, SenderContext
+from contract_tracker.mailbot.config import MailbotConfig, is_allowed
+from contract_tracker.mailbot.contract_text import Unreadable, contract_text
+from contract_tracker.mailbot.mail_sender import MailSender
+from contract_tracker.mailbot.mail_source import IncomingMail, MailSource, Thread
+from contract_tracker.mailbot.replies import (
+    actionable_events,
+    invite_mails,
+    result_reply,
+    review_reply,
+    technical_error_reply,
+    unreadable_reply,
+)
+from contract_tracker.mailbot.store import Store
+from contract_tracker.models import ContractTerms
+from contract_tracker.review_gate import review
+
+MAX_ATTEMPTS = 3
+BULK_PRECEDENCE = ("bulk", "auto_reply", "list", "junk")
+
+
+@dataclass
+class Bot:
+    config: MailbotConfig
+    source: MailSource
+    extractor: Extractor
+    sender: MailSender
+    store: Store
+    today: Callable[[], date] = field(default=date.today)
+
+    def run_forever(self) -> None:
+        while True:
+            self.run_once()
+            time.sleep(self.config.poll_interval_seconds)
+
+    def run_once(self) -> None:
+        for mail in self.source.fetch_new():
+            self.process(mail)
+
+    def should_handle(self, mail: IncomingMail) -> bool:
+        if mail.sender_address == self.config.bot_address.lower():
+            return False
+        if mail.headers.get("auto-submitted", "no").lower() != "no":
+            return False
+        if mail.headers.get("precedence", "").lower() in BULK_PRECEDENCE:
+            return False
+        if "x-autoreply" in mail.headers or "x-autorespond" in mail.headers:
+            return False
+        return is_allowed(mail.sender_address, self.config.allowed_senders)
+
+    def process(self, mail: IncomingMail) -> None:
+        if not self.should_handle(mail) or self.store.message_status(mail.message_id) in ("done", "failed"):
+            return
+        attempts = self.store.record_attempt(mail.message_id, mail.sender_address, mail.subject)
+        thread = mail.thread()
+        text = contract_text(mail.attachments)
+        if isinstance(text, Unreadable):
+            self.sender.send(unreadable_reply(thread, text.reason))
+            self.store.mark_done(mail.message_id)
+            return
+        try:
+            extracted = self.extractor.extract(text, SenderContext(mail.sender_address, mail.sender_name, mail.body_text))
+        except ExtractionError:
+            if attempts >= MAX_ATTEMPTS:
+                self.sender.send(technical_error_reply(thread, self.config.operator_address))
+                self.store.mark_failed(mail.message_id)
+            return
+        decision = review(extracted, text, self.today())
+        if decision.needs_review:
+            contract_id = self.store.save_contract(
+                mail.message_id, mail.sender_address, mail.subject, extracted.model_dump_json(),
+                "needs_review", decision.reasons, "awaiting_review",
+            )
+            self.sender.send(
+                review_reply(thread, extracted.counterparty_name, decision.reasons, contract_id,
+                             self.config.operator_address)
+            )
+            self.store.mark_done(mail.message_id)
+            return
+        terms = ContractTerms.model_validate(extracted.model_dump())
+        contract_id = self.store.save_contract(
+            mail.message_id, mail.sender_address, mail.subject, extracted.model_dump_json(), "ok", [], "sent",
+        )
+        self.send_result(thread, terms, calendar_events(terms, self.today()), contract_id)
+        self.store.mark_done(mail.message_id)
+
+    def send_result(self, thread: Thread, terms: ContractTerms, events: list[CalendarEvent], contract_id: int) -> None:
+        reference = f"ct-{contract_id}"
+        self.sender.send(result_reply(thread, terms, events))
+        for invite in invite_mails(thread, events, reference, self.config.bot_address):
+            self.sender.send(invite)
+        for event in actionable_events(events):
+            self.store.record_sent_event(contract_id, event, event_uid(reference, event))
