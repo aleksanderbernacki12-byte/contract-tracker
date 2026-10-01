@@ -161,3 +161,5 @@ Den första versionen av startdatumsregeln ("även när händelsens datum står 
 | Blind 2 (10) | 0 | 6/7 | 3/4 | 3/3 |
 
 Den enda onödiga granskningen i blind 2 är fordonsleasingen med framräknat startdatum, alltså avsiktligt. Telekomavtalet (veckor) och konsultavtalet (prisvillkor) går nu igenom. Blind 2 har därmed styrt ändringar och är inte längre blind. De riktiga avtalen ska köras om efter ändringen.
+
+**Riktiga avtal efter ändringen:** **0 tysta fel**, 3/3 exakt rätt deadline, **precision 2/2**, recall 2/2. avtal C och avtal D går nu igenom grinden med säkerhet 0,88 respektive 0,85, och förtida uppsägning, saknade bilagor och förhandlingsklausulen hamnar i anteckningar. avtal A (MSA) (startdatum saknas, §3.1 mot §3.2) och avtal B (NDA) (ingen avtalstid) går fortfarande till granskning. De tre fältavvikelserna gäller alla avtal A (MSA), som granskas ändå: 11 månader och `open_ended=false` där facit har `null`, samt "Ltd" mot "Limited" (båda formerna står i avtalet).
