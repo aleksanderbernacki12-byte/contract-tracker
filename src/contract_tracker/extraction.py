@@ -22,6 +22,10 @@ Rules:
 - A right for one party to extend a fixed-term contract by notifying the other party is not automatic
   renewal. Set auto_renews to false and describe the right in extension_option. holder is "us" when our
   company has the right.
+- A contract that runs until further notice ("tills vidare") and can be terminated on any day with a notice
+  period is open_ended, possibly after a minimum term given in initial_term_months. A contract that can only be
+  terminated to the end of a fixed period, such as each contract year, is not open_ended: express those periods
+  with initial_term_months, auto_renews and renewal_term_months.
 - termination_clause_quote must be copied character for character from one contiguous passage of the contract.
   Do not join separate passages, paraphrase or fix typos.
 - financial_milestones are dated or recurring financial changes such as indexation, price adjustments or one-off

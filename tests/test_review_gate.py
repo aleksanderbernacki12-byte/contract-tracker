@@ -29,6 +29,7 @@ def make_extracted(**overrides: Any) -> ExtractedTerms:
         "financial_milestones": [],
         "ambiguities": [],
         "extension_option": None,
+        "open_ended": False,
         "extraction_confidence": 0.95,
     }
     return ExtractedTerms.model_validate({**fields, **overrides})
@@ -125,3 +126,9 @@ def test_passed_option_deadline_needs_review() -> None:
     # Option deadline 2028-06-30 has passed but the contract only ends 2028-12-31.
     decision = review(extracted, SOURCE, date(2028, 8, 1))
     assert decision.needs_review
+
+
+
+def test_open_ended_contract_without_deadline_passes() -> None:
+    extracted = make_extracted(open_ended=True, initial_term_months=None, auto_renews=False, renewal_term_months=None)
+    assert not review(extracted, SOURCE, TODAY).needs_review

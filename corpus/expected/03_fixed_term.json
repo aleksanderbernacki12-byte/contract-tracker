@@ -8,5 +8,6 @@
   "milestone_keywords": [],
   "expected_deadline": "2027-10-31",
   "needs_review": false,
-  "note": "Tidsbestämt, ingen förlängning: deadline = slutdatum. En månads varsel gäller förtida avbrytande och räknas inte som notice_period."
+  "note": "Tidsbestämt, ingen förlängning: deadline = slutdatum. En månads varsel gäller förtida avbrytande och räknas inte som notice_period.",
+  "open_ended": false
 }

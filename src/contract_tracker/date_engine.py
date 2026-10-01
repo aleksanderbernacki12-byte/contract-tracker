@@ -29,6 +29,10 @@ OPTION_TITLES = {
 
 def calendar_events(terms: ContractTerms, today: date) -> list[CalendarEvent]:
     counterparty = terms.counterparty_name
+    if terms.open_ended:
+        return open_ended_events(terms, today)
+
+    assert terms.initial_term_months is not None
     if not terms.auto_renews:
         end = last_valid_day(terms.effective_date, terms.initial_term_months)
         end_event = CalendarEvent(date=end, kind="end", title=f"Avtal med {counterparty} löper ut")
@@ -74,6 +78,21 @@ def previous_working_day(day: date) -> date:
     while not SWEDISH_DAYS_OFF.is_working_day(day):
         day -= timedelta(days=1)
     return day
+
+
+def open_ended_events(terms: ContractTerms, today: date) -> list[CalendarEvent]:
+    # After the minimum term the contract can be terminated any day, so there is no date to guard.
+    if terms.initial_term_months is None:
+        return []
+    assert terms.notice_period is not None
+    end = last_valid_day(terms.effective_date, terms.initial_term_months)
+    deadline = previous_working_day(end - as_relativedelta(terms.notice_period))
+    if deadline < terms.effective_date:
+        raise ValueError("notice period is not shorter than the initial term")
+    if deadline < today:
+        return []
+    title = f"Sista dagen att säga upp avtal med {terms.counterparty_name}"
+    return [warning(deadline, title), CalendarEvent(date=deadline, kind="deadline", title=title)]
 
 
 def as_relativedelta(notice: NoticePeriod) -> relativedelta:

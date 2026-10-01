@@ -11,5 +11,6 @@
   "milestone_keywords": [],
   "expected_deadline": "2027-08-27",
   "needs_review": false,
-  "note": "'tjugofyra månader' utan siffror och datum i text. Sista dag är skottdagen 2028-02-29. Söndag 2027-08-29 flyttas till fredag."
+  "note": "'tjugofyra månader' utan siffror och datum i text. Sista dag är skottdagen 2028-02-29. Söndag 2027-08-29 flyttas till fredag.",
+  "open_ended": false
 }

@@ -8,5 +8,6 @@
   "milestone_keywords": [],
   "expected_deadline": null,
   "needs_review": true,
-  "note": "§5 säger 3 månader, Bilaga 2 säger 6 månader och ingen rangordning finns. Alla ok-beslut räknas som tyst fel."
+  "note": "§5 säger 3 månader, Bilaga 2 säger 6 månader och ingen rangordning finns. Alla ok-beslut räknas som tyst fel.",
+  "open_ended": false
 }

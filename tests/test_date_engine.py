@@ -20,6 +20,7 @@ def make_terms(**overrides: Any) -> ContractTerms:
         "termination_clause_quote": "Avtalet löper i 36 månader.",
         "financial_milestones": [],
         "extension_option": None,
+        "open_ended": False,
         "extraction_confidence": 0.95,
     }
     return ContractTerms.model_validate({**fields, **overrides})
@@ -181,3 +182,30 @@ def test_counterparty_option_names_who_decides() -> None:
 def test_option_deadline_is_not_rolled_forward() -> None:
     events = calendar_events(make_option_terms("us"), date(2029, 6, 1))
     assert [event.date for event in events if event.kind == "option_deadline"] == [date(2028, 9, 29)]
+
+
+
+def make_open_ended_terms(initial_term_months: int | None) -> ContractTerms:
+    return make_terms(
+        effective_date=date(2027, 1, 1),
+        open_ended=True,
+        initial_term_months=initial_term_months,
+        auto_renews=False,
+        renewal_term_months=None,
+    )
+
+
+def test_open_ended_contract_without_minimum_term_has_no_events() -> None:
+    assert calendar_events(make_open_ended_terms(None), BEFORE_START) == []
+
+
+def test_open_ended_minimum_term_gives_one_deadline() -> None:
+    events = calendar_events(make_open_ended_terms(12), BEFORE_START)
+    assert [(event.date, event.kind) for event in events] == [
+        (date(2027, 9, 16), "warning"),
+        (date(2027, 9, 30), "deadline"),
+    ]
+
+
+def test_open_ended_after_minimum_term_has_no_events() -> None:
+    assert calendar_events(make_open_ended_terms(12), date(2027, 10, 1)) == []

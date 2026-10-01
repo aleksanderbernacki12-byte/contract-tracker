@@ -1,0 +1,17 @@
+{
+  "counterparty_name": "Passagekontroll Norden AB",
+  "effective_date": "2026-11-01",
+  "initial_term_months": null,
+  "notice_period": {
+    "value": 3,
+    "unit": "months"
+  },
+  "auto_renews": false,
+  "renewal_term_months": null,
+  "milestone_keywords": [],
+  "extension_option": null,
+  "open_ended": true,
+  "expected_deadline": null,
+  "needs_review": false,
+  "note": "Tills vidare, uppsägning när som helst med 3 mån. Ingen kalenderhändelse, ingen granskning."
+}

@@ -1,0 +1,17 @@
+{
+  "counterparty_name": "Energidata Väst AB",
+  "effective_date": "2027-01-01",
+  "initial_term_months": 12,
+  "notice_period": {
+    "value": 3,
+    "unit": "months"
+  },
+  "auto_renews": false,
+  "renewal_term_months": null,
+  "milestone_keywords": [],
+  "extension_option": null,
+  "open_ended": true,
+  "expected_deadline": "2027-09-30",
+  "needs_review": false,
+  "note": "Bindningstid 12 mån, därefter tills vidare. Sista dag för att komma ur vid bindningstidens slut: 2027-12-31 − 3 mån = 2027-09-30 (torsdag)."
+}

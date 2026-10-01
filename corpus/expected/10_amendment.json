@@ -11,5 +11,6 @@
   "milestone_keywords": [],
   "expected_deadline": "2028-03-30",
   "needs_review": false,
-  "note": "Tilläggsavtalet ersätter §6: 6 månader gäller, inte 3."
+  "note": "Tilläggsavtalet ersätter §6: 6 månader gäller, inte 3.",
+  "open_ended": false
 }

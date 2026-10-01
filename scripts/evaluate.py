@@ -28,6 +28,7 @@ COMPARED_FIELDS = [
     "renewal_term_months",
     "milestone_keywords",
     "extension_option",
+    "open_ended",
 ]
 
 
@@ -50,7 +51,7 @@ def first_deadline(extracted: ExtractedTerms, today: date) -> date | None:
         events = calendar_events(ContractTerms.model_validate(extracted.model_dump()), today)
     except (ValidationError, ValueError):
         return None
-    return min(event.date for event in events if event.kind != "warning")
+    return min((event.date for event in events if event.kind != "warning"), default=None)
 
 
 def evaluate_contract(corpus: Path, name: str, run: int) -> dict[str, Any]:

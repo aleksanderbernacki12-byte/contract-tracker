@@ -11,5 +11,6 @@
   "milestone_keywords": [],
   "expected_deadline": "2030-05-29",
   "needs_review": false,
-  "note": "Signerat 2026-09-15, leverans 2026-11-20, men avtalstiden räknas från 2026-12-01. Kristi himmelsfärdsdag 2030-05-30 flyttas till onsdag."
+  "note": "Signerat 2026-09-15, leverans 2026-11-20, men avtalstiden räknas från 2026-12-01. Kristi himmelsfärdsdag 2030-05-30 flyttas till onsdag.",
+  "open_ended": false
 }

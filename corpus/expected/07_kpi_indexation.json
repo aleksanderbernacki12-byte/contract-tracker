@@ -13,5 +13,6 @@
   ],
   "expected_deadline": "2029-03-29",
   "needs_review": false,
-  "note": "KPI-indexering varje 1 januari från 2027 ska bli ett ekonomiskt åtagande. Långfredagen 2029-03-30 flyttas till skärtorsdag."
+  "note": "KPI-indexering varje 1 januari från 2027 ska bli ett ekonomiskt åtagande. Långfredagen 2029-03-30 flyttas till skärtorsdag.",
+  "open_ended": false
 }

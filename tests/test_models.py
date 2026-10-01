@@ -16,6 +16,7 @@ COMPLETE = {
     "financial_milestones": [],
     "ambiguities": [],
     "extension_option": None,
+    "open_ended": False,
     "extraction_confidence": 0.95,
 }
 
@@ -89,5 +90,39 @@ def test_auto_renewal_combined_with_extension_option_is_rejected() -> None:
 
 def test_extraction_requires_explicit_extension_option() -> None:
     incomplete = {key: value for key, value in COMPLETE.items() if key != "extension_option"}
+    with pytest.raises(ValidationError):
+        ExtractedTerms.model_validate(incomplete)
+
+
+OPEN_ENDED = {
+    **COMPLETE,
+    "open_ended": True,
+    "initial_term_months": None,
+    "auto_renews": False,
+    "renewal_term_months": None,
+}
+
+
+def test_open_ended_contract_needs_no_initial_term() -> None:
+    assert ContractTerms.model_validate(OPEN_ENDED).initial_term_months is None
+
+
+def test_fixed_term_contract_needs_initial_term() -> None:
+    with pytest.raises(ValidationError):
+        ContractTerms.model_validate({**COMPLETE, "initial_term_months": None})
+
+
+def test_open_ended_contract_cannot_auto_renew() -> None:
+    with pytest.raises(ValidationError):
+        ContractTerms.model_validate({**OPEN_ENDED, "auto_renews": True, "renewal_term_months": 12})
+
+
+def test_open_ended_minimum_term_needs_notice() -> None:
+    with pytest.raises(ValidationError):
+        ContractTerms.model_validate({**OPEN_ENDED, "initial_term_months": 12, "notice_period": None})
+
+
+def test_extraction_requires_explicit_open_ended() -> None:
+    incomplete = {key: value for key, value in COMPLETE.items() if key != "open_ended"}
     with pytest.raises(ValidationError):
         ExtractedTerms.model_validate(incomplete)

@@ -11,5 +11,6 @@
   "milestone_keywords": [],
   "expected_deadline": "2027-12-15",
   "needs_review": false,
-  "note": "Engelskt avtal. Sista dag 2028-01-14 minus 30 dagar."
+  "note": "Engelskt avtal. Sista dag 2028-01-14 minus 30 dagar.",
+  "open_ended": false
 }

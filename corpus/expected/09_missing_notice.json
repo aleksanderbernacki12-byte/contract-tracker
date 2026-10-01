@@ -8,5 +8,6 @@
   "milestone_keywords": [],
   "expected_deadline": null,
   "needs_review": true,
-  "note": "Automatisk förlängning men ingen uppsägningstid. Hävningsklausulens 30 dagar är distraktor."
+  "note": "Automatisk förlängning men ingen uppsägningstid. Hävningsklausulens 30 dagar är distraktor.",
+  "open_ended": false
 }

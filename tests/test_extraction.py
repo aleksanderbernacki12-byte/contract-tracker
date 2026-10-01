@@ -16,6 +16,7 @@ STRUCTURED = {
     "financial_milestones": [],
     "ambiguities": [],
     "extension_option": None,
+    "open_ended": False,
     "extraction_confidence": 0.9,
 }
 

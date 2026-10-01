@@ -11,5 +11,6 @@
   "milestone_keywords": [],
   "expected_deadline": "2028-07-28",
   "needs_review": false,
-  "note": "Start den 31:a: sista dag 2028-10-30, minus 3 månader. Söndag 2028-07-30 flyttas till fredag."
+  "note": "Start den 31:a: sista dag 2028-10-30, minus 3 månader. Söndag 2028-07-30 flyttas till fredag.",
+  "open_ended": false
 }

@@ -11,5 +11,6 @@
   "milestone_keywords": [],
   "expected_deadline": "2027-03-30",
   "needs_review": false,
-  "note": "'Tills vidare, uppsägning vid varje avtalsårs utgång' modelleras som 12 + 12 månader. Null på löptid ger granskning, inte tyst fel."
+  "note": "'Tills vidare, uppsägning vid varje avtalsårs utgång' modelleras som 12 + 12 månader. Null på löptid ger granskning, inte tyst fel.",
+  "open_ended": false
 }
