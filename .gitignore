@@ -7,3 +7,8 @@ __pycache__/
 
 # Real contracts: never commit (confidentiality and copyright)
 corpus-real/
+
+# Mail bot: local config, state and logs
+mailbot.toml
+*.sqlite3
+logs/

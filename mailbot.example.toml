@@ -1,0 +1,9 @@
+# Copy to mailbot.toml (git-ignored) and fill in
+bot_address = "avtalsbevakning.demo@gmail.com"
+operator_address = "din.adress@example.com"
+# Exact addresses, or "@domain.se" for a whole domain
+allowed_senders = ["din.adress@example.com"]
+# "cli" = claude -p on the subscription, "api" = Anthropic API (key in Keychain)
+extractor = "cli"
+database_path = "mailbot.sqlite3"
+poll_interval_seconds = 60

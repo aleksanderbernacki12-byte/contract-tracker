@@ -1,0 +1,38 @@
+from pathlib import Path
+
+from contract_tracker.mailbot.config import is_allowed, load_config
+
+EXAMPLE = """
+bot_address = "bot@example.com"
+operator_address = "operator@example.com"
+allowed_senders = ["anna@kund.se", "@exempelgarden.se"]
+extractor = "cli"
+database_path = "mailbot.sqlite3"
+poll_interval_seconds = 60
+"""
+
+
+def test_load_config_reads_all_fields(tmp_path: Path) -> None:
+    path = tmp_path / "mailbot.toml"
+    path.write_text(EXAMPLE)
+    config = load_config(path)
+    assert config.bot_address == "bot@example.com"
+    assert config.allowed_senders == ("anna@kund.se", "@exempelgarden.se")
+    assert config.extractor == "cli"
+    assert config.database_path == tmp_path / "mailbot.sqlite3"
+
+
+def test_exact_address_is_allowed_case_insensitively() -> None:
+    assert is_allowed("Anna@Kund.se", ("anna@kund.se",))
+
+
+def test_domain_entry_allows_every_address_on_that_domain() -> None:
+    assert is_allowed("per@exempelgarden.se", ("@exempelgarden.se",))
+
+
+def test_subdomain_is_not_allowed_by_domain_entry() -> None:
+    assert not is_allowed("per@evil-exempelgarden.se", ("@exempelgarden.se",))
+
+
+def test_unknown_sender_is_not_allowed() -> None:
+    assert not is_allowed("stranger@gmail.com", ("anna@kund.se", "@exempelgarden.se"))
