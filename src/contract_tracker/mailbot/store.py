@@ -1,0 +1,145 @@
+import json
+import sqlite3
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Literal
+
+from contract_tracker.date_engine import CalendarEvent
+
+MessageStatus = Literal["pending", "done", "failed"]
+ContractStatus = Literal["sent", "awaiting_review", "approved"]
+Decision = Literal["ok", "needs_review"]
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS messages (
+    message_id TEXT PRIMARY KEY,
+    sender_address TEXT NOT NULL,
+    subject TEXT NOT NULL,
+    received_at TEXT NOT NULL,
+    status TEXT NOT NULL,
+    attempts INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS contracts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    message_id TEXT NOT NULL,
+    sender_address TEXT NOT NULL,
+    subject TEXT NOT NULL,
+    extracted_json TEXT NOT NULL,
+    decision TEXT NOT NULL,
+    reasons_json TEXT NOT NULL,
+    status TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS sent_events (
+    contract_id INTEGER NOT NULL,
+    kind TEXT NOT NULL,
+    period INTEGER NOT NULL,
+    date TEXT NOT NULL,
+    uid TEXT NOT NULL,
+    sent_at TEXT NOT NULL
+);
+"""
+CONTRACT_COLUMNS = "id, message_id, sender_address, subject, extracted_json, decision, reasons_json, status"
+
+
+@dataclass(frozen=True)
+class StoredContract:
+    id: int
+    message_id: str
+    sender_address: str
+    subject: str
+    extracted_json: str
+    decision: Decision
+    reasons: list[str]
+    status: ContractStatus
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+class Store:
+    def __init__(self, path: Path) -> None:
+        self.connection = sqlite3.connect(path)
+        self.connection.executescript(SCHEMA)
+
+    def message_status(self, message_id: str) -> MessageStatus | None:
+        row = self.connection.execute("SELECT status FROM messages WHERE message_id = ?", (message_id,)).fetchone()
+        return row[0] if row else None
+
+    def record_attempt(self, message_id: str, sender_address: str, subject: str) -> int:
+        with self.connection:
+            self.connection.execute(
+                "INSERT INTO messages VALUES (?, ?, ?, ?, 'pending', 0) ON CONFLICT(message_id) DO NOTHING",
+                (message_id, sender_address, subject, now()),
+            )
+            self.connection.execute("UPDATE messages SET attempts = attempts + 1 WHERE message_id = ?", (message_id,))
+        row = self.connection.execute("SELECT attempts FROM messages WHERE message_id = ?", (message_id,)).fetchone()
+        attempts: int = row[0]
+        return attempts
+
+    def mark_done(self, message_id: str) -> None:
+        self.set_message_status(message_id, "done")
+
+    def mark_failed(self, message_id: str) -> None:
+        self.set_message_status(message_id, "failed")
+
+    def set_message_status(self, message_id: str, status: MessageStatus) -> None:
+        with self.connection:
+            self.connection.execute("UPDATE messages SET status = ? WHERE message_id = ?", (status, message_id))
+
+    def save_contract(
+        self,
+        message_id: str,
+        sender_address: str,
+        subject: str,
+        extracted_json: str,
+        decision: Decision,
+        reasons: list[str],
+        status: ContractStatus,
+    ) -> int:
+        with self.connection:
+            cursor = self.connection.execute(
+                "INSERT INTO contracts (message_id, sender_address, subject, extracted_json, decision, reasons_json,"
+                " status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                (message_id, sender_address, subject, extracted_json, decision, json.dumps(reasons), status, now()),
+            )
+        assert cursor.lastrowid is not None
+        return cursor.lastrowid
+
+    def contract(self, contract_id: int) -> StoredContract:
+        row = self.connection.execute(
+            f"SELECT {CONTRACT_COLUMNS} FROM contracts WHERE id = ?", (contract_id,)
+        ).fetchone()
+        if row is None:
+            raise KeyError(f"no contract with id {contract_id}")
+        return to_contract(row)
+
+    def awaiting_review(self) -> list[StoredContract]:
+        rows = self.connection.execute(
+            f"SELECT {CONTRACT_COLUMNS} FROM contracts WHERE status = 'awaiting_review' ORDER BY id"
+        ).fetchall()
+        return [to_contract(row) for row in rows]
+
+    def set_contract_status(self, contract_id: int, status: ContractStatus) -> None:
+        with self.connection:
+            self.connection.execute("UPDATE contracts SET status = ? WHERE id = ?", (status, contract_id))
+
+    def record_sent_event(self, contract_id: int, event: CalendarEvent, uid: str) -> None:
+        with self.connection:
+            self.connection.execute(
+                "INSERT INTO sent_events VALUES (?, ?, ?, ?, ?, ?)",
+                (contract_id, event.kind, event.period, event.date.isoformat(), uid, now()),
+            )
+
+    def sent_event_uids(self, contract_id: int) -> list[str]:
+        rows = self.connection.execute("SELECT uid FROM sent_events WHERE contract_id = ?", (contract_id,)).fetchall()
+        return [row[0] for row in rows]
+
+
+def to_contract(row: tuple[int, str, str, str, str, Decision, str, ContractStatus]) -> StoredContract:
+    contract_id, message_id, sender_address, subject, extracted_json, decision, reasons_json, status = row
+    return StoredContract(
+        contract_id, message_id, sender_address, subject, extracted_json, decision, json.loads(reasons_json), status
+    )
