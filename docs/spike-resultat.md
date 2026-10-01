@@ -116,3 +116,12 @@ Avtalen innehöll situationer vi inte själva hade skrivit: uppsägningstid lika
 Resultat, 1 × 10 avtal: **0 tysta fel**, 7/7 exakt rätt deadline, grindens precision 3/3 och recall 3/3. Fälten var rätt i 88 av 90 fall. De två avvikelserna gällde avtal 10, där modellen valde en tolkning men själv flaggade oklarheten, så avtalet gick till granskning.
 
 **Förbehåll:** subagenten är samma typ av modell som den som läser avtalen. Testet fångar regler som vi har anpassat till vår egen korpus, men inte svagheter som modellerna har gemensamt. Det ersätter inte riktiga avtal.
+
+## Uppföljning 2026-10-01: avsändarens part, tvetydigheter och anteckningar (mejldemon)
+
+Mejldemon ändrade prompten på tre sätt. Vår part avgörs nu från avsändarens adress, namn och mejltext. Fria textfält skrivs på svenska. Ett nytt fält, `notes`, rymmer anteckningar som inte leder till granskning.
+
+- **Fältet `notes`.** När tvetydigheterna började visas för kunden på svenska använde modellen `ambiguities` för förklaringar av tydliga klausuler. Två rena avtal i den blinda korpusen gick då till granskning i onödan. Ett eget fält för anteckningar löste det. Men i den första versionen flyttade modellen en verklig oklarhet till anteckningarna (blind 10), och den fångades bara av säkerhetströskeln.
+- **Gränsdragning.** En tvetydighet är ett datum som avtalet självt lämnar öppet, motsägelsefullt eller knutet till en händelse utan angivet datum. En anteckning, högst tre, är ett datum som står i avtalet men som en senare händelse kan ändra.
+- **Resultat, 1 × 16 syntetiska + 1 × 10 blinda avtal:** 0 tysta fel, 19/19 exakt rätt deadline, grindens precision och recall 3/3 i båda korpusarna. 23 av 26 avtal har inga anteckningar.
+- **Förbehåll:** den blinda korpusen har nu styrt två ändringar i prompten och är inte längre blind. En ny blind uppsättning bör skrivas innan demon visas för presumtiva kunder.
