@@ -13,8 +13,10 @@ from contract_tracker.extraction import extract_terms, read_contract_text
 from contract_tracker.models import ContractTerms, ExtractedTerms
 from contract_tracker.review_gate import review
 
-CORPUS = Path(__file__).resolve().parent.parent / "corpus"
-RESULTS = Path(__file__).resolve().parent.parent / "results" / "evaluation.json"
+ROOT = Path(__file__).resolve().parent.parent
+SYNTHETIC_CORPUS = ROOT / "corpus"
+SYNTHETIC_RESULTS = ROOT / "results" / "evaluation.json"
+# Defaults for the synthetic corpus; real contracts set their own in the answer key.
 REFERENCE_DATE = date(2026, 10, 1)
 OUR_PARTY = "Fastighets AB Exempelgården"
 COMPARED_FIELDS = [
@@ -28,19 +30,33 @@ COMPARED_FIELDS = [
 ]
 
 
-def first_deadline(extracted: ExtractedTerms) -> date | None:
+def reference_date(key: dict[str, Any]) -> date:
+    return date.fromisoformat(key["reference_date"]) if "reference_date" in key else REFERENCE_DATE
+
+
+def contract_path(corpus: Path, name: str) -> Path:
+    [path] = [path for path in corpus.glob(f"{name}.*") if path.suffix in (".txt", ".pdf")]
+    return path
+
+
+def load_key(corpus: Path, name: str) -> dict[str, Any]:
+    key: dict[str, Any] = json.loads((corpus / "expected" / f"{name}.json").read_text(encoding="utf-8"))
+    return key
+
+
+def first_deadline(extracted: ExtractedTerms, today: date) -> date | None:
     try:
-        events = calendar_events(ContractTerms.model_validate(extracted.model_dump()), REFERENCE_DATE)
+        events = calendar_events(ContractTerms.model_validate(extracted.model_dump()), today)
     except (ValidationError, ValueError):
         return None
     return min(event.date for event in events if event.kind in ("deadline", "end"))
 
 
-def evaluate_contract(name: str, run: int) -> dict[str, Any]:
-    source = read_contract_text(CORPUS / f"{name}.txt")
-    key = json.loads((CORPUS / "expected" / f"{name}.json").read_text(encoding="utf-8"))
+def evaluate_contract(corpus: Path, name: str, run: int) -> dict[str, Any]:
+    source = read_contract_text(contract_path(corpus, name))
+    key = load_key(corpus, name)
     try:
-        extracted = extract_terms(source, OUR_PARTY)
+        extracted = extract_terms(source, key.get("our_party", OUR_PARTY))
     except (subprocess.CalledProcessError, RuntimeError, ValidationError) as error:
         # A failed extraction never reaches the calendar, so it counts as routed to review.
         return {"name": name, "run": run, "error": str(error), "needs_review": True, "reasons": ["extraction failed"],
@@ -50,8 +66,8 @@ def evaluate_contract(name: str, run: int) -> dict[str, Any]:
 
 
 def score(name: str, run: int, extracted: ExtractedTerms, source: str, key: dict[str, Any]) -> dict[str, Any]:
-    decision = review(extracted, source, REFERENCE_DATE)
-    deadline = first_deadline(extracted)
+    decision = review(extracted, source, reference_date(key))
+    deadline = first_deadline(extracted, reference_date(key))
     return {
         "name": name,
         "run": run,
@@ -64,11 +80,11 @@ def score(name: str, run: int, extracted: ExtractedTerms, source: str, key: dict
     }
 
 
-def rescore(result: dict[str, Any]) -> dict[str, Any]:
-    key = json.loads((CORPUS / "expected" / f"{result['name']}.json").read_text(encoding="utf-8"))
+def rescore(corpus: Path, result: dict[str, Any]) -> dict[str, Any]:
+    key = load_key(corpus, result["name"])
     if "extracted" not in result:
         return {**result, "key": key}
-    source = read_contract_text(CORPUS / f"{result['name']}.txt")
+    source = read_contract_text(contract_path(corpus, result["name"]))
     return score(result["name"], result["run"], ExtractedTerms.model_validate(result["extracted"]), source, key)
 
 
@@ -123,6 +139,7 @@ def report(results: list[dict[str, Any]]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--corpus", type=Path, default=SYNTHETIC_CORPUS)
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--only", nargs="*", help="Contract names without extension")
     parser.add_argument(
@@ -131,18 +148,21 @@ def main() -> None:
         help="Re-score saved extractions with the current engine, gate and answer keys without calling Claude",
     )
     arguments = parser.parse_args()
+    corpus: Path = arguments.corpus.resolve()
+    # Real-contract results stay inside the git-ignored corpus folder.
+    results_path = SYNTHETIC_RESULTS if corpus == SYNTHETIC_CORPUS else corpus / "evaluation.json"
 
     if arguments.report_only:
-        report([rescore(result) for result in json.loads(RESULTS.read_text(encoding="utf-8"))])
+        report([rescore(corpus, result) for result in json.loads(results_path.read_text(encoding="utf-8"))])
         return
 
-    names = arguments.only or sorted(path.stem for path in CORPUS.glob("*.txt"))
+    names = arguments.only or sorted(path.stem for path in corpus.iterdir() if path.suffix in (".txt", ".pdf"))
     jobs = [(name, run) for run in range(1, arguments.runs + 1) for name in names]
     with ThreadPoolExecutor(max_workers=4) as executor:
-        results = list(executor.map(lambda job: evaluate_contract(*job), jobs))
+        results = list(executor.map(lambda job: evaluate_contract(corpus, *job), jobs))
 
-    RESULTS.parent.mkdir(exist_ok=True)
-    RESULTS.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    results_path.parent.mkdir(exist_ok=True)
+    results_path.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     report(results)
 
 
