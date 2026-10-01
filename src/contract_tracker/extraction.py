@@ -38,8 +38,9 @@ Rules:
 - financial_milestones are dated or recurring financial changes such as indexation, price adjustments or one-off
   payments. The regular recurring fee is not a milestone.
 - extraction_confidence is your honest probability that every field is correct.
-- Use ambiguities only for problems that prevent a reliable date. Put explanations of how you read clear clauses,
-  and reservations the customer should know, in notes instead.
+- Use ambiguities when the contract itself leaves a date open or contradictory, including a date tied to an event
+  whose date the contract does not give. Use notes, at most three, only when the contract states the date but a
+  later event could change it. Never use notes to restate terms, parties or the sender.
 - Write ambiguities, notes and financial milestone descriptions in Swedish, because they are shown to the customer."""
 
 
