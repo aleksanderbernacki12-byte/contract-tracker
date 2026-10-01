@@ -1,0 +1,82 @@
+FLEETWISE TECHNOLOGIES LTD
+ORDER FORM No. FW-SE-2026-0093
+
+This Order Form is entered into between:
+
+Supplier: Fleetwise Technologies Ltd, a company incorporated in England and Wales (company number 10873364), registered office 21 Paradise Street, Birmingham B1 2AJ, United Kingdom ("Fleetwise")
+
+Customer: Nordbo Logistik AB, Swedish corporate identity number 556377-9015, Terminalgatan 3, 553 03 Jönköping, Sweden ("Customer")
+
+Order Date: 20 January 2026
+
+1. SUBSCRIBED SERVICES
+
+Fleetwise Route & Fleet Platform – Enterprise Edition
+- Vehicle telematics licences: 140 vehicles
+- Route optimisation module: 25 dispatcher seats
+- Driver app: unlimited users
+- Premium Support (Swedish-language business-hours support)
+
+2. SUBSCRIPTION TERM
+
+2.1 Subscription Start Date: 1 February 2026.
+
+2.2 Initial Subscription Term: thirty-six (36) months from the Subscription Start Date.
+
+2.3 Onboarding Period: Fleetwise will provide Customer with access to a configuration environment from the Order Date for the purpose of data migration and onboarding. No Subscription Fees are payable for the Onboarding Period, and the Onboarding Period does not form part of the Subscription Term.
+
+3. FEES
+
+3.1 Annual Subscription Fee: SEK 486,000 (exclusive of VAT), invoiced annually in advance on the Subscription Start Date and on each anniversary thereof.
+
+3.2 One-off implementation fee: SEK 75,000, invoiced on the Order Date.
+
+3.3 The Subscription Fees are fixed for the Initial Subscription Term. Additional vehicle licences may be added at the per-unit rate in Schedule 1, co-terminous with the then-current Subscription Term.
+
+3.4 Payment terms: thirty (30) days from date of invoice.
+
+4. SPECIAL TERMS
+
+4.1 Non-renewal notice. Notwithstanding Section 9.2 of the MSA, notice of non-renewal under this Order Form must be given in writing at least ninety (90) days prior to the end of the then-current Subscription Term.
+
+4.2 Data residency. Customer Data shall be hosted within the European Economic Area.
+
+5. AGREEMENT
+
+This Order Form is governed by the Fleetwise Master Subscription Agreement version 4.2 (the "MSA"), which is incorporated by reference and the relevant extract of which is set out below. In the event of any conflict between this Order Form and the MSA, this Order Form shall prevail.
+
+Signed for and on behalf of Fleetwise Technologies Ltd
+Name: Oliver Grant, VP Sales Nordics
+Date: 20 January 2026
+
+Signed for and on behalf of Nordbo Logistik AB
+Name: Karin Sjöberg, CEO
+Date: 20 January 2026
+
+------------------------------------------------------------
+
+FLEETWISE MASTER SUBSCRIPTION AGREEMENT v4.2 (EXTRACT)
+
+1. DEFINITIONS
+"Subscription Term" means the Initial Subscription Term and any Renewal Term as set out in the applicable Order Form and Section 9.
+
+5. CUSTOMER DATA AND PRIVACY
+5.1 Fleetwise shall process personal data contained in Customer Data (including driver location data) only as processor on behalf of Customer and in accordance with the Data Processing Addendum in Schedule 3, which complies with Article 28 of Regulation (EU) 2016/679 (GDPR).
+5.2 Upon termination, Fleetwise shall make Customer Data available for export for thirty (30) days, after which it shall be deleted.
+
+7. SERVICE LEVELS
+7.1 Fleetwise shall use commercially reasonable efforts to make the Platform available 99.5% of each calendar month. Service credits under Schedule 2 are Customer's sole remedy for availability failures.
+
+8. LIMITATION OF LIABILITY
+8.1 Each party's aggregate liability arising out of or in connection with the Agreement shall not exceed the Subscription Fees paid or payable in the twelve (12) months preceding the event giving rise to the claim.
+8.2 Neither party shall be liable for loss of profits, revenue or data, or any indirect or consequential loss.
+
+9. TERM AND TERMINATION
+9.1 The Agreement commences on the Order Date and continues until the expiry or termination of all Subscription Terms.
+9.2 Unless otherwise stated in the Order Form, each Subscription Term shall automatically renew for successive periods of twelve (12) months (each a "Renewal Term"), unless either party gives written notice of non-renewal at least sixty (60) days prior to the end of the then-current Subscription Term.
+9.3 Customer may terminate a Subscription Term for convenience on thirty (30) days' written notice, provided that all Subscription Fees for the remainder of the then-current Subscription Term shall become immediately due and payable.
+9.4 Either party may terminate the Agreement with immediate effect if the other party commits a material breach which, if remediable, is not remedied within thirty (30) days of written notice.
+9.5 Fleetwise may increase the Subscription Fees for any Renewal Term by giving at least ninety (90) days' notice before the start of that Renewal Term; any such increase shall not exceed seven per cent (7%).
+
+12. GOVERNING LAW
+12.1 For Customers established in Sweden, this Agreement is governed by Swedish law and disputes shall be finally settled by arbitration under the SCC Rules for Expedited Arbitrations, seated in Stockholm.

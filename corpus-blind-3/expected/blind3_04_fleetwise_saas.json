@@ -1,0 +1,23 @@
+{
+  "sender": {
+    "address": "erik.lund@nordbologistik.se",
+    "name": "Erik Lund",
+    "signature": "Hej,\nbifogar vårt nya avtal med Fleetwise (orderformulär + utdrag ur deras villkor) så att det kommer in i bevakningen.\n\nMed vänliga hälsningar\nErik Lund\nInköpschef\nNordbo Logistik AB\nTerminalgatan 3, 553 03 Jönköping"
+  },
+  "reference_date": "2026-10-01",
+  "counterparty_name": "Fleetwise Technologies Ltd",
+  "effective_date": "2026-02-01",
+  "initial_term_months": 36,
+  "notice_period": {
+    "value": 90,
+    "unit": "days"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [],
+  "extension_option": null,
+  "open_ended": false,
+  "expected_deadline": "2028-11-02",
+  "needs_review": false,
+  "note": "Avsändaren representerar kunden Nordbo Logistik AB; motpart är Fleetwise Technologies Ltd. Subscription Start Date 2026-02-01 (Order Date 2026-01-20 och onboardingperioden ingår uttryckligen inte i Subscription Term). 36 mån → 2029-01-31. Orderformuläret (som har företräde) ersätter MSA:ns 60 dagar med 90 dagar: 2029-01-31 − 90 dagar = 2028-11-02 (torsdag). Med MSA:ns 60 dagar hade det blivit 2028-12-01 – fel. Förnyelse 12 mån enligt MSA 9.2. Avgiften är fast under initial term; MSA 9.5 tillåter en möjlig höjning vid förnyelse men ingen daterad ändring. 30 dagars convenience termination (9.3) är förtida uppsägning."
+}

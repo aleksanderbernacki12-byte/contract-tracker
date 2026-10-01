@@ -1,0 +1,17 @@
+{
+  "reference_date": "2026-10-01",
+  "counterparty_name": "Vinterväg Syd i Uppland AB",
+  "effective_date": "2025-11-01",
+  "initial_term_months": 18,
+  "notice_period": null,
+  "auto_renews": false,
+  "renewal_term_months": null,
+  "milestone_keywords": [
+    "index"
+  ],
+  "extension_option": null,
+  "open_ended": false,
+  "expected_deadline": "2027-04-30",
+  "needs_review": false,
+  "note": "Fast kontraktstid 2025-11-01–2027-04-30 (18 mån) utan förlängning eller option; upphör utan uppsägning. expected_deadline = sista giltiga dag 2027-04-30. Distraktorer: beredskapsperiod 15 okt–15 apr, säsongsrapport senast 2027-01-15 (inte en uppsägningsfrist), signering 2025-09-18. Ersättningen för säsong 2026/2027 justeras per 2026-10-01 enligt Entreprenadindex."
+}

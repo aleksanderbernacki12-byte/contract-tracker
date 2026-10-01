@@ -1,0 +1,24 @@
+{
+  "reference_date": "2026-10-01",
+  "counterparty_name": "Nordtvätt Maskinservice AB",
+  "effective_date": "2023-01-01",
+  "initial_term_months": 48,
+  "notice_period": null,
+  "auto_renews": false,
+  "renewal_term_months": null,
+  "milestone_keywords": [
+    "KPI"
+  ],
+  "extension_option": {
+    "holder": "us",
+    "extension_months": 24,
+    "notice": {
+      "value": 6,
+      "unit": "months"
+    }
+  },
+  "open_ended": false,
+  "expected_deadline": null,
+  "needs_review": true,
+  "note": "Granskning krävs: fast avtalstid 2023-01-01–2026-12-31 (48 mån) med kundens (vår) option på 24 mån som skulle påkallas senast 2026-12-31 − 6 mån = 2026-06-30. Den enda fristen har redan passerat per 2026-10-01 och det framgår inte om optionen påkallats; om inte upphör avtalet 2026-12-31 utan uppsägning. Ingen rullning – därför expected_deadline null. Hyran KPI-justeras varje 1 januari."
+}

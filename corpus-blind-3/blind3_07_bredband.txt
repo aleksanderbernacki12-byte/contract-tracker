@@ -1,0 +1,85 @@
+AVTAL OM KOLLEKTIV ANSLUTNING TILL BREDBAND, TV OCH TELEFONI
+Avtals-ID: FNO-K-20210417
+
+1. PARTER
+
+Fastighetsägare: Fastighets AB Exempelgården, org.nr 556789-1234, Box 1142, 111 81 Stockholm ("Fastighetsägaren")
+
+Leverantör: Fibernät Öst Kommunikation AB, org.nr 556711-5893, Nygatan 14, 602 34 Norrköping ("Leverantören")
+
+2. OMFATTNING
+
+2.1 Leverantören ska leverera kollektiv bredbandstjänst om 250/250 Mbit/s samt TV-grundutbud (Bas-paket) till samtliga 318 lägenheter i fastigheterna Svalan 2–4, Norrköping, enligt Bilaga 1 (Fastighets- och lägenhetsförteckning).
+
+2.2 Leverantören äger och ansvarar för aktiv utrustning i fastigheternas nodrum. Fastighetsägaren upplåter utrymme och el för utrustningen utan kostnad.
+
+3. AVGIFTER
+
+3.1 Fastighetsägaren betalar en månadsavgift om 189 kronor exklusive moms per lägenhet. Avgiften är fast under hela avtalsperioden.
+
+3.2 Fakturering sker kvartalsvis i förskott med trettio (30) dagars betalningsvillkor.
+
+4. AVTALSTID
+
+4.1 Avtalet gäller från och med 2021-06-01 till och med 2026-05-31.
+
+4.2 Om avtalet inte sägs upp senast tolv (12) månader före avtalstidens utgång förlängs det med trettiosex (36) månader i taget med samma uppsägningstid.
+
+5. FEL OCH STÖRNINGAR
+
+Leverantören ska åtgärda fel som påverkar fler än tio (10) lägenheter inom åtta (8) timmar. Vid avbrott som överstiger 48 timmar reduceras månadsavgiften proportionellt.
+
+6. PERSONUPPGIFTER
+
+Leverantören är personuppgiftsansvarig för de boendes användning av tjänsterna. Fastighetsägaren lämnar lägenhetsförteckning med lägenhetsnummer men utan namnuppgifter.
+
+7. UPPSÄGNING VID AVTALSBROTT
+
+Part har rätt att säga upp avtalet till omedelbart upphörande om den andra parten väsentligen bryter mot avtalet och inte vidtar rättelse inom sextio (60) dagar efter skriftligt påpekande.
+
+8. ÖVRIGT
+
+Ändringar i avtalet ska ske genom skriftliga, numrerade tilläggsavtal undertecknade av båda parter.
+
+Norrköping 2021-04-17
+
+Fastighets AB Exempelgården                Fibernät Öst Kommunikation AB
+Anna Svensson                              Henrik Dahl
+
+============================================================
+
+TILLÄGGSAVTAL NR 1 TILL AVTAL FNO-K-20210417
+
+Parterna är överens om att fastigheten Svalan 5 (42 lägenheter) från och med 2022-03-01 omfattas av avtalet på oförändrade villkor. Bilaga 1 ersätts med Bilaga 1 version 2. I övrigt gäller avtalet oförändrat.
+
+Norrköping 2022-02-08
+Anna Svensson                              Henrik Dahl
+
+============================================================
+
+TILLÄGGSAVTAL NR 2 TILL AVTAL FNO-K-20210417
+Uppgradering till 1000 Mbit/s och förlängd avtalstid
+
+1. Bakgrund
+Leverantören har erbjudit uppgradering av den kollektiva bredbandstjänsten från 250/250 Mbit/s till 1000/1000 Mbit/s mot att avtalstiden förlängs.
+
+2. Uppgradering
+Leverantören ska uppgradera samtliga anslutningar till 1000/1000 Mbit/s senast 2024-12-31. Månadsavgiften enligt punkt 3.1 är oförändrad.
+
+3. Avtalstid
+Punkt 4 i avtalet ersätts i sin helhet med följande:
+
+"4. AVTALSTID
+4.1 Avtalet gäller från och med 2021-06-01 till och med 2028-05-31.
+4.2 Om avtalet inte sägs upp senast nio (9) månader före avtalstidens utgång förlängs det med tjugofyra (24) månader i taget med samma uppsägningstid."
+
+4. Giltighet
+Detta tilläggsavtal träder i kraft när det undertecknats av båda parter. I övrigt gäller avtalet, inklusive Tilläggsavtal nr 1, oförändrat.
+
+Norrköping 2024-09-10
+
+Fastighets AB Exempelgården                Fibernät Öst Kommunikation AB
+
+__________________________                __________________________
+Anna Svensson                              Henrik Dahl
+Fastighetschef                             Försäljningschef företag

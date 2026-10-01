@@ -1,0 +1,20 @@
+{
+  "reference_date": "2026-10-01",
+  "counterparty_name": "Nordhiss Service AB",
+  "effective_date": "2023-04-01",
+  "initial_term_months": 36,
+  "notice_period": {
+    "value": 3,
+    "unit": "months"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [
+    "KPI"
+  ],
+  "extension_option": null,
+  "open_ended": false,
+  "expected_deadline": "2026-12-30",
+  "needs_review": false,
+  "note": "Avtalet undertecknades 14/16 mars 2023 men avtalsperioden löper från 2023-04-01 (p. 3.1). Inledande period 36 mån → 2023-04-01–2026-03-31; första uppsägningsdagen 2025-12-31 har passerat, så avtalet har förlängts med 12 mån till 2027-03-31. Sista dag 2027-03-31 − 3 mån = 2026-12-31 (nyårsafton) → flyttas till föregående arbetsdag 2026-12-30. KPI-justering varje 1 januari. 30 dagars hävning (p. 6.1) och 1 mån avförande vid försäljning (p. 6.2) är förtida upphörande, inte uppsägningstid."
+}

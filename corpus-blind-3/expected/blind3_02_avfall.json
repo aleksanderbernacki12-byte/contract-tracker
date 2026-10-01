@@ -1,0 +1,20 @@
+{
+  "reference_date": "2026-10-01",
+  "counterparty_name": "Renhållning Väst i Göteborg AB",
+  "effective_date": "2025-07-01",
+  "initial_term_months": 24,
+  "notice_period": {
+    "value": 90,
+    "unit": "days"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [
+    "KPI"
+  ],
+  "extension_option": null,
+  "open_ended": false,
+  "expected_deadline": "2027-04-01",
+  "needs_review": false,
+  "note": "Gäller från 2025-07-01 (signerat 10/12 juni 2025), första period 24 mån → 2027-06-30. Uppsägningstid 90 dagar (inte 3 månader, som skulle ge 2027-03-30): 2027-06-30 − 90 dagar = 2027-04-01 (torsdag, ingen helgdag). Därefter 12 mån förlängning. 30-dagarsvarslet i p. 3.3 gäller enskilda kärl/tilläggstjänster, inte avtalet. Årlig KPI-justering 1 januari; avfallsskattejustering är villkorad, inte daterad."
+}

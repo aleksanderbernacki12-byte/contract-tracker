@@ -1,0 +1,20 @@
+{
+  "reference_date": "2026-10-01",
+  "counterparty_name": "Trygghetsbevakning i Mälardalen AB",
+  "effective_date": "2025-11-01",
+  "initial_term_months": 24,
+  "notice_period": {
+    "value": 3,
+    "unit": "months"
+  },
+  "auto_renews": false,
+  "renewal_term_months": null,
+  "milestone_keywords": [
+    "index"
+  ],
+  "extension_option": null,
+  "open_ended": true,
+  "expected_deadline": "2027-07-30",
+  "needs_review": false,
+  "note": "Tills vidare-avtal från 2025-11-01 med minsta avtalstid 24 mån → 2027-10-31. Uppsägningstiden är asymmetrisk: Beställaren (vi) 3 mån, Leverantören 6 mån – vår är 3 mån. 2027-10-31 − 3 mån = 2027-07-31 (lördag) → 2027-07-30. Avtalet signerades 2025-10-02 men gäller från 2025-11-01. Uppsägning med 1 mån vid upprepade vitesgrundande förseningar (p. 5.1) är en förtida rätt och påverkar inte deadline. Årlig indexjustering 1 mars enligt Bevakningsindex."
+}

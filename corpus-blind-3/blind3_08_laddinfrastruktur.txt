@@ -1,0 +1,71 @@
+AVTAL OM INSTALLATION, DRIFT OCH SERVICE AV LADDINFRASTRUKTUR
+Avtalsnummer: LK-SE-26-0207
+
+§ 1 PARTER
+
+Kund: Fastighets AB Exempelgården, org.nr 556789-1234, Box 1142, 111 81 Stockholm ("Kunden")
+
+Leverantör: Laddkraft Sverige AB, org.nr 559341-8826, Elektravägen 22, 126 30 Hägersten ("Leverantören")
+
+§ 2 AVTALETS OMFATTNING
+
+2.1 Leverantören ska projektera, leverera och installera 48 laddpunkter (24 dubbla laddboxar, 2 x 11 kW) med lastbalansering i garaget i fastigheten Kastanjen 3, Täby (nedan "Anläggningen"), samt därefter svara för drift, övervakning, betalhantering och service av Anläggningen under Avtalsperioden.
+
+2.2 Installationen utförs som totalentreprenad enligt ABT 06 med de ändringar som framgår av Bilaga 2 (Installationsbeskrivning). Installationen beräknas preliminärt kunna påbörjas under andra kvartalet 2026. Tidplan fastställs vid startmöte.
+
+2.3 Efter avslutad installation ska Anläggningen genomgå slutbesiktning. Leverantören kallar till slutbesiktning senast tio (10) arbetsdagar innan den ska äga rum.
+
+§ 3 AVTALETS GILTIGHET OCH AVTALSPERIOD
+
+3.1 Detta avtal träder i kraft när det undertecknats av båda parter.
+
+3.2 Drift- och serviceåtagandet, och därmed Avtalsperioden, löper från och med den första dagen i kalendermånaden närmast efter den dag då Anläggningen godkänts vid slutbesiktning ("Driftstart"). Avtalsperioden är sextio (60) månader från Driftstart.
+
+3.3 Om avtalet inte sägs upp skriftligen senast sex (6) månader före Avtalsperiodens utgång förlängs avtalet automatiskt med tolv (12) månader i taget, med samma uppsägningstid.
+
+§ 4 ERSÄTTNING
+
+4.1 Installationsersättning: 1 296 000 kronor exklusive moms, faktureras med 30 % vid startmöte och 70 % efter godkänd slutbesiktning. Kunden ansöker om Naturvårdsverkets Ladda hemma-/Ladda bostad-stöd och Leverantören bistår med underlag.
+
+4.2 Månatlig driftavgift: 165 kronor exklusive moms per laddpunkt och månad från Driftstart.
+
+4.3 Driftavgiften justeras årligen per den 1 januari med förändringen i Konsumentprisindex (KPI) under närmast föregående tolvmånadersperiod (oktober–oktober).
+
+4.4 Intäkter från laddning tillfaller Kunden efter avdrag för Leverantörens transaktionsavgift om 6 procent. Utbetalning sker månadsvis.
+
+§ 5 SERVICENIVÅER
+
+Leverantören ska övervaka Anläggningen dygnet runt och åtgärda fel som medför att mer än 25 % av laddpunkterna är ur funktion inom ett (1) arbetsdygn. Vid brister utgår vite enligt Bilaga 4.
+
+§ 6 GARANTI
+
+Leverantören lämnar fem (5) års garanti på laddboxar och installationsarbete räknat från godkänd slutbesiktning.
+
+§ 7 ANSVARSBEGRÄNSNING
+
+Leverantörens sammanlagda ansvar under avtalet är begränsat till ett belopp motsvarande installationsersättningen. Ingen part ansvarar för indirekt skada.
+
+§ 8 FÖRTIDA UPPSÄGNING
+
+8.1 Kunden har rätt att säga upp avtalet med tre (3) månaders uppsägningstid om fastigheten Kastanjen 3 överlåts, varvid Kunden ska erlägga en slutavgift motsvarande tolv (12) månaders driftavgift.
+
+8.2 Vid väsentligt avtalsbrott får part häva avtalet om rättelse inte skett inom trettio (30) dagar.
+
+§ 9 PERSONUPPGIFTER
+
+Leverantören är personuppgiftsbiträde för Kunden avseende användaruppgifter för laddbrickor och laddhistorik som används för debitering av hyresgäster. Personuppgiftsbiträdesavtal, Bilaga 5.
+
+BILAGOR
+1. Ritning och placering
+2. Installationsbeskrivning
+3. Prisbilaga
+4. Servicenivåer och viten
+5. Personuppgiftsbiträdesavtal
+
+Täby den 12 mars 2026
+
+Fastighets AB Exempelgården                Laddkraft Sverige AB
+
+________________________                  ________________________
+Anna Svensson                             Linnea Forsberg
+Fastighetschef                            Försäljningsansvarig

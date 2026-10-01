@@ -179,3 +179,13 @@ Inbjudningarna visas med OSA-knapp och rätt heldag i Outlook (se specen).
 **Omstart:** efter omstart av datorn startade boten av sig själv inom två minuter (`launchctl list` visar ett process-id) med en tom fellogg.
 
 **Kvar inför demor för andra:** en egen avsändaradress på egen domän (till exempel ett alias i Google Workspace), så att raden "<konto> Åt <alias>" försvinner. API-vägen (`extractor = "api"`) är inte validerad med en riktig nyckel.
+
+## Uppföljning 2026-10-01: blind korpus 3 (`corpus-blind-3/`)
+
+En ny subagent skrev 10 avtal (9 svenska, 1 engelskt) med facit, utan tillgång till prompten, koden eller tidigare korpusar. Den fick facitformatet, datumkonventionerna och produktens granskningsregel (som facit måste följa). Facit kontrollerades mot datummotorn (7/7) och ändrades inte. Prompten justerades inte efter körningen.
+
+Avtalen innehöll bland annat: rullning förbi en passerad frist till nyårsafton, 90 dagars uppsägning (inte 3 månader), olika uppsägningstid för parterna i ett tills vidare-avtal, orderformulär med företräde framför MSA och kunden som avsändare, ett tilläggsavtal som ersätter avtalstidsklausulen, en option som motparten innehar med operatören som avsändare, startdatum som räknas från en slutbesiktning utan datum, motstridig uppsägningstid mellan huvudavtal och bilaga, samt en optionsfrist som redan passerat.
+
+Resultat, 1 × 10: **0 tysta fel**, 7/7 exakt rätt deadline, **grindens precision 3/3 och recall 3/3**, alla fält 90/90.
+
+**Förbehåll:** en körning per avtal, och subagenten är samma typ av modell som den som läser avtalen. Korpusen har inte styrt någon ändring och kan användas som ren kontrollmängd tills den gör det.

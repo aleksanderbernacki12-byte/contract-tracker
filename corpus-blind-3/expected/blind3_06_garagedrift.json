@@ -1,0 +1,29 @@
+{
+  "sender": {
+    "address": "jonas.wikstrom@norrstromparkering.se",
+    "name": "Jonas Wikström",
+    "signature": "Hej!\nHär kommer driftavtalet för Exempelgårdens garage på Kungsgatan 18. Kan ni lägga in det hos oss så vi inte missar några datum?\n\nMvh\nJonas Wikström\nAffärsområdeschef\nNorrström Parkering AB"
+  },
+  "reference_date": "2026-10-01",
+  "counterparty_name": "Fastighets AB Exempelgården",
+  "effective_date": "2025-05-01",
+  "initial_term_months": 36,
+  "notice_period": null,
+  "auto_renews": false,
+  "renewal_term_months": null,
+  "milestone_keywords": [
+    "omsättning"
+  ],
+  "extension_option": {
+    "holder": "counterparty",
+    "extension_months": 24,
+    "notice": {
+      "value": 6,
+      "unit": "months"
+    }
+  },
+  "open_ended": false,
+  "expected_deadline": "2027-10-29",
+  "needs_review": false,
+  "note": "Avsändaren representerar operatören Norrström Parkering AB, så motpart är Fastighets AB Exempelgården – och optionen (p. 4.2) innehas av Fastighetsägaren, dvs. motparten. Avtalstid 2025-05-01–2028-04-30 (36 mån), ingen automatisk förlängning. Optionsfrist: 2028-04-30 − 6 mån = 2027-10-30 (lördag) → 2027-10-29. Omsättningsandelen höjs från 30 % till 35 % från 2027-05-01 (avtalsår 3). 12 mån förtida uppsägning vid ombyggnad (p. 4.3) är inte uppsägningstid vid avtalstidens slut."
+}

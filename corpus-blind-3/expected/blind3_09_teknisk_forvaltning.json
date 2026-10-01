@@ -1,0 +1,15 @@
+{
+  "reference_date": "2026-10-01",
+  "counterparty_name": "Förvaltningspartner Norr AB",
+  "effective_date": "2025-04-01",
+  "initial_term_months": 24,
+  "notice_period": null,
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [],
+  "extension_option": null,
+  "open_ended": false,
+  "expected_deadline": null,
+  "needs_review": true,
+  "note": "Granskning krävs: huvudavtalet p. 5.2 anger 3 mån uppsägningstid medan Bilaga 1 p. 12.2 anger 6 mån, och avtalet saknar rangordning mellan handlingarna (p. 2 och 7 räknar bara upp bilagorna). Inledande period 2025-04-01–2027-03-31, förlängning 12 mån (båda handlingarna överens). Med 3 mån: 2027-03-31 − 3 mån = 2026-12-31 (nyårsafton) → 2026-12-30. Med 6 mån: 2026-09-30, som redan passerat (dagen före referensdatum) – då skulle avtalet redan ha förlängts till 2028-03-31. Skillnaden avgör alltså om uppsägning fortfarande är möjlig; därför notice_period och expected_deadline = null."
+}

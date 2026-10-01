@@ -1,0 +1,18 @@
+{
+  "reference_date": "2026-10-01",
+  "counterparty_name": "Fibernät Öst Kommunikation AB",
+  "effective_date": "2021-06-01",
+  "initial_term_months": 84,
+  "notice_period": {
+    "value": 9,
+    "unit": "months"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 24,
+  "milestone_keywords": [],
+  "extension_option": null,
+  "open_ended": false,
+  "expected_deadline": "2027-08-31",
+  "needs_review": false,
+  "note": "Tilläggsavtal nr 2 (2024-09-10) ersätter punkt 4 i sin helhet: avtalet gäller 2021-06-01–2028-05-31 (84 mån), därefter 24 mån i taget, uppsägning senast 9 mån före utgång. 2028-05-31 − 9 mån = 2027-08-31 (tisdag). Ursprungliga p. 4 (t.o.m. 2026-05-31, 12 mån uppsägning, 36 mån förlängning) gäller inte längre. Tilläggsavtal nr 1 påverkar endast omfattning. Månadsavgiften är fast; inga daterade prisändringar."
+}

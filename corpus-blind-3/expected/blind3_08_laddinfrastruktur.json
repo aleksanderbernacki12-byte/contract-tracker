@@ -1,0 +1,20 @@
+{
+  "reference_date": "2026-10-01",
+  "counterparty_name": "Laddkraft Sverige AB",
+  "effective_date": null,
+  "initial_term_months": 60,
+  "notice_period": {
+    "value": 6,
+    "unit": "months"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [
+    "KPI"
+  ],
+  "extension_option": null,
+  "open_ended": false,
+  "expected_deadline": null,
+  "needs_review": true,
+  "note": "Granskning krävs: avtalsperioden (60 mån) startar första dagen i månaden efter godkänd slutbesiktning (Driftstart), och slutbesiktningens datum anges inte – endast att installation preliminärt kan påbörjas Q2 2026. Startdatum måste alltså beräknas från en händelse vars datum saknas. Signeringsdatum 2026-03-12 och ikraftträdande vid undertecknande är inte avtalsperiodens start. Övriga villkor tydliga: 6 mån uppsägning, 12 mån automatisk förlängning, KPI-justering av driftavgiften 1 januari. Förtida uppsägning 3 mån vid överlåtelse (p. 8.1) är inte uppsägningstid."
+}
