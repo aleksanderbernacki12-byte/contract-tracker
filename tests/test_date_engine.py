@@ -209,3 +209,8 @@ def test_open_ended_minimum_term_gives_one_deadline() -> None:
 
 def test_open_ended_after_minimum_term_has_no_events() -> None:
     assert calendar_events(make_open_ended_terms(12), date(2027, 10, 1)) == []
+
+
+def test_periods_are_numbered_from_effective_date_when_rolling() -> None:
+    events = calendar_events(make_terms(), date(2028, 10, 1))
+    assert [event.period for event in events if event.kind == "deadline"] == [1, 2]

@@ -14,6 +14,8 @@ class CalendarEvent:
     date: date
     kind: Literal["warning", "deadline", "option_deadline", "end"]
     title: str
+    # Counted from the effective date (0 = initial term) so calendar UIDs stay stable as deadlines roll forward.
+    period: int = 0
 
 
 WARNING_DAYS = 14
@@ -55,16 +57,18 @@ def calendar_events(terms: ContractTerms, today: date) -> list[CalendarEvent]:
         raise ValueError("notice period is not shorter than the initial term")
 
     elapsed_months = terms.initial_term_months
+    first_period = 0
     while deadline_after(elapsed_months) < today:
         elapsed_months += terms.renewal_term_months
+        first_period += 1
 
     events: list[CalendarEvent] = []
-    for _ in range(UPCOMING_PERIODS):
+    for period in range(first_period, first_period + UPCOMING_PERIODS):
         deadline = deadline_after(elapsed_months)
         elapsed_months += terms.renewal_term_months
         title = f"Sista dagen att säga upp avtal med {counterparty}"
-        events.append(warning(deadline, title))
-        events.append(CalendarEvent(date=deadline, kind="deadline", title=title))
+        events.append(warning(deadline, title, period))
+        events.append(CalendarEvent(date=deadline, kind="deadline", title=title, period=period))
     return events
 
 
@@ -99,6 +103,6 @@ def as_relativedelta(notice: NoticePeriod) -> relativedelta:
     return relativedelta(months=notice.value) if notice.unit == "months" else relativedelta(days=notice.value)
 
 
-def warning(deadline: date, deadline_title: str) -> CalendarEvent:
+def warning(deadline: date, deadline_title: str, period: int = 0) -> CalendarEvent:
     title = f"Om {WARNING_DAYS} dagar: {deadline_title[0].lower()}{deadline_title[1:]}"
-    return CalendarEvent(date=deadline - timedelta(days=WARNING_DAYS), kind="warning", title=title)
+    return CalendarEvent(date=deadline - timedelta(days=WARNING_DAYS), kind="warning", title=title, period=period)

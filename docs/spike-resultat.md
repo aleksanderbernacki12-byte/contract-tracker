@@ -97,3 +97,12 @@ avtal A:s §3.1 ("continue unless and until terminated") och vanliga svenska for
 Kontrollkörning, 1 × 15 avtal: **0 tysta fel**, 12/12 exakt rätt deadline, 15/15 rätt värde i varje fält, grindens precision 2/2 och recall 2/2.
 
 **Förbehåll:** avtal 12 ("uppsägning vid varje avtalsårs utgång") gick tidigare till granskning i onödan, men gick nu igenom med säkerheten 0,85, exakt på tröskeln. Promptregeln som skiljer tills vidare-avtal från avtal som bara kan sägas upp vid periodslut beskriver just den typen av avtal. Förbättringen kan alltså bero på att regeln är anpassad till korpusen. Det måste prövas mot riktiga avtal. Den största risken är att ett avtal med periodslut felaktigt tolkas som tills vidare. Det ger ett tyst fel, eftersom avtalet då inte får någon deadline alls.
+
+## Uppföljning 2026-10-01: kalender-UID per avtal (krav 8)
+
+UID:t bygger nu på avtals-ID, typ av händelse och periodnummer räknat från startdatumet (0 = första avtalsperioden). Datum och rubrik ingår inte. Om ett tilläggsavtal ändrar uppsägningstiden får händelsen alltså samma UID och kan uppdateras. När deadlines rullar vidare får varje period en egen händelse. I CLI:t anges avtals-ID med `--contract-id`, och standard är filnamnet. I produktionen ska det komma från databasen eller från e-signeringstjänstens dokument-ID.
+
+Kvar till kalenderdelprojektet:
+- **Uppdatering kräver ett högre `SEQUENCE`-värde** för att alla kalenderklienter ska ta emot den. Det förutsätter att vi sparar vilken version som senast skickades.
+- **Borttagna händelser.** Om ett avtal ändras så att en händelse försvinner, till exempel när det blir ett tills vidare-avtal, måste den gamla händelsen tas bort uttryckligen.
+- **Microsoft Graph och Google Calendar** använder egna händelse-ID:n. Vi behöver spara kopplingen från (avtal, typ, period) till leverantörens ID.

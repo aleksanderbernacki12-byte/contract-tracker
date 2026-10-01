@@ -14,6 +14,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(prog="python -m contract_tracker")
     parser.add_argument("contract", type=Path, help="Contract as .txt or .pdf")
     parser.add_argument("--our-party", default="Fastighets AB Exempelgården")
+    parser.add_argument("--contract-id", help="Stable id for calendar UIDs. Defaults to the file name")
     parser.add_argument("--output", type=Path, help="Defaults to <contract name>.ics in the current directory")
     arguments = parser.parse_args()
     contract: Path = arguments.contract
@@ -35,5 +36,5 @@ def main() -> None:
         print(f"{event.date}  {event.title}")
 
     output: Path = arguments.output or Path(f"{contract.stem}.ics")
-    output.write_bytes(to_ics(events))
+    output.write_bytes(to_ics(events, arguments.contract_id or contract.stem))
     print(f"\nWrote {output}")
