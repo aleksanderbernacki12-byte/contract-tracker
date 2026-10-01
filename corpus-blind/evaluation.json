@@ -18,9 +18,11 @@
       "open_ended": false,
       "ambiguities": [],
       "notes": [
-        "Avtalstiden räknas från Driftövertagandet, som definieras som den faktiska tidpunkten då Leverantören övertar driftansvaret enligt Bilaga 2 (Transitionsplan). Parterna har fastställt den till den 1 mars 2025, men om övertagandet i praktiken skedde vid en annan tidpunkt kan startdatumet och därmed uppsägningsfristen påverkas."
+        "Avtalstiden räknas från Driftövertagandet, som parterna har fastställt till den 1 mars 2025. Om övertagandet enligt transitionsplanen (Bilaga 2) sker vid en annan tidpunkt kan startdatumet behöva stämmas av.",
+        "Vid väsentligt avtalsbrott som inte rättas inom 30 dagar efter skriftlig anmodan får avtalet sägas upp till omedelbart upphörande. Avtalet får också frånträdas om force majeure varar längre än 3 månader.",
+        "När avtalet upphör ska Leverantören under högst 6 månader hjälpa till att föra över driften. Detta bör räknas in i planeringen inför en uppsägning."
       ],
-      "extraction_confidence": 0.88
+      "extraction_confidence": 0.93
     },
     "needs_review": false,
     "reasons": [],
@@ -72,7 +74,10 @@
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [],
-      "notes": [],
+      "notes": [
+        "Beställaren får häva avtalet med 14 dagars skriftligt varsel om Entreprenören överskrider inställelsetiderna minst tre gånger under en sexmånadersperiod (§ 6).",
+        "Bilaga A med förteckning över hissar och portar är inte bifogad."
+      ],
       "extraction_confidence": 0.93
     },
     "needs_review": false,
@@ -117,18 +122,16 @@
       "notice_period": null,
       "auto_renews": false,
       "renewal_term_months": null,
-      "termination_clause_quote": "2.3 Avtalet upphör utan föregående uppsägning vid leasingperiodens slut. Fordonen ska då återlämnas till Leasegivaren enligt punkt 8.",
-      "financial_milestones": [
-        {
-          "description": "Avräkning av körsträcka vid leasingperiodens slut: överskjutande körsträcka utöver 2 000 mil per fordon och år debiteras med 1,85 kr per km.",
-          "due_date": null
-        }
-      ],
+      "termination_clause_quote": "2.1 Leasingperioden är trettiosex (36) månader och löper från och med Leveransdagen.\n2.2 Leveransdagen är den dag fordonen överlämnas till Leasetagaren och anges i det leveransgodkännande som undertecknas av båda parter (Bilaga 2).\n2.3 Avtalet upphör utan föregående uppsägning vid leasingperiodens slut. Fordonen ska då återlämnas till Leasegivaren enligt punkt 8.",
+      "financial_milestones": [],
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [],
-      "notes": [],
-      "extraction_confidence": 0.85
+      "notes": [
+        "Leasetagaren får säga upp avtalet i förtid tidigast efter 12 månader med 3 månaders uppsägningstid, mot lösenbelopp motsvarande återstående leasingavgifter diskonterade med 4 % per år minus fordonens marknadsvärde (punkt 5).",
+        "Fordonen ska återlämnas i Umeå senast fem bankdagar efter leasingperiodens utgång; överskjutande körsträcka debiteras med 1,85 kr/km vid periodens slut."
+      ],
+      "extraction_confidence": 0.9
     },
     "needs_review": false,
     "reasons": [],
@@ -170,12 +173,7 @@
       "auto_renews": false,
       "renewal_term_months": null,
       "termination_clause_quote": "3.1 Ramavtalet gäller från och med den 1 juni 2026 och tolv (12) månader framåt.\n3.2 Beställaren har rätt att förlänga ramavtalet vid högst två tillfällen med sex (6) månader per tillfälle. Förlängning sker genom att Beställaren skriftligen meddelar Konsulten senast sextio (60) dagar före den då gällande avtalsperiodens utgång.\n3.3 Avtalet upphör utan uppsägning när avtalsperioden, inklusive eventuella förlängningar, löpt ut.",
-      "financial_milestones": [
-        {
-          "description": "Timpriserna är fasta under de första 12 månaderna från avtalsstart. Avtalet anger inte hur eller när priserna får justeras därefter.",
-          "due_date": null
-        }
-      ],
+      "financial_milestones": [],
       "extension_option": {
         "holder": "us",
         "extension_months": 6,
@@ -187,11 +185,11 @@
       "open_ended": false,
       "ambiguities": [],
       "notes": [
-        "Förlängningsrätten kan utnyttjas högst två gånger (6 månader per gång). Varje förlängning flyttar avtalets slutdatum och därmed fristen för nästa förlängningsbesked.",
-        "Beställaren får säga upp ramavtalet i förtid utan särskilda skäl med tre månaders uppsägningstid (punkt 7), vilket kan avsluta avtalet före periodens slut.",
-        "Avrop som gjorts under avtalsperioden ska fullgöras upp till sex månader efter avtalsperiodens utgång (punkt 3.4)."
+        "Förlängningsoptionen kan utnyttjas vid högst två tillfällen om sex månader vardera.",
+        "Beställaren (vi) får säga upp ramavtalet i förtid utan särskilda skäl med tre månaders uppsägningstid; vardera parten får säga upp vid väsentligt avtalsbrott.",
+        "Avrop som gjorts under avtalsperioden ska fullgöras även efter avtalets utgång, dock längst sex månader därefter. Priserna är fasta endast under de första 12 månaderna."
       ],
-      "extraction_confidence": 0.85
+      "extraction_confidence": 0.88
     },
     "needs_review": false,
     "reasons": [],
@@ -247,17 +245,16 @@
         {
           "description": "Årlig prisjustering den 1 januari enligt förändringen i KPI (basmånad oktober föregående år), första gången 2027-01-01.",
           "due_date": "2027-01-01"
-        },
-        {
-          "description": "Grönkretsen får med 60 dagars varsel justera priserna vid ändrade deponi- eller förbränningsskatter (inget fast datum).",
-          "due_date": null
         }
       ],
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [],
-      "notes": [],
-      "extraction_confidence": 0.92
+      "notes": [
+        "Grönkretsen får dessutom justera priserna med 60 dagars varsel vid ändrade deponi- eller förbränningsskatter.",
+        "Bilaga 1 (hämtningsschema) och Bilaga 2 (priser) var inte bifogade."
+      ],
+      "extraction_confidence": 0.95
     },
     "needs_review": false,
     "reasons": [],
@@ -306,7 +303,7 @@
       },
       "auto_renews": false,
       "renewal_term_months": null,
-      "termination_clause_quote": "3.2 Avtalet kan sägas upp av vardera parten med en uppsägningstid om tre (3) månader. Uppsägning kan ske när som helst, men avtalet kan tidigast upphöra vid minimitidens utgång.",
+      "termination_clause_quote": "3.1 Avtalet träder i kraft den 1 september 2026 och gäller tills vidare, dock lägst arton (18) månader.\n3.2 Avtalet kan sägas upp av vardera parten med en uppsägningstid om tre (3) månader. Uppsägning kan ske när som helst, men avtalet kan tidigast upphöra vid minimitidens utgång.",
       "financial_milestones": [],
       "extension_option": null,
       "open_ended": true,
@@ -359,14 +356,14 @@
       },
       "auto_renews": true,
       "renewal_term_months": 12,
-      "termination_clause_quote": "Upon expiry of the Initial Term, the subscription shall automatically renew for successive periods of twelve (12) months each (each a \"Renewal Term\"), unless either party gives the other written notice of non-renewal at least ninety (90) days prior to the expiry of the then-current term.",
+      "termination_clause_quote": "3.2 Upon expiry of the Initial Term, the subscription shall automatically renew for successive periods of twelve (12) months each (each a \"Renewal Term\"), unless either party gives the other written notice of non-renewal at least ninety (90) days prior to the expiry of the then-current term.",
       "financial_milestones": [
         {
-          "description": "Engångsavgift för implementering om 85 000 SEK enligt Order Form No. 1. Avtalet anger inget förfallodatum.",
+          "description": "Engångsavgift för implementation om 85 000 SEK enligt Order Form nr 1 (förfallodag anges inte).",
           "due_date": null
         },
         {
-          "description": "Leverantören får höja avgifterna från början av varje förnyelseperiod med högst 5 %, efter skriftligt meddelande minst 60 dagar i förväg.",
+          "description": "Leverantören får höja avgifterna från början av varje förnyelseperiod med minst 60 dagars skriftligt varsel, dock med högst 5 %.",
           "due_date": null
         }
       ],
@@ -374,9 +371,10 @@
       "open_ended": false,
       "ambiguities": [],
       "notes": [
-        "Den initiala avtalsperioden börjar på Go-Live Date, som i Order Form No. 1 anges till 1 november 2026. Avtalet trädde i kraft redan vid undertecknandet den 10 september 2026. Om driftstarten flyttas förskjuts periodens start, slutdatum och uppsägningsfrist."
+        "Den initiala perioden löper från Go-Live Date, som definieras som den dag tjänsten görs tillgänglig i produktionsmiljön. Order Form anger 1 november 2026, men om driftstarten skjuts upp kan startdatumet ändras.",
+        "Båda parter får säga upp avtalet med omedelbar verkan vid väsentligt avtalsbrott som inte har åtgärdats inom 30 dagar efter skriftligt meddelande."
       ],
-      "extraction_confidence": 0.85
+      "extraction_confidence": 0.88
     },
     "needs_review": false,
     "reasons": [],
@@ -423,23 +421,25 @@
       "termination_clause_quote": "Avtalet gäller från och med den 1 januari 2026 och löper i två (2) år. Därefter förlängs avtalet automatiskt med ett (1) år i taget, om det inte sägs upp av någon av parterna senast tre (3) månader före avtalsperiodens utgång.",
       "financial_milestones": [
         {
-          "description": "Årlig prisjustering per 1 januari enligt SCB:s Arbetskostnadsindex (AKI) för privat sektor, Städning (SNI 81.2), första gången 2027-01-01.",
+          "description": "Årlig prisjustering per 1 januari enligt SCB:s Arbetskostnadsindex (AKI) för privat sektor, Städning (SNI 81.2), första gången 2027-01-01",
           "due_date": "2027-01-01"
         }
       ],
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [
-        "Avtalstiden anges olika: huvudavtalet punkt 3 säger \"löper i två (2) år\", medan Bilaga 2 anger \"Avtalstid: 36 månader från avtalsstart 2026-01-01\". Avtalet anger ingen rangordning mellan huvudavtal och bilagor, så den initiala avtalstiden är oklar.",
-        "Uppsägningstiden anges olika: huvudavtalet punkt 3 säger \"senast tre (3) månader före avtalsperiodens utgång\", medan Bilaga 2 anger \"Uppsägningstid: 6 månader före avtalstidens utgång\". Ingen rangordning anges, så uppsägningstiden är oklar."
+        "Motstridig initial avtalstid: Huvudavtalet punkt 3 anger \"Avtalet gäller från och med den 1 januari 2026 och löper i två (2) år\", medan Bilaga 2 anger \"Avtalstid: 36 månader från avtalsstart 2026-01-01\". Avtalet anger ingen rangordning mellan avtalshandlingarna.",
+        "Motstridig uppsägningstid: Huvudavtalet punkt 3 anger uppsägning \"senast tre (3) månader före avtalsperiodens utgång\", medan Bilaga 2 anger \"Uppsägningstid: 6 månader före avtalstidens utgång\". Ingen rangordning mellan handlingarna anges."
       ],
-      "notes": [],
+      "notes": [
+        "Part får häva avtalet vid väsentligt avtalsbrott med en månads skriftligt varsel om rättelse inte skett inom 14 dagar."
+      ],
       "extraction_confidence": 0.8
     },
     "needs_review": true,
     "reasons": [
-      "ambiguity reported: Avtalstiden anges olika: huvudavtalet punkt 3 säger \"löper i två (2) år\", medan Bilaga 2 anger \"Avtalstid: 36 månader från avtalsstart 2026-01-01\". Avtalet anger ingen rangordning mellan huvudavtal och bilagor, så den initiala avtalstiden är oklar.",
-      "ambiguity reported: Uppsägningstiden anges olika: huvudavtalet punkt 3 säger \"senast tre (3) månader före avtalsperiodens utgång\", medan Bilaga 2 anger \"Uppsägningstid: 6 månader före avtalstidens utgång\". Ingen rangordning anges, så uppsägningstiden är oklar.",
+      "ambiguity reported: Motstridig initial avtalstid: Huvudavtalet punkt 3 anger \"Avtalet gäller från och med den 1 januari 2026 och löper i två (2) år\", medan Bilaga 2 anger \"Avtalstid: 36 månader från avtalsstart 2026-01-01\". Avtalet anger ingen rangordning mellan avtalshandlingarna.",
+      "ambiguity reported: Motstridig uppsägningstid: Huvudavtalet punkt 3 anger uppsägning \"senast tre (3) månader före avtalsperiodens utgång\", medan Bilaga 2 anger \"Uppsägningstid: 6 månader före avtalstidens utgång\". Ingen rangordning mellan handlingarna anges.",
       "extraction_confidence 0.8 below 0.85",
       "terms: Value error, auto-renewing contract needs notice_period and renewal_term_months"
     ],
@@ -486,32 +486,32 @@
       "termination_clause_quote": "3.2 Avtalet gäller under trettiosex (36) månader från ikraftträdandet.\n3.3 Om avtalet inte sägs upp skriftligen senast tre (3) månader före avtalstidens utgång övergår avtalet till ett nytt fastprisavtal om tolv (12) månader till Elhandlarens vid förlängningstidpunkten gällande fastpris.",
       "financial_milestones": [
         {
-          "description": "Vid förlängning efter avtalstidens utgång övergår avtalet till Elhandlarens då gällande fastpris (nytt pris vid förlängningstidpunkten).",
+          "description": "Volymavstämning per avtalsår: avviker faktisk förbrukning mer än 20 % från beräknade 4 200 MWh debiteras eller krediteras mellanskillnaden mot spotpris (SE2) med påslag om 3,5 öre/kWh.",
           "due_date": null
         },
         {
-          "description": "Priset justeras om energiskatten eller andra offentliga avgifter ändras, från ändringens ikraftträdande.",
+          "description": "Priset justeras om energiskatt eller andra offentliga avgifter ändras, från ändringens ikraftträdande.",
           "due_date": null
         },
         {
-          "description": "Avräkning per avtalsår: om faktisk förbrukning avviker mer än 20 % från beräknade 4 200 MWh debiteras/krediteras mellanskillnaden mot spotpris SE2 + 3,5 öre/kWh.",
+          "description": "Vid förlängning övergår avtalet till Elhandlarens då gällande fastpris i stället för 74,20 öre/kWh.",
           "due_date": null
         }
       ],
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [
-        "Startdatum anges inte: \"Avtalet träder i kraft när samtliga anläggningar har övergått till Elhandlaren, vilket sker när respektive nätägare har bekräftat leverantörsbytet. Elhandlaren meddelar Kunden detta datum skriftligen.\" Avtalstiden (36 månader) och därmed uppsägningsdagen kan inte fastställas förrän Elhandlarens skriftliga besked om datumet har kommit. Undertecknandedatumet 2026-08-21 är inte startdatumet.",
-        "Det framgår inte om förlängningen upprepas: punkt 3.3 säger att avtalet \"övergår ... till ett nytt fastprisavtal om tolv (12) månader\", men inte om även det nya avtalet förlängs automatiskt med 12 månader i taget eller vilken uppsägningstid som då gäller. Detta kan regleras i Allmänna avtalsvillkor version 2025:2, som inte bifogats."
+        "Startdatumet anges inte i avtalet. Enligt punkt 3.1 träder avtalet i kraft \"när samtliga anläggningar har övergått till Elhandlaren, vilket sker när respektive nätägare har bekräftat leverantörsbytet. Elhandlaren meddelar Kunden detta datum skriftligen.\" Avtalstiden på 36 månader och uppsägningsfristen kan därför inte beräknas förrän Elhandlaren meddelat datumet."
       ],
-      "notes": [],
-      "extraction_confidence": 0.72
+      "notes": [
+        "Vardera parten får säga upp avtalet utan ersättningsskyldighet vid force majeure som varar längre än 60 dagar.",
+        "Bilaga A (anläggningsförteckning) och Elhandlarens Allmänna avtalsvillkor version 2025:2 är inte bifogade."
+      ],
+      "extraction_confidence": 0.85
     },
     "needs_review": true,
     "reasons": [
-      "ambiguity reported: Startdatum anges inte: \"Avtalet träder i kraft när samtliga anläggningar har övergått till Elhandlaren, vilket sker när respektive nätägare har bekräftat leverantörsbytet. Elhandlaren meddelar Kunden detta datum skriftligen.\" Avtalstiden (36 månader) och därmed uppsägningsdagen kan inte fastställas förrän Elhandlarens skriftliga besked om datumet har kommit. Undertecknandedatumet 2026-08-21 är inte startdatumet.",
-      "ambiguity reported: Det framgår inte om förlängningen upprepas: punkt 3.3 säger att avtalet \"övergår ... till ett nytt fastprisavtal om tolv (12) månader\", men inte om även det nya avtalet förlängs automatiskt med 12 månader i taget eller vilken uppsägningstid som då gäller. Detta kan regleras i Allmänna avtalsvillkor version 2025:2, som inte bifogats.",
-      "extraction_confidence 0.72 below 0.85",
+      "ambiguity reported: Startdatumet anges inte i avtalet. Enligt punkt 3.1 träder avtalet i kraft \"när samtliga anläggningar har övergått till Elhandlaren, vilket sker när respektive nätägare har bekräftat leverantörsbytet. Elhandlaren meddelar Kunden detta datum skriftligen.\" Avtalstiden på 36 månader och uppsägningsfristen kan därför inte beräknas förrän Elhandlaren meddelat datumet.",
       "effective_date: Input should be a valid date"
     ],
     "deadline": null,
@@ -550,44 +550,40 @@
     "extracted": {
       "counterparty_name": "Västlänken Telekom Företag AB",
       "effective_date": "2025-05-01",
-      "initial_term_months": 60,
-      "notice_period": {
-        "value": 6,
-        "unit": "months"
-      },
+      "initial_term_months": null,
+      "notice_period": null,
       "auto_renews": true,
       "renewal_term_months": 12,
-      "termination_clause_quote": "2.2 Efter bindningstidens slut förlängs avtalet med tolv (12) månader åt gången, om inte avtalet sägs upp senast tre (3) månader före den löpande avtalsperiodens utgång.",
+      "termination_clause_quote": "2.1 Avtalet gäller från och med den 1 maj 2025 under en bindningstid om trettiosex (36) månader.\n2.2 Efter bindningstidens slut förlängs avtalet med tolv (12) månader åt gången, om inte avtalet sägs upp senast tre (3) månader före den löpande avtalsperiodens utgång.",
       "financial_milestones": [
         {
-          "description": "15 % rabatt på månadsavgiften för fast bredband från och med driftsättningen av Uppgraderingen (Tilläggsavtal nr 2, punkt 3). Driftsättningsdatum anges inte, beräknas till tredje kvartalet 2026.",
-          "due_date": null
-        },
-        {
-          "description": "Öppningsavgifter faktureras vid leverans (huvudavtalet punkt 3). Leveransdatum anges inte.",
+          "description": "15 % rabatt på månadsavgiften för fast bredband från och med driftsättningen av Uppgraderingen (beräknad till tredje kvartalet 2026, inget fast datum angivet).",
           "due_date": null
         }
       ],
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [
-        "Tilläggsavtal nr 2 punkt 2: \"I samband med Uppgraderingen förlängs bindningstiden med tjugofyra (24) månader. Uppsägningstiden enligt punkt 2.2 i huvudavtalet ändras samtidigt till sex (6) månader.\" Ändringarna är kopplade till Uppgraderingen, vars driftsättningsdatum inte anges (\"beräknas vara driftsatt under tredje kvartalet 2026\"). Det framgår inte om ändringarna gäller från undertecknandet 2026-06-15 eller först vid driftsättningen. Fram till dess gäller enligt huvudavtalet 36 månaders bindningstid och 3 månaders uppsägningstid.",
-        "Det framgår inte om förlängningen med 24 månader ska räknas från den ursprungliga bindningstidens slut (dvs. totalt 60 månader från 2025-05-01) eller från driftsättningen av Uppgraderingen. Här har 36 + 24 = 60 månader angetts."
+        "Bindningstiden: Huvudavtalet anger \"en bindningstid om trettiosex (36) månader\", men Tilläggsavtal nr 2 anger att \"I samband med Uppgraderingen förlängs bindningstiden med tjugofyra (24) månader\". Förlängningen är knuten till Uppgraderingen, som endast \"beräknas vara driftsatt under tredje kvartalet 2026\" utan angivet datum. Det framgår inte om förlängningen redan har trätt i kraft eller om de 24 månaderna räknas från den ursprungliga bindningstidens slut (totalt 60 månader) eller från driftsättningen.",
+        "Uppsägningstiden: Huvudavtalet punkt 2.2 anger tre (3) månader, men enligt Tilläggsavtal nr 2 \"ändras samtidigt\" uppsägningstiden till sex (6) månader i samband med Uppgraderingen. Eftersom driftsättningsdatumet inte anges är det oklart vilken uppsägningstid som gäller."
       ],
-      "notes": [],
+      "notes": [
+        "Kontrollera med operatören om och när Uppgraderingen har driftsatts, eftersom det avgör både bindningstid och uppsägningstid."
+      ],
       "extraction_confidence": 0.6
     },
     "needs_review": true,
     "reasons": [
-      "ambiguity reported: Tilläggsavtal nr 2 punkt 2: \"I samband med Uppgraderingen förlängs bindningstiden med tjugofyra (24) månader. Uppsägningstiden enligt punkt 2.2 i huvudavtalet ändras samtidigt till sex (6) månader.\" Ändringarna är kopplade till Uppgraderingen, vars driftsättningsdatum inte anges (\"beräknas vara driftsatt under tredje kvartalet 2026\"). Det framgår inte om ändringarna gäller från undertecknandet 2026-06-15 eller först vid driftsättningen. Fram till dess gäller enligt huvudavtalet 36 månaders bindningstid och 3 månaders uppsägningstid.",
-      "ambiguity reported: Det framgår inte om förlängningen med 24 månader ska räknas från den ursprungliga bindningstidens slut (dvs. totalt 60 månader från 2025-05-01) eller från driftsättningen av Uppgraderingen. Här har 36 + 24 = 60 månader angetts.",
-      "extraction_confidence 0.6 below 0.85"
+      "ambiguity reported: Bindningstiden: Huvudavtalet anger \"en bindningstid om trettiosex (36) månader\", men Tilläggsavtal nr 2 anger att \"I samband med Uppgraderingen förlängs bindningstiden med tjugofyra (24) månader\". Förlängningen är knuten till Uppgraderingen, som endast \"beräknas vara driftsatt under tredje kvartalet 2026\" utan angivet datum. Det framgår inte om förlängningen redan har trätt i kraft eller om de 24 månaderna räknas från den ursprungliga bindningstidens slut (totalt 60 månader) eller från driftsättningen.",
+      "ambiguity reported: Uppsägningstiden: Huvudavtalet punkt 2.2 anger tre (3) månader, men enligt Tilläggsavtal nr 2 \"ändras samtidigt\" uppsägningstiden till sex (6) månader i samband med Uppgraderingen. Eftersom driftsättningsdatumet inte anges är det oklart vilken uppsägningstid som gäller.",
+      "extraction_confidence 0.6 below 0.85",
+      "terms: Value error, auto-renewing contract needs notice_period and renewal_term_months"
     ],
-    "deadline": "2029-10-30",
+    "deadline": null,
     "field_matches": {
       "effective_date": true,
-      "initial_term_months": false,
-      "notice_period": false,
+      "initial_term_months": true,
+      "notice_period": true,
       "auto_renews": true,
       "renewal_term_months": true,
       "extension_option": true,

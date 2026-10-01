@@ -72,16 +72,16 @@ class ExtractedTerms(BaseModel):
     )
     ambiguities: list[str] = Field(
         description=(
-            "Places where the contract itself leaves a date open or contradictory: start date, term, renewal, "
-            "notice or extension is unclear, missing, tied to an event without a stated date, or stated "
-            "differently in different clauses. Quote the clauses. Empty list if there is none."
+            "Places where the contract leaves the start date, initial term, renewal, notice period or extension "
+            "option unclear, missing, calculated from an event date, or stated differently in different clauses. "
+            "Quote the clauses. Empty list if there is none."
         )
     )
     notes: list[str] = Field(
         description=(
-            "At most three short reservations about dates that the contract does state but that a later event "
-            "could change, such as a stated go-live date. Never restate extracted terms, the parties or the "
-            "sender. Empty list if there is nothing to add."
+            "At most three short reservations that do not make the deadlines uncertain, such as a right to "
+            "terminate early on an event, missing appendices, or a stated date that a later event could change. "
+            "Never restate extracted terms, the parties or the sender. Empty list if there is nothing to add."
         )
     )
     extraction_confidence: float = Field(

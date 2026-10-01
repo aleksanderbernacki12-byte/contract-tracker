@@ -138,3 +138,26 @@ De tre onödiga granskningarna:
 3. **Prisvillkor** flaggades som tvetydighet, trots att regeln säger att tvetydigheter bara gäller datum.
 
 Klarades: option som motparten har, tilläggsavtal som bara ändrar en klausul, avsändare från motpartens sida (bostadsrättsförening), deadline på nyårsafton som flyttas och rullning till nästa period.
+
+## Uppföljning 2026-10-01: riktiga avtal och samlad promptomgång
+
+**Riktiga avtal, före ändringen** (`corpus-real/`, gitignorerad, 5 avtal: avtal A (MSA) och NDA, avtal C (transport), avtal D (nyttjanderätt), avtal E (betalkort)): **0 tysta fel**, 3/3 exakt rätt deadline, recall 2/2, precision 2/4. Två fel i facit rättades (motpartens namn i NDA:n står bara i filnamnet; "Limited" mot "Ltd"). avtal C och avtal D gick till granskning för uppsägning i förtid vid en händelse, tomma underskriftsfält och bilagor som saknas.
+
+**Ändringar i prompten:**
+- En tvetydighet gäller bara villkoren som deadlines räknas fram från (startdatum, avtalstid, förlängning, uppsägningstid, option) eller att avsändarens part inte kan avgöras.
+- Uttryckligen inte tvetydigheter, utan högst anteckningar: förtida uppsägning vid en händelse, tomma underskriftsfält när avtalsperioden har datum, bilagor som saknas (utom när uppsägningstiden bara står där), pris och indexering, ej ifyllda partsnamn.
+- Veckor räknas om till dagar. Omräkningen är inte en tvetydighet.
+- Ett startdatum knutet till en händelse vars datum står i avtalet är startdatumet. Ett startdatum som måste räknas fram från ett händelsedatum ger `null` och granskning (beslut: hellre granskning än risk för tyst fel).
+- Det som läggs i anteckningar ska inte sänka säkerheten.
+
+Den första versionen av startdatumsregeln ("även när händelsens datum står i avtalet") var för bred och skickade tre korrekta avtal i blind 1 till granskning. Den snävades in till regeln ovan.
+
+**Resultat efter ändringen, 1 körning per avtal:**
+
+| Korpus | Tysta fel | Exakt deadline | Precision | Recall |
+|---|---|---|---|---|
+| Syntetisk (16) | 0 | 12/12 | 3/3 | 3/3 |
+| Blind 1 (10) | 0 | 7/7 | 3/3 | 3/3 |
+| Blind 2 (10) | 0 | 6/7 | 3/4 | 3/3 |
+
+Den enda onödiga granskningen i blind 2 är fordonsleasingen med framräknat startdatum, alltså avsiktligt. Telekomavtalet (veckor) och konsultavtalet (prisvillkor) går nu igenom. Blind 2 har därmed styrt ändringar och är inte längre blind. De riktiga avtalen ska köras om efter ändringen.

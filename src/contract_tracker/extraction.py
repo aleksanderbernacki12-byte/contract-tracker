@@ -25,7 +25,8 @@ Rules:
   periods without a stated order of precedence, answer null for that field, describe the conflict in
   ambiguities and lower extraction_confidence. A clause that an amendment explicitly replaces is not a conflict.
 - If an amendment replaces a clause, use the amended wording.
-- Convert years to months. Keep days as days.
+- Convert years to months and weeks to days (one week is 7 days). Keep days as days. These conversions are not
+  ambiguities.
 - A right for one party to extend a fixed-term contract by notifying the other party is not automatic
   renewal. Set auto_renews to false and describe the right in extension_option. holder is "us" when our
   company has the right.
@@ -37,9 +38,19 @@ Rules:
   Do not join separate passages, paraphrase or fix typos.
 - financial_milestones are dated or recurring financial changes such as indexation, price adjustments or one-off
   payments. The regular recurring fee is not a milestone.
-- extraction_confidence is your honest probability that every field is correct.
-- Use ambiguities when the contract itself leaves a date open or contradictory, including a date tied to an event
-  whose date the contract does not give. Use notes, at most three, only when the contract states the date but a
+- extraction_confidence is your honest probability that every field is correct. Matters you put in notes do not
+  make the fields less certain.
+- Use ambiguities only when the contract leaves open or contradictory one of the terms the deadlines are
+  calculated from: the start date, the initial term, renewal, the notice period for termination at the end of a
+  term, or an extension option. Also use it when you cannot tell which party the sender represents.
+- If the term starts on an event and the contract states the date of that event, that date is effective_date.
+  If the start date must be calculated from an event date, such as the first day of the month after delivery,
+  or the event has no stated date, answer null for effective_date and describe it in ambiguities.
+- These are not ambiguities: rights to terminate early on an event such as breach, insolvency, change of
+  ownership or a lost permit; blank signature or date lines when the term dates are stated; appendices or general
+  terms that are referred to but not attached, unless the term or notice period is stated only there; price, fee
+  and indexation terms; unfilled party names when you can still tell which party the sender represents.
+- Use notes, at most three, for the most important of those matters, or when the contract states a date but a
   later event could change it. Never use notes to restate terms, parties or the sender.
 - Write ambiguities, notes and financial milestone descriptions in Swedish, because they are shown to the customer."""
 

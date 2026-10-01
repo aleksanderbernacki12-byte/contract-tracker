@@ -17,7 +17,9 @@
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [],
-      "notes": [],
+      "notes": [
+        "Bilaga 1 (Tjänstebeskrivning) nämns i avtalet men bifogades inte."
+      ],
       "extraction_confidence": 0.95
     },
     "needs_review": false,
@@ -118,8 +120,11 @@
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [],
-      "notes": [],
-      "extraction_confidence": 0.9
+      "notes": [
+        "Uppdragsgivaren (vi) har rätt att avbryta uppdraget i förtid med en (1) månads varsel enligt § 4; konsulten har då rätt till ersättning för utfört arbete fram till avbrytandet.",
+        "Avtalet upphör automatiskt den 31 oktober 2027 utan uppsägning. En förlängning kräver en skriftlig överenskommelse mellan parterna."
+      ],
+      "extraction_confidence": 0.93
     },
     "needs_review": false,
     "reasons": [],
@@ -167,7 +172,9 @@
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [],
-      "notes": [],
+      "notes": [
+        "Bilaga A (specifikation av utrustningen) nämns men är inte bifogad."
+      ],
       "extraction_confidence": 0.93
     },
     "needs_review": false,
@@ -271,7 +278,9 @@
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [],
-      "notes": [],
+      "notes": [
+        "Personuppgiftsbiträdesavtalet i Bilaga 3 är inte bifogat."
+      ],
       "extraction_confidence": 0.95
     },
     "needs_review": false,
@@ -321,14 +330,16 @@
       "termination_clause_quote": "Avtalet gäller från och med den 1 juli 2026 och löper i trettiosex (36) månader. Avtalet förlängs därefter\nmed tolv (12) månader åt gången om det inte sägs upp senast tre (3) månader före avtalstidens utgång.",
       "financial_milestones": [
         {
-          "description": "Årlig KPI-justering av avgiften den 1 januari (KPI 1980=100, oktober två år före justeringsåret mot oktober året före), första gången den 1 januari 2027",
+          "description": "Årlig KPI-justering av avgiften (KPI 1980=100, oktober två år före justeringsåret till oktober året före) den 1 januari varje år, första gången 1 januari 2027.",
           "due_date": "2027-01-01"
         }
       ],
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [],
-      "notes": [],
+      "notes": [
+        "Bilaga 1 (förteckning över hissarna) är inte bifogad."
+      ],
       "extraction_confidence": 0.95
     },
     "needs_review": false,
@@ -379,17 +390,17 @@
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [
-        "Uppsägningstiden anges olika: § 5 säger \"om det inte sägs upp senast tre (3) månader före avtalstidens utgång\", medan Bilaga 2 punkt 3 säger \"Uppsägningstiden är sex (6) månader före avtalstidens utgång.\" Avtalet anger ingen rangordning mellan huvudavtalet och bilagorna (§ 6 räknar bara upp handlingarna). Uppsägningstiden har därför lämnats tom. För säkerhets skull bör ni utgå från den längre tiden, sex månader.",
-        "Bilaga 1 (Hämtschema och prislista) fanns inte med i det vi fick. Den kan innehålla prisjusteringar eller indexering som inte har kunnat läsas in."
+        "Uppsägningstiden anges olika i avtalet och bilagan, och avtalet säger inte vilken handling som gäller före den andra. § 5 säger: \"förlängs därefter med tolv (12) månader åt gången om det inte sägs upp senast tre (3) månader före avtalstidens utgång.\" Bilaga 2 punkt 3 säger: \"Uppsägningstiden är sex (6) månader före avtalstidens utgång.\""
       ],
-      "notes": [],
-      "extraction_confidence": 0.8
+      "notes": [
+        "Bilaga 1 (Hämtschema och prislista) finns inte med i det mejlade dokumentet.",
+        "Enligt Bilaga 2 ska uppsägning göras skriftligen."
+      ],
+      "extraction_confidence": 0.85
     },
     "needs_review": true,
     "reasons": [
-      "ambiguity reported: Uppsägningstiden anges olika: § 5 säger \"om det inte sägs upp senast tre (3) månader före avtalstidens utgång\", medan Bilaga 2 punkt 3 säger \"Uppsägningstiden är sex (6) månader före avtalstidens utgång.\" Avtalet anger ingen rangordning mellan huvudavtalet och bilagorna (§ 6 räknar bara upp handlingarna). Uppsägningstiden har därför lämnats tom. För säkerhets skull bör ni utgå från den längre tiden, sex månader.",
-      "ambiguity reported: Bilaga 1 (Hämtschema och prislista) fanns inte med i det vi fick. Den kan innehålla prisjusteringar eller indexering som inte har kunnat läsas in.",
-      "extraction_confidence 0.8 below 0.85",
+      "ambiguity reported: Uppsägningstiden anges olika i avtalet och bilagan, och avtalet säger inte vilken handling som gäller före den andra. § 5 säger: \"förlängs därefter med tolv (12) månader åt gången om det inte sägs upp senast tre (3) månader före avtalstidens utgång.\" Bilaga 2 punkt 3 säger: \"Uppsägningstiden är sex (6) månader före avtalstidens utgång.\"",
       "terms: Value error, auto-renewing contract needs notice_period and renewal_term_months"
     ],
     "deadline": null,
@@ -433,14 +444,16 @@
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [
-        "Avtalet anger ingen uppsägningstid och inte heller hur eller när avtalet kan sägas upp för att den automatiska förlängningen ska upphöra. § 4 säger bara: \"Därefter förlängs avtalet automatiskt med tolv (12) månader i taget.\" Därför går det inte att räkna fram en sista dag för uppsägning utifrån avtalet."
+        "Avtalet förlängs automatiskt (§ 4: \"Därefter förlängs avtalet automatiskt med tolv (12) månader i taget.\") men anger varken någon uppsägningstid eller hur uppsägning ska ske för att förhindra förlängningen. Det framgår alltså inte när avtalet senast måste sägas upp."
       ],
-      "notes": [],
+      "notes": [
+        "Part får häva avtalet med omedelbar verkan vid väsentligt avtalsbrott som inte rättas inom 30 dagar efter skriftlig anmaning (§ 5)."
+      ],
       "extraction_confidence": 0.85
     },
     "needs_review": true,
     "reasons": [
-      "ambiguity reported: Avtalet anger ingen uppsägningstid och inte heller hur eller när avtalet kan sägas upp för att den automatiska förlängningen ska upphöra. § 4 säger bara: \"Därefter förlängs avtalet automatiskt med tolv (12) månader i taget.\" Därför går det inte att räkna fram en sista dag för uppsägning utifrån avtalet.",
+      "ambiguity reported: Avtalet förlängs automatiskt (§ 4: \"Därefter förlängs avtalet automatiskt med tolv (12) månader i taget.\") men anger varken någon uppsägningstid eller hur uppsägning ska ske för att förhindra förlängningen. Det framgår alltså inte när avtalet senast måste sägas upp.",
       "terms: Value error, auto-renewing contract needs notice_period and renewal_term_months"
     ],
     "deadline": null,
@@ -482,12 +495,14 @@
       },
       "auto_renews": true,
       "renewal_term_months": 12,
-      "termination_clause_quote": "Avtalet förlängs med tolv (12) månader åt gången om det inte sägs upp skriftligen senast sex (6) månader\nföre avtalstidens utgång.",
+      "termination_clause_quote": "\"Avtalet förlängs med tolv (12) månader åt gången om det inte sägs upp skriftligen senast sex (6) månader\nföre avtalstidens utgång.\"",
       "financial_milestones": [],
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [],
-      "notes": [],
+      "notes": [
+        "Uppsägningstiden ändrades från tre till sex månader genom tilläggsavtal nr 1, som gäller från undertecknandet den 15 juni 2026."
+      ],
       "extraction_confidence": 0.93
     },
     "needs_review": false,
@@ -539,7 +554,9 @@
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [],
-      "notes": [],
+      "notes": [
+        "Personuppgiftsbiträdesavtalet (Schedule 2) nämns men är inte bifogat."
+      ],
       "extraction_confidence": 0.95
     },
     "needs_review": false,
@@ -592,7 +609,7 @@
       "open_ended": false,
       "ambiguities": [],
       "notes": [],
-      "extraction_confidence": 0.88
+      "extraction_confidence": 0.9
     },
     "needs_review": false,
     "reasons": [],
@@ -648,7 +665,9 @@
       "open_ended": false,
       "ambiguities": [],
       "notes": [
-        "Förlängningsoptionen kan utnyttjas vid högst två tillfällen om vardera tolv månader. Varje utnyttjad option flyttar avtalets slutdatum och därmed nästa frist för att meddela förlängning."
+        "Förlängningsoptionen får utnyttjas högst två gånger, med tolv månader per gång.",
+        "Om optionen inte utnyttjas upphör avtalet utan uppsägning.",
+        "Båda parter får säga upp avtalet till omedelbart upphörande vid väsentligt avtalsbrott som inte rättas inom 30 dagar."
       ],
       "extraction_confidence": 0.9
     },
@@ -707,7 +726,7 @@
       "open_ended": true,
       "ambiguities": [],
       "notes": [],
-      "extraction_confidence": 0.93
+      "extraction_confidence": 0.95
     },
     "needs_review": false,
     "reasons": [],
@@ -812,15 +831,15 @@
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [
-        "Det går inte att avgöra vilken part avsändaren (kalle.k1987@gmail.com) företräder. E-postadressen är en privat Gmail-adress och mejltexten (\"Se bifogat.\") nämner ingen part. Avsändaren kan företräda antingen Brf Solgläntan (beställare) eller Lyftteknik Öst AB (leverantör). Därför har motparten inte angetts."
+        "Det går inte att avgöra vilken part avsändaren företräder. Avsändaren (kalle.k1987@gmail.com) använder en privat Gmail-adress och mejltexten (\"Se bifogat.\") säger inget om avsändarens roll. Avsändaren kan alltså företräda antingen Brf Solgläntan (beställare) eller Lyftteknik Öst AB (leverantör). Därför har motparten lämnats tom."
       ],
       "notes": [],
-      "extraction_confidence": 0.75
+      "extraction_confidence": 0.8
     },
     "needs_review": true,
     "reasons": [
-      "ambiguity reported: Det går inte att avgöra vilken part avsändaren (kalle.k1987@gmail.com) företräder. E-postadressen är en privat Gmail-adress och mejltexten (\"Se bifogat.\") nämner ingen part. Avsändaren kan företräda antingen Brf Solgläntan (beställare) eller Lyftteknik Öst AB (leverantör). Därför har motparten inte angetts.",
-      "extraction_confidence 0.75 below 0.85",
+      "ambiguity reported: Det går inte att avgöra vilken part avsändaren företräder. Avsändaren (kalle.k1987@gmail.com) använder en privat Gmail-adress och mejltexten (\"Se bifogat.\") säger inget om avsändarens roll. Avsändaren kan alltså företräda antingen Brf Solgläntan (beställare) eller Lyftteknik Öst AB (leverantör). Därför har motparten lämnats tom.",
+      "extraction_confidence 0.8 below 0.85",
       "counterparty_name: Input should be a valid string"
     ],
     "deadline": null,
