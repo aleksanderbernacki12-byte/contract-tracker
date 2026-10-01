@@ -1,0 +1,19 @@
+{
+  "counterparty_name": "Smakverket Restaurang & Catering AB",
+  "effective_date": null,
+  "initial_term_months": 24,
+  "notice_period": {
+    "value": 6,
+    "unit": "months"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [
+    "KPI"
+  ],
+  "extension_option": null,
+  "open_ended": false,
+  "expected_deadline": null,
+  "needs_review": true,
+  "note": "Avtalsperioden om 24 mån börjar på Övertagandedagen, som endast beräknas till Q2 2026 och ska fastställas genom separat skriftlig bekräftelse som inte finns i underlaget. Startdatum saknas, så ingen frist kan räknas fram."
+}

@@ -125,3 +125,16 @@ Mejldemon ändrade prompten på tre sätt. Vår part avgörs nu från avsändare
 - **Gränsdragning.** En tvetydighet är ett datum som avtalet självt lämnar öppet, motsägelsefullt eller knutet till en händelse utan angivet datum. En anteckning, högst tre, är ett datum som står i avtalet men som en senare händelse kan ändra.
 - **Resultat, 1 × 16 syntetiska + 1 × 10 blinda avtal:** 0 tysta fel, 19/19 exakt rätt deadline, grindens precision och recall 3/3 i båda korpusarna. 23 av 26 avtal har inga anteckningar.
 - **Förbehåll:** den blinda korpusen har nu styrt två ändringar i prompten och är inte längre blind. En ny blind uppsättning bör skrivas innan demon visas för presumtiva kunder.
+
+## Uppföljning 2026-10-01: ny blind korpus (`corpus-blind-2/`)
+
+En ny subagent, som inte fick läsa prompten, koden eller de andra korpusarna, skrev 10 avtal: 9 på svenska och 1 på engelska. Jag kontrollerade facit mot datummotorn och klausulerna och ändrade ingenting. Prompten justerades inte efter körningen. Resultatet är alltså en ren mätpunkt.
+
+Resultat, 1 × 10: **0 tysta fel**, recall 3/3, men **precision 3/6**. Exakt rätt deadline i 6/7 fall, där det sjunde gick till granskning.
+
+De tre onödiga granskningarna:
+1. **Härlett startdatum** ("första dagen i månaden efter godkänd leverans", där leveransen var 19 augusti). Modellen räknar enligt regel aldrig ut datum själv, så fältet blev `null`.
+2. **Uppsägningstid i veckor.** Modellen räknade rätt till 84 dagar men flaggade ändå veckorna som oklarhet.
+3. **Prisvillkor** flaggades som tvetydighet, trots att regeln säger att tvetydigheter bara gäller datum.
+
+Klarades: option som motparten har, tilläggsavtal som bara ändrar en klausul, avsändare från motpartens sida (bostadsrättsförening), deadline på nyårsafton som flyttas och rullning till nästa period.

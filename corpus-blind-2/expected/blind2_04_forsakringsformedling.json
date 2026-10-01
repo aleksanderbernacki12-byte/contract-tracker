@@ -1,0 +1,17 @@
+{
+  "counterparty_name": "Bröms & Lövgren Försäkringsmäkleri AB",
+  "effective_date": "2025-10-01",
+  "initial_term_months": 24,
+  "notice_period": {
+    "value": 6,
+    "unit": "months"
+  },
+  "auto_renews": false,
+  "renewal_term_months": null,
+  "milestone_keywords": [],
+  "extension_option": null,
+  "open_ended": true,
+  "expected_deadline": "2027-03-30",
+  "needs_review": false,
+  "note": "Tillsvidareavtal med minsta uppdragstid 24 mån från 2025-10-01 (sista dag 2027-09-30) och 6 mån uppsägningstid: 2027-09-30 − 6 mån = 2027-03-30. Försäkringarnas årliga förnyelse per 1 januari och 60/30-dagarsfristerna gäller försäkringsprogrammet, inte förmedlingsavtalet."
+}

@@ -1,0 +1,21 @@
+{
+  "counterparty_name": "Kvarnby Finans AB",
+  "effective_date": "2025-09-01",
+  "initial_term_months": 36,
+  "notice_period": null,
+  "auto_renews": false,
+  "renewal_term_months": null,
+  "milestone_keywords": [],
+  "extension_option": {
+    "holder": "us",
+    "extension_months": 12,
+    "notice": {
+      "value": 6,
+      "unit": "months"
+    }
+  },
+  "open_ended": false,
+  "expected_deadline": "2028-02-29",
+  "needs_review": false,
+  "note": "Leasingperioden börjar första dagen i månaden efter leverans 2025-08-19, alltså 2025-09-01 (inte avtalsdagen 2025-06-30); sista dag 2028-08-31. Vår förlängningsoption kräver besked 6 mån före: 2028-02-29 (skottdag, tisdag)."
+}

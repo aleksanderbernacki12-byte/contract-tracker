@@ -1,0 +1,14 @@
+{
+  "counterparty_name": "Lumora Analytics AB",
+  "effective_date": "2026-03-01",
+  "initial_term_months": 24,
+  "notice_period": null,
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [],
+  "extension_option": null,
+  "open_ended": false,
+  "expected_deadline": null,
+  "needs_review": true,
+  "note": "Avtalet löper 24 mån från 2026-03-01 och förnyas automatiskt med 12 mån, men uppsägningstiden för icke-förnyelse hänvisas till Schedule 2 som inte bifogats. De 30 dagarna (platsreduktion) och 90 dagarna (prishöjning) är inte uppsägningstid, så fristen kan inte fastställas."
+}

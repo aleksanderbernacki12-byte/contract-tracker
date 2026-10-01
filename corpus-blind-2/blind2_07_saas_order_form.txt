@@ -1,0 +1,59 @@
+LUMORA ANALYTICS – ORDER FORM
+
+Order Form No.: LUM-OF-2026-0219
+Order Form Date: 2 February 2026
+
+Supplier: Lumora Analytics AB, reg. no. 559900-2290, Kungsgatan 12, 111 43 Stockholm ("Lumora")
+Customer: Fastighets AB Exempelgården, reg. no. 559900-0001, Box 1123, 721 05 Västerås ("Customer")
+
+This Order Form is entered into under, and is governed by, the Lumora Master Subscription Agreement v4.2 (the "MSA"). Capitalised terms not defined herein have the meaning given in the MSA.
+
+1. SUBSCRIPTION
+
+Product:                        Lumora Energy Insights – Enterprise
+Licensed Buildings:             up to 40
+Named Users:                    25
+Subscription Start Date:        1 March 2026
+Initial Subscription Term:      24 months from the Subscription Start Date
+Annual Subscription Fee:        SEK 312,000 (excl. VAT)
+Implementation Fee (one-off):   SEK 48,000 (excl. VAT)
+Notice period for non-renewal:  As set out in Schedule 2 (Commercial Terms)
+
+2. PAYMENT
+
+Fees are invoiced annually in advance. Invoices are payable within thirty (30) days of the invoice date. Late payments bear interest at the reference rate of the Swedish Riksbank plus eight (8) percentage points.
+
+3. SCHEDULES
+
+Schedule 1 – Service Description (attached)
+Schedule 2 – Commercial Terms (to be provided separately by Lumora)
+Schedule 3 – Data Processing Agreement (attached by reference to Lumora's standard DPA v2.1)
+
+4. EXTRACT FROM THE MSA (for convenience only)
+
+12.1 Term. Each Subscription Term commences on the Subscription Start Date and continues for the Initial Subscription Term stated in the applicable Order Form.
+
+12.2 Renewal. Unless otherwise stated in the Order Form, each Subscription Term shall automatically renew for successive renewal terms of twelve (12) months, unless either party gives written notice of non-renewal no later than the notice period specified in the Commercial Terms.
+
+12.3 Seat adjustment. Customer may reduce the number of Named Users with effect from the start of a renewal term by giving at least thirty (30) days' written notice prior to that renewal term. Licensed Buildings may not be reduced during a Subscription Term.
+
+12.4 Fee changes. Lumora may increase the Subscription Fees for any renewal term by giving at least ninety (90) days' written notice prior to the end of the then-current term; any increase shall not exceed five percent (5%) per year.
+
+12.5 Termination for cause. Either party may terminate the MSA with immediate effect by written notice if the other party commits a material breach which remains uncured fourteen (14) days after receipt of notice thereof.
+
+13.1 Limitation of liability. Each party's aggregate liability shall not exceed the fees paid or payable in the twelve (12) months preceding the event giving rise to the claim.
+
+14.1 Data export. Upon expiry or termination, Customer may export Customer Data for a period of thirty (30) days, after which Lumora will delete Customer Data within ninety (90) days.
+
+---
+
+SCHEDULE 1 – SERVICE DESCRIPTION
+
+Lumora Energy Insights collects meter data from connected buildings via API or M-Bus gateways, normalises consumption against degree-days and provides dashboards, alerts and monthly ESG reports. Availability target: 99.5% per calendar month, excluding scheduled maintenance announced at least five (5) business days in advance. Support: business days 08:00–17:00 CET, response time within four (4) business hours for priority 1 incidents.
+
+---
+
+Signed for and on behalf of Lumora Analytics AB:     Signed for and on behalf of Fastighets AB Exempelgården:
+
+Name: David Lind, Chief Revenue Officer              Name: Karin Holm, CEO
+Date: 2 February 2026                                Date: 9 February 2026

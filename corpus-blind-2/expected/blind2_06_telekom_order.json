@@ -1,0 +1,17 @@
+{
+  "counterparty_name": "Kustlinje Kommunikation AB",
+  "effective_date": "2025-06-16",
+  "initial_term_months": 24,
+  "notice_period": {
+    "value": 84,
+    "unit": "days"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [],
+  "extension_option": null,
+  "open_ended": false,
+  "expected_deadline": "2027-03-23",
+  "needs_review": false,
+  "note": "Bindningstiden räknas från bekräftad driftsättningsdag 2025-06-16 (inte orderdatum eller önskat leveransdatum); sista dag 2027-06-15. Uppsägning enligt AV 11.2 senast 12 veckor = 84 dagar före: 2027-03-23 (tisdag)."
+}

@@ -1,0 +1,21 @@
+{
+  "counterparty_name": "Volthamn Laddnät AB",
+  "effective_date": "2025-11-01",
+  "initial_term_months": 60,
+  "notice_period": null,
+  "auto_renews": false,
+  "renewal_term_months": null,
+  "milestone_keywords": [],
+  "extension_option": {
+    "holder": "counterparty",
+    "extension_months": 36,
+    "notice": {
+      "value": 9,
+      "unit": "months"
+    }
+  },
+  "open_ended": false,
+  "expected_deadline": "2030-01-31",
+  "needs_review": false,
+  "note": "Tidsbestämt avtal 60 mån från Startdagen 2025-11-01 (sista dag 2030-10-31) utan automatisk förlängning; förlängningsoptionen innehas av motparten (Operatören) med 9 mån frist: 2030-10-31 − 9 mån = 2030-01-31 (torsdag). Inlösenrättens 6 mån och hävningens 45 dagar är distraktorer."
+}

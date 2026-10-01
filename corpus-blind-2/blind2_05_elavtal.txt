@@ -1,0 +1,51 @@
+ELLEVERANSAVTAL FÖR NÄRINGSIDKARE – FASTPRIS
+Avtalsnummer: EKM-F-26-03318
+
+=====================================================
+AVTALSSAMMANSTÄLLNING
+=====================================================
+Kund:               Fastighets AB Exempelgården, 559900-0001
+Elhandlare:         Elkraft Mälardalen AB, 559900-7019
+Anläggningar:       11 st (se Bilaga 1, Anläggningsförteckning)
+Prisform:           Fast pris, 64,20 öre/kWh exkl. moms och elcertifikat
+Avtalsstart:        2026-01-01
+Avtalstid:          36 månader (t.o.m. 2028-12-31)
+Uppsägningstid:     1 månad
+Förlängning:        12 månader i taget till då gällande listpris
+Beräknad volym:     2 450 MWh/år
+Betalningsvillkor:  20 dagar netto
+=====================================================
+
+§ 1 AVTALSHANDLINGAR
+Avtalet består av denna avtalshandling, Bilaga 1 (Anläggningsförteckning) och Elkraft Mälardalens Allmänna avtalsvillkor för elleverans till näringsidkare, EL 2022 N.
+
+§ 2 LEVERANS
+Elhandlaren åtar sig att leverera el till Kundens anläggningar enligt Bilaga 1 samt att ansvara för balansansvaret. Leverans påbörjas den 1 januari 2026, förutsatt att leverantörsbyte kan genomföras hos respektive nätägare.
+
+§ 3 PRIS
+3.1 Priset är fast under avtalstiden och omfattar energipris och Elhandlarens påslag om 3,9 öre/kWh. Tillkommer gör kostnad för elcertifikat, ursprungsgarantier för förnybar el (0,6 öre/kWh), energiskatt och mervärdesskatt.
+3.2 Vid myndighetsbeslut som medför ändrade kostnader för Elhandlaren, exempelvis ändrad energiskatt, har Elhandlaren rätt att justera priset med motsvarande belopp med trettio (30) dagars avisering.
+
+§ 4 AVTALSTID
+Avtalet gäller från och med 2026-01-01 till och med 2027-12-31. Om avtalet inte sägs upp skriftligen senast tre (3) månader före avtalstidens utgång förlängs det med tolv (12) månader i taget till Elhandlarens då gällande listpris för näringsidkare.
+
+§ 5 VOLYMTOLERANS
+Kundens faktiska förbrukning får avvika med högst ±15 % från den beräknade volymen per kalenderår. Vid större avvikelse har Elhandlaren rätt att debitera eller kreditera mellanskillnaden mot spotpris (Nord Pool, elområde SE3) med ett avräkningspåslag om 2,0 öre/kWh.
+
+§ 6 FAKTURERING
+Fakturering sker månadsvis i efterskott baserat på uppmätt förbrukning. Betalning ska ske senast tjugo (20) dagar efter fakturadatum. Vid dröjsmål debiteras påminnelseavgift om 60 kr samt dröjsmålsränta enligt räntelagen.
+
+§ 7 FÖRTIDA UPPHÖRANDE
+Om Kunden avträder en anläggning under avtalstiden ska Kunden meddela Elhandlaren senast en (1) månad i förväg. Elhandlaren har rätt till ersättning för förlorad marginal enligt EL 2022 N punkt 9.
+
+§ 8 FORCE MAJEURE
+Part är befriad från skyldighet att fullgöra avtalet om fullgörandet förhindras av krig, myndighetsbeslut, extrema väderförhållanden eller annan omständighet utanför partens kontroll.
+
+§ 9 PERSONUPPGIFTER
+Elhandlaren behandlar kontaktpersoners personuppgifter i enlighet med Elhandlarens integritetspolicy.
+
+Västerås 2025-11-04
+
+Elkraft Mälardalen AB                    Fastighets AB Exempelgården
+
+Henrik Sjöberg, försäljningschef          Karin Holm, VD

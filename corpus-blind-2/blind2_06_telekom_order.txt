@@ -1,0 +1,58 @@
+KUSTLINJE KOMMUNIKATION AB
+Org.nr 559900-8136 · Strandvägen 40, 602 24 Norrköping · foretag@kustlinje.se
+
+ORDERBEKRÄFTELSE / AVTAL
+Ordernummer: KK-104882
+Orderdatum: 2025-05-20
+
+KUND
+Fastighets AB Exempelgården
+Org.nr 559900-0001
+Box 1123, 721 05 Västerås
+Kontaktperson: Anna Svensson, anna.svensson@exempelgarden.se
+
+BESTÄLLDA TJÄNSTER
+
+Tjänst                                    Antal   Månadsavgift   Engångsavgift
+Företagsfiber 1000/1000 Mbit/s              3       2 950 kr       12 500 kr
+Molnväxel Bas, användarlicens              42          89 kr            0 kr
+Fast IP-adress (block /29)                  3         195 kr            0 kr
+Larmanslutning för hiss och passersystem    8         149 kr          950 kr
+
+Summa månadsavgift:  13 469 kr exkl. moms
+
+LEVERANS
+Önskat leveransdatum:            2025-06-02
+Bekräftat leveransdatum:         2025-06-16 (driftsättningsdag)
+
+AVTALSVILLKOR
+Bindningstid:          24 månader. Bindningstiden räknas från driftsättningsdagen.
+Uppsägning:            Enligt Allmänna villkor punkt 11.
+Fakturering:           Månadsvis i förskott, 30 dagar netto.
+Prisändring:           Kustlinje äger rätt att ändra priser med 30 dagars skriftlig avisering, dock tidigast efter bindningstidens utgång.
+
+För denna beställning gäller Kustlinje Kommunikations Allmänna villkor för företagstjänster, version 2025:1 ("AV"). AV finns på kustlinje.se/villkor. För Kundens kännedom återges AV punkt 11 nedan.
+
+---------------------------------------------------------------
+UTDRAG UR AV 2025:1
+
+11 AVTALSTID OCH UPPSÄGNING
+11.1 Avtalet gäller från driftsättningsdagen och under angiven bindningstid.
+11.2 Efter bindningstidens utgång förlängs avtalet automatiskt med tolv (12) månader åt gången, om det inte sägs upp skriftligen senast tolv (12) veckor före utgången av bindningstiden eller den löpande förlängningsperioden.
+11.3 Tjänst som beställts utan bindningstid kan sägas upp med en (1) månads uppsägningstid.
+11.4 Tilläggslicenser som beställs under bindningstiden följer huvudtjänstens avtalstid.
+11.5 Vid nummerportering till annan operatör upphör berörd tjänst för det porterade numret tio (10) arbetsdagar efter mottagen porteringsbegäran; övriga tjänster löper vidare.
+---------------------------------------------------------------
+
+SERVICENIVÅ
+Felanmälan dygnet runt. Avhjälpningstid för fel på Företagsfiber: 4 timmar (servicenivå Guld). Vid överskriden avhjälpningstid utgår vite om 10 % av berörd tjänsts månadsavgift per påbörjad 4-timmarsperiod, dock högst 50 %.
+
+ANSVARSBEGRÄNSNING
+Kustlinjes ansvar är begränsat enligt AV punkt 14 till högst sex (6) månadsavgifter.
+
+Ordern är accepterad och bindande när den undertecknats av Kunden.
+
+Västerås 2025-05-22
+
+Fastighets AB Exempelgården
+Karin Holm, VD

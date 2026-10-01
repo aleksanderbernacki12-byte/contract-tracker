@@ -1,0 +1,24 @@
+{
+  "sender": {
+    "address": "per.lindqvist@brflinden.se",
+    "name": "Per Lindqvist",
+    "signature": "Hej, här kommer förvaltningsavtalet som styrelsen skrev under i februari. Kan ni lägga in det? /Per, ordförande Brf Linden"
+  },
+  "counterparty_name": "Fastighets AB Exempelgården",
+  "effective_date": "2026-04-01",
+  "initial_term_months": 24,
+  "notice_period": {
+    "value": 6,
+    "unit": "months"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 24,
+  "milestone_keywords": [
+    "KPI"
+  ],
+  "extension_option": null,
+  "open_ended": false,
+  "expected_deadline": "2027-09-30",
+  "needs_review": false,
+  "note": "Avsändaren är ordförande i Brf Linden, så föreningen är vår part och Exempelgården (förvaltaren) är motpart. Avtalet gäller 2026-04-01–2028-03-31 med 2 års förlängning och 6 mån uppsägning: 2028-03-31 − 6 mån = 2027-09-30 (torsdag)."
+}

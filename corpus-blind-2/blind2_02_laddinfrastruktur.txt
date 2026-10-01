@@ -1,0 +1,80 @@
+AVTAL OM LADDINFRASTRUKTUR OCH LADDTJÄNST
+
+mellan
+
+Fastighets AB Exempelgården, org.nr 559900-0001 ("Fastighetsägaren")
+
+och
+
+Volthamn Laddnät AB, org.nr 559900-2846 ("Operatören")
+
+avseende installation, drift och tillhandahållande av laddtjänst för elfordon i parkeringsgaraget i fastigheten Smedjan 9, Västerås.
+
+§ 1 DEFINITIONER
+
+I detta Avtal ska följande begrepp ha den betydelse som anges nedan.
+
+"Avtalet" – detta avtal inklusive bilagor.
+"Laddpunkt" – ett uttag för laddning av ett (1) elfordon.
+"Laddstationerna" – de 24 Laddpunkter som Operatören installerar enligt Bilaga 1.
+"Startdagen" – den 1 november 2025.
+"Avtalstiden" – perioden från och med Startdagen och sextio (60) månader framåt.
+
+§ 2 OPERATÖRENS ÅTAGANDEN
+
+2.1 Operatören ska på egen bekostnad installera Laddstationerna, inklusive lastbalansering och anslutning till fastighetens elcentral, senast trettio (30) dagar före Startdagen.
+
+2.2 Operatören ansvarar för drift, service, felavhjälpning och kundsupport. Fel som medför att fler än fyra (4) Laddpunkter är ur funktion ska åtgärdas inom tjugofyra (24) timmar.
+
+2.3 Operatören tillhandahåller laddtjänsten till slutanvändare (hyresgäster och besökare) och debiterar dessa direkt enligt Operatörens vid var tid gällande prislista.
+
+§ 3 FASTIGHETSÄGARENS ÅTAGANDEN
+
+3.1 Fastighetsägaren upplåter utan särskild ersättning nödvändigt utrymme i garaget samt tillträde för installation och service.
+
+3.2 Fastighetsägaren ska tillhandahålla el till Laddstationerna. Elförbrukningen mäts via separat mätare och ersätts av Operatören med Fastighetsägarens faktiska kostnad per kWh plus ett påslag om 8 öre/kWh.
+
+§ 4 ERSÄTTNING
+
+4.1 Fastighetsägaren erhåller en intäktsdelning om åtta (8) procent av Operatörens nettointäkter från laddtjänsten i garaget. Avräkning sker kvartalsvis i efterskott senast trettio (30) dagar efter kvartalets utgång.
+
+4.2 Fastighetsägaren betalar en serviceavgift om 1 200 kronor per Laddpunkt och år, som faktureras årsvis i förskott med betalningsvillkor tjugo (20) dagar netto.
+
+§ 5 AVTALSTID OCH FÖRLÄNGNING
+
+5.1 Avtalet gäller under Avtalstiden.
+
+5.2 Mot bakgrund av Operatörens investering i Laddstationerna äger Operatören rätt att förlänga Avtalet med ytterligare trettiosex (36) månader på i övrigt oförändrade villkor. Sådan förlängning ska påkallas genom skriftligt meddelande till Fastighetsägaren senast nio (9) månader före Avtalstidens utgång.
+
+5.3 Om Operatören inte påkallar förlängning enligt 5.2 upphör Avtalet vid Avtalstidens utgång utan föregående uppsägning.
+
+5.4 Vid Avtalets upphörande ska Operatören, om Fastighetsägaren inte väljer att lösa in Laddstationerna enligt § 6, inom tre (3) månader avlägsna Laddstationerna och återställa ytorna.
+
+§ 6 INLÖSEN
+
+6.1 Fastighetsägaren har rätt att vid Avtalets upphörande lösa in Laddstationerna till bokfört restvärde enligt linjär avskrivning över tio (10) år. Fastighetsägaren ska meddela om inlösen senast sex (6) månader före Avtalets upphörande.
+
+§ 7 ANSVAR
+
+7.1 Operatören ansvarar för skada på person eller egendom som orsakas av Laddstationerna. Parternas ansvar för indirekt skada är begränsat till 250 000 kronor per kalenderår.
+
+§ 8 PERSONUPPGIFTER
+
+8.1 Operatören är personuppgiftsansvarig för behandling av slutanvändares personuppgifter i laddtjänsten. Fastighetsägaren behandlar inga personuppgifter för Operatörens räkning.
+
+§ 9 AVTALSBROTT
+
+9.1 Part får säga upp Avtalet till omedelbart upphörande om motparten gör sig skyldig till väsentligt avtalsbrott och inte vidtar rättelse inom fyrtiofem (45) dagar från skriftlig anmaning, eller om motparten försätts i konkurs eller inleder rekonstruktion.
+
+§ 10 ÖVRIGT
+
+10.1 Operatören får inte överlåta Avtalet utan Fastighetsägarens skriftliga samtycke.
+10.2 Svensk lag ska tillämpas på Avtalet. Tvist avgörs av allmän domstol.
+
+Bilaga 1 – Placeringsritning och teknisk specifikation (ej återgiven)
+
+Västerås 2025-08-22
+
+För Fastighets AB Exempelgården        För Volthamn Laddnät AB
+
+Karin Holm                              Elias Fors

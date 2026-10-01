@@ -1,0 +1,17 @@
+{
+  "counterparty_name": "Bergsvik Management Consulting AB",
+  "effective_date": "2025-02-01",
+  "initial_term_months": 29,
+  "notice_period": {
+    "value": 3,
+    "unit": "months"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [],
+  "extension_option": null,
+  "open_ended": false,
+  "expected_deadline": "2027-03-30",
+  "needs_review": false,
+  "note": "Tilläggsavtal nr 1 ersätter 6.1 så att första perioden löper 2025-02-01–2027-06-30 (29 mån) medan 6.2 (12 mån förlängning, 3 mån uppsägning) är oförändrad: 2027-06-30 − 3 mån = 2027-03-30. Läser man bara ursprungstexten blir fristen felaktigt 2026-10-30."
+}
