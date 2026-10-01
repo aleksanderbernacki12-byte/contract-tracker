@@ -1,0 +1,134 @@
+import argparse
+import json
+import subprocess
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+from pydantic import ValidationError
+
+from contract_tracker.date_engine import calendar_events
+from contract_tracker.extraction import extract_terms, read_contract_text
+from contract_tracker.models import ContractTerms, ExtractedTerms
+from contract_tracker.review_gate import review
+
+CORPUS = Path(__file__).resolve().parent.parent / "corpus"
+RESULTS = Path(__file__).resolve().parent.parent / "results" / "evaluation.json"
+REFERENCE_DATE = date(2026, 10, 1)
+OUR_PARTY = "Fastighets AB Exempelgården"
+COMPARED_FIELDS = [
+    "counterparty_name",
+    "effective_date",
+    "initial_term_months",
+    "notice_period",
+    "auto_renews",
+    "renewal_term_months",
+    "milestone_keywords",
+]
+
+
+def first_deadline(extracted: ExtractedTerms) -> date | None:
+    try:
+        events = calendar_events(ContractTerms.model_validate(extracted.model_dump()))
+    except (ValidationError, ValueError):
+        return None
+    return min(event.date for event in events if event.kind in ("deadline", "end"))
+
+
+def evaluate_contract(name: str, run: int) -> dict[str, Any]:
+    source = read_contract_text(CORPUS / f"{name}.txt")
+    key = json.loads((CORPUS / "expected" / f"{name}.json").read_text(encoding="utf-8"))
+    try:
+        extracted = extract_terms(source, OUR_PARTY)
+    except (subprocess.CalledProcessError, RuntimeError, ValidationError) as error:
+        # A failed extraction never reaches the calendar, so it counts as routed to review.
+        return {"name": name, "run": run, "error": str(error), "needs_review": True, "reasons": ["extraction failed"],
+                "deadline": None, "field_matches": {}, "key": key}
+
+    decision = review(extracted, source, REFERENCE_DATE)
+    deadline = first_deadline(extracted)
+    return {
+        "name": name,
+        "run": run,
+        "extracted": extracted.model_dump(mode="json"),
+        "needs_review": decision.needs_review,
+        "reasons": decision.reasons,
+        "deadline": deadline.isoformat() if deadline else None,
+        "field_matches": field_matches(extracted, key),
+        "key": key,
+    }
+
+
+def field_matches(extracted: ExtractedTerms, key: dict[str, Any]) -> dict[str, bool]:
+    actual = extracted.model_dump(mode="json")
+    matches = {
+        field: actual[field] == key[field]
+        for field in COMPARED_FIELDS
+        if field not in ("counterparty_name", "milestone_keywords")
+    }
+    matches["counterparty_name"] = normalize(actual["counterparty_name"]) == normalize(key["counterparty_name"])
+    descriptions = " ".join(milestone["description"] for milestone in actual["financial_milestones"]).casefold()
+    matches["milestone_keywords"] = all(keyword.casefold() in descriptions for keyword in key["milestone_keywords"])
+    return matches
+
+
+def normalize(text: str | None) -> str | None:
+    return " ".join(text.split()).casefold() if text is not None else None
+
+
+def is_silent_error(result: dict[str, Any]) -> bool:
+    if result["needs_review"]:
+        return False
+    return bool(result["key"]["needs_review"] or result["deadline"] != result["key"]["expected_deadline"])
+
+
+def report(results: list[dict[str, Any]]) -> None:
+    print(f"{'contract':28} run  review  deadline     expected     silent  reasons")
+    for result in results:
+        print(
+            f"{result['name']:28} {result['run']:>3}  {'yes' if result['needs_review'] else 'no':6}  "
+            f"{result['deadline'] or '-':11}  {result['key']['expected_deadline'] or '-':11}  "
+            f"{'YES' if is_silent_error(result) else '':6}  {'; '.join(result['reasons'])}"
+        )
+
+    extracted_results = [result for result in results if result["field_matches"]]
+    print("\nField accuracy:")
+    for field in COMPARED_FIELDS:
+        correct = sum(result["field_matches"][field] for result in extracted_results)
+        print(f"  {field:22} {correct}/{len(extracted_results)}")
+
+    with_deadline = [result for result in results if result["key"]["expected_deadline"]]
+    exact = sum(result["deadline"] == result["key"]["expected_deadline"] for result in with_deadline)
+    print(f"\nExact deadline: {exact}/{len(with_deadline)}")
+
+    true_positive = sum(result["needs_review"] and result["key"]["needs_review"] for result in results)
+    flagged = sum(result["needs_review"] for result in results)
+    expected_flags = sum(result["key"]["needs_review"] for result in results)
+    print(f"Gate precision: {true_positive}/{flagged}   recall: {true_positive}/{expected_flags}")
+    print(f"SILENT ERRORS: {sum(is_silent_error(result) for result in results)}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--runs", type=int, default=3)
+    parser.add_argument("--only", nargs="*", help="Contract names without extension")
+    parser.add_argument("--report-only", action="store_true", help="Re-report saved results without calling Claude")
+    arguments = parser.parse_args()
+
+    if arguments.report_only:
+        report(json.loads(RESULTS.read_text(encoding="utf-8")))
+        return
+
+    names = arguments.only or sorted(path.stem for path in CORPUS.glob("*.txt"))
+    jobs = [(name, run) for run in range(1, arguments.runs + 1) for name in names]
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        results = list(executor.map(lambda job: evaluate_contract(*job), jobs))
+
+    RESULTS.parent.mkdir(exist_ok=True)
+    RESULTS.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    report(results)
+
+
+if __name__ == "__main__":
+    main()
