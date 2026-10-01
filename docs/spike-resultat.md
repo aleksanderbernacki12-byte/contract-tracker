@@ -163,3 +163,19 @@ Den första versionen av startdatumsregeln ("även när händelsens datum står 
 Den enda onödiga granskningen i blind 2 är fordonsleasingen med framräknat startdatum, alltså avsiktligt. Telekomavtalet (veckor) och konsultavtalet (prisvillkor) går nu igenom. Blind 2 har därmed styrt ändringar och är inte längre blind. De riktiga avtalen ska köras om efter ändringen.
 
 **Riktiga avtal efter ändringen:** **0 tysta fel**, 3/3 exakt rätt deadline, **precision 2/2**, recall 2/2. avtal C och avtal D går nu igenom grinden med säkerhet 0,88 respektive 0,85, och förtida uppsägning, saknade bilagor och förhandlingsklausulen hamnar i anteckningar. avtal A (MSA) (startdatum saknas, §3.1 mot §3.2) och avtal B (NDA) (ingen avtalstid) går fortfarande till granskning. De tre fältavvikelserna gäller alla avtal A (MSA), som granskas ändå: 11 månader och `open_ended=false` där facit har `null`, samt "Ltd" mot "Limited" (båda formerna står i avtalet).
+
+## Mejldemo 2026-10-01: provet från början till slut
+
+Boten kör under launchd på ett plusalias av ett befintligt Gmail-konto (se specen). Tre mejl skickades från en tillåten adress till aliaset:
+
+1. **Avtal 01** som bilaga: godkänt i grinden, sammanfattning och två inbjudningar (29 september 2028 och 28 september 2029).
+2. **Avtal 08** som bilaga: granskningssvar som förklarar att § 5 och Bilaga 2 anger olika uppsägningstider, med dold kopia till operatören. `approve ct-3 --set notice_period=6 månader` skickade sammanfattning och två inbjudningar.
+3. **PDF utan textlager:** svaret "Vi kunde inte läsa avtalet".
+
+Inbjudningarna visas med OSA-knapp och rätt heldag i Outlook (se specen).
+
+**Fel som provet hittade:** launchd-boten och en manuell `once` hämtade samma mejl samtidigt, och varje mejl besvarades två gånger. Ett lås på databasen (`run_once` tar `fcntl.flock` på `<databas>.lock`) gör nu att körningarna turas om. Ett test med två parallella bottar återskapade felet innan rättningen.
+
+**Omstart:** efter omstart av datorn startade boten av sig själv inom två minuter (`launchctl list` visar ett process-id) med en tom fellogg.
+
+**Kvar inför demor för andra:** en egen avsändaradress på egen domän (till exempel ett alias i Google Workspace), så att raden "<konto> Åt <alias>" försvinner. API-vägen (`extractor = "api"`) är inte validerad med en riktig nyckel.
