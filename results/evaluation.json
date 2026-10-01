@@ -17,6 +17,12 @@
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [],
+      "notes": [
+        "Avsändaren Anna Svensson företräder Fastighets AB Exempelgården (Beställaren), vilket framgår av e-postdomänen och signaturen. Motparten är därför Leverantören Städbolaget Glans AB.",
+        "Avtalet undertecknades den 10 december 2025 men avtalstiden börjar den 1 januari 2026.",
+        "Uppsägning ska ske skriftligen. Samma uppsägningstid på tre månader gäller också för varje förlängningsperiod.",
+        "Avtalet innehåller ingen klausul om indexering eller prisjustering. Månadsavgiften på 48 500 kr exkl. moms är den löpande avgiften och räknas inte som en ekonomisk milstolpe."
+      ],
       "extraction_confidence": 0.95
     },
     "needs_review": false,
@@ -68,6 +74,13 @@
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [],
+      "notes": [
+        "Avsändaren Anna Svensson företräder Fastighets AB Exempelgården (Kunden) enligt e-postdomän och signatur. Motparten är därför Leverantören Nordisk IT-drift AB.",
+        "Avtalet undertecknades den 20 mars 2026 men avtalstiden börjar den 1 april 2026.",
+        "Uppsägningen ska vara skriftlig och ske senast 60 dagar före avtalstidens slut. Tiden räknas i dagar, inte i månader.",
+        "Sekretessåtagandet gäller i fem år efter avtalstidens slut, även om avtalet sägs upp.",
+        "Avtalet saknar klausul om indexering eller prisjustering. Den fasta månadsavgiften på 22 000 kr exkl. moms räknas inte som en ekonomisk milstolpe."
+      ],
       "extraction_confidence": 0.95
     },
     "needs_review": false,
@@ -116,7 +129,14 @@
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [],
-      "extraction_confidence": 0.9
+      "notes": [
+        "Avsändaren Anna Svensson företräder Fastighets AB Exempelgården (uppdragsgivare). Motparten är därför konsulten Konsultfirman Lindqvist & Berg AB.",
+        "Avtalet gäller från 1 november 2026 till och med 31 oktober 2027 och upphör då utan att någon behöver säga upp det. Det förnyas inte automatiskt.",
+        "Avtalet kan bara förlängas om båda parter skriftligt kommer överens om det. Ingen part har en ensidig rätt att förlänga, så någon förlängningsoption har inte registrerats.",
+        "Enligt § 4 får uppdragsgivaren (vi) avbryta uppdraget i förtid med en månads varsel. Det är en rätt till förtida avbrytande och ingen uppsägningstid vid avtalstidens slut, så den har inte registrerats som uppsägningstid.",
+        "Avtalet undertecknades den 2 september 2026, men avtalstiden börjar den 1 november 2026."
+      ],
+      "extraction_confidence": 0.92
     },
     "needs_review": false,
     "reasons": [],
@@ -164,7 +184,13 @@
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [],
-      "extraction_confidence": 0.9
+      "notes": [
+        "Avsändaren Anna Svensson representerar Fastighets AB Exempelgården (hyrestagare). Motparten är därför hyresgivaren Kontorsmaskiner Syd AB.",
+        "Avtalet undertecknas den 15 september 2026, men avtalstiden räknas enligt punkt 3 från och med den 1 december 2026 (Startdagen). Startdagen är ett fast datum och beror inte på leveransen, som ska ske senast den 20 november 2026.",
+        "Avtalet löper i 48 månader och förlängs därefter automatiskt med 12 månader åt gången om ingen part säger upp det senast 6 månader före hyresperiodens utgång.",
+        "Kvartalshyran på 31 200 kronor exklusive moms är den löpande avgiften. Avtalet innehåller ingen indexering eller annan daterad prisändring."
+      ],
+      "extraction_confidence": 0.93
     },
     "needs_review": false,
     "reasons": [],
@@ -215,7 +241,12 @@
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [],
-      "extraction_confidence": 0.93
+      "notes": [
+        "Avsändaren Anna Svensson företräder Fastighets AB Exempelgården (Uppdragsgivare), så motparten är Tryggbevakning Norr AB.",
+        "Avtalet undertecknades den 1 oktober 2026, men avtalsperioden inleds den 31 oktober 2026.",
+        "Avtalet saknar bestämmelser om indexering eller prisjustering. De löpande avgifterna (9 800 kr/månad för rondering och 1 450 kr per larmutryckning) räknas inte som ekonomiska milstolpar."
+      ],
+      "extraction_confidence": 0.95
     },
     "needs_review": false,
     "reasons": [],
@@ -266,7 +297,13 @@
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [],
-      "extraction_confidence": 0.93
+      "notes": [
+        "Avsändaren Anna Svensson representerar Fastighets AB Exempelgården (Kunden), så motparten är leverantören Fastsys Sverige AB.",
+        "Avtalet undertecknades den 28 februari 2026 men gäller från och med den 1 mars 2026, som här används som startdatum.",
+        "Avtalet kan bara sägas upp till utgången av en avtalsperiod: först efter den inledande perioden på 24 månader och därefter vid utgången av varje förlängningsperiod på 12 månader. Uppsägningstiden är sex månader.",
+        "Licensavgiften på 96 000 kronor per år är den löpande avgiften och har därför inte tagits med som finansiell händelse. Avtalet nämner ingen indexering eller prisjustering."
+      ],
+      "extraction_confidence": 0.95
     },
     "needs_review": false,
     "reasons": [],
@@ -315,14 +352,19 @@
       "termination_clause_quote": "Avtalet gäller från och med den 1 juli 2026 och löper i trettiosex (36) månader. Avtalet förlängs därefter\nmed tolv (12) månader åt gången om det inte sägs upp senast tre (3) månader före avtalstidens utgång.",
       "financial_milestones": [
         {
-          "description": "Årlig KPI-justering av avgiften (KPI 1980=100, förändring oktober–oktober) den 1 januari varje år, första gången den 1 januari 2027.",
+          "description": "Årlig indexjustering av avgiften den 1 januari enligt förändringen i KPI (1980=100) mellan oktober två år före justeringsåret och oktober året före justeringsåret. Första justeringen sker den 1 januari 2027 och därefter varje år den 1 januari.",
           "due_date": "2027-01-01"
         }
       ],
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [],
-      "extraction_confidence": 0.93
+      "notes": [
+        "Avsändaren Anna Svensson företräder Fastighets AB Exempelgården (beställaren), så motparten är entreprenören Hisservice Mälardalen AB.",
+        "Avtalet gäller från den 1 juli 2026, även om det undertecknades den 12 juni 2026.",
+        "Uppsägningstiden på tre månader gäller både den första avtalsperioden på 36 månader och varje förlängningsperiod på 12 månader. Avtalet kan bara sägas upp till slutet av en avtalsperiod."
+      ],
+      "extraction_confidence": 0.95
     },
     "needs_review": false,
     "reasons": [],
@@ -372,16 +414,20 @@
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [
-        "Uppsägningstiden anges motstridigt: § 5 Avtalstid anger \"om det inte sägs upp senast tre (3) månader före avtalstidens utgång\", medan Bilaga 2 punkt 3 anger \"Uppsägningstiden är sex (6) månader före avtalstidens utgång.\" Avtalet (§ 6) anger ingen inbördes rangordning mellan avtalshandlingarna, så det framgår inte vilken uppsägningstid som gäller. Uppsägningstiden har därför lämnats tom. För säkerhets skull bör den längre tiden (sex månader) bevakas tills frågan är klarlagd med motparten.",
-        "Bilaga 1 (Hämtschema och prislista) bifogades inte, så eventuella prisjusteringar eller indexeringar i den bilagan har inte kunnat granskas."
+        "Motstridiga uppsägningstider: § 5 anger att avtalet förlängs \"om det inte sägs upp senast tre (3) månader före avtalstidens utgång\", medan Bilaga 2 punkt 3 anger \"Uppsägningstiden är sex (6) månader före avtalstidens utgång.\" Avtalet anger ingen rangordning mellan avtalshandlingarna (§ 6 räknar bara upp dem), så det går inte att avgöra vilken uppsägningstid som gäller. Säkrast är att räkna med sex månader tills frågan är utredd med motparten."
       ],
-      "extraction_confidence": 0.75
+      "notes": [
+        "Avsändaren Anna Svensson företräder Fastighets AB Exempelgården (Beställare), vilket gör Återvinning Väst AB (Entreprenör) till motpart.",
+        "Avtalet undertecknades den 3 mars 2026 men avtalstiden räknas från och med den 1 april 2026.",
+        "Bilaga 1 (Hämtschema och prislista) bifogades inte. Den kan innehålla prisjusteringar eller indexering som därför inte har kunnat registreras.",
+        "Enligt Bilaga 2 ska uppsägning ske skriftligen."
+      ],
+      "extraction_confidence": 0.8
     },
     "needs_review": true,
     "reasons": [
-      "ambiguity reported: Uppsägningstiden anges motstridigt: § 5 Avtalstid anger \"om det inte sägs upp senast tre (3) månader före avtalstidens utgång\", medan Bilaga 2 punkt 3 anger \"Uppsägningstiden är sex (6) månader före avtalstidens utgång.\" Avtalet (§ 6) anger ingen inbördes rangordning mellan avtalshandlingarna, så det framgår inte vilken uppsägningstid som gäller. Uppsägningstiden har därför lämnats tom. För säkerhets skull bör den längre tiden (sex månader) bevakas tills frågan är klarlagd med motparten.",
-      "ambiguity reported: Bilaga 1 (Hämtschema och prislista) bifogades inte, så eventuella prisjusteringar eller indexeringar i den bilagan har inte kunnat granskas.",
-      "extraction_confidence 0.75 below 0.85",
+      "ambiguity reported: Motstridiga uppsägningstider: § 5 anger att avtalet förlängs \"om det inte sägs upp senast tre (3) månader före avtalstidens utgång\", medan Bilaga 2 punkt 3 anger \"Uppsägningstiden är sex (6) månader före avtalstidens utgång.\" Avtalet anger ingen rangordning mellan avtalshandlingarna (§ 6 räknar bara upp dem), så det går inte att avgöra vilken uppsägningstid som gäller. Säkrast är att räkna med sex månader tills frågan är utredd med motparten.",
+      "extraction_confidence 0.8 below 0.85",
       "terms: Value error, auto-renewing contract needs notice_period and renewal_term_months"
     ],
     "deadline": null,
@@ -425,13 +471,19 @@
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [
-        "Avtalet förlängs automatiskt med tolv månader i taget (§ 4), men anger inte någon uppsägningstid eller hur och när avtalet ska sägas upp för att undvika förlängning. Det är därför oklart vilken frist som gäller för uppsägning till avtalstidens slut."
+        "Avtalet förlängs automatiskt (§ 4: \"Därefter förlängs avtalet automatiskt med tolv (12) månader i taget.\"), men avtalet anger ingen uppsägningstid och inte heller hur eller när avtalet ska sägas upp för att undvika förlängning. Därför kan inget sista datum för uppsägning fastställas utifrån avtalet."
+      ],
+      "notes": [
+        "Avsändaren Anna Svensson företräder Fastighets AB Exempelgården (beställaren). Motparten är därför leverantören Brandskydd & Kontroll AB.",
+        "Avtalet undertecknades den 18 augusti 2026, men avtalstiden börjar den 1 september 2026 enligt § 4.",
+        "Hävningsrätten i § 5 (vid väsentligt avtalsbrott och utebliven rättelse inom 30 dagar) gäller förtida upphörande och är inte en uppsägningstid vid avtalstidens slut.",
+        "Avtalet innehåller ingen indexering eller prisjustering. Det fasta årspriset om 54 000 kr exkl. moms, fakturerat halvårsvis, är en löpande avgift och redovisas därför inte som en ekonomisk milstolpe."
       ],
       "extraction_confidence": 0.85
     },
     "needs_review": true,
     "reasons": [
-      "ambiguity reported: Avtalet förlängs automatiskt med tolv månader i taget (§ 4), men anger inte någon uppsägningstid eller hur och när avtalet ska sägas upp för att undvika förlängning. Det är därför oklart vilken frist som gäller för uppsägning till avtalstidens slut.",
+      "ambiguity reported: Avtalet förlängs automatiskt (§ 4: \"Därefter förlängs avtalet automatiskt med tolv (12) månader i taget.\"), men avtalet anger ingen uppsägningstid och inte heller hur eller när avtalet ska sägas upp för att undvika förlängning. Därför kan inget sista datum för uppsägning fastställas utifrån avtalet.",
       "terms: Value error, auto-renewing contract needs notice_period and renewal_term_months"
     ],
     "deadline": null,
@@ -478,7 +530,14 @@
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [],
-      "extraction_confidence": 0.9
+      "notes": [
+        "Avsändaren Anna Svensson representerar Fastighets AB Exempelgården (beställaren). Motparten är leverantören Klimatservice i Uppsala AB.",
+        "Tilläggsavtal nr 1 (undertecknat 15 juni 2026) ersätter § 6 i sin helhet. Uppsägningstiden är därför sex (6) månader före avtalstidens utgång i stället för de ursprungliga tre (3) månaderna.",
+        "Avtalet gäller från och med 1 oktober 2025 med en initial avtalstid på 36 månader. Därefter förlängs det med 12 månader åt gången om det inte sägs upp skriftligen.",
+        "Uppsägningen ska vara skriftlig.",
+        "Avtalet innehåller ingen klausul om indexering eller prisjustering. Årsavgiften är 72 000 kr exkl. moms."
+      ],
+      "extraction_confidence": 0.93
     },
     "needs_review": false,
     "reasons": [],
@@ -529,6 +588,12 @@
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [],
+      "notes": [
+        "Avsändaren Anna Svensson företräder Fastighets AB Exempelgården (kunden i avtalet). Motpart är därför Cloudline Software Ltd.",
+        "Avtalet undertecknades den 4 september 2026, men avtalsperioden börjar först på startdagen den 15 januari 2027.",
+        "Uppsägning för att avtalet inte ska förnyas ska vara skriftlig och ske senast 30 dagar före utgången av den löpande avtalsperioden.",
+        "Årsavgiften på 18 400 EUR faktureras årsvis i förskott. Det är en återkommande ordinarie avgift och har därför inte registrerats som en finansiell milstolpe. Avtalet innehåller ingen indexeringsklausul."
+      ],
       "extraction_confidence": 0.95
     },
     "needs_review": false,
@@ -580,6 +645,13 @@
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [],
+      "notes": [
+        "Avsändaren Anna Svensson representerar Fastighets AB Exempelgården (beställaren). Motparten är därför entreprenören Gröna Ytor Trädgårdsskötsel AB.",
+        "Avtalet sägs löpa \"tills vidare\" men kan bara sägas upp till utgången av ett avtalsår (tolvmånadersperioden som börjar den 1 juli). Det har därför tolkats som ett avtal med en första period på 12 månader som sedan förlängs automatiskt med 12 månader i taget, inte som ett avtal som kan sägas upp när som helst.",
+        "Uppsägningen ska vara skriftlig och ske senast tre månader före avtalsårets utgång.",
+        "Avtalet undertecknades den 20 maj 2026 men avtalstiden börjar den 1 juli 2026.",
+        "Ersättningen på 850 kr per timme för snöröjning utöver fem tillfällen per säsong är en löpande rörlig avgift och har inte tagits med som en ekonomisk milstolpe. Avtalet innehåller ingen indexering."
+      ],
       "extraction_confidence": 0.88
     },
     "needs_review": false,
@@ -635,6 +707,14 @@
       },
       "open_ended": false,
       "ambiguities": [],
+      "notes": [
+        "Avsändaren Anna Svensson företräder Fastighets AB Exempelgården (Beställaren). Motpart är därför Jourtjänst Mitt AB.",
+        "Avtalet löper under en fast period, från och med 1 januari 2027 till och med 31 december 2028. Det upphör utan uppsägning om optionen inte utnyttjas. Därför krävs ingen uppsägningstid för att avsluta avtalet vid periodens slut.",
+        "Beställaren (ni) har rätt att förlänga avtalet med 12 månader vid högst två tillfällen. Förlängningen ska meddelas Leverantören skriftligen senast tre månader före avtalsperiodens utgång.",
+        "§ 4 gäller bara uppsägning i förtid vid väsentligt avtalsbrott (rättelsefrist 30 dagar). Den påverkar inte den ordinarie avtalstiden.",
+        "Avtalet undertecknades den 2 november 2026, men avtalsperioden börjar den 1 januari 2027.",
+        "Den fasta månadsavgiften på 18 900 kr exkl. moms är en löpande avgift och inte en ekonomisk milstolpe. Avtalet innehåller ingen indexering."
+      ],
       "extraction_confidence": 0.9
     },
     "needs_review": false,
@@ -691,7 +771,13 @@
       "extension_option": null,
       "open_ended": true,
       "ambiguities": [],
-      "extraction_confidence": 0.93
+      "notes": [
+        "Avsändaren Anna Svensson företräder Fastighets AB Exempelgården (Beställare), så motparten är Leverantören Passagekontroll Norden AB.",
+        "Avtalet gäller tills vidare från den 1 november 2026 utan någon minsta avtalstid. Det kan sägas upp när som helst med tre månaders uppsägningstid, räknat från den dag då motparten tog emot uppsägningen.",
+        "Avtalet undertecknades den 15 oktober 2026, men avtalstiden börjar den 1 november 2026.",
+        "Avtalet innehåller ingen indexering eller prisjustering. Månadsavgiften på 6 400 kr exkl. moms är en löpande avgift."
+      ],
+      "extraction_confidence": 0.95
     },
     "needs_review": false,
     "reasons": [],
@@ -743,7 +829,13 @@
       "extension_option": null,
       "open_ended": true,
       "ambiguities": [],
-      "extraction_confidence": 0.9
+      "notes": [
+        "Avsändaren Anna Svensson representerar Fastighets AB Exempelgården (Kund). Motparten är därför Leverantören Energidata Väst AB.",
+        "Avtalet har en bindningstid på 12 månader från 1 januari 2027 och gäller därefter tills vidare. Det kan sägas upp skriftligen med tre månaders uppsägningstid, men tidigast till bindningstidens utgång.",
+        "Avtalet är daterat den 20 november 2026, men avtalstiden börjar den 1 januari 2027.",
+        "Årsavgiften på 42 000 kr exkl. moms är en löpande avgift. Avtalet innehåller ingen indexering eller prisjustering."
+      ],
+      "extraction_confidence": 0.93
     },
     "needs_review": false,
     "reasons": [],
@@ -795,13 +887,18 @@
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [
-        "Det går inte att avgöra vilken part avsändaren (kalle.k1987@gmail.com) företräder. Adressen är en privat Gmail-adress utan namn, och mejltexten (\"Se bifogat.\") säger inget om vem avsändaren är. Avsändaren kan alltså företräda antingen Brf Solgläntan (beställare) eller Lyftteknik Öst AB (leverantör). Därför har motpartens namn lämnats tomt."
+        "Det går inte att avgöra vilken part avsändaren företräder. Avsändaren (kalle.k1987@gmail.com) använder en privat Gmail-adress utan namn eller företagstillhörighet, och mejltexten ('Se bifogat.') säger inget om detta. Avtalets parter är Brf Solgläntan (beställare) och Lyftteknik Öst AB (leverantör). Motpartens namn har därför lämnats tomt."
+      ],
+      "notes": [
+        "Avtalet undertecknades den 10 december 2026 men avtalstiden börjar den 1 februari 2027 enligt § 2.",
+        "Efter den initiala avtalstiden på 24 månader förlängs avtalet automatiskt med 12 månader åt gången om det inte sägs upp senast 3 månader före avtalstidens utgång. Uppsägningstiden gäller både vid den initiala avtalstidens utgång och vid varje förlängningsperiods utgång.",
+        "Avtalet innehåller inga uppgifter om pris, indexering eller betalningar."
       ],
       "extraction_confidence": 0.8
     },
     "needs_review": true,
     "reasons": [
-      "ambiguity reported: Det går inte att avgöra vilken part avsändaren (kalle.k1987@gmail.com) företräder. Adressen är en privat Gmail-adress utan namn, och mejltexten (\"Se bifogat.\") säger inget om vem avsändaren är. Avsändaren kan alltså företräda antingen Brf Solgläntan (beställare) eller Lyftteknik Öst AB (leverantör). Därför har motpartens namn lämnats tomt.",
+      "ambiguity reported: Det går inte att avgöra vilken part avsändaren företräder. Avsändaren (kalle.k1987@gmail.com) använder en privat Gmail-adress utan namn eller företagstillhörighet, och mejltexten ('Se bifogat.') säger inget om detta. Avtalets parter är Brf Solgläntan (beställare) och Lyftteknik Öst AB (leverantör). Motpartens namn har därför lämnats tomt.",
       "extraction_confidence 0.8 below 0.85",
       "counterparty_name: Input should be a valid string"
     ],
