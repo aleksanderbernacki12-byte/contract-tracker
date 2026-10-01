@@ -8,7 +8,8 @@ from typing import Any
 from pydantic import ValidationError
 
 from contract_tracker.date_engine import calendar_events
-from contract_tracker.extraction import ClaudeCliExtractor, ExtractionError, SenderContext, read_contract_text
+from contract_tracker.api_extraction import build_api_extractor
+from contract_tracker.extraction import ClaudeCliExtractor, ExtractionError, Extractor, SenderContext, read_contract_text
 from contract_tracker.models import ContractTerms, ExtractedTerms
 from contract_tracker.review_gate import review
 
@@ -65,11 +66,11 @@ def first_deadline(extracted: ExtractedTerms, today: date) -> date | None:
     return min((event.date for event in events if event.kind != "warning"), default=None)
 
 
-def evaluate_contract(corpus: Path, name: str, run: int) -> dict[str, Any]:
+def evaluate_contract(extractor: Extractor, corpus: Path, name: str, run: int) -> dict[str, Any]:
     source = read_contract_text(contract_path(corpus, name))
     key = load_key(corpus, name)
     try:
-        extracted = ClaudeCliExtractor().extract(source, sender_for(key))
+        extracted = extractor.extract(source, sender_for(key))
     except ExtractionError as error:
         # A failed extraction never reaches the calendar, so it counts as routed to review.
         return {"name": name, "run": run, "error": str(error), "needs_review": True, "reasons": ["extraction failed"],
@@ -154,6 +155,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--corpus", type=Path, default=SYNTHETIC_CORPUS)
     parser.add_argument("--runs", type=int, default=3)
+    parser.add_argument("--extractor", choices=("cli", "api"), default="cli")
+    parser.add_argument("--api-account", help="Keychain account holding the API key (the bot's address)")
     parser.add_argument("--only", nargs="*", help="Contract names without extension")
     parser.add_argument(
         "--report-only",
@@ -169,10 +172,13 @@ def main() -> None:
         report([rescore(corpus, result) for result in json.loads(results_path.read_text(encoding="utf-8"))])
         return
 
+    extractor: Extractor = (
+        build_api_extractor(arguments.api_account) if arguments.extractor == "api" else ClaudeCliExtractor()
+    )
     names = arguments.only or sorted(path.stem for path in corpus.iterdir() if path.suffix in (".txt", ".pdf"))
     jobs = [(name, run) for run in range(1, arguments.runs + 1) for name in names]
     with ThreadPoolExecutor(max_workers=4) as executor:
-        results = list(executor.map(lambda job: evaluate_contract(corpus, *job), jobs))
+        results = list(executor.map(lambda job: evaluate_contract(extractor, corpus, *job), jobs))
 
     results_path.parent.mkdir(exist_ok=True)
     results_path.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

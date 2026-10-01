@@ -9,6 +9,7 @@ dependencies = [
     "pypdf>=5",
     "icalendar>=6",
     "holidays>=0.80",
+    "anthropic>=1.11",
 ]
 
 [project.optional-dependencies]
