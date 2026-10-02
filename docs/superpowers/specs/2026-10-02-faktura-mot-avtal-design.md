@@ -82,6 +82,13 @@ De nya modulerna ligger i `src/contract_tracker/invoices/`.
 - Tillåtet pris är ett tak. Bara fakturerat pris över det tillåtna plus 1 kr räknas som avvikelse. Lägre pris flaggas inte.
 - För fasta avgifter (`month`, `year`, `one_off`) jämförs radbeloppet. För `hour` och `item` jämförs á-priset, och differensen redovisas som á-differens × antal. En rad med enheten `hour` eller `item` utan á-pris på fakturan går till granskning.
 - Olika valuta på faktura och avtal går till granskning, utan omräkning.
+- Efter kodgranskning (2026-10-03) går även detta till granskning:
+  - Flera fakturarader mot samma fasta avgift eller engångsavgift. Annars passerar dubbeldebitering, eftersom varje rad jämförs mot hela periodens belopp.
+  - Kreditrader med negativt belopp.
+  - Á-pris × antal som inte stämmer med radbeloppet.
+  - Ett angivet antal på en fast avgift som varken är 1 eller periodens längd i avgiftens enhet.
+  - En fakturarad som modellen är osäker på, även när modellen föreslår att raden saknas i avtalet.
+  - En fakturerad enhet som skiljer sig från avtalets, till exempel dagar mot timpris. Fakturaprompten markerar sådana rader som osäker koppling.
 
 **Index:**
 - Koden räknar fram tillåtet pris justering för justering, från avtalets startdatum till fakturaperiodens start.

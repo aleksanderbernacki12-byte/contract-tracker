@@ -1593,6 +1593,10 @@ def test_prompts_forbid_calculation() -> None:
     assert "Never calculate" in INVOICE_SYSTEM_PROMPT
 
 
+def test_invoice_prompt_treats_another_billing_unit_as_uncertain() -> None:
+    assert "bills a different unit" in INVOICE_SYSTEM_PROMPT
+
+
 def test_price_prompt_routes_inexpressible_terms_to_ambiguities() -> None:
     assert "does not apply to every price line" in PRICE_SYSTEM_PROMPT
     assert "only including VAT" in PRICE_SYSTEM_PROMPT
@@ -1678,7 +1682,9 @@ Rules:
 - Give quantity and unit_price when the invoice states them. amount is the line total excluding VAT.
 - contract_line is the number of the contract price line that the invoice line charges for. Answer null when no
   price line covers it, for example extra work or a product the contract does not price.
-- match_certain is false if more than one price line could fit or you are unsure which one fits.
+- match_certain is false if more than one price line could fit or you are unsure which one fits. It is also
+  false when the invoice line bills a different unit than the price line, for example days or a lump sum against
+  an hourly rate.
 - supplier_name and supplier_org_number belong to the issuer of the invoice. currency is the ISO 4217 code of the
   invoice amounts.
 - Use ambiguities only when the invoice leaves the period, the amounts or the supplier unclear or
