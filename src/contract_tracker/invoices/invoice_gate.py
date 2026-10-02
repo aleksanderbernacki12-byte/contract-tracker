@@ -1,3 +1,4 @@
+import re
 from dataclasses import dataclass, field
 from datetime import date
 from typing import Literal
@@ -5,7 +6,7 @@ from typing import Literal
 from dateutil.relativedelta import relativedelta
 
 from contract_tracker.invoices.index_source import IndexSource
-from contract_tracker.invoices.invoice_check import CheckResult, check
+from contract_tracker.invoices.invoice_check import CheckResult, check, company_key
 from contract_tracker.invoices.price_models import InvoiceData, PriceTerms
 from contract_tracker.models import ContractTerms, ExtractedTerms
 from contract_tracker.review_gate import (
@@ -13,6 +14,10 @@ from contract_tracker.review_gate import (
 )
 
 QUOTE_PREVIEW = 60
+MIN_QUOTE_LENGTH = 10
+NUMBER = re.compile(r"\d{1,3}(?:[ ., ]\d{3})+|\d+")
+INDEX_MENTION = re.compile(r"\bKPI\b|index", re.IGNORECASE)
+COMPARED_KINDS = ("price", "price_ok", "period")
 
 
 @dataclass(frozen=True)
@@ -39,24 +44,48 @@ def assess(
 ) -> Assessment:
     reasons = [f"avtalsvillkor: {problem}" for problem in extraction_problems(extracted, contract_text)]
     reasons += price_problems(price_terms, contract_text)
+    reasons += counterparty_problems(extracted, price_terms)
     reasons += invoice_problems(invoice)
     contract_terms = valid_terms(extracted)
     if contract_terms is None:
         return Assessment(None, reasons)
-    reasons += start_date_problems(contract_terms, invoice)
+    reasons += start_date_problems(contract_terms, invoice, contract_text)
     result = check(price_terms, contract_terms, invoice, index_source, terminated_per)
-    return Assessment(result, reasons + result.problems)
+    reasons += result.problems
+    if not any(finding.kind in COMPARED_KINDS for finding in result.findings):
+        reasons.append("ingen fakturarad kunde jämföras med avtalet")
+    return Assessment(result, reasons)
 
 
-def start_date_problems(contract_terms: ContractTerms, invoice: InvoiceData) -> list[str]:
+def start_date_problems(contract_terms: ContractTerms, invoice: InvoiceData, contract_text: str) -> list[str]:
     # Replaces the deadline gate's plausibility check: a misread year would otherwise yield a confident period finding.
+    problems: list[str] = []
+    start_year = contract_terms.effective_date.year
+    if str(start_year) not in contract_text:
+        problems.append(f"avtalets startår {start_year} står inte i avtalet")
     reference = invoice.period_start or invoice.invoice_date
-    if reference is None:
+    if reference is not None:
+        horizon = relativedelta(years=MAX_YEARS_FROM_TODAY)
+        if not reference - horizon <= contract_terms.effective_date <= reference + horizon:
+            problems.append(
+                f"avtalets startdatum {contract_terms.effective_date} ligger mer än {MAX_YEARS_FROM_TODAY} år från fakturan"
+            )
+    return problems
+
+
+def counterparty_problems(extracted: ExtractedTerms, price_terms: PriceTerms) -> list[str]:
+    if not extracted.counterparty_name or not price_terms.supplier_name:
         return []
-    horizon = relativedelta(years=MAX_YEARS_FROM_TODAY)
-    if reference - horizon <= contract_terms.effective_date <= reference + horizon:
+    if company_key(extracted.counterparty_name) == company_key(price_terms.supplier_name):
         return []
-    return [f"avtalets startdatum {contract_terms.effective_date} ligger mer än {MAX_YEARS_FROM_TODAY} år från fakturan"]
+    return [
+        f"leverantören i prisvillkoren ({price_terms.supplier_name}) är inte avtalets motpart "
+        f"({extracted.counterparty_name})"
+    ]
+
+
+def numbers_in(text: str) -> set[int]:
+    return {int(re.sub(r"\D", "", match)) for match in NUMBER.findall(text)}
 
 
 def price_problems(price_terms: PriceTerms, contract_text: str) -> list[str]:
@@ -72,8 +101,15 @@ def price_problems(price_terms: PriceTerms, contract_text: str) -> list[str]:
     reasons += [
         f"citatet \"{quote[:QUOTE_PREVIEW]}\" finns inte ordagrant i avtalet"
         for quote in quotes
-        if normalize_whitespace(quote) not in source
+        if len(normalize_whitespace(quote)) < MIN_QUOTE_LENGTH or normalize_whitespace(quote) not in source
     ]
+    reasons += [
+        f"beloppet {line.amount} för \"{line.description}\" står inte i avtalets citat"
+        for line in price_terms.price_lines
+        if int(line.amount) not in numbers_in(line.quote)
+    ]
+    if price_terms.indexation is None and INDEX_MENTION.search(contract_text):
+        reasons.append("avtalet nämner index men ingen indexklausul lästes ut")
     return reasons
 
 
@@ -81,4 +117,10 @@ def invoice_problems(invoice: InvoiceData) -> list[str]:
     reasons = [f"oklar faktura: {ambiguity}" for ambiguity in invoice.ambiguities]
     if invoice.extraction_confidence < CONFIDENCE_THRESHOLD:
         reasons.append(f"låg säkerhet i fakturaläsningen ({invoice.extraction_confidence})")
+    if invoice.invoice_date and invoice.period_start:
+        year = relativedelta(years=1)
+        if not invoice.invoice_date - year <= invoice.period_start <= invoice.invoice_date + year:
+            reasons.append(
+                f"fakturadatum {invoice.invoice_date} ligger mer än ett år från fakturaperioden {invoice.period_start}"
+            )
     return reasons

@@ -3,7 +3,7 @@ from typing import Any
 
 from contract_tracker.invoices.invoice_gate import assess
 from contract_tracker.models import ExtractedTerms
-from tests.invoices.helpers import FEE_QUOTE, FakeIndex, invoice, invoice_line, price_terms
+from tests.invoices.helpers import FEE_QUOTE, FakeIndex, invoice, invoice_line, price_line, price_terms
 
 TERM_QUOTE = "Avtalet gäller från den 1 januari 2024 i 36 månader och förlängs med 12 månader i taget."
 CONTRACT_TEXT = f"§ 2 Avgift\n{FEE_QUOTE}\n\n§ 4 Avtalstid\n{TERM_QUOTE}"
@@ -78,3 +78,54 @@ def test_check_problems_become_reasons() -> None:
     assessment = assess(extracted(), price_terms(), other, CONTRACT_TEXT, NO_INDEX, None)
     assert assessment.outcome == "review"
     assert any("leverantören" in reason for reason in assessment.reasons)
+
+
+def test_invoice_without_compared_lines_needs_review() -> None:
+    unmatched_only = invoice([invoice_line("99999.00", contract_line=None)])
+    assessment = assess(extracted(), price_terms(), unmatched_only, CONTRACT_TEXT, NO_INDEX, None)
+    assert assessment.outcome == "review"
+    assert any("ingen fakturarad" in reason for reason in assessment.reasons)
+
+
+def test_empty_invoice_needs_review() -> None:
+    assert assess(extracted(), price_terms(), invoice([]), CONTRACT_TEXT, NO_INDEX, None).outcome == "review"
+
+
+def test_empty_quote_is_not_found() -> None:
+    invented = price_terms(lines=[price_line(amount="9000.00", quote="")])
+    assessment = assess(extracted(), invented, invoice([invoice_line("14500.00")]), CONTRACT_TEXT, NO_INDEX, None)
+    assert assessment.outcome == "review"
+
+
+def test_amount_must_appear_in_its_quote() -> None:
+    misread = price_terms(lines=[price_line(amount="1450.00")])
+    assessment = assess(extracted(), misread, invoice([invoice_line("14500.00")]), CONTRACT_TEXT, NO_INDEX, None)
+    assert assessment.outcome == "review"
+    assert any("beloppet" in reason for reason in assessment.reasons)
+
+
+def test_index_clause_in_the_text_without_extracted_indexation_needs_review() -> None:
+    text = CONTRACT_TEXT + "\n\n§ 3 Prisjustering\nAvgiften justeras årligen med förändringen av KPI."
+    assessment = assess(extracted(), price_terms(), invoice([invoice_line("14500.00")]), text, NO_INDEX, None)
+    assert assessment.outcome == "review"
+    assert any("index" in reason for reason in assessment.reasons)
+
+
+def test_invoice_date_far_from_the_period_needs_review() -> None:
+    misread = invoice([invoice_line("14500.00")], start=date(2024, 3, 1), end=date(2024, 3, 31),
+                      invoice_date=date(2026, 3, 5))
+    assessment = assess(extracted(), price_terms(), misread, CONTRACT_TEXT, NO_INDEX, None)
+    assert any("fakturadatum" in reason for reason in assessment.reasons)
+
+
+def test_start_year_must_appear_in_the_contract() -> None:
+    assessment = assess(extracted(effective_date="2021-01-01"), price_terms(), invoice([invoice_line("14500.00")]),
+                        CONTRACT_TEXT, NO_INDEX, None)
+    assert any("2021" in reason for reason in assessment.reasons)
+
+
+def test_supplier_must_be_the_counterparty() -> None:
+    own = price_terms(supplier_name="Fastighets AB Exempelgården", supplier_org_number=None)
+    bill = invoice([invoice_line("14500.00")], supplier_name="Fastighets AB Exempelgården", supplier_org_number=None)
+    assessment = assess(extracted(), own, bill, CONTRACT_TEXT, NO_INDEX, None)
+    assert any("motpart" in reason for reason in assessment.reasons)
