@@ -44,7 +44,7 @@ def test_yearly_fee_is_scaled_to_a_quarterly_invoice() -> None:
     assert result.findings[0].allowed == Decimal("42000.00")
 
 
-def test_hourly_rate_compares_the_unit_price() -> None:
+def test_hourly_line_compares_the_stated_total() -> None:
     terms = price_terms([price_line(), price_line(amount="450.00", unit="hour")])
     lines = [invoice_line("14500.00"), invoice_line("3120.00", contract_line=1, quantity="6", unit_price="520.00")]
     result = check(terms, CONTRACT, invoice(lines), NO_INDEX, None)
@@ -53,12 +53,11 @@ def test_hourly_rate_compares_the_unit_price() -> None:
     assert finding.difference == Decimal("420.00")
 
 
-def test_overbilled_hourly_total_is_a_price_finding() -> None:
+def test_hourly_total_that_differs_from_price_times_quantity_cannot_be_decided() -> None:
     terms = price_terms([price_line(amount="450.00", unit="hour")])
     result = check(terms, CONTRACT, invoice([invoice_line("3600.00", quantity="6", unit_price="450.00")]), NO_INDEX, None)
-    [finding] = result.findings
-    assert finding.kind == "price"
-    assert finding.difference == Decimal("900.00")
+    assert any("á-pris × antal" in problem for problem in result.problems)
+    assert all(finding.kind != "price" for finding in result.findings)
 
 
 def test_hourly_line_without_unit_price_cannot_be_decided() -> None:
@@ -122,7 +121,7 @@ def test_first_adjustment_before_the_contract_start_cannot_be_decided() -> None:
     assert any("första justering" in problem for problem in result.problems)
 
 
-def test_supplier_matches_on_org_number() -> None:
+def test_supplier_with_another_org_number_cannot_be_decided() -> None:
     other = invoice([invoice_line("14500.00")], supplier_org_number="556677-8899")
     assert any("leverantören" in problem for problem in check(price_terms(), CONTRACT, other, NO_INDEX, None).problems)
 
@@ -134,3 +133,81 @@ def test_supplier_name_ignores_case_and_company_form() -> None:
 
 def test_money_is_written_the_swedish_way() -> None:
     assert money(Decimal("4288.2"), "SEK") == "4 288,20 SEK"
+
+
+def test_two_lines_on_the_same_fixed_fee_cannot_be_decided() -> None:
+    lines = [invoice_line("14500.00"), invoice_line("14500.00")]
+    result = check(price_terms(), CONTRACT, invoice(lines), NO_INDEX, None)
+    assert any("flera fakturarader" in problem for problem in result.problems)
+
+
+def test_monthly_itemisation_of_a_quarter_cannot_be_decided() -> None:
+    quarter = invoice([invoice_line("20000.00") for _ in range(3)], start=date(2026, 1, 1), end=date(2026, 3, 31))
+    result = check(price_terms(), CONTRACT, quarter, NO_INDEX, None)
+    assert any("flera fakturarader" in problem for problem in result.problems)
+
+
+def test_several_hourly_lines_on_one_rate_are_checked_one_by_one() -> None:
+    terms = price_terms([price_line(amount="450.00", unit="hour")])
+    lines = [invoice_line("2700.00", quantity="6", unit_price="450.00"),
+             invoice_line("1800.00", quantity="4", unit_price="450.00")]
+    result = check(terms, CONTRACT, invoice(lines), NO_INDEX, None)
+    assert result.problems == []
+    assert [finding.kind for finding in result.findings] == ["price_ok", "price_ok"]
+
+
+def test_unit_price_times_quantity_must_match_the_line_total() -> None:
+    terms = price_terms([price_line(amount="450.00", unit="hour")])
+    misread = invoice([invoice_line("3120.00", quantity="7", unit_price="520.00")])
+    assert any("á-pris × antal" in problem for problem in check(terms, CONTRACT, misread, NO_INDEX, None).problems)
+
+
+def test_stated_quantity_on_a_fixed_fee_must_fit_the_period() -> None:
+    three_months = invoice([invoice_line("43500.00", quantity="3", unit_price="14500.00")])
+    result = check(price_terms(), CONTRACT, three_months, NO_INDEX, None)
+    assert any("angivet antal" in problem for problem in result.problems)
+
+
+def test_quantity_one_on_a_quarterly_share_of_a_yearly_fee_is_accepted() -> None:
+    terms = price_terms([price_line(amount="168000.00", unit="year")])
+    quarter = invoice([invoice_line("42000.00", quantity="1")], start=date(2026, 1, 1), end=date(2026, 3, 31))
+    result = check(terms, CONTRACT, quarter, NO_INDEX, None)
+    assert result.problems == []
+    assert result.findings[0].kind == "price_ok"
+
+
+def test_one_off_with_quantity_two_cannot_be_decided() -> None:
+    terms = price_terms([price_line(amount="5000.00", unit="one_off")])
+    two = invoice([invoice_line("10000.00", quantity="2", unit_price="5000.00")])
+    assert any("angivet antal" in problem for problem in check(terms, CONTRACT, two, NO_INDEX, None).problems)
+
+
+def test_uncertain_unmatched_line_goes_to_review() -> None:
+    lines = [invoice_line("14500.00"), invoice_line("3200.00", contract_line=None, certain=False)]
+    result = check(price_terms(), CONTRACT, invoice(lines), NO_INDEX, None)
+    assert any("osäker koppling" in problem for problem in result.problems)
+
+
+def test_credit_line_cannot_be_decided() -> None:
+    lines = [invoice_line("14500.00"), invoice_line("-14500.00", contract_line=None)]
+    result = check(price_terms(), CONTRACT, invoice(lines), NO_INDEX, None)
+    assert any("kreditrad" in problem for problem in result.problems)
+
+
+def test_difference_of_exactly_one_krona_is_within_tolerance() -> None:
+    assert check(price_terms(), CONTRACT, invoice([invoice_line("14501.00")]), NO_INDEX, None).findings[0].kind == "price_ok"
+    assert check(price_terms(), CONTRACT, invoice([invoice_line("14501.01")]), NO_INDEX, None).findings[0].kind == "price"
+
+
+def test_overcharge_just_above_the_rounding_band_is_reported() -> None:
+    terms = price_terms(index=indexation(first_adjustment_date=date(2026, 1, 1)))
+    index = FakeIndex({(2024, 10): "400", (2025, 10): "410"})
+    # Band 8,43; 14 871,00 − 14 862,50 = 8,50 is above it.
+    result = check(terms, CONTRACT, invoice([invoice_line("14871.00")]), index, None)
+    assert result.problems == []
+    assert result.findings[0].kind == "price"
+
+
+def test_supplier_matches_on_org_number_even_when_names_differ() -> None:
+    renamed = invoice([invoice_line("14500.00")], supplier_name="Glans Städ & Fönster")
+    assert check(price_terms(), CONTRACT, renamed, NO_INDEX, None).problems == []

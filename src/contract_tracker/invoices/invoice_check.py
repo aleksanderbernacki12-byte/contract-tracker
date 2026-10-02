@@ -1,4 +1,5 @@
 import re
+from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from decimal import ROUND_HALF_UP, Decimal
@@ -129,6 +130,18 @@ def check(
     if currency is None:
         return CheckResult(problems=[*problems, "fakturan anger ingen valuta"])
 
+    fixed_fee_uses = Counter(
+        line.contract_line
+        for line in invoice.lines
+        if line.contract_line is not None
+        and 0 <= line.contract_line < len(price_terms.price_lines)
+        and is_fixed_fee(price_terms.price_lines[line.contract_line])
+    )
+    for contract_line_number, uses in fixed_fee_uses.items():
+        if uses > 1:
+            description = price_terms.price_lines[contract_line_number].description
+            problems.append(f"flera fakturarader avser samma fasta avgift: {description}")
+
     findings: list[Finding] = []
     for number, line in enumerate(invoice.lines):
         try:
@@ -147,11 +160,13 @@ def line_check(
     currency: str,
     index_source: IndexSource,
 ) -> Finding:
+    if line.amount < 0:
+        raise CannotDecide("kreditrad (negativt belopp) bedöms inte automatiskt")
+    if not line.match_certain:
+        raise CannotDecide(f"osäker koppling av \"{line.description}\" till avtalet")
     if line.contract_line is None:
         explanation = f"Raden \"{line.description}\" finns inte i avtalet. Kontrollera om den är beställd."
         return Finding("unmatched_line", number, line.amount, None, None, explanation)
-    if not line.match_certain:
-        raise CannotDecide(f"osäker koppling av \"{line.description}\" till avtalet")
     if not 0 <= line.contract_line < len(price_terms.price_lines):
         raise CannotDecide(f"\"{line.description}\" är kopplad till en avtalsrad som inte finns")
     contract_line = price_terms.price_lines[line.contract_line]
@@ -172,10 +187,14 @@ def line_check(
     else:
         if line.unit_price is None or line.quantity is None:
             raise CannotDecide(f"\"{line.description}\" saknar á-pris eller antal")
+        if abs(to_cents(line.unit_price * line.quantity) - line.amount) > TOLERANCE:
+            raise CannotDecide("á-pris × antal stämmer inte med radbeloppet")
         multiplier = line.quantity
+    if is_fixed_fee(contract_line) and line.quantity is not None and line.quantity not in (Decimal(1), multiplier):
+        raise CannotDecide("angivet antal stämmer inte med avtalets enhet och perioden")
 
     allowed = to_cents(unit_price * multiplier)
-    # The stated line total, not unit price × quantity, so an overbilled total is caught as well.
+    # The total and á-pris × antal must agree before anything is judged, so a misread amount goes to review.
     invoiced = line.amount
     difference = to_cents(invoiced - allowed)
     adjustments = len(adjustment_dates(indexation, start)) if indexation is not None else 0
@@ -191,6 +210,10 @@ def line_check(
         f"{money(allowed, currency)}. Överdebitering {money(difference, currency)}.{indexed}"
     )
     return Finding("price", number, invoiced, allowed, difference, explanation, contract_line.quote)
+
+
+def is_fixed_fee(contract_line: PriceLine) -> bool:
+    return contract_line.unit in MONTHS_PER_UNIT or contract_line.unit == "one_off"
 
 
 def whole_months(start: date, end: date) -> int | None:
