@@ -75,7 +75,7 @@ class InvoiceLine(BaseModel):
     contract_line: int | None = Field(
         description="The number N of the 'Avtalsrad N' this invoice line charges for. Null only if no price line could cover it."
     )
-    match_certain: bool = Field(description="False if more than one price line could fit, if you are unsure, or if the line bills a different unit than the price line.")
+    match_certain: bool = Field(description="False if more than one price line could fit, if you are unsure, if you answer null but a price line might cover it, or if the line bills a different unit than the price line.")
 
 
 class InvoiceData(BaseModel):

@@ -55,3 +55,21 @@ def test_price_prompt_requires_a_stated_year_for_the_first_adjustment() -> None:
 def test_one_off_lines_are_labelled_as_one_off_amounts() -> None:
     content = build_invoice_content("Faktura", price_terms([price_line(amount="5000.00", unit="one_off")]))
     assert "5000.00 SEK engångsbelopp" in content
+
+
+def test_price_prompt_covers_relative_base_months_unnamed_periods_and_unclear_caps() -> None:
+    assert "under föregående kalenderår" in PRICE_PROMPT
+    assert "is a comparison month" in PRICE_PROMPT
+    assert "compares with the base month or with the previous adjustment" in PRICE_PROMPT
+    assert "löpande räkning" in PRICE_PROMPT
+    assert "Use ambiguities only for the cases above" in PRICE_PROMPT
+    assert "other than the yearly index adjustment itself" in PRICE_PROMPT
+
+
+def test_invoice_prompt_answers_null_for_relative_periods() -> None:
+    assert "kommande kvartal" in INVOICE_PROMPT
+
+
+def test_quote_with_a_line_break_is_rendered_on_one_line() -> None:
+    content = build_invoice_content("Faktura", price_terms([price_line(quote="Avgiften är\n14 500 kronor")]))
+    assert 'Avtalstext: "Avgiften är 14 500 kronor"' in content

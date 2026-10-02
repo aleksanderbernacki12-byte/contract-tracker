@@ -1,5 +1,6 @@
 from contract_tracker.extraction import run_claude_cli
 from contract_tracker.invoices.price_models import InvoiceData, PriceTerms
+from contract_tracker.review_gate import normalize_whitespace
 
 INVOICE_SYSTEM_PROMPT = """You read a supplier invoice so that it can be checked against the contract it was issued
 under. You get the contract's price lines as "Avtalsrad N", each with the contract text it comes from, followed by
@@ -14,7 +15,7 @@ Rules:
 - period_start and period_end are the service period the invoice charges for, stated in the header or in the
   line texts. A period stated as a month, quarter or year, such as "mars 2026" or "Q1 2026", runs from its first
   to its last day; this conversion is not a calculation. If the invoice only states an invoice date or a due
-  date, answer null.
+  date, answer null. A period counted from another date, such as "kommande kvartal", is a calculation; answer null.
 - If lines charge for different periods, such as a fee for April and hours worked in March, or a line covers
   another period than period_start to period_end, describe it in ambiguities.
 - If the document is a credit note (kreditfaktura) or credits an earlier invoice, describe it in ambiguities.
@@ -47,7 +48,7 @@ UNIT_LABELS = {
 def build_invoice_content(invoice_text: str, price_terms: PriceTerms) -> str:
     contract_lines = "\n".join(
         f"Avtalsrad {number}: {line.description} — {line.amount} {line.currency} {UNIT_LABELS[line.unit]}. "
-        f"Avtalstext: \"{line.quote}\""
+        f"Avtalstext: \"{normalize_whitespace(line.quote)}\""
         for number, line in enumerate(price_terms.price_lines)
     ) or "(avtalet anger inga prisrader)"
     return f"=== AVTALETS PRISRADER ===\n{contract_lines}\n\n=== FAKTURA ===\n{invoice_text}"

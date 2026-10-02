@@ -18,8 +18,9 @@ Rules:
 - Every quote must be copied character for character from one contiguous passage of the contract. Do not join
   separate passages, paraphrase or fix typos.
 - An amendment that replaces a price or the indexation from the contract start is not a conflict: use the
-  amended terms. If an amendment or the contract changes a price or the indexation from a later date, such as
-  one price for 2024 and another for 2025, describe it in ambiguities.
+  amended terms. If an amendment or the contract changes a price or the indexation from a later date, other
+  than the yearly index adjustment itself, such as one price for 2024 and another for 2025, describe it in
+  ambiguities.
 - indexation is only for prices adjusted by a published index. series is SE_KPI only for SCB's KPI (totalindex,
   1980=100 or 2020=100) and SE_KPIF only for KPIF itself. KPIF-XE, KPIX, KPI-KS, nettoprisindex, HIKP/HICP,
   AKI, entreprenadindex and any foreign index are OTHER. English "CPI" is SE_KPI only when the contract ties it
@@ -28,11 +29,16 @@ Rules:
   from_base when every adjustment compares with one fixed base month.
 - base_year and base_month are the base month as the contract states it ("basmånad", "basindex"), for either
   method. Answer null when none is stated or when it is described by an event, such as the month of signing.
+- A base month stated relative to the adjustment, such as "oktober föregående år som basmånad", is a comparison
+  month, not base_year and base_month. Do not infer the comparison month from the base month.
 - comparison_month is the month whose index value an adjustment uses, and comparison_year_offset its year
   relative to the year of the adjustment. "Oktober året före justeringsåret" is month 10 with offset -1. If only
   a month is named, such as "KPI för oktober", it is the latest such month before the adjustment: offset -1 when
   that month is the adjustment month or later in the year, otherwise 0. If the comparison month is described by
   publication, such as "senast publicerade KPI", answer null for comparison_month and comparison_year_offset and
+  describe it in ambiguities.
+  If the index change is described by a period without named months, such as "under föregående kalenderår"
+  or "den senaste tolvmånadersperioden", answer null for comparison_month and comparison_year_offset and
   describe it in ambiguities.
 - first_adjustment_date is the first date prices change, given only when the contract states that date with its
   year. Later adjustments are assumed to be yearly on the same day. If the contract states only a recurring day,
@@ -40,6 +46,8 @@ Rules:
   it in ambiguities. If adjustments are not yearly, describe it in ambiguities.
 - cap_percent and floor_percent limit each adjustment. "Dock högst 3 procent" and "capped at 3 %" are a cap of 3.
   "Priset ska inte sänkas" and "shall not be reduced" are a floor of 0.
+  If a cap or floor applies and the contract does not say whether each adjustment compares with the base month
+  or with the previous adjustment, describe it in ambiguities.
 - If any part of a price or indexation term cannot be expressed in these fields, describe it in ambiguities.
   Examples are a cap or floor that is not a fixed percentage per adjustment, "KPI plus 2 procentenheter", only
   part of the index change, a threshold before prices change, indexation of only part of a price, and indexation
@@ -49,9 +57,12 @@ Rules:
   ambiguities.
 - If the contract states a price or an indexation term inconsistently, describe it in ambiguities and lower
   extraction_confidence.
-- These are not ambiguities: payment terms, late payment interest, invoice fees, expenses charged at cost, and
-  prices that do not mention VAT. Use notes, at most three, for the most important of those matters. Matters you
-  put in notes do not make the fields less certain.
+- These are not ambiguities: payment terms, late payment interest, invoice fees, expenses charged at cost, work
+  or goods priced by the supplier's price list or on account (löpande räkning), and prices that do not mention
+  VAT. Use notes, at most three, for the most important of those matters. Matters you put in notes do not make
+  the fields less certain.
+- Use ambiguities only for the cases above or when the contract leaves price amounts, units, currency or
+  indexation unclear or contradictory.
 - extraction_confidence is your honest probability that every field is correct.
 - Write ambiguities and notes in Swedish, because they are shown to the customer."""
 
