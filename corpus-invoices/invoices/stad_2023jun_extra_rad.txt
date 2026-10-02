@@ -1,0 +1,22 @@
+FAKTURA
+
+Leverantör: Städbolaget Glans AB
+Org.nr: 559900-0105
+Bankgiro: 5050-0105
+
+Kund: Fastighets AB Exempelgården, org.nr 559900-0001
+
+Fakturanummer: 2023-0621
+Fakturadatum: 2023-07-03
+Förfallodatum: 2023-08-02
+Period: 2023-06-01 – 2023-06-30
+
+Specifikation (belopp exklusive moms)
+Lokalvård juni 2023
+    14 935,00 kr
+Fönsterputs enligt beställning 12/6
+    3 200,00 kr
+
+Summa exklusive moms: 18 135,00 kr
+Moms 25 %: 4 533,75 kr
+Att betala: 22 668,75 kr

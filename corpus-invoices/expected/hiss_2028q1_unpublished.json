@@ -1,0 +1,8 @@
+{
+  "contract": "hiss_kpi",
+  "terminated_per": null,
+  "needs_review": true,
+  "outcome": "review",
+  "findings": [],
+  "note": "Justeringen 2028-01-01 kräver KPI oktober 2027, som inte finns i indextabellen. Avtalet har förlängts till 2028-06-30."
+}

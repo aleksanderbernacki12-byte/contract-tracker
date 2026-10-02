@@ -1,0 +1,20 @@
+FAKTURA
+
+Leverantör: Fastighetsservice Väst AB
+Org.nr: 559900-0644
+Bankgiro: 5050-0644
+
+Kund: Fastighets AB Exempelgården, org.nr 559900-0001
+
+Fakturanummer: FSV-2603-11
+Fakturadatum: 2026-03-02
+Förfallodatum: 2026-04-01
+Period: 2026-03-01 – 2026-03-31
+
+Specifikation (belopp exklusive moms)
+Vaktmästeritjänster mars 2026
+    7 214,12 kr
+
+Summa exklusive moms: 7 214,12 kr
+Moms 25 %: 1 803,53 kr
+Att betala: 9 017,65 kr

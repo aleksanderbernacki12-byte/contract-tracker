@@ -1,0 +1,20 @@
+FAKTURA
+
+Leverantör: Konsultbolaget Klar AB
+Org.nr: 559900-0311
+Bankgiro: 5050-0311
+
+Kund: Fastighets AB Exempelgården, org.nr 559900-0001
+
+Fakturanummer: K-2026-092
+Fakturadatum: 2026-10-01
+Förfallodatum: 2026-10-31
+Period: 2026-09-01 – 2026-09-30
+
+Specifikation (belopp exklusive moms)
+Konsulttimmar energikartläggning september 2026
+    20 tim × 1 150,00 kr = 23 000,00 kr
+
+Summa exklusive moms: 23 000,00 kr
+Moms 25 %: 5 750,00 kr
+Att betala: 28 750,00 kr

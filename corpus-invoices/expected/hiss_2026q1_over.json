@@ -1,0 +1,14 @@
+{
+  "contract": "hiss_kpi",
+  "terminated_per": null,
+  "needs_review": false,
+  "outcome": "deviation",
+  "findings": [
+    {
+      "kind": "price",
+      "invoice_line": 0,
+      "difference": "4135.73"
+    }
+  ],
+  "note": "Fakturerat 42 000 × 1,06² = 47 191,20. Tillåtet 168 000 × KPI 2024-10/2023-10 (415,51/409,07) × KPI 2025-10/2024-10 (419,35/415,51) × 3/12 = 43 055,47. Differens 4 135,73, långt över avrundningsbandet 43,56."
+}

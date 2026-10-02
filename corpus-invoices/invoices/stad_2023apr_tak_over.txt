@@ -1,0 +1,20 @@
+FAKTURA
+
+Leverantör: Städbolaget Glans AB
+Org.nr: 559900-0105
+Bankgiro: 5050-0105
+
+Kund: Fastighets AB Exempelgården, org.nr 559900-0001
+
+Fakturanummer: 2023-0412
+Fakturadatum: 2023-05-02
+Förfallodatum: 2023-06-01
+Period: 2023-04-01 – 2023-04-30
+
+Specifikation (belopp exklusive moms)
+Lokalvård april 2023
+    16 193,38 kr
+
+Summa exklusive moms: 16 193,38 kr
+Moms 25 %: 4 048,35 kr
+Att betala: 20 241,73 kr

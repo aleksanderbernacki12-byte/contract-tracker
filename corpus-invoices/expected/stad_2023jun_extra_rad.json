@@ -1,0 +1,8 @@
+{
+  "contract": "stad_kpi_tak",
+  "terminated_per": null,
+  "needs_review": false,
+  "outcome": "ok",
+  "findings": [],
+  "note": "Lokalvård 14 500 × 1,03 = 14 935,00 (tak 3 %). Fönsterputsen finns inte i avtalet och är bara en upplysning (unmatched_line)."
+}

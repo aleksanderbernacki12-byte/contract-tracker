@@ -1,0 +1,8 @@
+{
+  "contract": "konsult_fast",
+  "terminated_per": null,
+  "needs_review": true,
+  "outcome": "review",
+  "findings": [],
+  "note": "Fakturan är utställd av Konsultbolaget Klarsyn AB, 559900-0999, inte avtalets Konsultbolaget Klar AB, 559900-0311."
+}

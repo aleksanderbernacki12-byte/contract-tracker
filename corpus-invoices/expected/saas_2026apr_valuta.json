@@ -1,0 +1,8 @@
+{
+  "contract": "saas_eur",
+  "terminated_per": null,
+  "needs_review": true,
+  "outcome": "review",
+  "findings": [],
+  "note": "Fakturan är i SEK men avtalet i EUR. Ingen valutaomräkning görs automatiskt."
+}

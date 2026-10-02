@@ -1,0 +1,14 @@
+{
+  "contract": "konsult_fast",
+  "terminated_per": null,
+  "needs_review": false,
+  "outcome": "deviation",
+  "findings": [
+    {
+      "kind": "price",
+      "invoice_line": 0,
+      "difference": "3200.00"
+    }
+  ],
+  "note": "Timpris 1 250 kr mot avtalets 1 150 kr, 32 timmar: 32 × 100 = 3 200,00."
+}

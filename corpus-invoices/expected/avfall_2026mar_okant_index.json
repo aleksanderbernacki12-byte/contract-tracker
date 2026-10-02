@@ -1,0 +1,8 @@
+{
+  "contract": "avfall_okant_index",
+  "terminated_per": null,
+  "needs_review": true,
+  "outcome": "review",
+  "findings": [],
+  "note": "Avfallsindex A12:1 finns inte i indextabellen, så tillåtet pris kan inte räknas fram."
+}

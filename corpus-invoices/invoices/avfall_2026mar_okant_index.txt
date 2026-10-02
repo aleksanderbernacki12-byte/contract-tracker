@@ -1,0 +1,20 @@
+FAKTURA
+
+Leverantör: Återvinning Norr AB
+Org.nr: 559900-0533
+Bankgiro: 5050-0533
+
+Kund: Fastighets AB Exempelgården, org.nr 559900-0001
+
+Fakturanummer: AN-26-0309
+Fakturadatum: 2026-03-02
+Förfallodatum: 2026-04-01
+Period: 2026-03-01 – 2026-03-31
+
+Specifikation (belopp exklusive moms)
+Avfallshantering mars 2026
+    4 100,00 kr
+
+Summa exklusive moms: 4 100,00 kr
+Moms 25 %: 1 025,00 kr
+Att betala: 5 125,00 kr

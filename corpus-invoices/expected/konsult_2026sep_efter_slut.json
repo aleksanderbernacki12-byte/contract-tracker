@@ -1,0 +1,14 @@
+{
+  "contract": "konsult_fast",
+  "terminated_per": null,
+  "needs_review": false,
+  "outcome": "deviation",
+  "findings": [
+    {
+      "kind": "period",
+      "invoice_line": null,
+      "difference": "23000.00"
+    }
+  ],
+  "note": "Avtalet upphörde 2026-08-31 utan förlängning. Hela beloppet 20 × 1 150 = 23 000,00 saknar stöd i avtalet."
+}

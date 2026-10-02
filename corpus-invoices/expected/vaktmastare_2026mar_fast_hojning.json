@@ -1,0 +1,8 @@
+{
+  "contract": "vaktmastare_fast_hojning",
+  "terminated_per": null,
+  "needs_review": true,
+  "outcome": "review",
+  "findings": [],
+  "note": "Fast höjning 3 % per år stöds inte: 6 800 × 1,03² = 7 214,12 vore rätt enligt avtalet, men granskas."
+}

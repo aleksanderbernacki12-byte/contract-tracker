@@ -1,0 +1,28 @@
+SOFTWARE SUBSCRIPTION AGREEMENT
+
+This Software Subscription Agreement (the "Agreement") is entered into by and between Nordlytics Ltd,
+a company registered in England and Wales under company number 12345678 ("Nordlytics"), and
+Fastighets AB Exempelgården, Swedish corporate ID 559900-0001 (the "Customer").
+
+1. Subscription
+Nordlytics grants the Customer a non-exclusive, non-transferable right to use the Nordlytics energy
+monitoring platform for the Customer's properties.
+
+2. Fees and Payment
+The subscription fee is EUR 1,200 per month excluding VAT. The fee is invoiced monthly in advance and
+invoices are payable within thirty (30) days of the invoice date.
+
+3. Term and Renewal
+This Agreement commences on 1 June 2025 (the "Effective Date") and continues for an initial term of
+twelve (12) months. Thereafter it renews automatically for successive periods of twelve (12) months unless
+either party gives written notice of non-renewal at least sixty (60) days before the end of the
+then-current term.
+
+4. Data Protection
+Nordlytics processes personal data on behalf of the Customer in accordance with the Data Processing
+Addendum attached as Schedule 2.
+
+5. Governing Law
+This Agreement is governed by the laws of Sweden.
+
+Signed on 20 May 2025.

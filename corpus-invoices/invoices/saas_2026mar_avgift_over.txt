@@ -1,0 +1,21 @@
+INVOICE
+
+Supplier: Nordlytics Ltd
+Company no.: 12345678
+Registered in England and Wales
+
+Bill to: Fastighets AB Exempelgården, Swedish corporate ID 559900-0001
+
+Invoice number: NL-2026-0301
+Invoice date: 2026-03-01
+Due date: 2026-03-31
+Service period: 2026-03-01 – 2026-03-31
+Currency: EUR
+
+Description (amounts excluding VAT)
+Nordlytics platform subscription, March 2026
+    EUR 1,350.00
+
+Subtotal excluding VAT: EUR 1,350.00
+VAT: EUR 0.00 (reverse charge, VAT to be accounted for by the customer)
+Total due: EUR 1,350.00

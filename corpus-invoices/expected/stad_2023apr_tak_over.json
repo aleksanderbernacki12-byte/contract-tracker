@@ -1,0 +1,14 @@
+{
+  "contract": "stad_kpi_tak",
+  "terminated_per": null,
+  "needs_review": false,
+  "outcome": "deviation",
+  "findings": [
+    {
+      "kind": "price",
+      "invoice_line": 0,
+      "difference": "1258.38"
+    }
+  ],
+  "note": "KPI 2023-01/2022-01 = 391,50/350,56 = 1,1168, över taket 3 %. Fakturerat utan tak: 14 500 × 1,1168 = 16 193,38. Tillåtet 14 500 × 1,03 = 14 935,00. Differens 1 258,38, avrundningsband 8,47."
+}

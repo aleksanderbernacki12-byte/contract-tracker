@@ -1,0 +1,14 @@
+{
+  "contract": "saas_eur",
+  "terminated_per": null,
+  "needs_review": false,
+  "outcome": "deviation",
+  "findings": [
+    {
+      "kind": "price",
+      "invoice_line": 0,
+      "difference": "150.00"
+    }
+  ],
+  "note": "EUR 1 350,00 mot avtalets EUR 1 200 per månad, ingen indexering. Differens EUR 150,00."
+}

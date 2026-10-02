@@ -1,0 +1,20 @@
+FAKTURA
+
+Leverantör: Larmcentralen Trygg AB
+Org.nr: 559900-0422
+Bankgiro: 5050-0422
+
+Kund: Fastighets AB Exempelgården, org.nr 559900-0001
+
+Fakturanummer: LT-260101
+Fakturadatum: 2025-12-19
+Förfallodatum: 2026-01-18
+Period: 2026-01-01 – 2026-01-31
+
+Specifikation (belopp exklusive moms)
+Larmövervakning januari 2026
+    2 443,75 kr
+
+Summa exklusive moms: 2 443,75 kr
+Moms 25 %: 610,94 kr
+Att betala: 3 054,69 kr

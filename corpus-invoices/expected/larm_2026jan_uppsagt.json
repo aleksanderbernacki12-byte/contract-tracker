@@ -1,0 +1,14 @@
+{
+  "contract": "larm_basmanad",
+  "terminated_per": "2025-12-31",
+  "needs_review": false,
+  "outcome": "deviation",
+  "findings": [
+    {
+      "kind": "period",
+      "invoice_line": null,
+      "difference": "2443.75"
+    }
+  ],
+  "note": "Avtalet är uppsagt per 2025-12-31. Hela beloppet saknar stöd; det motsvarar 2026 års avgift 2 400 × KPI 2025-11/2023-11 (417,83/410,35) = 2 443,75."
+}

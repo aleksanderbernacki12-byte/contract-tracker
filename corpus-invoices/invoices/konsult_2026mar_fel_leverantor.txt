@@ -1,0 +1,20 @@
+FAKTURA
+
+Leverantör: Konsultbolaget Klarsyn AB
+Org.nr: 559900-0999
+Bankgiro: 5050-0999
+
+Kund: Fastighets AB Exempelgården, org.nr 559900-0001
+
+Fakturanummer: KS-26-0317
+Fakturadatum: 2026-04-01
+Förfallodatum: 2026-05-01
+Period: 2026-03-01 – 2026-03-31
+
+Specifikation (belopp exklusive moms)
+Konsulttimmar energikartläggning mars 2026
+    10 tim × 1 150,00 kr = 11 500,00 kr
+
+Summa exklusive moms: 11 500,00 kr
+Moms 25 %: 2 875,00 kr
+Att betala: 14 375,00 kr
