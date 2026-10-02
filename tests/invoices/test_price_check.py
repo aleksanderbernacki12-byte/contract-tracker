@@ -211,3 +211,10 @@ def test_overcharge_just_above_the_rounding_band_is_reported() -> None:
 def test_supplier_matches_on_org_number_even_when_names_differ() -> None:
     renamed = invoice([invoice_line("14500.00")], supplier_name="Glans Städ & Fönster")
     assert check(price_terms(), CONTRACT, renamed, NO_INDEX, None).problems == []
+
+
+def test_inconsistent_total_on_a_fixed_fee_cannot_be_decided() -> None:
+    quarter = invoice([invoice_line("52000.00", quantity="3", unit_price="14500.00")], start=date(2026, 1, 1), end=date(2026, 3, 31))
+    result = check(price_terms(), CONTRACT, quarter, NO_INDEX, None)
+    assert any("á-pris × antal" in problem for problem in result.problems)
+    assert not any(finding.kind == "price" for finding in result.findings)

@@ -120,7 +120,7 @@ def check(
     index_source: IndexSource,
     terminated_per: date | None,
 ) -> CheckResult:
-    problems = supplier_problems(price_terms, invoice)
+    problems = supplier_problems(price_terms, invoice) + shared_fixed_fees(price_terms, invoice)
     first_adjustment = price_terms.indexation.first_adjustment_date if price_terms.indexation else None
     if first_adjustment is not None and first_adjustment <= contract_terms.effective_date:
         problems.append("indexklausulens första justering ligger inte efter avtalets start")
@@ -129,18 +129,6 @@ def check(
         return CheckResult(problems=[*problems, "fakturan anger ingen period"])
     if currency is None:
         return CheckResult(problems=[*problems, "fakturan anger ingen valuta"])
-
-    fixed_fee_uses = Counter(
-        line.contract_line
-        for line in invoice.lines
-        if line.contract_line is not None
-        and 0 <= line.contract_line < len(price_terms.price_lines)
-        and is_fixed_fee(price_terms.price_lines[line.contract_line])
-    )
-    for contract_line_number, uses in fixed_fee_uses.items():
-        if uses > 1:
-            description = price_terms.price_lines[contract_line_number].description
-            problems.append(f"flera fakturarader avser samma fasta avgift: {description}")
 
     findings: list[Finding] = []
     for number, line in enumerate(invoice.lines):
@@ -176,6 +164,10 @@ def line_check(
     if indexation is not None and any(start < adjustment for adjustment in adjustment_dates(indexation, end)):
         raise CannotDecide("fakturaperioden spänner över en indexjustering")
 
+    if line.unit_price is not None and line.quantity is not None:
+        if abs(to_cents(line.unit_price * line.quantity) - line.amount) > TOLERANCE:
+            raise CannotDecide("á-pris × antal stämmer inte med radbeloppet")
+
     unit_price = allowed_unit_price(contract_line, indexation, index_source, start)
     if contract_line.unit in MONTHS_PER_UNIT:
         months = whole_months(start, end)
@@ -187,8 +179,6 @@ def line_check(
     else:
         if line.unit_price is None or line.quantity is None:
             raise CannotDecide(f"\"{line.description}\" saknar á-pris eller antal")
-        if abs(to_cents(line.unit_price * line.quantity) - line.amount) > TOLERANCE:
-            raise CannotDecide("á-pris × antal stämmer inte med radbeloppet")
         multiplier = line.quantity
     if is_fixed_fee(contract_line) and line.quantity is not None and line.quantity not in (Decimal(1), multiplier):
         raise CannotDecide("angivet antal stämmer inte med avtalets enhet och perioden")
@@ -210,6 +200,21 @@ def line_check(
         f"{money(allowed, currency)}. Överdebitering {money(difference, currency)}.{indexed}"
     )
     return Finding("price", number, invoiced, allowed, difference, explanation, contract_line.quote)
+
+
+def shared_fixed_fees(price_terms: PriceTerms, invoice: InvoiceData) -> list[str]:
+    uses = Counter(
+        line.contract_line
+        for line in invoice.lines
+        if line.contract_line is not None
+        and 0 <= line.contract_line < len(price_terms.price_lines)
+        and is_fixed_fee(price_terms.price_lines[line.contract_line])
+    )
+    return [
+        f"flera fakturarader avser samma fasta avgift: {price_terms.price_lines[number].description}"
+        for number, count in uses.items()
+        if count > 1
+    ]
 
 
 def is_fixed_fee(contract_line: PriceLine) -> bool:
