@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
 
-from pydantic import ValidationError
+from pydantic import BaseModel, ValidationError
 from pypdf import PdfReader
 
 from contract_tracker.models import ExtractedTerms
@@ -87,33 +87,41 @@ def build_user_content(contract_text: str, sender: SenderContext) -> str:
 class ClaudeCliExtractor:
     def extract(self, contract_text: str, sender: SenderContext) -> ExtractedTerms:
         # Runs through the Claude Code CLI on the subscription; external demos use ApiExtractor instead.
-        try:
-            completed = subprocess.run(
-                [
-                    "claude", "-p",
-                    "--model", MODEL,
-                    "--system-prompt", SYSTEM_PROMPT,
-                    "--json-schema", json.dumps(ExtractedTerms.model_json_schema()),
-                    "--tools", "",
-                    "--strict-mcp-config",
-                    "--disable-slash-commands",
-                    "--setting-sources", "",
-                    "--no-session-persistence",
-                    "--output-format", "json",
-                ],
-                input=build_user_content(contract_text, sender),
-                capture_output=True,
-                text=True,
-                check=True,
-                timeout=CLI_TIMEOUT_SECONDS,
-            )
-            return parse_claude_output(completed.stdout)
-        except (subprocess.CalledProcessError, subprocess.TimeoutExpired, RuntimeError, ValidationError) as error:
-            raise ExtractionError(str(error)) from error
+        return run_claude_cli(SYSTEM_PROMPT, build_user_content(contract_text, sender), ExtractedTerms)
+
+
+def run_claude_cli[SchemaT: BaseModel](system_prompt: str, user_content: str, schema: type[SchemaT]) -> SchemaT:
+    try:
+        completed = subprocess.run(
+            [
+                "claude", "-p",
+                "--model", MODEL,
+                "--system-prompt", system_prompt,
+                "--json-schema", json.dumps(schema.model_json_schema()),
+                "--tools", "",
+                "--strict-mcp-config",
+                "--disable-slash-commands",
+                "--setting-sources", "",
+                "--no-session-persistence",
+                "--output-format", "json",
+            ],
+            input=user_content,
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=CLI_TIMEOUT_SECONDS,
+        )
+        return parse_structured_output(completed.stdout, schema)
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired, RuntimeError, ValidationError) as error:
+        raise ExtractionError(str(error)) from error
 
 
 def parse_claude_output(stdout: str) -> ExtractedTerms:
+    return parse_structured_output(stdout, ExtractedTerms)
+
+
+def parse_structured_output[SchemaT: BaseModel](stdout: str, schema: type[SchemaT]) -> SchemaT:
     result = json.loads(stdout)
     if result.get("is_error"):
         raise RuntimeError(f"claude -p failed: {result.get('result')}")
-    return ExtractedTerms.model_validate(result["structured_output"])
+    return schema.model_validate(result["structured_output"])

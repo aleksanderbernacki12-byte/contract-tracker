@@ -2,8 +2,20 @@ import json
 from datetime import date
 
 import pytest
+from pydantic import BaseModel
 
-from contract_tracker.extraction import ExtractionError, SenderContext, build_user_content, parse_claude_output
+from contract_tracker.extraction import (
+    ExtractionError,
+    SenderContext,
+    build_user_content,
+    parse_claude_output,
+    parse_structured_output,
+)
+
+
+class Tiny(BaseModel):
+    answer: str
+
 
 STRUCTURED = {
     "counterparty_name": "Städbolaget Glans AB",
@@ -45,3 +57,8 @@ def test_user_content_carries_sender_and_contract() -> None:
 
 def test_extraction_error_is_an_exception() -> None:
     assert issubclass(ExtractionError, Exception)
+
+
+def test_structured_output_parses_into_any_schema() -> None:
+    stdout = json.dumps({"is_error": False, "result": "", "structured_output": {"answer": "ja"}})
+    assert parse_structured_output(stdout, Tiny) == Tiny(answer="ja")
