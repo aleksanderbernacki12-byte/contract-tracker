@@ -1,10 +1,38 @@
-from datetime import date
-from decimal import Decimal
+import re
+from dataclasses import dataclass, field
+from datetime import date, timedelta
+from decimal import ROUND_HALF_UP, Decimal
+from typing import Literal
 
 from dateutil.relativedelta import relativedelta
 
 from contract_tracker.invoices.index_source import IndexSource
-from contract_tracker.invoices.price_models import Indexation, PriceLine
+from contract_tracker.invoices.price_models import Indexation, InvoiceData, InvoiceLine, PriceLine, PriceTerms
+from contract_tracker.models import ContractTerms
+
+TOLERANCE = Decimal("1.00")
+# SCB publishes the yearly change rounded to 0.1 percentage points, and suppliers often round prices to whole
+# kronor, so each adjustment may legitimately land up to 0.05 % plus 1 krona above the exact index ratio.
+INDEX_ROUNDING = Decimal("0.0005")
+MONTHS_PER_UNIT = {"month": 1, "quarter": 3, "year": 12}
+COMPANY_FORMS = {"ab", "aktiebolag", "ltd", "limited", "inc", "publ"}
+
+
+@dataclass(frozen=True)
+class Finding:
+    kind: Literal["price", "price_ok", "period", "unmatched_line"]
+    invoice_line: int | None
+    invoiced: Decimal | None
+    allowed: Decimal | None
+    difference: Decimal | None
+    explanation: str
+    quote: str | None = None
+
+
+@dataclass(frozen=True)
+class CheckResult:
+    findings: list[Finding] = field(default_factory=list)
+    problems: list[str] = field(default_factory=list)
 
 
 class CannotDecide(Exception):
@@ -82,3 +110,121 @@ def index_value(index_source: IndexSource, series: str, year: int, month: int) -
     if value is None:
         raise CannotDecide(f"indexvärdet för {series} {year}-{month:02d} saknas eller är inte publicerat")
     return value
+
+
+def check(
+    price_terms: PriceTerms,
+    contract_terms: ContractTerms,
+    invoice: InvoiceData,
+    index_source: IndexSource,
+    terminated_per: date | None,
+) -> CheckResult:
+    problems = supplier_problems(price_terms, invoice)
+    first_adjustment = price_terms.indexation.first_adjustment_date if price_terms.indexation else None
+    if first_adjustment is not None and first_adjustment <= contract_terms.effective_date:
+        problems.append("indexklausulens första justering ligger inte efter avtalets start")
+    start, end, currency = invoice.period_start, invoice.period_end, invoice.currency
+    if start is None or end is None:
+        return CheckResult(problems=[*problems, "fakturan anger ingen period"])
+    if currency is None:
+        return CheckResult(problems=[*problems, "fakturan anger ingen valuta"])
+
+    findings: list[Finding] = []
+    for number, line in enumerate(invoice.lines):
+        try:
+            findings.append(line_check(number, line, price_terms, start, end, currency, index_source))
+        except CannotDecide as reason:
+            problems.append(f"rad {number + 1}: {reason}")
+    return CheckResult(findings, problems)
+
+
+def line_check(
+    number: int,
+    line: InvoiceLine,
+    price_terms: PriceTerms,
+    start: date,
+    end: date,
+    currency: str,
+    index_source: IndexSource,
+) -> Finding:
+    if line.contract_line is None:
+        explanation = f"Raden \"{line.description}\" finns inte i avtalet. Kontrollera om den är beställd."
+        return Finding("unmatched_line", number, line.amount, None, None, explanation)
+    if not line.match_certain:
+        raise CannotDecide(f"osäker koppling av \"{line.description}\" till avtalet")
+    if not 0 <= line.contract_line < len(price_terms.price_lines):
+        raise CannotDecide(f"\"{line.description}\" är kopplad till en avtalsrad som inte finns")
+    contract_line = price_terms.price_lines[line.contract_line]
+    if currency != contract_line.currency:
+        raise CannotDecide(f"fakturan är i {currency} men avtalet i {contract_line.currency}")
+    indexation = price_terms.indexation
+    if indexation is not None and any(start < adjustment for adjustment in adjustment_dates(indexation, end)):
+        raise CannotDecide("fakturaperioden spänner över en indexjustering")
+
+    unit_price = allowed_unit_price(contract_line, indexation, index_source, start)
+    if contract_line.unit in MONTHS_PER_UNIT:
+        months = whole_months(start, end)
+        if months is None:
+            raise CannotDecide("fakturan avser en delperiod")
+        multiplier = Decimal(months) / MONTHS_PER_UNIT[contract_line.unit]
+    elif contract_line.unit == "one_off":
+        multiplier = Decimal(1)
+    else:
+        if line.unit_price is None or line.quantity is None:
+            raise CannotDecide(f"\"{line.description}\" saknar á-pris eller antal")
+        multiplier = line.quantity
+
+    allowed = to_cents(unit_price * multiplier)
+    # The stated line total, not unit price × quantity, so an overbilled total is caught as well.
+    invoiced = line.amount
+    difference = to_cents(invoiced - allowed)
+    adjustments = len(adjustment_dates(indexation, start)) if indexation is not None else 0
+    rounding_band = to_cents((unit_price * INDEX_ROUNDING + 1) * adjustments * multiplier)
+    if TOLERANCE < difference <= rounding_band:
+        raise CannotDecide("skillnaden är så liten att den kan bero på avrundad indexförändring")
+    indexed = f" Tillåtet pris inkluderar indexjustering enligt {indexation.index_name}." if indexation else ""
+    if difference <= TOLERANCE:
+        explanation = f"\"{line.description}\": fakturerat {money(invoiced, currency)}, tillåtet {money(allowed, currency)}.{indexed}"
+        return Finding("price_ok", number, invoiced, allowed, difference, explanation, contract_line.quote)
+    explanation = (
+        f"\"{line.description}\": fakturerat {money(invoiced, currency)}, tillåtet enligt avtalet "
+        f"{money(allowed, currency)}. Överdebitering {money(difference, currency)}.{indexed}"
+    )
+    return Finding("price", number, invoiced, allowed, difference, explanation, contract_line.quote)
+
+
+def whole_months(start: date, end: date) -> int | None:
+    if end < start or start.day != 1 or (end + timedelta(days=1)).day != 1:
+        return None
+    return (end.year - start.year) * 12 + end.month - start.month + 1
+
+
+def supplier_problems(price_terms: PriceTerms, invoice: InvoiceData) -> list[str]:
+    contract_number, invoice_number = digits(price_terms.supplier_org_number), digits(invoice.supplier_org_number)
+    if contract_number and invoice_number:
+        same = contract_number == invoice_number
+    elif price_terms.supplier_name and invoice.supplier_name:
+        same = company_key(price_terms.supplier_name) == company_key(invoice.supplier_name)
+    else:
+        return ["leverantören på fakturan kan inte jämföras med avtalet"]
+    if same:
+        return []
+    return [f"leverantören på fakturan ({invoice.supplier_name}) matchar inte avtalets ({price_terms.supplier_name})"]
+
+
+def digits(text: str | None) -> str:
+    return re.sub(r"\D", "", text) if text else ""
+
+
+def company_key(name: str) -> str:
+    words = re.sub(r"[.,()]", " ", name).casefold().split()
+    return " ".join(word for word in words if word not in COMPANY_FORMS)
+
+
+def to_cents(amount: Decimal) -> Decimal:
+    return amount.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
+def money(amount: Decimal, currency: str) -> str:
+    whole, cents = f"{to_cents(amount):,.2f}".split(".")
+    return f"{whole.replace(',', ' ')},{cents} {currency}"
