@@ -1,6 +1,9 @@
 from contract_tracker.invoices.invoice_extraction import INVOICE_SYSTEM_PROMPT, build_invoice_content
 from contract_tracker.invoices.price_extraction import PRICE_SYSTEM_PROMPT, build_price_content
-from tests.invoices.helpers import price_line, price_terms
+from tests.invoices.helpers import FEE_QUOTE, price_line, price_terms
+
+INVOICE_PROMPT = " ".join(INVOICE_SYSTEM_PROMPT.split())
+PRICE_PROMPT = " ".join(PRICE_SYSTEM_PROMPT.split())
 
 
 def test_price_content_carries_the_contract() -> None:
@@ -10,8 +13,9 @@ def test_price_content_carries_the_contract() -> None:
 def test_invoice_content_numbers_the_contract_lines_before_the_invoice() -> None:
     terms = price_terms([price_line(), price_line(amount="450.00", unit="hour")])
     content = build_invoice_content("Faktura 1001", terms)
-    assert "Avtalsrad 0: Lokalvård — 14500.00 SEK per month" in content
-    assert "Avtalsrad 1: Lokalvård — 450.00 SEK per hour" in content
+    assert "Avtalsrad 0: Lokalvård — 14500.00 SEK per månad" in content
+    assert "Avtalsrad 1: Lokalvård — 450.00 SEK per timme" in content
+    assert FEE_QUOTE in content
     assert content.index("Avtalsrad 1") < content.index("Faktura 1001")
 
 
@@ -25,11 +29,29 @@ def test_prompts_forbid_calculation() -> None:
 
 
 def test_invoice_prompt_treats_another_billing_unit_as_uncertain() -> None:
-    assert "bills a different unit" in INVOICE_SYSTEM_PROMPT
+    assert "bills a different unit" in INVOICE_PROMPT
 
 
 def test_price_prompt_routes_inexpressible_terms_to_ambiguities() -> None:
-    assert "does not apply to every price line" in PRICE_SYSTEM_PROMPT
-    assert "only including VAT" in PRICE_SYSTEM_PROMPT
-    assert "changes on stated dates" in PRICE_SYSTEM_PROMPT
-    assert "A fixed increase" in PRICE_SYSTEM_PROMPT
+    assert "does not apply to every price line" in PRICE_PROMPT
+    assert "only including VAT" in PRICE_PROMPT
+    assert "from a later date" in PRICE_PROMPT
+    assert "A fixed increase" in PRICE_PROMPT
+
+
+def test_invoice_prompt_says_price_differences_are_not_a_reason_to_unmatch() -> None:
+    assert "Match by what is charged, not by price" in INVOICE_PROMPT
+
+
+def test_invoice_prompt_converts_named_periods_and_flags_credit_notes() -> None:
+    assert "runs from its first" in INVOICE_PROMPT
+    assert "credit note" in INVOICE_PROMPT
+
+
+def test_price_prompt_requires_a_stated_year_for_the_first_adjustment() -> None:
+    assert "with its" in PRICE_PROMPT and "årligen den 1 januari" in PRICE_PROMPT
+
+
+def test_one_off_lines_are_labelled_as_one_off_amounts() -> None:
+    content = build_invoice_content("Faktura", price_terms([price_line(amount="5000.00", unit="one_off")]))
+    assert "5000.00 SEK engångsbelopp" in content

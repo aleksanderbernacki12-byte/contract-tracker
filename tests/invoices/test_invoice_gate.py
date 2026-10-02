@@ -3,7 +3,7 @@ from typing import Any
 
 from contract_tracker.invoices.invoice_gate import assess
 from contract_tracker.models import ExtractedTerms
-from tests.invoices.helpers import FEE_QUOTE, FakeIndex, invoice, invoice_line, price_line, price_terms
+from tests.invoices.helpers import FEE_QUOTE, FakeIndex, indexation, invoice, invoice_line, price_line, price_terms
 
 TERM_QUOTE = "Avtalet gäller från den 1 januari 2024 i 36 månader och förlängs med 12 månader i taget."
 CONTRACT_TEXT = f"§ 2 Avgift\n{FEE_QUOTE}\n\n§ 4 Avtalstid\n{TERM_QUOTE}"
@@ -161,3 +161,11 @@ def test_short_table_cell_quote_is_accepted() -> None:
     text = CONTRACT_TEXT + "\n\nLokalvård | 14 500 kr"
     terms = price_terms(lines=[price_line(quote="14 500 kr")])
     assert assess(extracted(), terms, invoice([invoice_line("14500.00")]), text, NO_INDEX, None).outcome == "ok"
+
+
+def test_first_adjustment_year_must_appear_in_the_contract() -> None:
+    index_quote = "Avgiften justeras årligen med förändringen av KPI."
+    text = CONTRACT_TEXT + f"\n\n{index_quote}"
+    terms = price_terms(index=indexation(first_adjustment_date=date(2027, 1, 1), quote=index_quote))
+    assessment = assess(extracted(), terms, invoice([invoice_line("14500.00")]), text, FakeIndex({}), None)
+    assert any("första justeringsår 2027" in reason for reason in assessment.reasons)

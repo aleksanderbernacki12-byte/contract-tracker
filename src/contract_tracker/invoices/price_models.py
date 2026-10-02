@@ -19,7 +19,7 @@ IndexSeries = Literal["SE_KPI", "SE_KPIF", "OTHER"]
 
 class PriceLine(BaseModel):
     description: str = Field(description="What the price is for, as named in the contract.")
-    amount: Money = Field(description="Price excluding VAT, exactly as stated in the contract.")
+    amount: Money = Field(description="Price exactly as stated. Prices are taken as excluding VAT.")
     currency: str = Field(description="ISO 4217 currency code, e.g. SEK or EUR.")
     unit: PriceUnit = Field(
         description="month, quarter or year for fixed fees; hour or item for unit prices; one_off for single payments."
@@ -38,13 +38,13 @@ class Indexation(BaseModel):
             "from_base when every adjustment compares with one fixed base month."
         )
     )
-    base_year: int | None = Field(description="Year of the fixed base month for from_base. Null for stepwise.")
-    base_month: int | None = Field(ge=1, le=12, description="Fixed base month (1-12) for from_base. Null for stepwise.")
+    base_year: int | None = Field(description="Year of the base month as the contract states it, for either method. Null if none is stated.")
+    base_month: int | None = Field(ge=1, le=12, description="Base month (1-12) as the contract states it, for either method. Null if none is stated.")
     comparison_month: int | None = Field(ge=1, le=12, description="Month (1-12) whose index value an adjustment uses.")
     comparison_year_offset: int | None = Field(
         description="Year of the comparison month relative to the year of the adjustment, e.g. -1 for the year before."
     )
-    first_adjustment_date: date | None = Field(description="First date prices change. Later adjustments are yearly.")
+    first_adjustment_date: date | None = Field(description="First date prices change, only when the contract states it with its year. Later adjustments are yearly.")
     cap_percent: Percent | None = Field(description="Largest increase per adjustment in percent. Null if none.")
     floor_percent: Percent | None = Field(
         description="Smallest change per adjustment in percent; 0 when prices may not fall. Null if none."
@@ -61,9 +61,9 @@ class PriceTerms(BaseModel):
     price_lines: list[PriceLine] = Field(description="Recurring fees and agreed unit prices. Empty if none are stated.")
     indexation: Indexation | None = Field(description="Price adjustment by a published index. Null if none.")
     ambiguities: list[str] = Field(
-        description="Price terms needed to check invoices that the contract leaves unclear or contradictory, in Swedish."
+        description="Price terms needed to check invoices that the contract leaves unclear, contradictory or not expressible in these fields, in Swedish."
     )
-    notes: list[str] = Field(description="At most three short reservations in Swedish that do not affect prices.")
+    notes: list[str] = Field(description="At most three short notes in Swedish on matters that are not ambiguities, such as payment terms.")
     extraction_confidence: float = Field(ge=0, le=1, description="Your confidence that every field is correct.")
 
 
@@ -73,9 +73,9 @@ class InvoiceLine(BaseModel):
     unit_price: Money | None = Field(description="Price per unit excluding VAT as stated. Null if not stated.")
     amount: Money = Field(description="Line total excluding VAT as stated.")
     contract_line: int | None = Field(
-        description="Number of the contract price line this invoice line charges for. Null if none covers it."
+        description="The number N of the 'Avtalsrad N' this invoice line charges for. Null only if no price line could cover it."
     )
-    match_certain: bool = Field(description="False if more than one price line could fit or you are unsure.")
+    match_certain: bool = Field(description="False if more than one price line could fit, if you are unsure, or if the line bills a different unit than the price line.")
 
 
 class InvoiceData(BaseModel):

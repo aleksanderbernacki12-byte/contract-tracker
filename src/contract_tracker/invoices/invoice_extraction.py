@@ -2,31 +2,52 @@ from contract_tracker.extraction import run_claude_cli
 from contract_tracker.invoices.price_models import InvoiceData, PriceTerms
 
 INVOICE_SYSTEM_PROMPT = """You read a supplier invoice so that it can be checked against the contract it was issued
-under. You get the contract's price lines, numbered from 0, followed by the invoice.
+under. You get the contract's price lines as "Avtalsrad N", each with the contract text it comes from, followed by
+the invoice.
 
 Rules:
-- Extract only what the invoice states. Never calculate amounts, quantities or dates.
+- Extract only what the invoice states. Never calculate amounts or quantities.
 - If a field is not stated, answer null. Never guess.
 - Amounts are excluding VAT, written with a dot as the decimal separator and no thousands separator. Do not
-  include VAT, rounding (öresavrundning) or total lines in lines.
-- period_start and period_end are the service period the invoice charges for, as stated on the invoice. If the
-  invoice only states an invoice date or a due date, answer null.
+  include VAT, rounding (öresavrundning) or total lines in lines. If the invoice states line amounts only
+  including VAT, do not convert them; describe it in ambiguities.
+- period_start and period_end are the service period the invoice charges for, stated in the header or in the
+  line texts. A period stated as a month, quarter or year, such as "mars 2026" or "Q1 2026", runs from its first
+  to its last day; this conversion is not a calculation. If the invoice only states an invoice date or a due
+  date, answer null.
+- If lines charge for different periods, such as a fee for April and hours worked in March, or a line covers
+  another period than period_start to period_end, describe it in ambiguities.
+- If the document is a credit note (kreditfaktura) or credits an earlier invoice, describe it in ambiguities.
 - Give quantity and unit_price when the invoice states them. amount is the line total excluding VAT.
-- contract_line is the number of the contract price line that the invoice line charges for. Answer null when no
-  price line covers it, for example extra work or a product the contract does not price.
-- match_certain is false if more than one price line could fit or you are unsure which one fits. It is also
-  false when the invoice line bills a different unit than the price line, for example days or a lump sum against
-  an hourly rate.
+- contract_line is the number N of the "Avtalsrad N" that the invoice line charges for. Match by what is charged,
+  not by price: the invoiced price may differ from the contract price because of indexation or overcharging, and
+  a different price is never a reason to answer null or to set match_certain to false.
+- Answer null for contract_line only when no price line could cover the invoice line, for example a product the
+  contract does not price. Work billed by the hour belongs to an hourly price line when the contract has one.
+- match_certain is false if more than one price line could fit, if you are unsure which one fits, or if you
+  answer null but a price line might cover the line. It is also false when the invoice line bills a different
+  unit than the price line, for example days or a lump sum against an hourly rate. A different period length,
+  such as a monthly invoice line against a yearly fee, is not a different unit.
 - supplier_name and supplier_org_number belong to the issuer of the invoice. currency is the ISO 4217 code of the
   invoice amounts.
-- Use ambiguities only when the invoice leaves the period, the amounts or the supplier unclear or
-  contradictory. Write them in Swedish.
+- Use ambiguities only for the cases above or when the invoice leaves the period, the amounts or the supplier
+  unclear or contradictory. Write them in Swedish.
 - extraction_confidence is your honest probability that every field is correct."""
+
+UNIT_LABELS = {
+    "month": "per månad",
+    "quarter": "per kvartal",
+    "year": "per år",
+    "hour": "per timme",
+    "item": "per styck",
+    "one_off": "engångsbelopp",
+}
 
 
 def build_invoice_content(invoice_text: str, price_terms: PriceTerms) -> str:
     contract_lines = "\n".join(
-        f"Avtalsrad {number}: {line.description} — {line.amount} {line.currency} per {line.unit}"
+        f"Avtalsrad {number}: {line.description} — {line.amount} {line.currency} {UNIT_LABELS[line.unit]}. "
+        f"Avtalstext: \"{line.quote}\""
         for number, line in enumerate(price_terms.price_lines)
     ) or "(avtalet anger inga prisrader)"
     return f"=== AVTALETS PRISRADER ===\n{contract_lines}\n\n=== FAKTURA ===\n{invoice_text}"

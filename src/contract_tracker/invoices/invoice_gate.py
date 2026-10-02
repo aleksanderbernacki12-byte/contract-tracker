@@ -110,6 +110,9 @@ def price_problems(price_terms: PriceTerms, contract_text: str) -> list[str]:
         for line in price_terms.price_lines
         if int(line.amount) not in numbers_in(line.quote)
     ]
+    first_adjustment = price_terms.indexation.first_adjustment_date if price_terms.indexation else None
+    if first_adjustment is not None and str(first_adjustment.year) not in contract_text:
+        reasons.append(f"indexklausulens första justeringsår {first_adjustment.year} står inte i avtalet")
     if price_terms.indexation is None and INDEX_MENTION.search(contract_text):
         reasons.append("avtalet nämner index eller prisjustering men ingen indexklausul lästes ut")
     return reasons
