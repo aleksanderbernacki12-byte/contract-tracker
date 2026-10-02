@@ -7,6 +7,7 @@ from typing import Literal
 
 from dateutil.relativedelta import relativedelta
 
+from contract_tracker.date_engine import last_valid_day
 from contract_tracker.invoices.index_source import IndexSource
 from contract_tracker.invoices.price_models import Indexation, InvoiceData, InvoiceLine, PriceLine, PriceTerms
 from contract_tracker.models import ContractTerms
@@ -130,6 +131,13 @@ def check(
     if currency is None:
         return CheckResult(problems=[*problems, "fakturan anger ingen valuta"])
 
+    try:
+        period_finding = period_check(contract_terms, start, end, terminated_per, invoice_total(invoice), currency)
+    except CannotDecide as reason:
+        return CheckResult(problems=[*problems, str(reason)])
+    if period_finding is not None:
+        return CheckResult(findings=[period_finding], problems=problems)
+
     findings: list[Finding] = []
     for number, line in enumerate(invoice.lines):
         try:
@@ -137,6 +145,42 @@ def check(
         except CannotDecide as reason:
             problems.append(f"rad {number + 1}: {reason}")
     return CheckResult(findings, problems)
+
+
+def period_check(
+    contract_terms: ContractTerms,
+    start: date,
+    end: date,
+    terminated_per: date | None,
+    total: Decimal,
+    currency: str,
+) -> Finding | None:
+    effective = contract_terms.effective_date
+    if end < effective:
+        explanation = f"Fakturan avser {start}–{end}, före avtalets start {effective}. Hela beloppet {money(total, currency)} saknar stöd i avtalet."
+        return Finding("period", None, total, Decimal(0), total, explanation)
+    if start < effective:
+        raise CannotDecide("fakturaperioden börjar före avtalets start men slutar efter")
+
+    contract_end = terminated_per or fixed_term_end(contract_terms)
+    if contract_end is None or end <= contract_end:
+        return None
+    if start <= contract_end:
+        raise CannotDecide("fakturaperioden sträcker sig förbi avtalets slut")
+    if terminated_per is None and contract_terms.extension_option is not None:
+        raise CannotDecide("avtalet kan ha förlängts genom optionen")
+    explanation = f"Fakturan avser {start}–{end}, efter att avtalet upphörde {contract_end}. Hela beloppet {money(total, currency)} saknar stöd i avtalet."
+    return Finding("period", None, total, Decimal(0), total, explanation)
+
+
+def fixed_term_end(terms: ContractTerms) -> date | None:
+    if terms.open_ended or terms.auto_renews or terms.initial_term_months is None:
+        return None
+    return last_valid_day(terms.effective_date, terms.initial_term_months)
+
+
+def invoice_total(invoice: InvoiceData) -> Decimal:
+    return sum((line.amount for line in invoice.lines), Decimal(0))
 
 
 def line_check(
