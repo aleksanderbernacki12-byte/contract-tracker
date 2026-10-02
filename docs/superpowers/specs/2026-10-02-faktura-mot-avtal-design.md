@@ -88,6 +88,9 @@ De nya modulerna ligger i `src/contract_tracker/invoices/`.
 - `from_base`: avtalspris × index(jämförelsemånad) / index(basmånad), begränsat av tak och golv.
 - `stepwise`: vid varje justeringsdag multipliceras priset med index(aktuell jämförelsemånad) / index(föregående jämförelsemånad), begränsat av tak och golv för just den justeringen.
 - Ett indexvärde som saknas i tabellen ger granskning.
+- Avrundningsband: SCB publicerar årsförändringen avrundad till en decimal, och leverantörer avrundar ofta priset till hela kronor. På indexerade rader går en överdebitering inom 0,05 % av á-priset plus 1 kr per justering till granskning i stället för att rapporteras som avvikelse. (Beslut 2026-10-03, efter kodgranskning: en falsk anklagelse är lika allvarlig som en missad avvikelse.)
+- Klausuler som inte går ihop ger granskning: jämförelsemånad som inte ligger före justeringen, basmånad som inte ligger före första jämförelsemånaden, stegvis justering med en basmånad som motsäger årlig förändring, tak under golv eller negativt tak, samt första justering som inte ligger efter avtalets start.
+- Indexserien SE_KPI (1980=100) består av SCB:s tabell KPItotM till och med 2025-12 och SCB:s ombasade fortsättning (KPI2020M1980) från 2026-01, eftersom SCB bytte basår till 2020=100 från 2026.
 
 **Period:**
 - En faktura som avser tiden före avtalets startdatum är en avvikelse.

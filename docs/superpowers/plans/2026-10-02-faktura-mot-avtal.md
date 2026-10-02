@@ -995,6 +995,21 @@ def test_indexed_price_is_the_ceiling() -> None:
     assert finding.difference == Decimal("362.50")
 
 
+def test_small_difference_on_an_indexed_line_goes_to_review() -> None:
+    terms = price_terms(index=indexation(first_adjustment_date=date(2026, 1, 1)))
+    index = FakeIndex({(2024, 10): "400", (2025, 10): "410"})
+    # Allowed 14 862,50. Band = (14 862.5 × 0.0005 + 1) × 1 adjustment = 8,43, so 5 kr over is not an accusation.
+    result = check(terms, CONTRACT, invoice([invoice_line("14867.50")]), index, None)
+    assert any("avrundad indexförändring" in problem for problem in result.problems)
+
+
+def test_first_adjustment_before_the_contract_start_cannot_be_decided() -> None:
+    terms = price_terms(index=indexation(first_adjustment_date=date(2023, 1, 1)))
+    index = FakeIndex({(2022, 10): "380", (2023, 10): "400", (2024, 10): "410", (2025, 10): "418.2"})
+    result = check(terms, CONTRACT, invoice([invoice_line("14500.00")]), index, None)
+    assert any("första justering" in problem for problem in result.problems)
+
+
 def test_supplier_matches_on_org_number() -> None:
     other = invoice([invoice_line("14500.00")], supplier_org_number="556677-8899")
     assert any("leverantören" in problem for problem in check(price_terms(), CONTRACT, other, NO_INDEX, None).problems)
@@ -1030,6 +1045,9 @@ from contract_tracker.invoices.price_models import Indexation, InvoiceData, Invo
 from contract_tracker.models import ContractTerms
 
 TOLERANCE = Decimal("1.00")
+# SCB publishes the yearly change rounded to 0.1 percentage points, and suppliers often round prices to whole
+# kronor, so each adjustment may legitimately land up to 0.05 % plus 1 krona above the exact index ratio.
+INDEX_ROUNDING = Decimal("0.0005")
 MONTHS_PER_UNIT = {"month": 1, "quarter": 3, "year": 12}
 COMPANY_FORMS = {"ab", "aktiebolag", "ltd", "limited", "inc", "publ"}
 
@@ -1062,6 +1080,9 @@ def check(
     terminated_per: date | None,
 ) -> CheckResult:
     problems = supplier_problems(price_terms, invoice)
+    first_adjustment = price_terms.indexation.first_adjustment_date if price_terms.indexation else None
+    if first_adjustment is not None and first_adjustment <= contract_terms.effective_date:
+        problems.append("indexklausulens första justering ligger inte efter avtalets start")
     start, end, currency = invoice.period_start, invoice.period_end, invoice.currency
     if start is None or end is None:
         return CheckResult(problems=[*problems, "fakturan anger ingen period"])
@@ -1105,19 +1126,22 @@ def line_check(
         months = whole_months(start, end)
         if months is None:
             raise CannotDecide("fakturan avser en delperiod")
-        allowed = unit_price * months / MONTHS_PER_UNIT[contract_line.unit]
-        invoiced = line.amount
+        multiplier = Decimal(months) / MONTHS_PER_UNIT[contract_line.unit]
     elif contract_line.unit == "one_off":
-        allowed, invoiced = unit_price, line.amount
+        multiplier = Decimal(1)
     else:
         if line.unit_price is None or line.quantity is None:
             raise CannotDecide(f"\"{line.description}\" saknar á-pris eller antal")
-        allowed = unit_price * line.quantity
-        # The stated line total, not unit price × quantity, so an overbilled total is caught as well.
-        invoiced = line.amount
+        multiplier = line.quantity
 
-    allowed = to_cents(allowed)
+    allowed = to_cents(unit_price * multiplier)
+    # The stated line total, not unit price × quantity, so an overbilled total is caught as well.
+    invoiced = line.amount
     difference = to_cents(invoiced - allowed)
+    adjustments = len(adjustment_dates(indexation, start)) if indexation is not None else 0
+    rounding_band = to_cents((unit_price * INDEX_ROUNDING + 1) * adjustments * multiplier)
+    if TOLERANCE < difference <= rounding_band:
+        raise CannotDecide("skillnaden är så liten att den kan bero på avrundad indexförändring")
     indexed = f" Tillåtet pris inkluderar indexjustering enligt {indexation.index_name}." if indexation else ""
     if difference <= TOLERANCE:
         explanation = f"\"{line.description}\": fakturerat {money(invoiced, currency)}, tillåtet {money(allowed, currency)}.{indexed}"
