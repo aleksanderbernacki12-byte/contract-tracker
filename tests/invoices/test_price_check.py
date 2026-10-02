@@ -123,7 +123,7 @@ def test_first_adjustment_before_the_contract_start_cannot_be_decided() -> None:
 
 def test_supplier_with_another_org_number_cannot_be_decided() -> None:
     other = invoice([invoice_line("14500.00")], supplier_org_number="556677-8899")
-    assert any("leverantören" in problem for problem in check(price_terms(), CONTRACT, other, NO_INDEX, None).problems)
+    assert any("leverantör" in problem for problem in check(price_terms(), CONTRACT, other, NO_INDEX, None).problems)
 
 
 def test_supplier_name_ignores_case_and_company_form() -> None:

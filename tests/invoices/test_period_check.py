@@ -72,7 +72,9 @@ def test_reversed_period_cannot_be_decided() -> None:
 
 def test_credit_line_after_the_end_cannot_be_decided() -> None:
     late = invoice([invoice_line("-3000.00", contract_line=None)], start=date(2026, 9, 1), end=date(2026, 9, 30))
-    assert any("kreditrad" in p for p in check(price_terms(), FIXED_TERM, late, NO_INDEX, None).problems)
+    result = check(price_terms(), FIXED_TERM, late, NO_INDEX, None)
+    assert any("kreditrad" in p for p in result.problems)
+    assert not any(f.kind == "period" for f in result.findings)
 
 
 def test_unmatched_line_after_the_end_is_not_counted() -> None:
@@ -97,7 +99,9 @@ def test_other_currency_after_the_end_cannot_be_decided() -> None:
 
 def test_invoice_without_lines_after_the_end_cannot_be_decided() -> None:
     late = invoice([], start=date(2026, 9, 1), end=date(2026, 9, 30))
-    assert any("inga avtalade belopp" in p for p in check(price_terms(), FIXED_TERM, late, NO_INDEX, None).problems)
+    result = check(price_terms(), FIXED_TERM, late, NO_INDEX, None)
+    assert any("inga avtalade belopp" in p for p in result.problems)
+    assert not any(f.kind == "period" for f in result.findings)
 
 
 def test_single_day_on_a_fixed_fee_after_the_end_cannot_be_decided() -> None:
@@ -140,4 +144,4 @@ def test_earlier_problems_are_kept_next_to_a_period_finding() -> None:
                    supplier_org_number="556677-8899")
     result = check(price_terms(), FIXED_TERM, late, NO_INDEX, None)
     assert any(f.kind == "period" for f in result.findings)
-    assert any("leverantören" in p for p in result.problems)
+    assert any("leverantör" in p and "556677-8899" in p for p in result.problems)

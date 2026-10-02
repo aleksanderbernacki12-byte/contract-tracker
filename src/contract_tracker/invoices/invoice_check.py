@@ -199,9 +199,10 @@ def outside_contract_result(
             charged += line.amount
     if charged <= 0:
         problems.append("fakturan har inga avtalade belopp att bedöma")
+    if charged <= 0:
+        return CheckResult(findings, problems)
     period_explanation = f"{explanation} Avtalade belopp {money(charged, currency)} saknar stöd i avtalet."
-    period_finding = Finding("period", None, charged, Decimal(0), charged, period_explanation)
-    return CheckResult([period_finding, *findings], problems)
+    return CheckResult([Finding("period", None, charged, Decimal(0), charged, period_explanation), *findings], problems)
 
 
 def fixed_term_end(terms: ContractTerms) -> date | None:
@@ -312,8 +313,13 @@ def whole_months(start: date, end: date) -> int | None:
 def supplier_problems(price_terms: PriceTerms, invoice: InvoiceData) -> list[str]:
     contract_number, invoice_number = digits(price_terms.supplier_org_number), digits(invoice.supplier_org_number)
     if contract_number and invoice_number:
-        same = contract_number == invoice_number
-    elif price_terms.supplier_name and invoice.supplier_name:
+        if contract_number == invoice_number:
+            return []
+        return [
+            f"leverantörens org.nr på fakturan ({invoice.supplier_org_number}) "
+            f"matchar inte avtalets ({price_terms.supplier_org_number})"
+        ]
+    if price_terms.supplier_name and invoice.supplier_name:
         same = company_key(price_terms.supplier_name) == company_key(invoice.supplier_name)
     else:
         return ["leverantören på fakturan kan inte jämföras med avtalet"]
