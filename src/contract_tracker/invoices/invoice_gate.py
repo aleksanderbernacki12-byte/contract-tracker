@@ -14,9 +14,11 @@ from contract_tracker.review_gate import (
 )
 
 QUOTE_PREVIEW = 60
-MIN_QUOTE_LENGTH = 10
-NUMBER = re.compile(r"\d{1,3}(?:[ ., ]\d{3})+|\d+")
-INDEX_MENTION = re.compile(r"\bKPI\b|index", re.IGNORECASE)
+MIN_QUOTE_LENGTH = 8
+NUMBER = re.compile(r"\d{1,3}(?:[ .,\u00a0\u202f]\d{3})+|\d+")
+INDEX_MENTION = re.compile(
+    r"\bKPI|\bCPI\b|\bHI[KC]P\b|index|prisjuster|price adjust|höjs med|increase[sd]? by", re.IGNORECASE
+)
 COMPARED_KINDS = ("price", "price_ok", "period")
 
 
@@ -109,7 +111,7 @@ def price_problems(price_terms: PriceTerms, contract_text: str) -> list[str]:
         if int(line.amount) not in numbers_in(line.quote)
     ]
     if price_terms.indexation is None and INDEX_MENTION.search(contract_text):
-        reasons.append("avtalet nämner index men ingen indexklausul lästes ut")
+        reasons.append("avtalet nämner index eller prisjustering men ingen indexklausul lästes ut")
     return reasons
 
 
@@ -119,7 +121,8 @@ def invoice_problems(invoice: InvoiceData) -> list[str]:
         reasons.append(f"låg säkerhet i fakturaläsningen ({invoice.extraction_confidence})")
     if invoice.invoice_date and invoice.period_start:
         year = relativedelta(years=1)
-        if not invoice.invoice_date - year <= invoice.period_start <= invoice.invoice_date + year:
+        period_end = invoice.period_end or invoice.period_start
+        if not invoice.period_start - year <= invoice.invoice_date <= period_end + year:
             reasons.append(
                 f"fakturadatum {invoice.invoice_date} ligger mer än ett år från fakturaperioden {invoice.period_start}"
             )

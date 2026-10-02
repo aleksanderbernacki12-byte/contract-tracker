@@ -129,3 +129,35 @@ def test_supplier_must_be_the_counterparty() -> None:
     bill = invoice([invoice_line("14500.00")], supplier_name="Fastighets AB Exempelgården", supplier_org_number=None)
     assessment = assess(extracted(), own, bill, CONTRACT_TEXT, NO_INDEX, None)
     assert any("motpart" in reason for reason in assessment.reasons)
+
+
+def test_kpif_clause_without_extracted_indexation_needs_review() -> None:
+    text = CONTRACT_TEXT + "\n\nPriset justeras årligen per 1 januari med förändringen i KPIF."
+    assert assess(extracted(), price_terms(), invoice([invoice_line("14500.00")]), text, NO_INDEX, None).outcome == "review"
+
+
+def test_fixed_yearly_increase_without_extracted_indexation_needs_review() -> None:
+    text = CONTRACT_TEXT + "\n\nAvgiften höjs med 3 procent per år."
+    assert assess(extracted(), price_terms(), invoice([invoice_line("14500.00")]), text, NO_INDEX, None).outcome == "review"
+
+
+def test_amount_with_non_breaking_space_is_found_in_its_quote() -> None:
+    quote = "Avgiften är 14\u00a0500 kronor per månad exklusive moms."
+    text = CONTRACT_TEXT.replace(FEE_QUOTE, quote)
+    terms = price_terms(lines=[price_line(quote=quote)])
+    assert assess(extracted(), terms, invoice([invoice_line("14500.00")]), text, NO_INDEX, None).outcome == "ok"
+
+
+def test_yearly_fee_billed_in_arrears_is_not_flagged_by_the_invoice_date() -> None:
+    yearly = price_terms(lines=[price_line(amount="174000.00", unit="year", quote="Årsavgiften är 174 000 kronor.")])
+    text = CONTRACT_TEXT + "\n\nÅrsavgiften är 174 000 kronor."
+    bill = invoice([invoice_line("174000.00")], start=date(2025, 1, 1), end=date(2025, 12, 31),
+                   invoice_date=date(2026, 1, 15))
+    assessment = assess(extracted(), yearly, bill, text, NO_INDEX, None)
+    assert not any("fakturadatum" in reason for reason in assessment.reasons)
+
+
+def test_short_table_cell_quote_is_accepted() -> None:
+    text = CONTRACT_TEXT + "\n\nLokalvård | 14 500 kr"
+    terms = price_terms(lines=[price_line(quote="14 500 kr")])
+    assert assess(extracted(), terms, invoice([invoice_line("14500.00")]), text, NO_INDEX, None).outcome == "ok"
