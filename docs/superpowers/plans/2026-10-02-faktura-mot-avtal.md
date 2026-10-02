@@ -1601,6 +1601,7 @@ def test_price_prompt_routes_inexpressible_terms_to_ambiguities() -> None:
     assert "does not apply to every price line" in PRICE_SYSTEM_PROMPT
     assert "only including VAT" in PRICE_SYSTEM_PROMPT
     assert "changes on stated dates" in PRICE_SYSTEM_PROMPT
+    assert "A fixed increase" in PRICE_SYSTEM_PROMPT
 ```
 
 - [ ] **Step 2: Run the tests to verify that they fail**
@@ -1649,6 +1650,7 @@ Rules:
   of price_lines and describe it in ambiguities.
 - If a price changes on stated dates, such as one price for 2024 and another for 2025, describe it in
   ambiguities.
+- A fixed increase, such as 3 percent per year, is not indexation. Describe it in ambiguities.
 - Use ambiguities only for terms needed to check invoices: price amounts, units, currency and indexation. Use
   notes, at most three, for other matters that affect what may be invoiced, such as fees that are not priced.
 - extraction_confidence is your honest probability that every field is correct.
@@ -1860,9 +1862,9 @@ The answer keys are written **before** any extraction runs, and computed by hand
 
 **Files:**
 - Create: `corpus-invoices/README.md`
-- Create: `corpus-invoices/contracts/<name>.txt` (6 contracts)
-- Create: `corpus-invoices/invoices/<pair>.txt` (18 invoices)
-- Create: `corpus-invoices/expected/<pair>.json` (18 answer keys)
+- Create: `corpus-invoices/contracts/<name>.txt` (7 contracts)
+- Create: `corpus-invoices/invoices/<pair>.txt` (19 invoices)
+- Create: `corpus-invoices/expected/<pair>.json` (19 answer keys)
 
 - [ ] **Step 1: Write the README**
 
@@ -1880,7 +1882,7 @@ Syntetiska avtal (`contracts/`) och fakturor (`invoices/`). Facit i `expected/<f
 - Rader som inte finns i avtalet (`unmatched_line`) ingår inte i jämförelsen. De är upplysningar, inte anklagelser.
 ```
 
-- [ ] **Step 2: Write the six contracts.** Each contract names both parties with org numbers, a fee clause, an indexation clause where stated, and a term clause the deadline extraction can read (start date, term, renewal, notice). Write them in the style of `corpus/07_kpi_indexation.txt`.
+- [ ] **Step 2: Write the seven contracts.** Each contract names both parties with org numbers, a fee clause, an indexation clause where stated, and a term clause the deadline extraction can read (start date, term, renewal, notice). Write them in the style of `corpus/07_kpi_indexation.txt`.
 
 | File | Supplier | Price | Indexation | Term |
 |---|---|---|---|---|
@@ -1889,6 +1891,7 @@ Syntetiska avtal (`contracts/`) och fakturor (`invoices/`). Facit i `expected/<f
 | `konsult_fast.txt` | Konsultbolaget Klar AB, 559900-0311 | 1 150 kr/timme exkl. moms, no indexation | none | From 2025-09-01, 12 months, fixed term, no renewal |
 | `larm_basmanad.txt` | Larmcentralen Trygg AB, 559900-0422 | 2 400 kr/mån | KPI, varje 1 januari från 2025-01-01, "förändringen mellan basmånaden november 2023 och november året före justeringsåret" | From 2024-01-01, 12 months, renews 12 months, notice 3 months |
 | `avfall_okant_index.txt` | Återvinning Norr AB, 559900-0533 | 3 900 kr/mån | "Avfallsindex A12:1", varje 1 januari från 2025-01-01, basmånad oktober 2023 | From 2024-01-01, 24 months, renews 12 months, notice 3 months |
+| `vaktmastare_fast_hojning.txt` | Fastighetsservice Väst AB, 559900-0644 | 6 800 kr/mån | none; instead "Avgiften höjs med 3 procent per år, första gången den 1 januari 2025" | From 2024-01-01, 24 months, renews 12 months, notice 3 months |
 | `saas_eur.txt` (English) | Nordlytics Ltd, company no. 12345678 | EUR 1,200 per month excl. VAT | none | From 2025-06-01, 12 months, renews 12 months, notice 60 days |
 
 - [ ] **Step 3: Compute the index factors you need** from the real table, and write them down in the `note` of each key that uses them:
@@ -1919,7 +1922,7 @@ EOF
 
 Invoice amounts below marked "allowed" are the printed values. Write them with two decimals.
 
-- [ ] **Step 4: Write the 18 invoices and answer keys.** Each invoice shows the supplier name and org number, invoice number, invoice date, the service period ("Period: 2026-01-01 – 2026-03-31"), lines with amount excluding VAT (and quantity × á-pris for hours), VAT and total. `difference` in a key is the invoiced amount minus the allowed amount.
+- [ ] **Step 4: Write the 19 invoices and answer keys.** Each invoice shows the supplier name and org number, invoice number, invoice date, the service period ("Period: 2026-01-01 – 2026-03-31"), lines with amount excluding VAT (and quantity × á-pris for hours), VAT and total. `difference` in a key is the invoiced amount minus the allowed amount.
 
 | Pair | Contract | Invoice | `terminated_per` | Key |
 |---|---|---|---|---|
@@ -1940,6 +1943,7 @@ Invoice amounts below marked "allowed" are the printed values. Write them with t
 | `larm_2026jan_uppsagt` | larm_basmanad | 2026-01-01–2026-01-31, one line = larm 2026 | 2025-12-31 | deviation, period, difference = larm 2026 |
 | `saas_2026mar_avgift_over` | saas_eur | 2026-03-01–2026-03-31, EUR 1,350.00 | null | deviation, price line 0, difference 150,00 |
 | `saas_2026apr_valuta` | saas_eur | 2026-04-01–2026-04-30, SEK 13 500,00 | null | review |
+| `vaktmastare_2026mar_fast_hojning` | vaktmastare_fast_hojning | 2026-03-01–2026-03-31, one line 7 214,12 (6 800 × 1,03²) | null | review (fixed escalation is not supported) |
 | `avfall_2026mar_okant_index` | avfall_okant_index | 2026-03-01–2026-03-31, 4 100,00 | null | review |
 
 Example key, `corpus-invoices/expected/konsult_2026mar_timpris_over.json`:
@@ -1962,7 +1966,7 @@ If the 2023 KPI change in `stad_kpi_tak` turns out to be below 3 %, the cap case
 - [ ] **Step 5: Check the keys against the invoices by eye**: every `difference` equals invoiced minus allowed, every `contract` names an existing file, and every invoice period matches the table above.
 
 Run: `for f in corpus-invoices/expected/*.json; do .venv/bin/python -c "import json,sys; k=json.load(open('$f')); assert k['outcome'] in ('ok','deviation','review'); assert (k['outcome']=='review')==k['needs_review']; import pathlib; assert pathlib.Path('corpus-invoices/contracts/'+k['contract']+'.txt').exists(), '$f'"; done && ls corpus-invoices/invoices | wc -l`
-Expected: no assertion errors, and `18`.
+Expected: no assertion errors, and `19`.
 
 - [ ] **Step 6: Commit**
 
@@ -2174,7 +2178,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 ### Task 14: Run the synthetic corpus
 
-- [ ] **Step 1: Run the full corpus** (6 contracts × 2 calls + 18 invoices = 30 `claude -p` calls on the subscription)
+- [ ] **Step 1: Run the full corpus** (7 contracts × 2 calls + 19 invoices = 33 `claude -p` calls on the subscription)
 
 Run: `.venv/bin/python scripts/evaluate_invoices.py | tee logs/eval-invoices.log`
 Expected: a report with `SILENT ERRORS: 0` and at most 50 % of the clean invoices sent to review.
@@ -2271,7 +2275,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ## Resultat
 | Korpus | Tysta fel | Exakt utfall och belopp | Precision | Recall | Rena fakturor till granskning |
 |---|---|---|---|---|---|
-| Syntetisk (18) | | | | | |
+| Syntetisk (19) | | | | | |
 | Blind (10) | | | | | |
 
 ## Vad som skyddade i de svåra fallen
