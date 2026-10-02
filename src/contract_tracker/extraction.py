@@ -112,7 +112,8 @@ def run_claude_cli[SchemaT: BaseModel](system_prompt: str, user_content: str, sc
             timeout=CLI_TIMEOUT_SECONDS,
         )
         return parse_structured_output(completed.stdout, schema)
-    except (subprocess.CalledProcessError, subprocess.TimeoutExpired, RuntimeError, ValidationError) as error:
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired, RuntimeError, ValidationError,
+            json.JSONDecodeError, KeyError) as error:
         raise ExtractionError(str(error)) from error
 
 

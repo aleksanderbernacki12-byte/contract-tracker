@@ -1,4 +1,5 @@
 import json
+import subprocess
 from datetime import date
 
 import pytest
@@ -6,6 +7,7 @@ from pydantic import BaseModel
 
 from contract_tracker.extraction import (
     ExtractionError,
+    run_claude_cli,
     SenderContext,
     build_user_content,
     parse_claude_output,
@@ -62,3 +64,17 @@ def test_extraction_error_is_an_exception() -> None:
 def test_structured_output_parses_into_any_schema() -> None:
     stdout = json.dumps({"is_error": False, "result": "", "structured_output": {"answer": "ja"}})
     assert parse_structured_output(stdout, Tiny) == Tiny(answer="ja")
+
+
+def test_parse_structured_output_raises_decode_error_on_non_json() -> None:
+    with pytest.raises(json.JSONDecodeError):
+        parse_structured_output("not json", Tiny)
+
+
+def test_run_claude_cli_turns_malformed_output_into_extraction_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    class Completed:
+        stdout = "not json"
+
+    monkeypatch.setattr(subprocess, "run", lambda *args, **kwargs: Completed())
+    with pytest.raises(ExtractionError):
+        run_claude_cli("system", "user", Tiny)

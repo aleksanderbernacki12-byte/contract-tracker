@@ -1,9 +1,11 @@
 import argparse
 import sys
 from datetime import date
+from decimal import Decimal
 from pathlib import Path
 
 from contract_tracker.extraction import ClaudeCliExtractor, ExtractionError, SenderContext, read_contract_text
+from contract_tracker.invoices.invoice_check import money
 from contract_tracker.invoices.index_source import LocalIndexTable
 from contract_tracker.invoices.invoice_extraction import InvoiceExtractor
 from contract_tracker.invoices.invoice_gate import Assessment, assess
@@ -15,16 +17,25 @@ EXTRACTION_FAILED = 3
 
 
 def render(assessment: Assessment, invoice: InvoiceData, notes: list[str]) -> str:
+    supplier = invoice.supplier_name or invoice.supplier_org_number or "(okänd leverantör)"
+    total = sum((line.amount for line in invoice.lines), Decimal(0))
+    lines = [
+        f"Faktura {invoice.invoice_number or '(utan nummer)'} från {supplier}, "
+        f"period {invoice.period_start} – {invoice.period_end}. "
+        f"{len(invoice.lines)} rader, summa {money(total, invoice.currency or '')} exkl. moms."
+    ]
     if assessment.outcome == "review":
-        lines = ["GRANSKNING: underlaget räcker inte för ett säkert besked.",
-                 *(f"  - {reason}" for reason in assessment.reasons)]
+        lines.append("GRANSKNING: underlaget räcker inte för ett säkert besked.")
+        lines.extend(f"  - {reason}" for reason in assessment.reasons)
     else:
         assert assessment.result is not None
-        header = "AVVIKELSE" if assessment.outcome == "deviation" else "INGA AVVIKELSER"
-        lines = [
-            f"{header}: faktura {invoice.invoice_number or '(utan nummer)'} från {invoice.supplier_name}, "
-            f"period {invoice.period_start} – {invoice.period_end}"
-        ]
+        unmatched = sum(1 for finding in assessment.result.findings if finding.kind == "unmatched_line")
+        if assessment.outcome == "deviation":
+            lines.append("AVVIKELSE")
+        elif unmatched:
+            lines.append(f"INGA AVVIKELSER bland avtalade rader ({unmatched} rad(er) finns inte i avtalet, kontrollera)")
+        else:
+            lines.append("INGA AVVIKELSER")
         for finding in assessment.result.findings:
             lines.append(f"  - {finding.explanation}")
             if finding.quote:

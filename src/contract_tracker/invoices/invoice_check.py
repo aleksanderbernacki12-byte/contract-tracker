@@ -192,7 +192,7 @@ def outside_contract_result(
             problems.append(f"rad {number + 1}: {reason}")
             continue
         if contract_line is None:
-            findings.append(unmatched_line_finding(number, line))
+            findings.append(unmatched_line_finding(number, line, currency))
         elif contract_line.unit in MONTHS_PER_UNIT and whole_months(start, end) is None:
             problems.append(f"rad {number + 1}: fakturan avser en delperiod")
         else:
@@ -226,8 +226,9 @@ def matched_contract_line(line: InvoiceLine, price_terms: PriceTerms, currency: 
     return contract_line
 
 
-def unmatched_line_finding(number: int, line: InvoiceLine) -> Finding:
-    explanation = f"Raden \"{line.description}\" finns inte i avtalet. Kontrollera om den är beställd."
+def unmatched_line_finding(number: int, line: InvoiceLine, currency: str) -> Finding:
+    explanation = (f"Raden \"{line.description}\" ({money(line.amount, currency)}) finns inte i avtalet. "
+                   "Kontrollera om den är beställd.")
     return Finding("unmatched_line", number, line.amount, None, None, explanation)
 
 
@@ -242,7 +243,7 @@ def line_check(
 ) -> Finding:
     contract_line = matched_contract_line(line, price_terms, currency)
     if contract_line is None:
-        return unmatched_line_finding(number, line)
+        return unmatched_line_finding(number, line, currency)
     indexation = price_terms.indexation
     if indexation is not None and any(start < adjustment for adjustment in adjustment_dates(indexation, end)):
         raise CannotDecide("fakturaperioden spänner över en indexjustering")
