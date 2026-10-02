@@ -2,7 +2,7 @@ from datetime import date
 from typing import Any
 
 from contract_tracker.models import ExtractedTerms
-from contract_tracker.review_gate import review
+from contract_tracker.review_gate import extraction_problems, review, valid_terms
 
 SOURCE = """§ 4 Avtalstid
 Avtalet löper i 36 månader från
@@ -138,3 +138,21 @@ def test_open_ended_contract_without_deadline_passes() -> None:
 def test_notes_do_not_trigger_review() -> None:
     extracted = make_extracted(notes=["Priserna är fasta de första 12 månaderna."])
     assert not review(extracted, SOURCE, TODAY).needs_review
+
+
+def test_extraction_problems_ignore_passed_deadlines() -> None:
+    expired = make_extracted(effective_date=date(2020, 1, 1), auto_renews=False, renewal_term_months=None,
+                             notice_period=None)
+    assert review(expired, SOURCE, TODAY).needs_review
+    assert extraction_problems(expired, SOURCE) == []
+
+
+def test_extraction_problems_report_invalid_terms() -> None:
+    problems = extraction_problems(make_extracted(effective_date=None), SOURCE)
+    assert any("effective_date" in problem for problem in problems)
+
+
+def test_valid_terms_returns_none_for_invalid_terms() -> None:
+    assert valid_terms(make_extracted(effective_date=None)) is None
+    terms = valid_terms(make_extracted())
+    assert terms is not None and terms.effective_date == date(2026, 1, 1)

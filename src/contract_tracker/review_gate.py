@@ -22,6 +22,14 @@ class ReviewDecision:
 
 
 def review(extracted: ExtractedTerms, source_text: str, today: date) -> ReviewDecision:
+    reasons = extraction_problems(extracted, source_text)
+    terms = valid_terms(extracted)
+    if terms is not None:
+        reasons.extend(plausibility_problems(terms, today))
+    return ReviewDecision(reasons)
+
+
+def extraction_problems(extracted: ExtractedTerms, source_text: str) -> list[str]:
     reasons: list[str] = []
 
     quote = extracted.termination_clause_quote
@@ -34,15 +42,19 @@ def review(extracted: ExtractedTerms, source_text: str, today: date) -> ReviewDe
         reasons.append(f"extraction_confidence {extracted.extraction_confidence} below {CONFIDENCE_THRESHOLD}")
 
     try:
-        terms = ContractTerms.model_validate(extracted.model_dump())
+        ContractTerms.model_validate(extracted.model_dump())
     except ValidationError as error:
         for detail in error.errors():
             location = ".".join(str(part) for part in detail["loc"]) or "terms"
             reasons.append(f"{location}: {detail['msg']}")
-        return ReviewDecision(reasons)
+    return reasons
 
-    reasons.extend(plausibility_problems(terms, today))
-    return ReviewDecision(reasons)
+
+def valid_terms(extracted: ExtractedTerms) -> ContractTerms | None:
+    try:
+        return ContractTerms.model_validate(extracted.model_dump())
+    except ValidationError:
+        return None
 
 
 def plausibility_problems(terms: ContractTerms, today: date) -> list[str]:
