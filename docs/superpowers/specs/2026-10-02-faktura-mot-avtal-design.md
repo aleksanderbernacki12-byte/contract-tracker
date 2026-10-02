@@ -126,6 +126,14 @@ Grinden stoppar när något av följande gäller:
 - Fakturan saknar period, avser en delperiod eller spänner över en justeringsdag.
 - Fakturans valuta skiljer sig från avtalets.
 - En rad med enheten `hour` eller `item` saknar á-pris.
+- Efter kodgranskning (2026-10-03) stoppar grinden även i följande fall:
+  - Ingen fakturarad kunde jämföras med avtalet, till exempel en tom faktura eller bara rader som saknas i avtalet.
+  - Ett citat är kortare än 10 tecken.
+  - Ett belopps heltalsdel finns inte bland talen i radens citat.
+  - Avtalstexten nämner KPI eller index, men ingen indexklausul lästes ut.
+  - Fakturadatum ligger mer än ett år från fakturaperiodens start.
+  - Avtalets startår står inte i avtalstexten.
+  - Leverantören i prisvillkoren är inte den motpart som villkorsextraktionen hittade.
 
 ## Fel
 
