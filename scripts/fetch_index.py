@@ -1,4 +1,4 @@
-"""Download Swedish KPI (1980=100) monthly values from SCB's open PxWeb API into data/index/SE_KPI.csv."""
+"""Download Swedish KPI (1980=100) monthly values from two SCB PxWeb tables and merge them into data/index/SE_KPI.csv."""
 import csv
 import json
 import urllib.request
@@ -8,6 +8,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 TABLES_FOLDER = "https://api.scb.se/OV0104/v1/doris/sv/ssd/START/PR/PR0101/PR0101A"
+# KPItotM stopped at 2025-12; SCB continues the official 1980=100 series in KPI2020M1980.
 SERIES = [
     (f"{TABLES_FOLDER}/KPItotM", "KPI, fastställda tal"),
     (f"{TABLES_FOLDER}/KPI2020M1980", "Fastställda KPI-tal enl. 2020=100 ombasat till 1980=100"),
@@ -75,6 +76,10 @@ def main() -> None:
         "# Indexkällor\n\n"
         "`SE_KPI.csv` (KPI 1980=100) sammanfogas ur:\n\n"
         + "".join(source_lines)
+        + "\nFilen genereras av `scripts/fetch_index.py` och får inte redigeras för hand.\n"
+        "Uppdelningen beror på att KPItotM är markerad \"uppdateras ej efter 2025M12\" och att "
+        "KPI2020M1980 är SCB:s egen ombasade fortsättning av 1980=100-serien.\n"
+        "Skriptet vägrar köra om de två serierna överlappar.\n"
         + f"\nHämtad {date.today().isoformat()}. {len(rows)} månader, senaste {rows[-1][0]}-{rows[-1][1]:02d} ({rows[-1][2]}).\n",
         encoding="utf-8",
     )
