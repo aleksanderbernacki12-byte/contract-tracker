@@ -941,6 +941,14 @@ def test_hourly_rate_compares_the_unit_price() -> None:
     assert finding.difference == Decimal("420.00")
 
 
+def test_overbilled_hourly_total_is_a_price_finding() -> None:
+    terms = price_terms([price_line(amount="450.00", unit="hour")])
+    result = check(terms, CONTRACT, invoice([invoice_line("3600.00", quantity="6", unit_price="450.00")]), NO_INDEX, None)
+    [finding] = result.findings
+    assert finding.kind == "price"
+    assert finding.difference == Decimal("900.00")
+
+
 def test_hourly_line_without_unit_price_cannot_be_decided() -> None:
     terms = price_terms([price_line(amount="450.00", unit="hour")])
     result = check(terms, CONTRACT, invoice([invoice_line("3120.00")]), NO_INDEX, None)
@@ -1105,7 +1113,8 @@ def line_check(
         if line.unit_price is None or line.quantity is None:
             raise CannotDecide(f"\"{line.description}\" saknar á-pris eller antal")
         allowed = unit_price * line.quantity
-        invoiced = line.unit_price * line.quantity
+        # The stated line total, not unit price × quantity, so an overbilled total is caught as well.
+        invoiced = line.amount
 
     allowed = to_cents(allowed)
     difference = to_cents(invoiced - allowed)
@@ -1398,6 +1407,13 @@ def test_contract_without_prices_needs_review() -> None:
     assert assess(extracted(), no_prices, invoice([invoice_line("14500.00")]), CONTRACT_TEXT, NO_INDEX, None).outcome == "review"
 
 
+def test_implausible_start_date_needs_review() -> None:
+    misread = extracted(effective_date="1925-01-01")
+    assessment = assess(misread, price_terms(), invoice([invoice_line("14500.00")]), CONTRACT_TEXT, NO_INDEX, None)
+    assert assessment.outcome == "review"
+    assert any("startdatum" in reason for reason in assessment.reasons)
+
+
 def test_check_problems_become_reasons() -> None:
     other = invoice([invoice_line("14500.00")], supplier_org_number="556677-8899")
     assessment = assess(extracted(), price_terms(), other, CONTRACT_TEXT, NO_INDEX, None)
@@ -1418,11 +1434,15 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Literal
 
+from dateutil.relativedelta import relativedelta
+
 from contract_tracker.invoices.index_source import IndexSource
 from contract_tracker.invoices.invoice_check import CheckResult, check
 from contract_tracker.invoices.price_models import InvoiceData, PriceTerms
-from contract_tracker.models import ExtractedTerms
-from contract_tracker.review_gate import CONFIDENCE_THRESHOLD, extraction_problems, normalize_whitespace, valid_terms
+from contract_tracker.models import ContractTerms, ExtractedTerms
+from contract_tracker.review_gate import (
+    CONFIDENCE_THRESHOLD, MAX_YEARS_FROM_TODAY, extraction_problems, normalize_whitespace, valid_terms,
+)
 
 QUOTE_PREVIEW = 60
 
@@ -1455,8 +1475,20 @@ def assess(
     contract_terms = valid_terms(extracted)
     if contract_terms is None:
         return Assessment(None, reasons)
+    reasons += start_date_problems(contract_terms, invoice)
     result = check(price_terms, contract_terms, invoice, index_source, terminated_per)
     return Assessment(result, reasons + result.problems)
+
+
+def start_date_problems(contract_terms: ContractTerms, invoice: InvoiceData) -> list[str]:
+    # Replaces the deadline gate's plausibility check: a misread year would otherwise yield a confident period finding.
+    reference = invoice.period_start or invoice.invoice_date
+    if reference is None:
+        return []
+    horizon = relativedelta(years=MAX_YEARS_FROM_TODAY)
+    if reference - horizon <= contract_terms.effective_date <= reference + horizon:
+        return []
+    return [f"avtalets startdatum {contract_terms.effective_date} ligger mer än {MAX_YEARS_FROM_TODAY} år från fakturan"]
 
 
 def price_problems(price_terms: PriceTerms, contract_text: str) -> list[str]:
@@ -1535,6 +1567,12 @@ def test_invoice_content_says_when_the_contract_has_no_prices() -> None:
 def test_prompts_forbid_calculation() -> None:
     assert "Never calculate" in PRICE_SYSTEM_PROMPT
     assert "Never calculate" in INVOICE_SYSTEM_PROMPT
+
+
+def test_price_prompt_routes_inexpressible_terms_to_ambiguities() -> None:
+    assert "does not apply to every price line" in PRICE_SYSTEM_PROMPT
+    assert "only including VAT" in PRICE_SYSTEM_PROMPT
+    assert "changes on stated dates" in PRICE_SYSTEM_PROMPT
 ```
 
 - [ ] **Step 2: Run the tests to verify that they fail**
@@ -1577,6 +1615,12 @@ Rules:
   sänkas" is a floor of 0.
 - If the contract states a price or an indexation term inconsistently, or an index-linked price lacks its base
   or comparison month, describe it in ambiguities and lower extraction_confidence.
+- If the indexation does not apply to every price line, or different lines use different index terms, describe
+  it in ambiguities.
+- If a price is stated per a unit other than those above, or only including VAT, do not convert it. Leave it out
+  of price_lines and describe it in ambiguities.
+- If a price changes on stated dates, such as one price for 2024 and another for 2025, describe it in
+  ambiguities.
 - Use ambiguities only for terms needed to check invoices: price amounts, units, currency and indexation. Use
   notes, at most three, for other matters that affect what may be invoiced, such as fees that are not priced.
 - extraction_confidence is your honest probability that every field is correct.
