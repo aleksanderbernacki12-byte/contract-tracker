@@ -13,3 +13,10 @@ mailbot.toml
 *.sqlite3
 logs/
 *.sqlite3.lock
+
+# Brainstorming companion mockups
+.superpowers/
+.playwright-mcp/
+
+# Real invoices and contracts from concierge: never commit
+corpus-invoices-real/
