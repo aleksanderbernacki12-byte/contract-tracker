@@ -28,10 +28,10 @@ def allowed_unit_price(line: PriceLine, indexation: Indexation | None, index_sou
         raise CannotDecide(f"indexet {indexation.index_name} finns inte i vår indextabell")
     if indexation.comparison_month is None or indexation.comparison_year_offset is None:
         raise CannotDecide("indexklausulen saknar jämförelsemånad")
+    check_indexation_is_consistent(indexation)
     base_value: Decimal | None = None
     if indexation.method == "from_base":
-        if indexation.base_year is None or indexation.base_month is None:
-            raise CannotDecide("indexklausulen saknar basmånad")
+        assert indexation.base_year is not None and indexation.base_month is not None
         base_value = index_value(index_source, indexation.series, indexation.base_year, indexation.base_month)
 
     price = line.amount
@@ -45,6 +45,27 @@ def allowed_unit_price(line: PriceLine, indexation: Indexation | None, index_sou
             candidate = line.amount * current / base_value
         price = clamp(candidate, price, indexation)
     return price
+
+
+def check_indexation_is_consistent(indexation: Indexation) -> None:
+    first = indexation.first_adjustment_date
+    if first is None:
+        raise CannotDecide("indexklausulen saknar första justeringsdag")
+    assert indexation.comparison_month is not None and indexation.comparison_year_offset is not None
+    first_comparison = (first.year + indexation.comparison_year_offset, indexation.comparison_month)
+    if first_comparison >= (first.year, first.month):
+        raise CannotDecide("jämförelsemånaden ligger inte före justeringen")
+    base = (indexation.base_year, indexation.base_month)
+    if indexation.method == "from_base":
+        if indexation.base_year is None or indexation.base_month is None:
+            raise CannotDecide("indexklausulen saknar basmånad")
+        if (indexation.base_year, indexation.base_month) >= first_comparison:
+            raise CannotDecide("basmånaden ligger inte före första jämförelsemånaden")
+    elif base != (None, None) and base != (first_comparison[0] - 1, first_comparison[1]):
+        raise CannotDecide("indexklausulen anger en basmånad som inte stämmer med årlig förändring")
+    cap, floor = indexation.cap_percent, indexation.floor_percent
+    if cap is not None and (cap < 0 or (floor is not None and cap < floor)):
+        raise CannotDecide("indexklausulens tak och golv går inte ihop")
 
 
 def clamp(candidate: Decimal, previous: Decimal, indexation: Indexation) -> Decimal:

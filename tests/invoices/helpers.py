@@ -24,6 +24,7 @@ def price_line(amount: str = "14500.00", unit: str = "month", currency: str = "S
 
 
 def indexation(**overrides: Any) -> Indexation:
+    assert set(overrides) <= Indexation.model_fields.keys()
     values: dict[str, Any] = {
         "series": "SE_KPI", "index_name": "KPI (1980=100)", "method": "stepwise", "base_year": None,
         "base_month": None, "comparison_month": 10, "comparison_year_offset": -1,
@@ -34,6 +35,7 @@ def indexation(**overrides: Any) -> Indexation:
 
 
 def price_terms(lines: list[PriceLine] | None = None, index: Indexation | None = None, **overrides: Any) -> PriceTerms:
+    assert set(overrides) <= PriceTerms.model_fields.keys()
     values: dict[str, Any] = {
         "supplier_name": "Städbolaget Glans AB", "supplier_org_number": "559900-0001",
         "price_lines": [price_line()] if lines is None else lines, "indexation": index,
@@ -52,6 +54,7 @@ def invoice_line(amount: str, contract_line: int | None = 0, quantity: str | Non
 
 def invoice(lines: list[InvoiceLine], start: date | None = date(2026, 3, 1), end: date | None = date(2026, 3, 31),
             **overrides: Any) -> InvoiceData:
+    assert set(overrides) <= InvoiceData.model_fields.keys()
     values: dict[str, Any] = {
         "supplier_name": "Städbolaget Glans AB", "supplier_org_number": "559900-0001", "invoice_number": "1001",
         "invoice_date": date(2026, 3, 1), "period_start": start, "period_end": end, "currency": "SEK",
@@ -61,6 +64,7 @@ def invoice(lines: list[InvoiceLine], start: date | None = date(2026, 3, 1), end
 
 
 def contract_terms(**overrides: Any) -> ContractTerms:
+    assert set(overrides) <= ContractTerms.model_fields.keys()
     values: dict[str, Any] = {
         "counterparty_name": "Städbolaget Glans AB", "effective_date": date(2024, 1, 1), "initial_term_months": 36,
         "notice_period": NoticePeriod(value=3, unit="months"), "auto_renews": True, "renewal_term_months": 12,
