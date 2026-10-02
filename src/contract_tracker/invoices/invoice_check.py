@@ -128,15 +128,17 @@ def check(
     start, end, currency = invoice.period_start, invoice.period_end, invoice.currency
     if start is None or end is None:
         return CheckResult(problems=[*problems, "fakturan anger ingen period"])
+    if end < start:
+        return CheckResult(problems=[*problems, "fakturaperioden slutar före den börjar"])
     if currency is None:
         return CheckResult(problems=[*problems, "fakturan anger ingen valuta"])
 
     try:
-        period_finding = period_check(contract_terms, start, end, terminated_per, invoice_total(invoice), currency)
+        outside_explanation = period_check(contract_terms, start, end, terminated_per)
     except CannotDecide as reason:
         return CheckResult(problems=[*problems, str(reason)])
-    if period_finding is not None:
-        return CheckResult(findings=[period_finding], problems=problems)
+    if outside_explanation is not None:
+        return outside_contract_result(outside_explanation, invoice, price_terms, start, end, currency, problems)
 
     findings: list[Finding] = []
     for number, line in enumerate(invoice.lines):
@@ -152,25 +154,54 @@ def period_check(
     start: date,
     end: date,
     terminated_per: date | None,
-    total: Decimal,
-    currency: str,
-) -> Finding | None:
+) -> str | None:
     effective = contract_terms.effective_date
+    if terminated_per is not None and terminated_per < effective:
+        raise CannotDecide("uppsägningsdatumet ligger före avtalets start")
     if end < effective:
-        explanation = f"Fakturan avser {start}–{end}, före avtalets start {effective}. Hela beloppet {money(total, currency)} saknar stöd i avtalet."
-        return Finding("period", None, total, Decimal(0), total, explanation)
+        return f"Fakturan avser {start}–{end}, före avtalets start {effective}."
     if start < effective:
         raise CannotDecide("fakturaperioden börjar före avtalets start men slutar efter")
 
-    contract_end = terminated_per or fixed_term_end(contract_terms)
+    contract_end = terminated_per if terminated_per is not None else fixed_term_end(contract_terms)
     if contract_end is None or end <= contract_end:
         return None
     if start <= contract_end:
         raise CannotDecide("fakturaperioden sträcker sig förbi avtalets slut")
     if terminated_per is None and contract_terms.extension_option is not None:
         raise CannotDecide("avtalet kan ha förlängts genom optionen")
-    explanation = f"Fakturan avser {start}–{end}, efter att avtalet upphörde {contract_end}. Hela beloppet {money(total, currency)} saknar stöd i avtalet."
-    return Finding("period", None, total, Decimal(0), total, explanation)
+    return f"Fakturan avser {start}–{end}, efter att avtalet upphörde {contract_end}."
+
+
+def outside_contract_result(
+    explanation: str,
+    invoice: InvoiceData,
+    price_terms: PriceTerms,
+    start: date,
+    end: date,
+    currency: str,
+    problems: list[str],
+) -> CheckResult:
+    findings: list[Finding] = []
+    problems = list(problems)
+    charged = Decimal(0)
+    for number, line in enumerate(invoice.lines):
+        try:
+            contract_line = matched_contract_line(line, price_terms, currency)
+        except CannotDecide as reason:
+            problems.append(f"rad {number + 1}: {reason}")
+            continue
+        if contract_line is None:
+            findings.append(unmatched_line_finding(number, line))
+        elif contract_line.unit in MONTHS_PER_UNIT and whole_months(start, end) is None:
+            problems.append(f"rad {number + 1}: fakturan avser en delperiod")
+        else:
+            charged += line.amount
+    if charged <= 0:
+        problems.append("fakturan har inga avtalade belopp att bedöma")
+    period_explanation = f"{explanation} Avtalade belopp {money(charged, currency)} saknar stöd i avtalet."
+    period_finding = Finding("period", None, charged, Decimal(0), charged, period_explanation)
+    return CheckResult([period_finding, *findings], problems)
 
 
 def fixed_term_end(terms: ContractTerms) -> date | None:
@@ -179,8 +210,24 @@ def fixed_term_end(terms: ContractTerms) -> date | None:
     return last_valid_day(terms.effective_date, terms.initial_term_months)
 
 
-def invoice_total(invoice: InvoiceData) -> Decimal:
-    return sum((line.amount for line in invoice.lines), Decimal(0))
+def matched_contract_line(line: InvoiceLine, price_terms: PriceTerms, currency: str) -> PriceLine | None:
+    if line.amount < 0:
+        raise CannotDecide("kreditrad (negativt belopp) bedöms inte automatiskt")
+    if not line.match_certain:
+        raise CannotDecide(f"osäker koppling av \"{line.description}\" till avtalet")
+    if line.contract_line is None:
+        return None
+    if not 0 <= line.contract_line < len(price_terms.price_lines):
+        raise CannotDecide(f"\"{line.description}\" är kopplad till en avtalsrad som inte finns")
+    contract_line = price_terms.price_lines[line.contract_line]
+    if currency != contract_line.currency:
+        raise CannotDecide(f"fakturan är i {currency} men avtalet i {contract_line.currency}")
+    return contract_line
+
+
+def unmatched_line_finding(number: int, line: InvoiceLine) -> Finding:
+    explanation = f"Raden \"{line.description}\" finns inte i avtalet. Kontrollera om den är beställd."
+    return Finding("unmatched_line", number, line.amount, None, None, explanation)
 
 
 def line_check(
@@ -192,18 +239,9 @@ def line_check(
     currency: str,
     index_source: IndexSource,
 ) -> Finding:
-    if line.amount < 0:
-        raise CannotDecide("kreditrad (negativt belopp) bedöms inte automatiskt")
-    if not line.match_certain:
-        raise CannotDecide(f"osäker koppling av \"{line.description}\" till avtalet")
-    if line.contract_line is None:
-        explanation = f"Raden \"{line.description}\" finns inte i avtalet. Kontrollera om den är beställd."
-        return Finding("unmatched_line", number, line.amount, None, None, explanation)
-    if not 0 <= line.contract_line < len(price_terms.price_lines):
-        raise CannotDecide(f"\"{line.description}\" är kopplad till en avtalsrad som inte finns")
-    contract_line = price_terms.price_lines[line.contract_line]
-    if currency != contract_line.currency:
-        raise CannotDecide(f"fakturan är i {currency} men avtalet i {contract_line.currency}")
+    contract_line = matched_contract_line(line, price_terms, currency)
+    if contract_line is None:
+        return unmatched_line_finding(number, line)
     indexation = price_terms.indexation
     if indexation is not None and any(start < adjustment for adjustment in adjustment_dates(indexation, end)):
         raise CannotDecide("fakturaperioden spänner över en indexjustering")
