@@ -1,0 +1,8 @@
+{
+  "contract": "hiss_kpi",
+  "terminated_per": null,
+  "needs_review": true,
+  "outcome": "review",
+  "findings": [],
+  "note": "Tillåtet 168 000 × KPI 2024-10/2023-10 (415,51/409,07) × KPI 2025-10/2024-10 (419,35/415,51) × 3/12 = 43 055,47. Fakturerat 5,00 kr mer: över toleransen 1 kr men inom avrundningsbandet (172 221,87 × 0,0005 + 1) × 2 justeringar × 3/12 = 43,56, så skillnaden kan bero på avrundad indexförändring."
+}

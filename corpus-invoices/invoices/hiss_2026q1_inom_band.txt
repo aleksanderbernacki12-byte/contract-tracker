@@ -1,0 +1,20 @@
+FAKTURA
+
+Leverantör: Hisservice Mälardalen AB
+Org.nr: 559900-0708
+Bankgiro: 5050-0708
+
+Kund: Fastighets AB Exempelgården, org.nr 559900-0001
+
+Fakturanummer: 25-1211
+Fakturadatum: 2025-12-15
+Förfallodatum: 2026-01-15
+Period: 2026-01-01 – 2026-03-31
+
+Specifikation (belopp exklusive moms)
+Serviceavgift hissar, kvartal 1 2026
+    43 060,47 kr
+
+Summa exklusive moms: 43 060,47 kr
+Moms 25 %: 10 765,12 kr
+Att betala: 53 825,59 kr
