@@ -1,6 +1,8 @@
 from datetime import date
 from typing import Any
 
+import pytest
+
 from contract_tracker.invoices.invoice_gate import assess
 from contract_tracker.models import ExtractedTerms
 from tests.invoices.helpers import FEE_QUOTE, FakeIndex, indexation, invoice, invoice_line, price_line, price_terms
@@ -139,6 +141,35 @@ def test_kpif_clause_without_extracted_indexation_needs_review() -> None:
 def test_fixed_yearly_increase_without_extracted_indexation_needs_review() -> None:
     text = CONTRACT_TEXT + "\n\nAvgiften höjs med 3 procent per år."
     assert assess(extracted(), price_terms(), invoice([invoice_line("14500.00")]), text, NO_INDEX, None).outcome == "review"
+
+
+@pytest.mark.parametrize("clause", [
+    "Priserna är fasta under hela avtalstiden och indexregleras inte.",
+    "Avgiften omfattas inte av någon indexreglering.",
+    "Någon prisjustering sker inte under avtalstiden.",
+    "Avgiften är fast och ej indexreglerad.",
+    "Prices are fixed and will not be indexed.",
+    "The fee is not subject to CPI adjustment.",
+    "No indexation applies to the fees.",
+])
+def test_explicitly_negated_index_clause_does_not_need_review(clause: str) -> None:
+    text = CONTRACT_TEXT + f"\n\n§ 3 Pris\n{clause}"
+    assessment = assess(extracted(), price_terms(), invoice([invoice_line("14500.00")]), text, NO_INDEX, None)
+    assert assessment.reasons == []
+
+
+@pytest.mark.parametrize("clause", [
+    "Priserna indexregleras inte under det första avtalsåret, därefter justeras de med KPI.",
+    "Priserna indexregleras inte under det första avtalsåret.",
+    "Indexjustering görs inte oftare än en gång per år.",
+    "Avgiften justeras enligt KPI men aldrig med mer än 3 procent.",
+    "Avgiften får inte höjas med mer än KPI.",
+    "Prices are not indexed until 1 January 2027.",
+])
+def test_qualified_or_partial_negation_still_needs_review(clause: str) -> None:
+    text = CONTRACT_TEXT + f"\n\n§ 3 Pris\n{clause}"
+    assessment = assess(extracted(), price_terms(), invoice([invoice_line("14500.00")]), text, NO_INDEX, None)
+    assert any("index" in reason for reason in assessment.reasons)
 
 
 def test_amount_with_non_breaking_space_is_found_in_its_quote() -> None:

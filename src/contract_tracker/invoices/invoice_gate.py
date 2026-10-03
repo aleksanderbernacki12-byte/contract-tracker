@@ -19,6 +19,23 @@ NUMBER = re.compile(r"\d{1,3}(?:[ .,\u00a0\u202f]\d{3})+|\d+")
 INDEX_MENTION = re.compile(
     r"\bKPI|\bCPI\b|\bHI[KC]P\b|index|prisjuster|price adjust|höjs med|increase[sd]? by", re.IGNORECASE
 )
+INDEX_TERM = r"\b(?:\w*index\w*|KPI\w*|CPI|HI[KC]P|prisjuster\w*|price\s+adjust\w*)\b"
+NEGATION = r"\b(?:inte|ej|icke|aldrig|not|no|never|utan|without)\b"
+# Only these words may stand between a negation and the index term, so "aldrig med mer än KPI" stays a mention.
+NEGATION_GAP = (
+    r"(?:\s+(?:föremål|för|av|omfattas|någon|något|några|sker|ske|görs|göras|tillämpas|ska|skall|kommer|att|bli"
+    r"|vara|be|subject|to|any|will|shall|is|are|apply|applies|made))"
+)
+# A qualified negation ("inte oftare än", "not until 2027") means the price is indexed after all.
+QUALIFIER = (
+    r"\s+(?:oftare|förrän|före|innan|tidigare|senare|mer|mindre|än|under\s+(?:det\s+)?första"
+    r"|more|less|often|before|until|prior|earlier|later|than|during\s+the\s+first|in\s+the\s+first)\b"
+)
+NEGATED_INDEX = re.compile(
+    rf"{NEGATION}{NEGATION_GAP}{{0,3}}\s+{INDEX_TERM}(?!{QUALIFIER})"
+    rf"|{INDEX_TERM}{NEGATION_GAP}{{0,2}}\s+{NEGATION}(?!{QUALIFIER})",
+    re.IGNORECASE,
+)
 COMPARED_KINDS = ("price", "price_ok", "period")
 
 
@@ -113,7 +130,7 @@ def price_problems(price_terms: PriceTerms, contract_text: str) -> list[str]:
     first_adjustment = price_terms.indexation.first_adjustment_date if price_terms.indexation else None
     if first_adjustment is not None and str(first_adjustment.year) not in contract_text:
         reasons.append(f"indexklausulens första justeringsår {first_adjustment.year} står inte i avtalet")
-    if price_terms.indexation is None and INDEX_MENTION.search(contract_text):
+    if price_terms.indexation is None and INDEX_MENTION.search(NEGATED_INDEX.sub(" ", contract_text)):
         reasons.append("avtalet nämner index eller prisjustering men ingen indexklausul lästes ut")
     return reasons
 
