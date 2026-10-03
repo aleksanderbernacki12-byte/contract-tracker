@@ -1,0 +1,14 @@
+{
+  "contract": "skotsel_ar",
+  "terminated_per": null,
+  "needs_review": false,
+  "outcome": "deviation",
+  "findings": [
+    {
+      "kind": "price",
+      "invoice_line": 0,
+      "difference": "94.07"
+    }
+  ],
+  "note": "Fast basmånad januari 2023 med tak 3 % per justering. KPI 2023-01 = 391.50, KPI 2024-01 = 412.74, KPI 2025-01 = 416.57. Tillåten årsavgift från 2025-04-01: 127308.00 (taket binder både 2024 och 2025, se skotsel_2026q1). Kvartal = 31827.00. Leverantören har tagit full KPI-förändring utan tak: 120 000 × 416.57/391.50 = 127684.29, / 4 = 31921.07. Differens 31921.07 − 31827.00 = 94.07. Avrundningsmarginal (127308.00 × 0,0005 + 1) × 2 × 3/12 = 32.33, så det är en avvikelse."
+}

@@ -1,0 +1,24 @@
+FAKTURA
+
+Norrbacka Fastighetsservice AB
+Norrbackavägen 14, 724 60 Västerås
+Org.nr 559923-7781
+Momsreg.nr SE559923778101
+
+Fakturanummer: 7104
+Fakturadatum: 2026-06-30
+Förfallodatum: 2026-07-30
+
+Kund: Fastighets AB Exempelgården, org.nr 559900-0001
+Kvarngatan 2, 722 11 Västerås
+Avtal: FS-0412
+Avser period: 2026-04-01 – 2026-06-30
+
+Specifikation (belopp exklusive moms):
+1. Fastighetsskötsel Norrbacka 7 enligt avtal, kvartal 2 2026  |  1 kvartal à 31 827,00 kr  |  31 827,00 kr
+
+Summa exklusive moms: 31 827,00 kr
+Moms 25 %: 7 956,75 kr
+Att betala: 39 783,75 kr
+
+Betalningsvillkor: 30 dagar netto. Bankgiro 5501-2233.

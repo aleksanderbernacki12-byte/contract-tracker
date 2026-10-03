@@ -1,0 +1,8 @@
+{
+  "contract": "konsult_timpris",
+  "terminated_per": null,
+  "needs_review": false,
+  "outcome": "ok",
+  "findings": [],
+  "note": "Tillägg 1 ersätter priset för Senior projektledare med 1 250 kr/h från avtalets start 2025-02-01; priset 1 150 kr gäller alltså aldrig. Rad 0: 32 × 1 250 = 40 000,00, tillåtet 40 000,00. Rad 1: 20 × 850 = 17 000,00, tillåtet 17 000,00. Rad 2 (resor 1 840,00) prissätts inte i avtalet och är en upplysning, inte en avvikelse. Perioden ligger inom 2025-02-01–2026-01-31. Inga avvikelser."
+}

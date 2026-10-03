@@ -1,0 +1,14 @@
+{
+  "contract": "konsult_timpris",
+  "terminated_per": null,
+  "needs_review": false,
+  "outcome": "deviation",
+  "findings": [
+    {
+      "kind": "period",
+      "invoice_line": null,
+      "difference": "21800.00"
+    }
+  ],
+  "note": "Avtalet gäller 2025-02-01–2026-01-31, förlängs inte automatiskt och saknar förlängningsoption. Fakturan avser februari 2026, helt efter avtalstidens slut. Timpriserna stämmer i sig (1 250 kr enligt tillägg 1, 850 kr). Periodavvikelse = summan av rader som avtalet prissätter: 12 × 1 250 + 8 × 850 = 15 000 + 6 800 = 21 800,00."
+}

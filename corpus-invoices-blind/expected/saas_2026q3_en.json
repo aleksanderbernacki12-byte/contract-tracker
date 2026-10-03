@@ -1,0 +1,14 @@
+{
+  "contract": "saas_en",
+  "terminated_per": "2026-06-30",
+  "needs_review": false,
+  "outcome": "deviation",
+  "findings": [
+    {
+      "kind": "period",
+      "invoice_line": null,
+      "difference": "12110.90"
+    }
+  ],
+  "note": "Avtalet är uppsagt per 2026-06-30 (terminated_per). Fakturan avser 2026-07-01–2026-09-30, helt efter uppsägningsdagen. Priset i sig stämmer: 48 000 × 419.35/415.51 (KPI 2025-10 = 419.35, KPI 2024-10 = 415.51) = 48443.60 per år, kvartal 12110.90; fakturerat 12110.90. Raden för engångsimport av arkiverade hyresdokument (1 200,00) prissätts inte i avtalet och ingår inte. Periodavvikelse = 12110.90."
+}

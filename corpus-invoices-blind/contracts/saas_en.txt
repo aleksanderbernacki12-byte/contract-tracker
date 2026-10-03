@@ -1,0 +1,31 @@
+SUBSCRIPTION AGREEMENT
+Agreement no. CN-2024-5531
+
+PARTIES
+Customer: Fastighets AB Exempelgården, Reg. No. 559900-0001, Kvarngatan 2, SE-722 11 Västerås, Sweden
+Supplier: Cloudline Nordic AB, Reg. No. 559945-0912, Sveavägen 50, SE-111 34 Stockholm, Sweden
+
+1. SERVICE
+The Supplier provides the Customer with access to the Cloudline property management platform, including hosting, support and updates, for an unlimited number of users.
+
+2. TERM, RENEWAL AND TERMINATION
+This Agreement commences on 1 January 2025 (2025-01-01) and has an initial term of three (3) years, ending on 31 December 2027.
+Unless terminated in writing no later than three (3) months before the end of the then current term, the Agreement renews automatically for successive periods of twelve (12) months.
+In addition, the Customer may terminate this Agreement for convenience at any time with three (3) months' written notice, effective at the end of a calendar quarter.
+
+3. FEES
+All fees are in Swedish kronor (SEK) and exclude VAT.
+- Platform subscription: SEK 48,000 per year, invoiced quarterly in advance (one quarter of the annual fee per calendar quarter).
+
+4. INDEXATION
+All fees are adjusted on 1 January each year, the first time on 1 January 2026, by the change in the Swedish Consumer Price Index (KPI, 1980=100) published by Statistics Sweden (SCB).
+The adjustment on 1 January 2026 compares KPI for October 2025 with KPI for October 2024. The adjustment on 1 January 2027 compares KPI for October 2026 with KPI for October 2025, and so on each year.
+Each adjustment is applied to the fee in force immediately before the adjustment.
+
+5. PAYMENT
+Payment terms 30 days net.
+
+Signed in Stockholm and Västerås on 28 November 2024
+
+Fastighets AB Exempelgården          Cloudline Nordic AB
+Karin Ek                             Mikael Strand, CEO

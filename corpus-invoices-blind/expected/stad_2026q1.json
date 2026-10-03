@@ -1,0 +1,14 @@
+{
+  "contract": "stad_kvartal",
+  "terminated_per": null,
+  "needs_review": false,
+  "outcome": "deviation",
+  "findings": [
+    {
+      "kind": "price",
+      "invoice_line": 0,
+      "difference": "580.99"
+    }
+  ],
+  "note": "Stegvis KPI oktober mot oktober. KPI 2023-10 = 409.07, KPI 2024-10 = 415.51, KPI 2025-10 = 419.35. Tillåten kvartalsavgift från 2026-01-01: 36 000 × 415.51/409.07 × 419.35/415.51 = 36904.69. Leverantören har räknat 2025 års pris 36566.75 × 419.35/409.07 = 37485.68, det vill säga indexerat 2025 års höjning två gånger. Differens 37485.68 − 36904.69 = 580.99. Avrundningsmarginal (36 904,69 × 0,0005 + 1) × 2 justeringar × 1 = 38.90, så differensen är en avvikelse. Timraden: 4 × 461.31 = 1845.24 mot tillåtet 1845.23, ok."
+}

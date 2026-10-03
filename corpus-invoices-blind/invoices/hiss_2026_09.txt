@@ -1,0 +1,24 @@
+FAKTURA
+
+Mälardalens Hisservice AB
+Verkstadsgatan 3, 721 30 Västerås
+Org.nr 559956-2208
+Momsreg.nr SE559956220801
+
+Fakturanummer: MH-58812
+Fakturadatum: 2026-09-01
+Förfallodatum: 2026-10-01
+
+Kund: Fastighets AB Exempelgården, org.nr 559900-0001
+Kvarngatan 2, 722 11 Västerås
+Avtal: MH-2024-221
+Avser period: 2026-09-01 – 2026-09-30
+
+Specifikation (belopp exklusive moms):
+1. Serviceavgift två personhissar Kvarnen 5, september 2026 (indexjusterad)  |  1 månad à 3 246,40 kr  |  3 246,40 kr
+
+Summa exklusive moms: 3 246,40 kr
+Moms 25 %: 811,60 kr
+Att betala: 4 058,00 kr
+
+Betalningsvillkor: 30 dagar netto. Bankgiro 5501-2233.

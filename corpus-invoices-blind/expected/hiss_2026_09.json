@@ -1,0 +1,8 @@
+{
+  "contract": "hiss_service",
+  "terminated_per": null,
+  "needs_review": true,
+  "outcome": "review",
+  "findings": [],
+  "note": "Indexklausulen hänvisar till 'senast publicerade KPI jämfört med motsvarande månad året innan' utan att namnge någon jämförelsemånad. Det går inte att avgöra vilka KPI-värden som ska användas, så fakturan ska till granskning. Fakturan avser september 2026, efter två justeringstillfällen (2025-09-01 och 2026-09-01)."
+}

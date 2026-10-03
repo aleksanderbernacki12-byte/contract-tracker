@@ -1,0 +1,26 @@
+FAKTURA
+
+Byggkonsult Lindqvist & Partners AB
+Stora Gatan 31, 722 12 Västerås
+Org.nr 559934-5512
+Momsreg.nr SE559934551201
+
+Fakturanummer: LP-2025-118
+Fakturadatum: 2025-12-01
+Förfallodatum: 2025-12-31
+
+Kund: Fastighets AB Exempelgården, org.nr 559900-0001
+Kvarngatan 2, 722 11 Västerås
+Avtal: K-2025-007
+Avser period: 2025-11-01 – 2025-11-30
+
+Specifikation (belopp exklusive moms):
+1. Senior projektledare, stamrenovering Kvarnen 4  |  32 tim à 1 250,00 kr  |  40 000,00 kr
+2. Projektassistent, stamrenovering Kvarnen 4  |  20 tim à 850,00 kr  |  17 000,00 kr
+3. Resor med egen bil till byggarbetsplatsen, 184 mil  |  1 840,00 kr
+
+Summa exklusive moms: 58 840,00 kr
+Moms 25 %: 14 710,00 kr
+Att betala: 73 550,00 kr
+
+Betalningsvillkor: 30 dagar netto. Bankgiro 5501-2233.

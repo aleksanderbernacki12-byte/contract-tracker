@@ -1,0 +1,8 @@
+{
+  "contract": "skotsel_ar",
+  "terminated_per": null,
+  "needs_review": true,
+  "outcome": "review",
+  "findings": [],
+  "note": "Avtalet löper 2023-04-01–2026-03-31 utan automatisk förlängning men med option för beställaren att förlänga ett år till 2027-03-31. Fakturan avser 2026-04-01–2026-06-30, helt efter avtalstidens slut. Om optionen utnyttjats framgår inte av avtalet, så fakturan ska till granskning i stället för att flaggas som periodavvikelse."
+}

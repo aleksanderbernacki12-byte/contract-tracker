@@ -1,0 +1,8 @@
+{
+  "contract": "skotsel_ar",
+  "terminated_per": null,
+  "needs_review": false,
+  "outcome": "ok",
+  "findings": [],
+  "note": "Fast basmånad januari 2023, tak 3 % per justering mot föregående pris, golv 0 %. KPI 2023-01 = 391.50, KPI 2024-01 = 412.74, KPI 2025-01 = 416.57. 2024-04-01: 120 000 × 412.74/391.50 = 126510.34, tak 120 000 × 1,03 = 123600.00 → 123600.00. 2025-04-01: 120 000 × 416.57/391.50 = 127684.29, tak 123600.00 × 1,03 = 127308.00 → 127308.00. Kvartal = 127308.00 × 3/12 = 31827.00; fakturerat 31827.00, differens 0,00. Timpris: 520 → 548.21 begränsas till 535.60 → 553.2986 begränsas till 551.6680. Tillåtet 3 × 551.6680 = 1655.00; fakturerat 3 × 551.67 = 1655.01, differens 0.01. Priset är lägre än ren KPI-uppräkning men det är taket som gäller. Inga avvikelser."
+}

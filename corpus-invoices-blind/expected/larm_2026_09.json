@@ -1,0 +1,8 @@
+{
+  "contract": "larm_bevakning",
+  "terminated_per": null,
+  "needs_review": false,
+  "outcome": "ok",
+  "findings": [],
+  "note": "Avtalet löpte först 2023-05-01–2025-04-30 och förlängs automatiskt 12 månader i taget; ingen uppsägning har skett, så september 2026 ligger i förlängningsperioden 2026-05-01–2027-04-30. Priserna är fasta utan index. Rad 0: 1 850,00 mot 1 850 kr/månad × 1 = 1 850,00. Rad 1: 2 × 950 = 1 900,00. Rad 2 (batteribyte 640,00) prissätts inte i avtalet och är en upplysning. Inga avvikelser."
+}

@@ -1,0 +1,8 @@
+{
+  "contract": "stad_kvartal",
+  "terminated_per": null,
+  "needs_review": false,
+  "outcome": "ok",
+  "findings": [],
+  "note": "Stegvis KPI oktober mot oktober. KPI 2023-10 = 409.07, KPI 2024-10 = 415.51, KPI 2025-10 = 419.35. Kvartalsavgift: 36 000 × 415.51/409.07 = 36566.75 (2025); × 419.35/415.51 = 36904.69 (från 2026-01-01). Fakturerat 36904.69, differens 0.00 ≤ 1 kr. Timpris: 450 × samma faktorer = 457.08 (2025), 461.31 (2026). Tillåtet 6 × 461.308578 = 2767.85; fakturerat 2767.86, differens 0.01. Perioden är ett helt kvartal inom avtalstiden 2024-01-01–2026-12-31. Inga avvikelser."
+}
