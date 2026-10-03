@@ -3,7 +3,7 @@ from decimal import Decimal
 
 from contract_tracker.models import ExtensionOption, NoticePeriod
 from contract_tracker.invoices.invoice_check import check
-from tests.invoices.helpers import FakeIndex, contract_terms, invoice, invoice_line, price_terms
+from tests.invoices.helpers import FakeIndex, contract_terms, invoice, invoice_line, price_line, price_terms
 
 NO_INDEX = FakeIndex({})
 FIXED_TERM = contract_terms(effective_date=date(2025, 9, 1), initial_term_months=12, auto_renews=False,
@@ -145,3 +145,11 @@ def test_earlier_problems_are_kept_next_to_a_period_finding() -> None:
     result = check(price_terms(), FIXED_TERM, late, NO_INDEX, None)
     assert any(f.kind == "period" for f in result.findings)
     assert any("leverantör" in p and "556677-8899" in p for p in result.problems)
+
+
+def test_outside_the_period_the_unit_price_times_quantity_must_match_the_total() -> None:
+    hourly = price_terms([price_line("1200.00", unit="hour", quote="Timpriset är 1 200 kronor per timme exklusive moms.")])
+    misread = invoice([invoice_line("120000.00", quantity="10", unit_price="1200.00")],
+                      start=date(2026, 4, 1), end=date(2026, 4, 30))
+    result = check(hourly, contract_terms(), misread, NO_INDEX, date(2026, 3, 31))
+    assert any("á-pris × antal" in problem for problem in result.problems)

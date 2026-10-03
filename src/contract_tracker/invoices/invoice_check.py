@@ -193,13 +193,15 @@ def outside_contract_result(
             continue
         if contract_line is None:
             findings.append(unmatched_line_finding(number, line, currency))
-        elif contract_line.unit in MONTHS_PER_UNIT and whole_months(start, end) is None:
-            problems.append(f"rad {number + 1}: fakturan avser en delperiod")
-        else:
-            charged += line.amount
+            continue
+        try:
+            line_multiplier(line, contract_line, start, end)
+        except CannotDecide as reason:
+            problems.append(f"rad {number + 1}: {reason}")
+            continue
+        charged += line.amount
     if charged <= 0:
         problems.append("fakturan har inga avtalade belopp att bedöma")
-    if charged <= 0:
         return CheckResult(findings, problems)
     period_explanation = f"{explanation} Avtalade belopp {money(charged, currency)} saknar stöd i avtalet."
     return CheckResult([Finding("period", None, charged, Decimal(0), charged, period_explanation), *findings], problems)
@@ -248,27 +250,10 @@ def line_check(
     if indexation is not None and any(start < adjustment for adjustment in adjustment_dates(indexation, end)):
         raise CannotDecide("fakturaperioden spänner över en indexjustering")
 
-    if line.unit_price is not None and line.quantity is not None:
-        if abs(to_cents(line.unit_price * line.quantity) - line.amount) > TOLERANCE:
-            raise CannotDecide("á-pris × antal stämmer inte med radbeloppet")
-
+    multiplier = line_multiplier(line, contract_line, start, end)
     unit_price = allowed_unit_price(contract_line, indexation, index_source, start)
-    if contract_line.unit in MONTHS_PER_UNIT:
-        months = whole_months(start, end)
-        if months is None:
-            raise CannotDecide("fakturan avser en delperiod")
-        multiplier = Decimal(months) / MONTHS_PER_UNIT[contract_line.unit]
-    elif contract_line.unit == "one_off":
-        multiplier = Decimal(1)
-    else:
-        if line.unit_price is None or line.quantity is None:
-            raise CannotDecide(f"\"{line.description}\" saknar á-pris eller antal")
-        multiplier = line.quantity
-    if is_fixed_fee(contract_line) and line.quantity is not None and line.quantity not in (Decimal(1), multiplier):
-        raise CannotDecide("angivet antal stämmer inte med avtalets enhet och perioden")
 
     allowed = to_cents(unit_price * multiplier)
-    # The total and á-pris × antal must agree before anything is judged, so a misread amount goes to review.
     invoiced = line.amount
     difference = to_cents(invoiced - allowed)
     adjustments = len(adjustment_dates(indexation, start)) if indexation is not None else 0
@@ -284,6 +269,27 @@ def line_check(
         f"{money(allowed, currency)}. Överdebitering {money(difference, currency)}.{indexed}"
     )
     return Finding("price", number, invoiced, allowed, difference, explanation, contract_line.quote)
+
+
+def line_multiplier(line: InvoiceLine, contract_line: PriceLine, start: date, end: date) -> Decimal:
+    # The total and á-pris × antal must agree before anything is judged, so a misread amount goes to review.
+    if line.unit_price is not None and line.quantity is not None:
+        if abs(to_cents(line.unit_price * line.quantity) - line.amount) > TOLERANCE:
+            raise CannotDecide("á-pris × antal stämmer inte med radbeloppet")
+    if contract_line.unit in MONTHS_PER_UNIT:
+        months = whole_months(start, end)
+        if months is None:
+            raise CannotDecide("fakturan avser en delperiod")
+        multiplier = Decimal(months) / MONTHS_PER_UNIT[contract_line.unit]
+    elif contract_line.unit == "one_off":
+        multiplier = Decimal(1)
+    else:
+        if line.unit_price is None or line.quantity is None:
+            raise CannotDecide(f"\"{line.description}\" saknar á-pris eller antal")
+        multiplier = line.quantity
+    if is_fixed_fee(contract_line) and line.quantity is not None and line.quantity not in (Decimal(1), multiplier):
+        raise CannotDecide("angivet antal stämmer inte med avtalets enhet och perioden")
+    return multiplier
 
 
 def shared_fixed_fees(price_terms: PriceTerms, invoice: InvoiceData) -> list[str]:
