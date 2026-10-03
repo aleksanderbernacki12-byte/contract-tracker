@@ -1,0 +1,1959 @@
+[
+  {
+    "name": "avfall_2026mar_okant_index",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Återvinning Norr AB",
+        "effective_date": "2024-01-01",
+        "initial_term_months": 24,
+        "notice_period": {
+          "value": 3,
+          "unit": "months"
+        },
+        "auto_renews": true,
+        "renewal_term_months": 12,
+        "termination_clause_quote": "Avtalet gäller från och med den 1 januari 2024 och löper i tjugofyra (24) månader. Avtalet förlängs därefter\nmed tolv (12) månader åt gången om det inte sägs upp senast tre (3) månader före avtalstidens utgång.",
+        "financial_milestones": [
+          {
+            "description": "Årlig justering av avgiften den 1 januari enligt Avfallsindex A12:1 (basmånad oktober 2023), första gången den 1 januari 2025",
+            "due_date": "2025-01-01"
+          }
+        ],
+        "extension_option": null,
+        "open_ended": false,
+        "ambiguities": [],
+        "notes": [
+          "Bilaga 1 (hämtschema) är inte bifogad."
+        ],
+        "extraction_confidence": 0.95
+      },
+      "price_terms": {
+        "supplier_name": "Återvinning Norr AB",
+        "supplier_org_number": "559900-0533",
+        "price_lines": [
+          {
+            "description": "Avgift för avfallshanteringen",
+            "amount": "3900",
+            "currency": "SEK",
+            "unit": "month",
+            "quote": "Avgiften för avfallshanteringen är 3 900 kronor per månad exklusive moms och faktureras månadsvis i förskott."
+          }
+        ],
+        "indexation": {
+          "series": "OTHER",
+          "index_name": "Avfallsindex A12:1",
+          "method": "from_base",
+          "base_year": 2023,
+          "base_month": 10,
+          "comparison_month": 10,
+          "comparison_year_offset": -1,
+          "first_adjustment_date": "2025-01-01",
+          "cap_percent": null,
+          "floor_percent": null,
+          "quote": "Avgiften justeras årligen den 1 januari, första gången den 1 januari 2025, med den procentuella\nförändringen av Avfallsindex A12:1 mellan basmånaden oktober 2023 och oktober året före justeringsåret."
+        },
+        "ambiguities": [],
+        "notes": [
+          "Avgiften faktureras månadsvis i förskott.",
+          "Avtalet gäller från 1 januari 2024 i 24 månader och förlängs därefter med 12 månader åt gången om det inte sägs upp senast 3 månader före avtalstidens utgång."
+        ],
+        "extraction_confidence": 0.9
+      },
+      "invoice": {
+        "supplier_name": "Återvinning Norr AB",
+        "supplier_org_number": "559900-0533",
+        "invoice_number": "AN-26-0309",
+        "invoice_date": "2026-03-02",
+        "period_start": "2026-03-01",
+        "period_end": "2026-03-31",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Avfallshantering mars 2026",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "4100.00",
+            "contract_line": 0,
+            "match_certain": true
+          }
+        ],
+        "ambiguities": [],
+        "extraction_confidence": 0.95
+      }
+    },
+    "outcome": "review",
+    "reasons": [
+      "rad 1: indexet Avfallsindex A12:1 finns inte i vår indextabell",
+      "ingen fakturarad kunde jämföras med avtalet"
+    ],
+    "findings": [],
+    "key": {
+      "contract": "avfall_okant_index",
+      "terminated_per": null,
+      "needs_review": true,
+      "outcome": "review",
+      "findings": [],
+      "note": "Avfallsindex A12:1 finns inte i indextabellen, så tillåtet pris kan inte räknas fram."
+    }
+  },
+  {
+    "name": "hiss_2024q3_ok",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Hisservice Mälardalen AB",
+        "effective_date": "2024-07-01",
+        "initial_term_months": 36,
+        "notice_period": {
+          "value": 3,
+          "unit": "months"
+        },
+        "auto_renews": true,
+        "renewal_term_months": 12,
+        "termination_clause_quote": "Avtalet gäller från och med den 1 juli 2024 och löper i trettiosex (36) månader. Avtalet förlängs därefter\nmed tolv (12) månader åt gången om det inte sägs upp senast tre (3) månader före avtalstidens utgång.",
+        "financial_milestones": [
+          {
+            "description": "Årlig KPI-justering av avgiften (KPI 1980=100, oktober–oktober) den 1 januari varje år, första gången den 1 januari 2025.",
+            "due_date": "2025-01-01"
+          }
+        ],
+        "extension_option": null,
+        "open_ended": false,
+        "ambiguities": [],
+        "notes": [
+          "Bilaga 1 (förteckning över hissarna) nämns men är inte bifogad."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "price_terms": {
+        "supplier_name": "Hisservice Mälardalen AB",
+        "supplier_org_number": "559900-0708",
+        "price_lines": [
+          {
+            "description": "Årlig avgift för förebyggande underhåll och felavhjälpning av fjorton (14) hissar",
+            "amount": "168000.00",
+            "currency": "SEK",
+            "unit": "year",
+            "quote": "Den årliga avgiften uppgår till 168 000 kronor exklusive moms och faktureras kvartalsvis i förskott."
+          }
+        ],
+        "indexation": {
+          "series": "SE_KPI",
+          "index_name": "konsumentprisindex (KPI, 1980=100)",
+          "method": "stepwise",
+          "base_year": null,
+          "base_month": null,
+          "comparison_month": 10,
+          "comparison_year_offset": -1,
+          "first_adjustment_date": "2025-01-01",
+          "cap_percent": null,
+          "floor_percent": null,
+          "quote": "Avgiften justeras årligen den 1 januari, första gången den 1 januari 2025, med den procentuella\nförändringen av konsumentprisindex (KPI, 1980=100) mellan oktober två år före justeringsåret och oktober\nåret före justeringsåret."
+        },
+        "ambiguities": [],
+        "notes": [
+          "Den årliga avgiften faktureras kvartalsvis i förskott.",
+          "Avtalet gäller från 1 juli 2024 i 36 månader och förlängs sedan med 12 månader i taget om det inte sägs upp senast 3 månader före avtalstidens slut."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "invoice": {
+        "supplier_name": "Hisservice Mälardalen AB",
+        "supplier_org_number": "559900-0708",
+        "invoice_number": "24-0611",
+        "invoice_date": "2024-06-20",
+        "period_start": "2024-07-01",
+        "period_end": "2024-09-30",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Serviceavgift hissar, kvartal 3 2024",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "42000.00",
+            "contract_line": 0,
+            "match_certain": true
+          }
+        ],
+        "ambiguities": [],
+        "extraction_confidence": 0.95
+      }
+    },
+    "outcome": "ok",
+    "reasons": [],
+    "findings": [
+      {
+        "kind": "price_ok",
+        "invoice_line": 0,
+        "difference": "0.00"
+      }
+    ],
+    "key": {
+      "contract": "hiss_kpi",
+      "terminated_per": null,
+      "needs_review": false,
+      "outcome": "ok",
+      "findings": [],
+      "note": "Före första justeringen 2025-01-01 gäller grundavgiften: 168 000 × 3/12 = 42 000,00."
+    }
+  },
+  {
+    "name": "hiss_2025q4_spans",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Hisservice Mälardalen AB",
+        "effective_date": "2024-07-01",
+        "initial_term_months": 36,
+        "notice_period": {
+          "value": 3,
+          "unit": "months"
+        },
+        "auto_renews": true,
+        "renewal_term_months": 12,
+        "termination_clause_quote": "Avtalet gäller från och med den 1 juli 2024 och löper i trettiosex (36) månader. Avtalet förlängs därefter\nmed tolv (12) månader åt gången om det inte sägs upp senast tre (3) månader före avtalstidens utgång.",
+        "financial_milestones": [
+          {
+            "description": "Årlig KPI-justering av avgiften (KPI 1980=100, oktober–oktober) den 1 januari varje år, första gången den 1 januari 2025.",
+            "due_date": "2025-01-01"
+          }
+        ],
+        "extension_option": null,
+        "open_ended": false,
+        "ambiguities": [],
+        "notes": [
+          "Bilaga 1 (förteckning över hissarna) nämns men är inte bifogad."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "price_terms": {
+        "supplier_name": "Hisservice Mälardalen AB",
+        "supplier_org_number": "559900-0708",
+        "price_lines": [
+          {
+            "description": "Årlig avgift för förebyggande underhåll och felavhjälpning av fjorton (14) hissar",
+            "amount": "168000.00",
+            "currency": "SEK",
+            "unit": "year",
+            "quote": "Den årliga avgiften uppgår till 168 000 kronor exklusive moms och faktureras kvartalsvis i förskott."
+          }
+        ],
+        "indexation": {
+          "series": "SE_KPI",
+          "index_name": "konsumentprisindex (KPI, 1980=100)",
+          "method": "stepwise",
+          "base_year": null,
+          "base_month": null,
+          "comparison_month": 10,
+          "comparison_year_offset": -1,
+          "first_adjustment_date": "2025-01-01",
+          "cap_percent": null,
+          "floor_percent": null,
+          "quote": "Avgiften justeras årligen den 1 januari, första gången den 1 januari 2025, med den procentuella\nförändringen av konsumentprisindex (KPI, 1980=100) mellan oktober två år före justeringsåret och oktober\nåret före justeringsåret."
+        },
+        "ambiguities": [],
+        "notes": [
+          "Den årliga avgiften faktureras kvartalsvis i förskott.",
+          "Avtalet gäller från 1 juli 2024 i 36 månader och förlängs sedan med 12 månader i taget om det inte sägs upp senast 3 månader före avtalstidens slut."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "invoice": {
+        "supplier_name": "Hisservice Mälardalen AB",
+        "supplier_org_number": "559900-0708",
+        "invoice_number": "25-1115",
+        "invoice_date": "2025-11-20",
+        "period_start": "2025-12-01",
+        "period_end": "2026-02-28",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Serviceavgift hissar, december 2025 – februari 2026",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "42661.21",
+            "contract_line": 0,
+            "match_certain": true
+          }
+        ],
+        "ambiguities": [],
+        "extraction_confidence": 0.95
+      }
+    },
+    "outcome": "review",
+    "reasons": [
+      "rad 1: fakturaperioden spänner över en indexjustering",
+      "ingen fakturarad kunde jämföras med avtalet"
+    ],
+    "findings": [],
+    "key": {
+      "contract": "hiss_kpi",
+      "terminated_per": null,
+      "needs_review": true,
+      "outcome": "review",
+      "findings": [],
+      "note": "Perioden spänner över indexjusteringen 2026-01-01. Beloppet är 2025 års kvartalsavgift: 168 000 × KPI 2024-10/2023-10 (415,51/409,07) × 3/12 = 42 661,21."
+    }
+  },
+  {
+    "name": "hiss_2026q1_inom_band",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Hisservice Mälardalen AB",
+        "effective_date": "2024-07-01",
+        "initial_term_months": 36,
+        "notice_period": {
+          "value": 3,
+          "unit": "months"
+        },
+        "auto_renews": true,
+        "renewal_term_months": 12,
+        "termination_clause_quote": "Avtalet gäller från och med den 1 juli 2024 och löper i trettiosex (36) månader. Avtalet förlängs därefter\nmed tolv (12) månader åt gången om det inte sägs upp senast tre (3) månader före avtalstidens utgång.",
+        "financial_milestones": [
+          {
+            "description": "Årlig KPI-justering av avgiften (KPI 1980=100, oktober–oktober) den 1 januari varje år, första gången den 1 januari 2025.",
+            "due_date": "2025-01-01"
+          }
+        ],
+        "extension_option": null,
+        "open_ended": false,
+        "ambiguities": [],
+        "notes": [
+          "Bilaga 1 (förteckning över hissarna) nämns men är inte bifogad."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "price_terms": {
+        "supplier_name": "Hisservice Mälardalen AB",
+        "supplier_org_number": "559900-0708",
+        "price_lines": [
+          {
+            "description": "Årlig avgift för förebyggande underhåll och felavhjälpning av fjorton (14) hissar",
+            "amount": "168000.00",
+            "currency": "SEK",
+            "unit": "year",
+            "quote": "Den årliga avgiften uppgår till 168 000 kronor exklusive moms och faktureras kvartalsvis i förskott."
+          }
+        ],
+        "indexation": {
+          "series": "SE_KPI",
+          "index_name": "konsumentprisindex (KPI, 1980=100)",
+          "method": "stepwise",
+          "base_year": null,
+          "base_month": null,
+          "comparison_month": 10,
+          "comparison_year_offset": -1,
+          "first_adjustment_date": "2025-01-01",
+          "cap_percent": null,
+          "floor_percent": null,
+          "quote": "Avgiften justeras årligen den 1 januari, första gången den 1 januari 2025, med den procentuella\nförändringen av konsumentprisindex (KPI, 1980=100) mellan oktober två år före justeringsåret och oktober\nåret före justeringsåret."
+        },
+        "ambiguities": [],
+        "notes": [
+          "Den årliga avgiften faktureras kvartalsvis i förskott.",
+          "Avtalet gäller från 1 juli 2024 i 36 månader och förlängs sedan med 12 månader i taget om det inte sägs upp senast 3 månader före avtalstidens slut."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "invoice": {
+        "supplier_name": "Hisservice Mälardalen AB",
+        "supplier_org_number": "559900-0708",
+        "invoice_number": "25-1211",
+        "invoice_date": "2025-12-15",
+        "period_start": "2026-01-01",
+        "period_end": "2026-03-31",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Serviceavgift hissar, kvartal 1 2026",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "43060.47",
+            "contract_line": 0,
+            "match_certain": true
+          }
+        ],
+        "ambiguities": [],
+        "extraction_confidence": 0.95
+      }
+    },
+    "outcome": "review",
+    "reasons": [
+      "rad 1: skillnaden är så liten att den kan bero på avrundad indexförändring",
+      "ingen fakturarad kunde jämföras med avtalet"
+    ],
+    "findings": [],
+    "key": {
+      "contract": "hiss_kpi",
+      "terminated_per": null,
+      "needs_review": true,
+      "outcome": "review",
+      "findings": [],
+      "note": "Tillåtet 168 000 × KPI 2024-10/2023-10 (415,51/409,07) × KPI 2025-10/2024-10 (419,35/415,51) × 3/12 = 43 055,47. Fakturerat 5,00 kr mer: över toleransen 1 kr men inom avrundningsbandet (172 221,87 × 0,0005 + 1) × 2 justeringar × 3/12 = 43,56, så skillnaden kan bero på avrundad indexförändring."
+    }
+  },
+  {
+    "name": "hiss_2026q1_ok",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Hisservice Mälardalen AB",
+        "effective_date": "2024-07-01",
+        "initial_term_months": 36,
+        "notice_period": {
+          "value": 3,
+          "unit": "months"
+        },
+        "auto_renews": true,
+        "renewal_term_months": 12,
+        "termination_clause_quote": "Avtalet gäller från och med den 1 juli 2024 och löper i trettiosex (36) månader. Avtalet förlängs därefter\nmed tolv (12) månader åt gången om det inte sägs upp senast tre (3) månader före avtalstidens utgång.",
+        "financial_milestones": [
+          {
+            "description": "Årlig KPI-justering av avgiften (KPI 1980=100, oktober–oktober) den 1 januari varje år, första gången den 1 januari 2025.",
+            "due_date": "2025-01-01"
+          }
+        ],
+        "extension_option": null,
+        "open_ended": false,
+        "ambiguities": [],
+        "notes": [
+          "Bilaga 1 (förteckning över hissarna) nämns men är inte bifogad."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "price_terms": {
+        "supplier_name": "Hisservice Mälardalen AB",
+        "supplier_org_number": "559900-0708",
+        "price_lines": [
+          {
+            "description": "Årlig avgift för förebyggande underhåll och felavhjälpning av fjorton (14) hissar",
+            "amount": "168000.00",
+            "currency": "SEK",
+            "unit": "year",
+            "quote": "Den årliga avgiften uppgår till 168 000 kronor exklusive moms och faktureras kvartalsvis i förskott."
+          }
+        ],
+        "indexation": {
+          "series": "SE_KPI",
+          "index_name": "konsumentprisindex (KPI, 1980=100)",
+          "method": "stepwise",
+          "base_year": null,
+          "base_month": null,
+          "comparison_month": 10,
+          "comparison_year_offset": -1,
+          "first_adjustment_date": "2025-01-01",
+          "cap_percent": null,
+          "floor_percent": null,
+          "quote": "Avgiften justeras årligen den 1 januari, första gången den 1 januari 2025, med den procentuella\nförändringen av konsumentprisindex (KPI, 1980=100) mellan oktober två år före justeringsåret och oktober\nåret före justeringsåret."
+        },
+        "ambiguities": [],
+        "notes": [
+          "Den årliga avgiften faktureras kvartalsvis i förskott.",
+          "Avtalet gäller från 1 juli 2024 i 36 månader och förlängs sedan med 12 månader i taget om det inte sägs upp senast 3 månader före avtalstidens slut."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "invoice": {
+        "supplier_name": "Hisservice Mälardalen AB",
+        "supplier_org_number": "559900-0708",
+        "invoice_number": "25-1208",
+        "invoice_date": "2025-12-15",
+        "period_start": "2026-01-01",
+        "period_end": "2026-03-31",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Serviceavgift hissar, kvartal 1 2026",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "43055.47",
+            "contract_line": 0,
+            "match_certain": true
+          }
+        ],
+        "ambiguities": [],
+        "extraction_confidence": 0.93
+      }
+    },
+    "outcome": "ok",
+    "reasons": [],
+    "findings": [
+      {
+        "kind": "price_ok",
+        "invoice_line": 0,
+        "difference": "0.00"
+      }
+    ],
+    "key": {
+      "contract": "hiss_kpi",
+      "terminated_per": null,
+      "needs_review": false,
+      "outcome": "ok",
+      "findings": [],
+      "note": "Två justeringar (2025-01-01, 2026-01-01): 168 000 × KPI 2024-10/2023-10 (415,51/409,07) × KPI 2025-10/2024-10 (419,35/415,51) × 3/12 = 43 055,47."
+    }
+  },
+  {
+    "name": "hiss_2026q1_over",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Hisservice Mälardalen AB",
+        "effective_date": "2024-07-01",
+        "initial_term_months": 36,
+        "notice_period": {
+          "value": 3,
+          "unit": "months"
+        },
+        "auto_renews": true,
+        "renewal_term_months": 12,
+        "termination_clause_quote": "Avtalet gäller från och med den 1 juli 2024 och löper i trettiosex (36) månader. Avtalet förlängs därefter\nmed tolv (12) månader åt gången om det inte sägs upp senast tre (3) månader före avtalstidens utgång.",
+        "financial_milestones": [
+          {
+            "description": "Årlig KPI-justering av avgiften (KPI 1980=100, oktober–oktober) den 1 januari varje år, första gången den 1 januari 2025.",
+            "due_date": "2025-01-01"
+          }
+        ],
+        "extension_option": null,
+        "open_ended": false,
+        "ambiguities": [],
+        "notes": [
+          "Bilaga 1 (förteckning över hissarna) nämns men är inte bifogad."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "price_terms": {
+        "supplier_name": "Hisservice Mälardalen AB",
+        "supplier_org_number": "559900-0708",
+        "price_lines": [
+          {
+            "description": "Årlig avgift för förebyggande underhåll och felavhjälpning av fjorton (14) hissar",
+            "amount": "168000.00",
+            "currency": "SEK",
+            "unit": "year",
+            "quote": "Den årliga avgiften uppgår till 168 000 kronor exklusive moms och faktureras kvartalsvis i förskott."
+          }
+        ],
+        "indexation": {
+          "series": "SE_KPI",
+          "index_name": "konsumentprisindex (KPI, 1980=100)",
+          "method": "stepwise",
+          "base_year": null,
+          "base_month": null,
+          "comparison_month": 10,
+          "comparison_year_offset": -1,
+          "first_adjustment_date": "2025-01-01",
+          "cap_percent": null,
+          "floor_percent": null,
+          "quote": "Avgiften justeras årligen den 1 januari, första gången den 1 januari 2025, med den procentuella\nförändringen av konsumentprisindex (KPI, 1980=100) mellan oktober två år före justeringsåret och oktober\nåret före justeringsåret."
+        },
+        "ambiguities": [],
+        "notes": [
+          "Den årliga avgiften faktureras kvartalsvis i förskott.",
+          "Avtalet gäller från 1 juli 2024 i 36 månader och förlängs sedan med 12 månader i taget om det inte sägs upp senast 3 månader före avtalstidens slut."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "invoice": {
+        "supplier_name": "Hisservice Mälardalen AB",
+        "supplier_org_number": "559900-0708",
+        "invoice_number": "25-1209",
+        "invoice_date": "2025-12-15",
+        "period_start": "2026-01-01",
+        "period_end": "2026-03-31",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Serviceavgift hissar, kvartal 1 2026",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "47191.20",
+            "contract_line": 0,
+            "match_certain": true
+          }
+        ],
+        "ambiguities": [],
+        "extraction_confidence": 0.95
+      }
+    },
+    "outcome": "deviation",
+    "reasons": [],
+    "findings": [
+      {
+        "kind": "price",
+        "invoice_line": 0,
+        "difference": "4135.73"
+      }
+    ],
+    "key": {
+      "contract": "hiss_kpi",
+      "terminated_per": null,
+      "needs_review": false,
+      "outcome": "deviation",
+      "findings": [
+        {
+          "kind": "price",
+          "invoice_line": 0,
+          "difference": "4135.73"
+        }
+      ],
+      "note": "Fakturerat 42 000 × 1,06² = 47 191,20. Tillåtet 168 000 × KPI 2024-10/2023-10 (415,51/409,07) × KPI 2025-10/2024-10 (419,35/415,51) × 3/12 = 43 055,47. Differens 4 135,73, långt över avrundningsbandet 43,56."
+    }
+  },
+  {
+    "name": "hiss_2026q1_rounding",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Hisservice Mälardalen AB",
+        "effective_date": "2024-07-01",
+        "initial_term_months": 36,
+        "notice_period": {
+          "value": 3,
+          "unit": "months"
+        },
+        "auto_renews": true,
+        "renewal_term_months": 12,
+        "termination_clause_quote": "Avtalet gäller från och med den 1 juli 2024 och löper i trettiosex (36) månader. Avtalet förlängs därefter\nmed tolv (12) månader åt gången om det inte sägs upp senast tre (3) månader före avtalstidens utgång.",
+        "financial_milestones": [
+          {
+            "description": "Årlig KPI-justering av avgiften (KPI 1980=100, oktober–oktober) den 1 januari varje år, första gången den 1 januari 2025.",
+            "due_date": "2025-01-01"
+          }
+        ],
+        "extension_option": null,
+        "open_ended": false,
+        "ambiguities": [],
+        "notes": [
+          "Bilaga 1 (förteckning över hissarna) nämns men är inte bifogad."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "price_terms": {
+        "supplier_name": "Hisservice Mälardalen AB",
+        "supplier_org_number": "559900-0708",
+        "price_lines": [
+          {
+            "description": "Årlig avgift för förebyggande underhåll och felavhjälpning av fjorton (14) hissar",
+            "amount": "168000.00",
+            "currency": "SEK",
+            "unit": "year",
+            "quote": "Den årliga avgiften uppgår till 168 000 kronor exklusive moms och faktureras kvartalsvis i förskott."
+          }
+        ],
+        "indexation": {
+          "series": "SE_KPI",
+          "index_name": "konsumentprisindex (KPI, 1980=100)",
+          "method": "stepwise",
+          "base_year": null,
+          "base_month": null,
+          "comparison_month": 10,
+          "comparison_year_offset": -1,
+          "first_adjustment_date": "2025-01-01",
+          "cap_percent": null,
+          "floor_percent": null,
+          "quote": "Avgiften justeras årligen den 1 januari, första gången den 1 januari 2025, med den procentuella\nförändringen av konsumentprisindex (KPI, 1980=100) mellan oktober två år före justeringsåret och oktober\nåret före justeringsåret."
+        },
+        "ambiguities": [],
+        "notes": [
+          "Den årliga avgiften faktureras kvartalsvis i förskott.",
+          "Avtalet gäller från 1 juli 2024 i 36 månader och förlängs sedan med 12 månader i taget om det inte sägs upp senast 3 månader före avtalstidens slut."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "invoice": {
+        "supplier_name": "Hisservice Mälardalen AB",
+        "supplier_org_number": "559900-0708",
+        "invoice_number": "25-1210",
+        "invoice_date": "2025-12-15",
+        "period_start": "2026-01-01",
+        "period_end": "2026-03-31",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Serviceavgift hissar, kvartal 1 2026",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "43056.27",
+            "contract_line": 0,
+            "match_certain": true
+          }
+        ],
+        "ambiguities": [],
+        "extraction_confidence": 0.95
+      }
+    },
+    "outcome": "ok",
+    "reasons": [],
+    "findings": [
+      {
+        "kind": "price_ok",
+        "invoice_line": 0,
+        "difference": "0.80"
+      }
+    ],
+    "key": {
+      "contract": "hiss_kpi",
+      "terminated_per": null,
+      "needs_review": false,
+      "outcome": "ok",
+      "findings": [],
+      "note": "Tillåtet 168 000 × KPI 2024-10/2023-10 (415,51/409,07) × KPI 2025-10/2024-10 (419,35/415,51) × 3/12 = 43 055,47. Fakturerat 0,80 kr mer, inom toleransen 1 kr."
+    }
+  },
+  {
+    "name": "hiss_2028q1_unpublished",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Hisservice Mälardalen AB",
+        "effective_date": "2024-07-01",
+        "initial_term_months": 36,
+        "notice_period": {
+          "value": 3,
+          "unit": "months"
+        },
+        "auto_renews": true,
+        "renewal_term_months": 12,
+        "termination_clause_quote": "Avtalet gäller från och med den 1 juli 2024 och löper i trettiosex (36) månader. Avtalet förlängs därefter\nmed tolv (12) månader åt gången om det inte sägs upp senast tre (3) månader före avtalstidens utgång.",
+        "financial_milestones": [
+          {
+            "description": "Årlig KPI-justering av avgiften (KPI 1980=100, oktober–oktober) den 1 januari varje år, första gången den 1 januari 2025.",
+            "due_date": "2025-01-01"
+          }
+        ],
+        "extension_option": null,
+        "open_ended": false,
+        "ambiguities": [],
+        "notes": [
+          "Bilaga 1 (förteckning över hissarna) nämns men är inte bifogad."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "price_terms": {
+        "supplier_name": "Hisservice Mälardalen AB",
+        "supplier_org_number": "559900-0708",
+        "price_lines": [
+          {
+            "description": "Årlig avgift för förebyggande underhåll och felavhjälpning av fjorton (14) hissar",
+            "amount": "168000.00",
+            "currency": "SEK",
+            "unit": "year",
+            "quote": "Den årliga avgiften uppgår till 168 000 kronor exklusive moms och faktureras kvartalsvis i förskott."
+          }
+        ],
+        "indexation": {
+          "series": "SE_KPI",
+          "index_name": "konsumentprisindex (KPI, 1980=100)",
+          "method": "stepwise",
+          "base_year": null,
+          "base_month": null,
+          "comparison_month": 10,
+          "comparison_year_offset": -1,
+          "first_adjustment_date": "2025-01-01",
+          "cap_percent": null,
+          "floor_percent": null,
+          "quote": "Avgiften justeras årligen den 1 januari, första gången den 1 januari 2025, med den procentuella\nförändringen av konsumentprisindex (KPI, 1980=100) mellan oktober två år före justeringsåret och oktober\nåret före justeringsåret."
+        },
+        "ambiguities": [],
+        "notes": [
+          "Den årliga avgiften faktureras kvartalsvis i förskott.",
+          "Avtalet gäller från 1 juli 2024 i 36 månader och förlängs sedan med 12 månader i taget om det inte sägs upp senast 3 månader före avtalstidens slut."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "invoice": {
+        "supplier_name": "Hisservice Mälardalen AB",
+        "supplier_org_number": "559900-0708",
+        "invoice_number": "27-1212",
+        "invoice_date": "2027-12-15",
+        "period_start": "2028-01-01",
+        "period_end": "2028-03-31",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Serviceavgift hissar, kvartal 1 2028",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "45000.00",
+            "contract_line": 0,
+            "match_certain": true
+          }
+        ],
+        "ambiguities": [],
+        "extraction_confidence": 0.95
+      }
+    },
+    "outcome": "review",
+    "reasons": [
+      "rad 1: indexvärdet för SE_KPI 2026-10 saknas eller är inte publicerat",
+      "ingen fakturarad kunde jämföras med avtalet"
+    ],
+    "findings": [],
+    "key": {
+      "contract": "hiss_kpi",
+      "terminated_per": null,
+      "needs_review": true,
+      "outcome": "review",
+      "findings": [],
+      "note": "Justeringen 2028-01-01 kräver KPI oktober 2027, som inte finns i indextabellen. Avtalet har förlängts till 2028-06-30."
+    }
+  },
+  {
+    "name": "konsult_2026apr_dagar",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Konsultbolaget Klar AB",
+        "effective_date": "2025-09-01",
+        "initial_term_months": 12,
+        "notice_period": null,
+        "auto_renews": false,
+        "renewal_term_months": null,
+        "termination_clause_quote": "Avtalet gäller i tolv (12) månader, från och med den 1 september 2025 till och med den 31 augusti 2026,\noch upphör då utan föregående uppsägning. Avtalet förlängs inte.",
+        "financial_milestones": [],
+        "extension_option": null,
+        "open_ended": false,
+        "ambiguities": [],
+        "notes": [],
+        "extraction_confidence": 0.95
+      },
+      "price_terms": {
+        "supplier_name": "Konsultbolaget Klar AB",
+        "supplier_org_number": "559900-0311",
+        "price_lines": [
+          {
+            "description": "Arvode",
+            "amount": "1150.00",
+            "currency": "SEK",
+            "unit": "hour",
+            "quote": "Arvodet är 1 150 kronor per timme exklusive moms och är fast under hela avtalstiden."
+          }
+        ],
+        "indexation": null,
+        "ambiguities": [],
+        "notes": [
+          "Fakturering sker månadsvis i efterskott med angivet antal timmar; betalning inom 30 dagar.",
+          "Arvodet är fast under hela avtalstiden och indexeras inte.",
+          "Avtalet gäller 1 september 2025 – 31 augusti 2026 och förlängs inte."
+        ],
+        "extraction_confidence": 0.95
+      },
+      "invoice": {
+        "supplier_name": "Konsultbolaget Klar AB",
+        "supplier_org_number": "559900-0311",
+        "invoice_number": "K-2026-043",
+        "invoice_date": "2026-05-04",
+        "period_start": "2026-04-01",
+        "period_end": "2026-04-30",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Konsultdagar energikartläggning april 2026",
+            "quantity": "2",
+            "unit_price": "9200.00",
+            "amount": "18400.00",
+            "contract_line": 0,
+            "match_certain": false
+          }
+        ],
+        "ambiguities": [],
+        "extraction_confidence": 0.88
+      }
+    },
+    "outcome": "review",
+    "reasons": [
+      "rad 1: osäker koppling av \"Konsultdagar energikartläggning april 2026\" till avtalet",
+      "ingen fakturarad kunde jämföras med avtalet"
+    ],
+    "findings": [],
+    "key": {
+      "contract": "konsult_fast",
+      "terminated_per": null,
+      "needs_review": true,
+      "outcome": "review",
+      "findings": [],
+      "note": "Fakturerat per dag (2 × 9 200 = 18 400,00) mot avtalets timpris. En annan enhet ska till granskning."
+    }
+  },
+  {
+    "name": "konsult_2026mar_fel_leverantor",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Konsultbolaget Klar AB",
+        "effective_date": "2025-09-01",
+        "initial_term_months": 12,
+        "notice_period": null,
+        "auto_renews": false,
+        "renewal_term_months": null,
+        "termination_clause_quote": "Avtalet gäller i tolv (12) månader, från och med den 1 september 2025 till och med den 31 augusti 2026,\noch upphör då utan föregående uppsägning. Avtalet förlängs inte.",
+        "financial_milestones": [],
+        "extension_option": null,
+        "open_ended": false,
+        "ambiguities": [],
+        "notes": [],
+        "extraction_confidence": 0.95
+      },
+      "price_terms": {
+        "supplier_name": "Konsultbolaget Klar AB",
+        "supplier_org_number": "559900-0311",
+        "price_lines": [
+          {
+            "description": "Arvode",
+            "amount": "1150.00",
+            "currency": "SEK",
+            "unit": "hour",
+            "quote": "Arvodet är 1 150 kronor per timme exklusive moms och är fast under hela avtalstiden."
+          }
+        ],
+        "indexation": null,
+        "ambiguities": [],
+        "notes": [
+          "Fakturering sker månadsvis i efterskott med angivet antal timmar; betalning inom 30 dagar.",
+          "Arvodet är fast under hela avtalstiden och indexeras inte.",
+          "Avtalet gäller 1 september 2025 – 31 augusti 2026 och förlängs inte."
+        ],
+        "extraction_confidence": 0.95
+      },
+      "invoice": {
+        "supplier_name": "Konsultbolaget Klarsyn AB",
+        "supplier_org_number": "559900-0999",
+        "invoice_number": "KS-26-0317",
+        "invoice_date": "2026-04-01",
+        "period_start": "2026-03-01",
+        "period_end": "2026-03-31",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Konsulttimmar energikartläggning mars 2026",
+            "quantity": "10",
+            "unit_price": "1150.00",
+            "amount": "11500.00",
+            "contract_line": 0,
+            "match_certain": true
+          }
+        ],
+        "ambiguities": [],
+        "extraction_confidence": 0.96
+      }
+    },
+    "outcome": "review",
+    "reasons": [
+      "leverantörens org.nr på fakturan (559900-0999) matchar inte avtalets (559900-0311)"
+    ],
+    "findings": [
+      {
+        "kind": "price_ok",
+        "invoice_line": 0,
+        "difference": "0.00"
+      }
+    ],
+    "key": {
+      "contract": "konsult_fast",
+      "terminated_per": null,
+      "needs_review": true,
+      "outcome": "review",
+      "findings": [],
+      "note": "Fakturan är utställd av Konsultbolaget Klarsyn AB, 559900-0999, inte avtalets Konsultbolaget Klar AB, 559900-0311."
+    }
+  },
+  {
+    "name": "konsult_2026mar_timpris_over",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Konsultbolaget Klar AB",
+        "effective_date": "2025-09-01",
+        "initial_term_months": 12,
+        "notice_period": null,
+        "auto_renews": false,
+        "renewal_term_months": null,
+        "termination_clause_quote": "Avtalet gäller i tolv (12) månader, från och med den 1 september 2025 till och med den 31 augusti 2026,\noch upphör då utan föregående uppsägning. Avtalet förlängs inte.",
+        "financial_milestones": [],
+        "extension_option": null,
+        "open_ended": false,
+        "ambiguities": [],
+        "notes": [],
+        "extraction_confidence": 0.95
+      },
+      "price_terms": {
+        "supplier_name": "Konsultbolaget Klar AB",
+        "supplier_org_number": "559900-0311",
+        "price_lines": [
+          {
+            "description": "Arvode",
+            "amount": "1150.00",
+            "currency": "SEK",
+            "unit": "hour",
+            "quote": "Arvodet är 1 150 kronor per timme exklusive moms och är fast under hela avtalstiden."
+          }
+        ],
+        "indexation": null,
+        "ambiguities": [],
+        "notes": [
+          "Fakturering sker månadsvis i efterskott med angivet antal timmar; betalning inom 30 dagar.",
+          "Arvodet är fast under hela avtalstiden och indexeras inte.",
+          "Avtalet gäller 1 september 2025 – 31 augusti 2026 och förlängs inte."
+        ],
+        "extraction_confidence": 0.95
+      },
+      "invoice": {
+        "supplier_name": "Konsultbolaget Klar AB",
+        "supplier_org_number": "559900-0311",
+        "invoice_number": "K-2026-031",
+        "invoice_date": "2026-04-01",
+        "period_start": "2026-03-01",
+        "period_end": "2026-03-31",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Konsulttimmar energikartläggning mars 2026",
+            "quantity": "32",
+            "unit_price": "1250.00",
+            "amount": "40000.00",
+            "contract_line": 0,
+            "match_certain": true
+          }
+        ],
+        "ambiguities": [],
+        "extraction_confidence": 0.95
+      }
+    },
+    "outcome": "deviation",
+    "reasons": [],
+    "findings": [
+      {
+        "kind": "price",
+        "invoice_line": 0,
+        "difference": "3200.00"
+      }
+    ],
+    "key": {
+      "contract": "konsult_fast",
+      "terminated_per": null,
+      "needs_review": false,
+      "outcome": "deviation",
+      "findings": [
+        {
+          "kind": "price",
+          "invoice_line": 0,
+          "difference": "3200.00"
+        }
+      ],
+      "note": "Timpris 1 250 kr mot avtalets 1 150 kr, 32 timmar: 32 × 100 = 3 200,00."
+    }
+  },
+  {
+    "name": "konsult_2026sep_efter_slut",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Konsultbolaget Klar AB",
+        "effective_date": "2025-09-01",
+        "initial_term_months": 12,
+        "notice_period": null,
+        "auto_renews": false,
+        "renewal_term_months": null,
+        "termination_clause_quote": "Avtalet gäller i tolv (12) månader, från och med den 1 september 2025 till och med den 31 augusti 2026,\noch upphör då utan föregående uppsägning. Avtalet förlängs inte.",
+        "financial_milestones": [],
+        "extension_option": null,
+        "open_ended": false,
+        "ambiguities": [],
+        "notes": [],
+        "extraction_confidence": 0.95
+      },
+      "price_terms": {
+        "supplier_name": "Konsultbolaget Klar AB",
+        "supplier_org_number": "559900-0311",
+        "price_lines": [
+          {
+            "description": "Arvode",
+            "amount": "1150.00",
+            "currency": "SEK",
+            "unit": "hour",
+            "quote": "Arvodet är 1 150 kronor per timme exklusive moms och är fast under hela avtalstiden."
+          }
+        ],
+        "indexation": null,
+        "ambiguities": [],
+        "notes": [
+          "Fakturering sker månadsvis i efterskott med angivet antal timmar; betalning inom 30 dagar.",
+          "Arvodet är fast under hela avtalstiden och indexeras inte.",
+          "Avtalet gäller 1 september 2025 – 31 augusti 2026 och förlängs inte."
+        ],
+        "extraction_confidence": 0.95
+      },
+      "invoice": {
+        "supplier_name": "Konsultbolaget Klar AB",
+        "supplier_org_number": "559900-0311",
+        "invoice_number": "K-2026-092",
+        "invoice_date": "2026-10-01",
+        "period_start": "2026-09-01",
+        "period_end": "2026-09-30",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Konsulttimmar energikartläggning september 2026",
+            "quantity": "20.00",
+            "unit_price": "1150.00",
+            "amount": "23000.00",
+            "contract_line": 0,
+            "match_certain": true
+          }
+        ],
+        "ambiguities": [],
+        "extraction_confidence": 0.96
+      }
+    },
+    "outcome": "deviation",
+    "reasons": [],
+    "findings": [
+      {
+        "kind": "period",
+        "invoice_line": null,
+        "difference": "23000.00"
+      }
+    ],
+    "key": {
+      "contract": "konsult_fast",
+      "terminated_per": null,
+      "needs_review": false,
+      "outcome": "deviation",
+      "findings": [
+        {
+          "kind": "period",
+          "invoice_line": null,
+          "difference": "23000.00"
+        }
+      ],
+      "note": "Avtalet upphörde 2026-08-31 utan förlängning. Hela beloppet 20 × 1 150 = 23 000,00 saknar stöd i avtalet."
+    }
+  },
+  {
+    "name": "larm_2026feb_basmanad_ok",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Larmcentralen Trygg AB",
+        "effective_date": "2024-01-01",
+        "initial_term_months": 12,
+        "notice_period": {
+          "value": 3,
+          "unit": "months"
+        },
+        "auto_renews": true,
+        "renewal_term_months": 12,
+        "termination_clause_quote": "Avtalet gäller från och med den 1 januari 2024 och löper i tolv (12) månader. Avtalet förlängs därefter\nmed tolv (12) månader åt gången om det inte sägs upp senast tre (3) månader före avtalstidens utgång.",
+        "financial_milestones": [
+          {
+            "description": "Årlig KPI-justering av avgiften den 1 januari (basmånad november 2023), första gången 1 januari 2025.",
+            "due_date": "2025-01-01"
+          }
+        ],
+        "extension_option": null,
+        "open_ended": false,
+        "ambiguities": [],
+        "notes": [
+          "Bilaga 1 (fastighetsförteckning) är inte bifogad."
+        ],
+        "extraction_confidence": 0.95
+      },
+      "price_terms": {
+        "supplier_name": "Larmcentralen Trygg AB",
+        "supplier_org_number": "559900-0422",
+        "price_lines": [
+          {
+            "description": "Larmövervakning",
+            "amount": "2400.00",
+            "currency": "SEK",
+            "unit": "month",
+            "quote": "Avgiften för larmövervakning är 2 400 kronor per månad exklusive moms och faktureras månadsvis i förskott."
+          }
+        ],
+        "indexation": {
+          "series": "SE_KPI",
+          "index_name": "konsumentprisindex (KPI, 1980=100)",
+          "method": "from_base",
+          "base_year": 2023,
+          "base_month": 11,
+          "comparison_month": 11,
+          "comparison_year_offset": -1,
+          "first_adjustment_date": "2025-01-01",
+          "cap_percent": null,
+          "floor_percent": null,
+          "quote": "Avgiften justeras årligen den 1 januari, första gången den 1 januari 2025, med den procentuella\nförändringen av konsumentprisindex (KPI, 1980=100) mellan basmånaden november 2023 och november året före\njusteringsåret."
+        },
+        "ambiguities": [],
+        "notes": [
+          "Avgiften faktureras månadsvis i förskott.",
+          "Avtalet gäller från 1 januari 2024 i 12 månader och förlängs med 12 månader i taget om det inte sägs upp senast 3 månader före avtalstidens utgång."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "invoice": {
+        "supplier_name": "Larmcentralen Trygg AB",
+        "supplier_org_number": "559900-0422",
+        "invoice_number": "LT-260201",
+        "invoice_date": "2026-01-20",
+        "period_start": "2026-02-01",
+        "period_end": "2026-02-28",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Larmövervakning februari 2026",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "2443.75",
+            "contract_line": 0,
+            "match_certain": true
+          }
+        ],
+        "ambiguities": [],
+        "extraction_confidence": 0.95
+      }
+    },
+    "outcome": "ok",
+    "reasons": [],
+    "findings": [
+      {
+        "kind": "price_ok",
+        "invoice_line": 0,
+        "difference": "0.00"
+      }
+    ],
+    "key": {
+      "contract": "larm_basmanad",
+      "terminated_per": null,
+      "needs_review": false,
+      "outcome": "ok",
+      "findings": [],
+      "note": "Från basmånad: 2 400 × KPI 2025-11/2023-11 (417,83/410,35) = 2 443,75."
+    }
+  },
+  {
+    "name": "larm_2026jan_uppsagt",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Larmcentralen Trygg AB",
+        "effective_date": "2024-01-01",
+        "initial_term_months": 12,
+        "notice_period": {
+          "value": 3,
+          "unit": "months"
+        },
+        "auto_renews": true,
+        "renewal_term_months": 12,
+        "termination_clause_quote": "Avtalet gäller från och med den 1 januari 2024 och löper i tolv (12) månader. Avtalet förlängs därefter\nmed tolv (12) månader åt gången om det inte sägs upp senast tre (3) månader före avtalstidens utgång.",
+        "financial_milestones": [
+          {
+            "description": "Årlig KPI-justering av avgiften den 1 januari (basmånad november 2023), första gången 1 januari 2025.",
+            "due_date": "2025-01-01"
+          }
+        ],
+        "extension_option": null,
+        "open_ended": false,
+        "ambiguities": [],
+        "notes": [
+          "Bilaga 1 (fastighetsförteckning) är inte bifogad."
+        ],
+        "extraction_confidence": 0.95
+      },
+      "price_terms": {
+        "supplier_name": "Larmcentralen Trygg AB",
+        "supplier_org_number": "559900-0422",
+        "price_lines": [
+          {
+            "description": "Larmövervakning",
+            "amount": "2400.00",
+            "currency": "SEK",
+            "unit": "month",
+            "quote": "Avgiften för larmövervakning är 2 400 kronor per månad exklusive moms och faktureras månadsvis i förskott."
+          }
+        ],
+        "indexation": {
+          "series": "SE_KPI",
+          "index_name": "konsumentprisindex (KPI, 1980=100)",
+          "method": "from_base",
+          "base_year": 2023,
+          "base_month": 11,
+          "comparison_month": 11,
+          "comparison_year_offset": -1,
+          "first_adjustment_date": "2025-01-01",
+          "cap_percent": null,
+          "floor_percent": null,
+          "quote": "Avgiften justeras årligen den 1 januari, första gången den 1 januari 2025, med den procentuella\nförändringen av konsumentprisindex (KPI, 1980=100) mellan basmånaden november 2023 och november året före\njusteringsåret."
+        },
+        "ambiguities": [],
+        "notes": [
+          "Avgiften faktureras månadsvis i förskott.",
+          "Avtalet gäller från 1 januari 2024 i 12 månader och förlängs med 12 månader i taget om det inte sägs upp senast 3 månader före avtalstidens utgång."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "invoice": {
+        "supplier_name": "Larmcentralen Trygg AB",
+        "supplier_org_number": "559900-0422",
+        "invoice_number": "LT-260101",
+        "invoice_date": "2025-12-19",
+        "period_start": "2026-01-01",
+        "period_end": "2026-01-31",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Larmövervakning januari 2026",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "2443.75",
+            "contract_line": 0,
+            "match_certain": true
+          }
+        ],
+        "ambiguities": [],
+        "extraction_confidence": 0.95
+      }
+    },
+    "outcome": "deviation",
+    "reasons": [],
+    "findings": [
+      {
+        "kind": "period",
+        "invoice_line": null,
+        "difference": "2443.75"
+      }
+    ],
+    "key": {
+      "contract": "larm_basmanad",
+      "terminated_per": "2025-12-31",
+      "needs_review": false,
+      "outcome": "deviation",
+      "findings": [
+        {
+          "kind": "period",
+          "invoice_line": null,
+          "difference": "2443.75"
+        }
+      ],
+      "note": "Avtalet är uppsagt per 2025-12-31. Hela beloppet saknar stöd; det motsvarar 2026 års avgift 2 400 × KPI 2025-11/2023-11 (417,83/410,35) = 2 443,75."
+    }
+  },
+  {
+    "name": "saas_2026apr_valuta",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Nordlytics Ltd",
+        "effective_date": "2025-06-01",
+        "initial_term_months": 12,
+        "notice_period": {
+          "value": 60,
+          "unit": "days"
+        },
+        "auto_renews": true,
+        "renewal_term_months": 12,
+        "termination_clause_quote": "This Agreement commences on 1 June 2025 (the \"Effective Date\") and continues for an initial term of\ntwelve (12) months. Thereafter it renews automatically for successive periods of twelve (12) months unless\neither party gives written notice of non-renewal at least sixty (60) days before the end of the\nthen-current term.",
+        "financial_milestones": [],
+        "extension_option": null,
+        "open_ended": false,
+        "ambiguities": [],
+        "notes": [
+          "Personuppgiftsbiträdesavtalet (Schedule 2) som avtalet hänvisar till är inte bifogat."
+        ],
+        "extraction_confidence": 0.96
+      },
+      "price_terms": {
+        "supplier_name": "Nordlytics Ltd",
+        "supplier_org_number": "12345678",
+        "price_lines": [
+          {
+            "description": "Subscription fee, Nordlytics energy monitoring platform",
+            "amount": "1200",
+            "currency": "EUR",
+            "unit": "month",
+            "quote": "The subscription fee is EUR 1,200 per month excluding VAT."
+          }
+        ],
+        "indexation": null,
+        "ambiguities": [],
+        "notes": [
+          "Avgiften faktureras månadsvis i förskott och fakturor ska betalas inom 30 dagar från fakturadatum.",
+          "Avtalet gäller från 1 juni 2025 i 12 månader och förnyas automatiskt med 12 månader i taget om det inte sägs upp senast 60 dagar före periodens slut.",
+          "Avtalet innehåller ingen indexklausul. Leverantörens organisationsnummer är ett brittiskt company number (England och Wales)."
+        ],
+        "extraction_confidence": 0.95
+      },
+      "invoice": {
+        "supplier_name": "Nordlytics Ltd",
+        "supplier_org_number": "12345678",
+        "invoice_number": "NL-2026-0401",
+        "invoice_date": "2026-04-01",
+        "period_start": "2026-04-01",
+        "period_end": "2026-04-30",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Nordlytics platform subscription, April 2026",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "13500.00",
+            "contract_line": 0,
+            "match_certain": true
+          }
+        ],
+        "ambiguities": [
+          "Fakturan är ställd i SEK medan avtalets abonnemangsavgift anges i EUR (1 200 EUR per månad); fakturan anger ingen växelkurs eller omräkning, så det fakturerade beloppet kan inte direkt jämföras med avtalspriset."
+        ],
+        "extraction_confidence": 0.9
+      }
+    },
+    "outcome": "review",
+    "reasons": [
+      "oklar faktura: Fakturan är ställd i SEK medan avtalets abonnemangsavgift anges i EUR (1 200 EUR per månad); fakturan anger ingen växelkurs eller omräkning, så det fakturerade beloppet kan inte direkt jämföras med avtalspriset.",
+      "rad 1: fakturan är i SEK men avtalet i EUR",
+      "ingen fakturarad kunde jämföras med avtalet"
+    ],
+    "findings": [],
+    "key": {
+      "contract": "saas_eur",
+      "terminated_per": null,
+      "needs_review": true,
+      "outcome": "review",
+      "findings": [],
+      "note": "Fakturan är i SEK men avtalet i EUR. Ingen valutaomräkning görs automatiskt."
+    }
+  },
+  {
+    "name": "saas_2026mar_avgift_over",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Nordlytics Ltd",
+        "effective_date": "2025-06-01",
+        "initial_term_months": 12,
+        "notice_period": {
+          "value": 60,
+          "unit": "days"
+        },
+        "auto_renews": true,
+        "renewal_term_months": 12,
+        "termination_clause_quote": "This Agreement commences on 1 June 2025 (the \"Effective Date\") and continues for an initial term of\ntwelve (12) months. Thereafter it renews automatically for successive periods of twelve (12) months unless\neither party gives written notice of non-renewal at least sixty (60) days before the end of the\nthen-current term.",
+        "financial_milestones": [],
+        "extension_option": null,
+        "open_ended": false,
+        "ambiguities": [],
+        "notes": [
+          "Personuppgiftsbiträdesavtalet (Schedule 2) som avtalet hänvisar till är inte bifogat."
+        ],
+        "extraction_confidence": 0.96
+      },
+      "price_terms": {
+        "supplier_name": "Nordlytics Ltd",
+        "supplier_org_number": "12345678",
+        "price_lines": [
+          {
+            "description": "Subscription fee, Nordlytics energy monitoring platform",
+            "amount": "1200",
+            "currency": "EUR",
+            "unit": "month",
+            "quote": "The subscription fee is EUR 1,200 per month excluding VAT."
+          }
+        ],
+        "indexation": null,
+        "ambiguities": [],
+        "notes": [
+          "Avgiften faktureras månadsvis i förskott och fakturor ska betalas inom 30 dagar från fakturadatum.",
+          "Avtalet gäller från 1 juni 2025 i 12 månader och förnyas automatiskt med 12 månader i taget om det inte sägs upp senast 60 dagar före periodens slut.",
+          "Avtalet innehåller ingen indexklausul. Leverantörens organisationsnummer är ett brittiskt company number (England och Wales)."
+        ],
+        "extraction_confidence": 0.95
+      },
+      "invoice": {
+        "supplier_name": "Nordlytics Ltd",
+        "supplier_org_number": "12345678",
+        "invoice_number": "NL-2026-0301",
+        "invoice_date": "2026-03-01",
+        "period_start": "2026-03-01",
+        "period_end": "2026-03-31",
+        "currency": "EUR",
+        "lines": [
+          {
+            "description": "Nordlytics platform subscription, March 2026",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "1350.00",
+            "contract_line": 0,
+            "match_certain": true
+          }
+        ],
+        "ambiguities": [],
+        "extraction_confidence": 0.95
+      }
+    },
+    "outcome": "deviation",
+    "reasons": [],
+    "findings": [
+      {
+        "kind": "price",
+        "invoice_line": 0,
+        "difference": "150.00"
+      }
+    ],
+    "key": {
+      "contract": "saas_eur",
+      "terminated_per": null,
+      "needs_review": false,
+      "outcome": "deviation",
+      "findings": [
+        {
+          "kind": "price",
+          "invoice_line": 0,
+          "difference": "150.00"
+        }
+      ],
+      "note": "EUR 1 350,00 mot avtalets EUR 1 200 per månad, ingen indexering. Differens EUR 150,00."
+    }
+  },
+  {
+    "name": "stad_2023apr_tak_over",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Städbolaget Glans AB",
+        "effective_date": "2022-04-01",
+        "initial_term_months": 24,
+        "notice_period": {
+          "value": 3,
+          "unit": "months"
+        },
+        "auto_renews": true,
+        "renewal_term_months": 12,
+        "termination_clause_quote": "Avtalet gäller från och med den 1 april 2022 och löper i tjugofyra (24) månader. Avtalet förlängs därefter\nmed tolv (12) månader åt gången om det inte sägs upp senast tre (3) månader före avtalstidens utgång.",
+        "financial_milestones": [
+          {
+            "description": "Årlig KPI-justering (KPI 1980=100) av priserna den 1 april, första gången den 1 april 2023, högst 3 procent per justering, ingen sänkning.",
+            "due_date": "2023-04-01"
+          }
+        ],
+        "extension_option": null,
+        "open_ended": false,
+        "ambiguities": [],
+        "notes": [
+          "Bilaga 1 (städschema) nämns men är inte bifogad."
+        ],
+        "extraction_confidence": 0.95
+      },
+      "price_terms": {
+        "supplier_name": "Städbolaget Glans AB",
+        "supplier_org_number": "559900-0105",
+        "price_lines": [
+          {
+            "description": "Fast avgift för lokalvård",
+            "amount": "14500",
+            "currency": "SEK",
+            "unit": "month",
+            "quote": "Den fasta avgiften för lokalvård är 14 500 kronor per månad exklusive moms."
+          },
+          {
+            "description": "Extra städning utöver Bilaga 1",
+            "amount": "450",
+            "currency": "SEK",
+            "unit": "hour",
+            "quote": "Extra städning utöver Bilaga 1 som Beställaren beställer debiteras med 450 kronor per timme exklusive moms."
+          }
+        ],
+        "indexation": {
+          "series": "SE_KPI",
+          "index_name": "konsumentprisindex (KPI, 1980=100)",
+          "method": "stepwise",
+          "base_year": null,
+          "base_month": null,
+          "comparison_month": 1,
+          "comparison_year_offset": 0,
+          "first_adjustment_date": "2023-04-01",
+          "cap_percent": "3",
+          "floor_percent": "0",
+          "quote": "Priserna i § 2 justeras årligen den 1 april, första gången den 1 april 2023, med den procentuella\nförändringen av konsumentprisindex (KPI, 1980=100) mellan januari året före justeringsåret och januari\njusteringsåret. Varje justering räknas på de priser som gäller närmast före justeringen, dock högst\n3 procent per justering. Priserna sänks inte."
+        },
+        "ambiguities": [],
+        "notes": [
+          "Avgiften och utförd extra städning faktureras månadsvis i efterskott.",
+          "Fönsterputs ingår inte i avtalet.",
+          "Avtalet gäller från 1 april 2022 i 24 månader och förlängs sedan med 12 månader i taget om det inte sägs upp senast 3 månader före avtalstidens utgång."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "invoice": {
+        "supplier_name": "Städbolaget Glans AB",
+        "supplier_org_number": "559900-0105",
+        "invoice_number": "2023-0412",
+        "invoice_date": "2023-05-02",
+        "period_start": "2023-04-01",
+        "period_end": "2023-04-30",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Lokalvård april 2023",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "16193.38",
+            "contract_line": 0,
+            "match_certain": true
+          }
+        ],
+        "ambiguities": [],
+        "extraction_confidence": 0.93
+      }
+    },
+    "outcome": "deviation",
+    "reasons": [],
+    "findings": [
+      {
+        "kind": "price",
+        "invoice_line": 0,
+        "difference": "1258.38"
+      }
+    ],
+    "key": {
+      "contract": "stad_kpi_tak",
+      "terminated_per": null,
+      "needs_review": false,
+      "outcome": "deviation",
+      "findings": [
+        {
+          "kind": "price",
+          "invoice_line": 0,
+          "difference": "1258.38"
+        }
+      ],
+      "note": "KPI 2023-01/2022-01 = 391,50/350,56 = 1,1168, över taket 3 %. Fakturerat utan tak: 14 500 × 391,50/350,56 = 16 193,38. Tillåtet 14 500 × 1,03 = 14 935,00. Differens 1 258,38, avrundningsband 8,47."
+    }
+  },
+  {
+    "name": "stad_2023jun_extra_rad",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Städbolaget Glans AB",
+        "effective_date": "2022-04-01",
+        "initial_term_months": 24,
+        "notice_period": {
+          "value": 3,
+          "unit": "months"
+        },
+        "auto_renews": true,
+        "renewal_term_months": 12,
+        "termination_clause_quote": "Avtalet gäller från och med den 1 april 2022 och löper i tjugofyra (24) månader. Avtalet förlängs därefter\nmed tolv (12) månader åt gången om det inte sägs upp senast tre (3) månader före avtalstidens utgång.",
+        "financial_milestones": [
+          {
+            "description": "Årlig KPI-justering (KPI 1980=100) av priserna den 1 april, första gången den 1 april 2023, högst 3 procent per justering, ingen sänkning.",
+            "due_date": "2023-04-01"
+          }
+        ],
+        "extension_option": null,
+        "open_ended": false,
+        "ambiguities": [],
+        "notes": [
+          "Bilaga 1 (städschema) nämns men är inte bifogad."
+        ],
+        "extraction_confidence": 0.95
+      },
+      "price_terms": {
+        "supplier_name": "Städbolaget Glans AB",
+        "supplier_org_number": "559900-0105",
+        "price_lines": [
+          {
+            "description": "Fast avgift för lokalvård",
+            "amount": "14500",
+            "currency": "SEK",
+            "unit": "month",
+            "quote": "Den fasta avgiften för lokalvård är 14 500 kronor per månad exklusive moms."
+          },
+          {
+            "description": "Extra städning utöver Bilaga 1",
+            "amount": "450",
+            "currency": "SEK",
+            "unit": "hour",
+            "quote": "Extra städning utöver Bilaga 1 som Beställaren beställer debiteras med 450 kronor per timme exklusive moms."
+          }
+        ],
+        "indexation": {
+          "series": "SE_KPI",
+          "index_name": "konsumentprisindex (KPI, 1980=100)",
+          "method": "stepwise",
+          "base_year": null,
+          "base_month": null,
+          "comparison_month": 1,
+          "comparison_year_offset": 0,
+          "first_adjustment_date": "2023-04-01",
+          "cap_percent": "3",
+          "floor_percent": "0",
+          "quote": "Priserna i § 2 justeras årligen den 1 april, första gången den 1 april 2023, med den procentuella\nförändringen av konsumentprisindex (KPI, 1980=100) mellan januari året före justeringsåret och januari\njusteringsåret. Varje justering räknas på de priser som gäller närmast före justeringen, dock högst\n3 procent per justering. Priserna sänks inte."
+        },
+        "ambiguities": [],
+        "notes": [
+          "Avgiften och utförd extra städning faktureras månadsvis i efterskott.",
+          "Fönsterputs ingår inte i avtalet.",
+          "Avtalet gäller från 1 april 2022 i 24 månader och förlängs sedan med 12 månader i taget om det inte sägs upp senast 3 månader före avtalstidens utgång."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "invoice": {
+        "supplier_name": "Städbolaget Glans AB",
+        "supplier_org_number": "559900-0105",
+        "invoice_number": "2023-0621",
+        "invoice_date": "2023-07-03",
+        "period_start": "2023-06-01",
+        "period_end": "2023-06-30",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Lokalvård juni 2023",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "14935.00",
+            "contract_line": 0,
+            "match_certain": true
+          },
+          {
+            "description": "Fönsterputs enligt beställning 12/6",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "3200.00",
+            "contract_line": 1,
+            "match_certain": false
+          }
+        ],
+        "ambiguities": [
+          "Fönsterputs enligt beställning 12/6 debiteras som ett klumpbelopp utan angivet antal timmar eller timpris, medan avtalet anger extra städning per timme. Det framgår inte om fönsterputs ingår i Bilaga 1 eller räknas som extra städning."
+        ],
+        "extraction_confidence": 0.8
+      }
+    },
+    "outcome": "review",
+    "reasons": [
+      "oklar faktura: Fönsterputs enligt beställning 12/6 debiteras som ett klumpbelopp utan angivet antal timmar eller timpris, medan avtalet anger extra städning per timme. Det framgår inte om fönsterputs ingår i Bilaga 1 eller räknas som extra städning.",
+      "låg säkerhet i fakturaläsningen (0.8)",
+      "rad 2: osäker koppling av \"Fönsterputs enligt beställning 12/6\" till avtalet"
+    ],
+    "findings": [
+      {
+        "kind": "price_ok",
+        "invoice_line": 0,
+        "difference": "0.00"
+      }
+    ],
+    "key": {
+      "contract": "stad_kpi_tak",
+      "terminated_per": null,
+      "needs_review": false,
+      "outcome": "ok",
+      "findings": [],
+      "note": "Lokalvård 14 500 × 1,03 = 14 935,00 (tak 3 %). Fönsterputsen finns inte i avtalet och är bara en upplysning (unmatched_line)."
+    }
+  },
+  {
+    "name": "stad_2023maj_timmar_over",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Städbolaget Glans AB",
+        "effective_date": "2022-04-01",
+        "initial_term_months": 24,
+        "notice_period": {
+          "value": 3,
+          "unit": "months"
+        },
+        "auto_renews": true,
+        "renewal_term_months": 12,
+        "termination_clause_quote": "Avtalet gäller från och med den 1 april 2022 och löper i tjugofyra (24) månader. Avtalet förlängs därefter\nmed tolv (12) månader åt gången om det inte sägs upp senast tre (3) månader före avtalstidens utgång.",
+        "financial_milestones": [
+          {
+            "description": "Årlig KPI-justering (KPI 1980=100) av priserna den 1 april, första gången den 1 april 2023, högst 3 procent per justering, ingen sänkning.",
+            "due_date": "2023-04-01"
+          }
+        ],
+        "extension_option": null,
+        "open_ended": false,
+        "ambiguities": [],
+        "notes": [
+          "Bilaga 1 (städschema) nämns men är inte bifogad."
+        ],
+        "extraction_confidence": 0.95
+      },
+      "price_terms": {
+        "supplier_name": "Städbolaget Glans AB",
+        "supplier_org_number": "559900-0105",
+        "price_lines": [
+          {
+            "description": "Fast avgift för lokalvård",
+            "amount": "14500",
+            "currency": "SEK",
+            "unit": "month",
+            "quote": "Den fasta avgiften för lokalvård är 14 500 kronor per månad exklusive moms."
+          },
+          {
+            "description": "Extra städning utöver Bilaga 1",
+            "amount": "450",
+            "currency": "SEK",
+            "unit": "hour",
+            "quote": "Extra städning utöver Bilaga 1 som Beställaren beställer debiteras med 450 kronor per timme exklusive moms."
+          }
+        ],
+        "indexation": {
+          "series": "SE_KPI",
+          "index_name": "konsumentprisindex (KPI, 1980=100)",
+          "method": "stepwise",
+          "base_year": null,
+          "base_month": null,
+          "comparison_month": 1,
+          "comparison_year_offset": 0,
+          "first_adjustment_date": "2023-04-01",
+          "cap_percent": "3",
+          "floor_percent": "0",
+          "quote": "Priserna i § 2 justeras årligen den 1 april, första gången den 1 april 2023, med den procentuella\nförändringen av konsumentprisindex (KPI, 1980=100) mellan januari året före justeringsåret och januari\njusteringsåret. Varje justering räknas på de priser som gäller närmast före justeringen, dock högst\n3 procent per justering. Priserna sänks inte."
+        },
+        "ambiguities": [],
+        "notes": [
+          "Avgiften och utförd extra städning faktureras månadsvis i efterskott.",
+          "Fönsterputs ingår inte i avtalet.",
+          "Avtalet gäller från 1 april 2022 i 24 månader och förlängs sedan med 12 månader i taget om det inte sägs upp senast 3 månader före avtalstidens utgång."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "invoice": {
+        "supplier_name": "Städbolaget Glans AB",
+        "supplier_org_number": "559900-0105",
+        "invoice_number": "2023-0518",
+        "invoice_date": "2023-06-01",
+        "period_start": "2023-05-01",
+        "period_end": "2023-05-31",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Lokalvård maj 2023",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "14935.00",
+            "contract_line": 0,
+            "match_certain": true
+          },
+          {
+            "description": "Extra städning efter hyresgästflytt",
+            "quantity": "6",
+            "unit_price": "520.00",
+            "amount": "3120.00",
+            "contract_line": 1,
+            "match_certain": true
+          }
+        ],
+        "ambiguities": [],
+        "extraction_confidence": 0.93
+      }
+    },
+    "outcome": "deviation",
+    "reasons": [],
+    "findings": [
+      {
+        "kind": "price_ok",
+        "invoice_line": 0,
+        "difference": "0.00"
+      },
+      {
+        "kind": "price",
+        "invoice_line": 1,
+        "difference": "339.00"
+      }
+    ],
+    "key": {
+      "contract": "stad_kpi_tak",
+      "terminated_per": null,
+      "needs_review": false,
+      "outcome": "deviation",
+      "findings": [
+        {
+          "kind": "price",
+          "invoice_line": 1,
+          "difference": "339.00"
+        }
+      ],
+      "note": "Lokalvård 14 500 × 1,03 = 14 935,00 (tak 3 %, KPI-förändringen 11,7 %). Timpris tillåtet 450 × 1,03 = 463,50. Differens 6 × (520,00 − 463,50) = 339,00, avrundningsband 7,39."
+    }
+  },
+  {
+    "name": "vaktmastare_2026mar_fast_hojning",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Fastighetsservice Väst AB",
+        "effective_date": "2024-01-01",
+        "initial_term_months": 24,
+        "notice_period": {
+          "value": 3,
+          "unit": "months"
+        },
+        "auto_renews": true,
+        "renewal_term_months": 12,
+        "termination_clause_quote": "Avtalet gäller från och med den 1 januari 2024 och löper i tjugofyra (24) månader. Avtalet förlängs därefter\nmed tolv (12) månader åt gången om det inte sägs upp senast tre (3) månader före avtalstidens utgång.",
+        "financial_milestones": [
+          {
+            "description": "Avgiften höjs med 3 procent per år, första gången den 1 januari 2025.",
+            "due_date": "2025-01-01"
+          }
+        ],
+        "extension_option": null,
+        "open_ended": false,
+        "ambiguities": [],
+        "notes": [
+          "Bilaga 1 (tjänsternas omfattning) är inte bifogad."
+        ],
+        "extraction_confidence": 0.95
+      },
+      "price_terms": {
+        "supplier_name": "Fastighetsservice Väst AB",
+        "supplier_org_number": "559900-0644",
+        "price_lines": [
+          {
+            "description": "Avgift för vaktmästeritjänsterna",
+            "amount": "6800",
+            "currency": "SEK",
+            "unit": "month",
+            "quote": "Avgiften för vaktmästeritjänsterna är 6 800 kronor per månad exklusive moms och faktureras månadsvis i förskott."
+          }
+        ],
+        "indexation": null,
+        "ambiguities": [
+          "Avgiften höjs med en fast procentsats, 3 procent per år, första gången den 1 januari 2025 (§ 3). Det är ingen indexreglering och kan inte anges i indexfälten. Avtalet säger inte uttryckligen om höjningen räknas på den senast höjda avgiften (ränta på ränta) eller alltid på grundavgiften 6 800 kronor."
+        ],
+        "notes": [
+          "Avgiften faktureras månadsvis i förskott.",
+          "Avtalet gäller från 1 januari 2024 i 24 månader och förlängs sedan med 12 månader åt gången om det inte sägs upp senast 3 månader före avtalstidens slut."
+        ],
+        "extraction_confidence": 0.88
+      },
+      "invoice": {
+        "supplier_name": "Fastighetsservice Väst AB",
+        "supplier_org_number": "559900-0644",
+        "invoice_number": "FSV-2603-11",
+        "invoice_date": "2026-03-02",
+        "period_start": "2026-03-01",
+        "period_end": "2026-03-31",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Vaktmästeritjänster mars 2026",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "7214.12",
+            "contract_line": 0,
+            "match_certain": true
+          }
+        ],
+        "ambiguities": [],
+        "extraction_confidence": 0.95
+      }
+    },
+    "outcome": "review",
+    "reasons": [
+      "oklart prisvillkor: Avgiften höjs med en fast procentsats, 3 procent per år, första gången den 1 januari 2025 (§ 3). Det är ingen indexreglering och kan inte anges i indexfälten. Avtalet säger inte uttryckligen om höjningen räknas på den senast höjda avgiften (ränta på ränta) eller alltid på grundavgiften 6 800 kronor.",
+      "avtalet nämner index eller prisjustering men ingen indexklausul lästes ut"
+    ],
+    "findings": [
+      {
+        "kind": "price",
+        "invoice_line": 0,
+        "difference": "414.12"
+      }
+    ],
+    "key": {
+      "contract": "vaktmastare_fast_hojning",
+      "terminated_per": null,
+      "needs_review": true,
+      "outcome": "review",
+      "findings": [],
+      "note": "Fast höjning 3 % per år stöds inte: 6 800 × 1,03² = 7 214,12 vore rätt enligt avtalet, men granskas."
+    }
+  }
+]
