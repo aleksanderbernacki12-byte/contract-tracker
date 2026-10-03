@@ -21,7 +21,7 @@ TOLERANCE = Decimal("1.00")
 CHECKED_KINDS = ("price", "period")
 SENDER = SenderContext(
     address="anna.svensson@exempelgarden.se",
-    name="Anna Svensson",
+    name="",
     signature="Med vänlig hälsning\nAnna Svensson\nFastighets AB Exempelgården",
 )
 
@@ -112,6 +112,10 @@ def is_silent_error(result: dict[str, Any]) -> bool:
                 or not findings_match(result["findings"], key["findings"]))
 
 
+def extraction_failed(result: dict[str, Any]) -> bool:
+    return "error" in result["raw"]
+
+
 def report(results: list[dict[str, Any]]) -> None:
     print(f"{'pair':34} outcome    expected   silent  reasons / findings")
     for result in results:
@@ -124,12 +128,14 @@ def report(results: list[dict[str, Any]]) -> None:
     decidable = [result for result in results if not result["key"]["needs_review"]]
     exact = sum(result["outcome"] == result["key"]["outcome"] and findings_match(result["findings"], result["key"]["findings"])
                 for result in decidable)
-    flagged = sum(result["outcome"] == "review" for result in results)
-    expected_flags = sum(result["key"]["needs_review"] for result in results)
-    true_positive = sum(result["outcome"] == "review" and result["key"]["needs_review"] for result in results)
-    clean = [result for result in results if result["key"]["outcome"] == "ok"]
+    extracted_results = [result for result in results if not extraction_failed(result)]
+    flagged = sum(result["outcome"] == "review" for result in extracted_results)
+    expected_flags = sum(result["key"]["needs_review"] for result in extracted_results)
+    true_positive = sum(result["outcome"] == "review" and result["key"]["needs_review"] for result in extracted_results)
+    clean = [result for result in extracted_results if result["key"]["outcome"] == "ok"]
     needless = sum(result["outcome"] == "review" for result in clean)
     print(f"\nExact outcome and amounts: {exact}/{len(decidable)}")
+    print(f"Extraction failures: {sum(extraction_failed(result) for result in results)}")
     print(f"Gate precision: {true_positive}/{flagged}   recall: {true_positive}/{expected_flags}")
     print(f"Clean invoices sent to review: {needless}/{len(clean)}")
     print(f"SILENT ERRORS: {sum(is_silent_error(result) for result in results)}")
@@ -138,7 +144,7 @@ def report(results: list[dict[str, Any]]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--corpus", type=Path, default=DEFAULT_CORPUS)
-    parser.add_argument("--only", nargs="*", help="Invoice names without extension")
+    parser.add_argument("--only", nargs="+", help="Invoice names without extension")
     parser.add_argument("--report-only", action="store_true",
                         help="Re-score saved extractions with the current check, gate and keys without calling Claude")
     arguments = parser.parse_args()
@@ -156,7 +162,16 @@ def main() -> None:
         contract_raws = dict(zip(contracts, executor.map(lambda contract: extract_contract(corpus, contract), contracts)))
         raws = list(executor.map(lambda name: extract_invoice(corpus, name, contract_raws[load_key(corpus, name)["contract"]]), names))
 
-    results = [score(corpus, name, raw) for name, raw in zip(names, raws)]
+    fresh = [{"name": name, "raw": raw} for name, raw in zip(names, raws)]
+    if arguments.only and results_path.exists():
+        replaced = set(names)
+        fresh = sorted(
+            [entry for entry in json.loads(results_path.read_text(encoding="utf-8")) if entry["name"] not in replaced] + fresh,
+            key=lambda entry: entry["name"],
+        )
+    results_path.write_text(json.dumps(fresh, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    results = [score(corpus, entry["name"], entry["raw"]) for entry in fresh]
     results_path.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     report(results)
 
