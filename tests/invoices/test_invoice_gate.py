@@ -169,3 +169,16 @@ def test_first_adjustment_year_must_appear_in_the_contract() -> None:
     terms = price_terms(index=indexation(first_adjustment_date=date(2027, 1, 1), quote=index_quote))
     assessment = assess(extracted(), terms, invoice([invoice_line("14500.00")]), text, FakeIndex({}), None)
     assert any("första justeringsår 2027" in reason for reason in assessment.reasons)
+
+
+def test_too_short_quote_gets_its_own_reason() -> None:
+    terms = price_terms(lines=[price_line(quote="14 500")])
+    reasons = assess(extracted(), terms, invoice([invoice_line("14500.00")]), CONTRACT_TEXT + " 14 500", NO_INDEX, None).reasons
+    assert "citatet \"14 500\" är för kort för att kontrolleras" in reasons
+    assert not any("finns inte ordagrant" in reason for reason in reasons)
+
+
+def test_quote_missing_from_the_contract_keeps_the_not_found_reason() -> None:
+    terms = price_terms(lines=[price_line(quote="Avgiften är 14 500 kronor i månaden, ungefär.")])
+    reasons = assess(extracted(), terms, invoice([invoice_line("14500.00")]), CONTRACT_TEXT, NO_INDEX, None).reasons
+    assert any("finns inte ordagrant" in reason for reason in reasons)

@@ -16,6 +16,9 @@ class FakeIndex:
     def value(self, series: str, year: int, month: int) -> Decimal | None:
         return self.values.get((year, month)) if series == "SE_KPI" else None
 
+    def has_series(self, series: str) -> bool:
+        return series == "SE_KPI"
+
 
 def price_line(amount: str = "14500.00", unit: str = "month", currency: str = "SEK", quote: str = FEE_QUOTE) -> PriceLine:
     return PriceLine.model_validate(

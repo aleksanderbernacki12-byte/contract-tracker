@@ -100,11 +100,11 @@ def price_problems(price_terms: PriceTerms, contract_text: str) -> list[str]:
     if price_terms.indexation is not None:
         quotes.append(price_terms.indexation.quote)
     source = normalize_whitespace(contract_text)
-    reasons += [
-        f"citatet \"{quote[:QUOTE_PREVIEW]}\" finns inte ordagrant i avtalet"
-        for quote in quotes
-        if len(normalize_whitespace(quote)) < MIN_QUOTE_LENGTH or normalize_whitespace(quote) not in source
-    ]
+    for quote in quotes:
+        if len(normalize_whitespace(quote)) < MIN_QUOTE_LENGTH:
+            reasons.append(f"citatet \"{quote[:QUOTE_PREVIEW]}\" är för kort för att kontrolleras")
+        elif normalize_whitespace(quote) not in source:
+            reasons.append(f"citatet \"{quote[:QUOTE_PREVIEW]}\" finns inte ordagrant i avtalet")
     reasons += [
         f"beloppet {line.amount} för \"{line.description}\" står inte i avtalets citat"
         for line in price_terms.price_lines

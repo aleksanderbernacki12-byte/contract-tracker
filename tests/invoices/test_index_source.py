@@ -25,3 +25,10 @@ def test_unknown_series_is_none(tmp_path: Path) -> None:
 
 def test_default_directory_holds_the_committed_kpi_table() -> None:
     assert LocalIndexTable().value("SE_KPI", 2023, 10) is not None
+
+
+def test_has_series_tells_a_missing_table_from_a_missing_month(tmp_path: Path) -> None:
+    write_table(tmp_path)
+    table = LocalIndexTable(tmp_path)
+    assert table.has_series("SE_KPI")
+    assert not table.has_series("SE_KPIF")

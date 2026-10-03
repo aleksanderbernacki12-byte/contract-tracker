@@ -151,3 +151,8 @@ def test_february_29_adjustments_do_not_drift() -> None:
     assert adjustment_dates(leap, date(2028, 3, 1)) == [
         date(2024, 2, 29), date(2025, 2, 28), date(2026, 2, 28), date(2027, 2, 28), date(2028, 2, 29),
     ]
+
+
+def test_series_without_any_data_is_not_supported_yet() -> None:
+    with pytest.raises(CannotDecide, match="indexserien SE_KPIF stöds inte än"):
+        allowed_unit_price(LINE, indexation(series="SE_KPIF"), YEARLY, date(2026, 1, 1))

@@ -66,12 +66,12 @@ De nya modulerna ligger i `src/contract_tracker/invoices/`.
 
 | Modul | Ansvar | Gränssnitt |
 |---|---|---|
-| `price_models` | Datamodeller. Alla belopp är `Decimal`. | `PriceTerms`: prisrader (beskrivning, belopp, valuta, enhet `month`/`year`/`hour`/`item`/`one_off`, citat), `Indexation \| None`, `ambiguities`, `notes`, `extraction_confidence`. `Indexation`: indexserie, basmånad, justeringsdag, jämförelsemånad (månad och årsförskjutning), metod (`from_base` eller `stepwise`), tak och golv i procent per justering, citat. `InvoiceData`: leverantörsnamn, organisationsnummer, fakturanummer, fakturadatum, periodens start och slut, valuta, rader (beskrivning, antal, á-pris, belopp exklusive moms, föreslagen avtalsrad eller ingen, säker eller osäker koppling), `ambiguities`, `extraction_confidence`. |
+| `price_models` | Datamodeller. Alla belopp är `Decimal`. | `PriceTerms`: prisrader (beskrivning, belopp, valuta, enhet `month`/`quarter`/`year`/`hour`/`item`/`one_off`, citat), `Indexation \| None`, `ambiguities`, `notes`, `extraction_confidence`. `Indexation`: indexserie, basmånad, justeringsdag, jämförelsemånad (månad och årsförskjutning), metod (`from_base` eller `stepwise`), tak och golv i procent per justering, citat. `InvoiceData`: leverantörsnamn, organisationsnummer, fakturanummer, fakturadatum, periodens start och slut, valuta, rader (beskrivning, antal, á-pris, belopp exklusive moms, föreslagen avtalsrad eller ingen, säker eller osäker koppling), `ambiguities`, `extraction_confidence`. |
 | `price_extraction` | Läser ut avtalets prisvillkor i ett eget anrop. | `PriceExtractor.extract(contract_text) -> PriceTerms` |
 | `invoice_extraction` | Läser ut fakturan och föreslår radkoppling. | `InvoiceExtractor.extract(invoice_text, price_terms) -> InvoiceData` |
 | `index_source` | Indexvärden per serie och månad. | `IndexSource.value(series, year, month) -> Decimal \| None`. `LocalIndexTable` läser en CSV under `data/index/`. |
 | `invoice_check` | Kontroll i ren kod. | `check(price_terms, contract_terms, invoice, index_source, terminated_per) -> CheckResult` med en lista `Finding` (typ, rad, fakturerat, tillåtet, differens, beräkning, citat). |
-| `invoice_gate` | Avgör om resultatet ska granskas. | `review(price_terms, invoice, result, contract_text) -> ReviewDecision`, med samma form som den befintliga grinden. |
+| `invoice_gate` | Avgör om resultatet ska granskas. | `assess(extracted, price_terms, invoice, contract_text, index_source, terminated_per) -> Assessment`. Den tar deadlinevillkoren, kör kontrollen och avgör om resultatet ska granskas. |
 | `__main__` | CLI. | `python -m contract_tracker.invoices check --contract <fil> --invoice <fil> [--terminated-per ÅÅÅÅ-MM-DD]` |
 
 **Omstrukturering:** `ClaudeCliExtractor` är i dag bunden till `ExtractedTerms`. Själva `claude -p`-anropet bryts ut så att det tar schema och systemprompt som parametrar. Deadlineextraktionen fungerar som förut, och de befintliga testerna ska fortsätta passera utan ändringar.
@@ -80,7 +80,7 @@ De nya modulerna ligger i `src/contract_tracker/invoices/`.
 
 **Pris:**
 - Tillåtet pris är ett tak. Bara fakturerat pris över det tillåtna plus 1 kr räknas som avvikelse. Lägre pris flaggas inte.
-- För fasta avgifter (`month`, `year`, `one_off`) jämförs radbeloppet. För `hour` och `item` jämförs á-priset, och differensen redovisas som á-differens × antal. En rad med enheten `hour` eller `item` utan á-pris på fakturan går till granskning.
+- För fasta avgifter (`month`, `quarter`, `year`, `one_off`) jämförs radbeloppet. För `hour` och `item` jämförs á-priset, och differensen redovisas som á-differens × antal. En rad med enheten `hour` eller `item` utan á-pris på fakturan går till granskning.
 - Olika valuta på faktura och avtal går till granskning, utan omräkning.
 - Efter kodgranskning (2026-10-03) går även detta till granskning:
   - Flera fakturarader mot samma fasta avgift eller engångsavgift. Annars passerar dubbeldebitering, eftersom varje rad jämförs mot hela periodens belopp.
@@ -128,10 +128,10 @@ Grinden stoppar när något av följande gäller:
 - En rad med enheten `hour` eller `item` saknar á-pris.
 - Efter kodgranskning (2026-10-03) stoppar grinden även i följande fall:
   - Ingen fakturarad kunde jämföras med avtalet, till exempel en tom faktura eller bara rader som saknas i avtalet.
-  - Ett citat är kortare än 10 tecken.
+  - Ett citat är kortare än 8 tecken.
   - Ett belopps heltalsdel finns inte bland talen i radens citat.
   - Avtalstexten nämner KPI eller index, men ingen indexklausul lästes ut.
-  - Fakturadatum ligger mer än ett år från fakturaperiodens start.
+  - Fakturadatum ligger utanför fönstret från periodens start minus ett år till periodens slut (eller start, om slut saknas) plus ett år.
   - Avtalets startår står inte i avtalstexten.
   - Leverantören i prisvillkoren är inte den motpart som villkorsextraktionen hittade.
 

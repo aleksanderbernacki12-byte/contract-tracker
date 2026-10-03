@@ -54,9 +54,8 @@ def main() -> None:
     check_command.add_argument("--invoice", type=Path, required=True, help="Invoice as .txt or .pdf")
     check_command.add_argument("--terminated-per", type=date.fromisoformat,
                                help="Last day of a terminated contract, YYYY-MM-DD")
-    check_command.add_argument("--sender-address", default="anna.svensson@exempelgarden.se")
-    check_command.add_argument("--sender-signature",
-                               default="Med vänlig hälsning\nAnna Svensson\nFastighets AB Exempelgården",
+    check_command.add_argument("--sender-address", default="")
+    check_command.add_argument("--sender-signature", required=True,
                                help="Tells the term extraction which contract party we are")
     arguments = parser.parse_args()
 

@@ -110,6 +110,8 @@ def clamp(candidate: Decimal, previous: Decimal, indexation: Indexation) -> Deci
 def index_value(index_source: IndexSource, series: str, year: int, month: int) -> Decimal:
     value = index_source.value(series, year, month)
     if value is None:
+        if not index_source.has_series(series):
+            raise CannotDecide(f"indexserien {series} stöds inte än")
         raise CannotDecide(f"indexvärdet för {series} {year}-{month:02d} saknas eller är inte publicerat")
     return value
 

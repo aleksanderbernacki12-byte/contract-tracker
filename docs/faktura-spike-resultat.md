@@ -1,7 +1,7 @@
 # Spike-resultat: faktura mot avtal
 
 **Datum:** 2026-10-03
-**Beslut:** **GO till concierge, med villkor.** Kontrollen gav 0 tysta fel i både den syntetiska och den blinda korpusen. Men i den blinda korpusen gick 3 av 4 rena fakturor till granskning, och målet var högst hälften. I concierge-fasen granskar operatören ändå varje resultat, så det kostar tid men ger aldrig fel besked. Villkoren står sist i dokumentet.
+**Beslut:** **GO till concierge, med villkor.** Kontrollen gav 0 tysta fel i både den syntetiska och den blinda korpusen. Men i den blinda korpusen gick 3 av 4 rena fakturor till granskning, och målet var högst hälften. I concierge-fasen granskar operatören ändå varje resultat, så det kostar tid men leder inte i sig till fel besked. Villkoren står sist i dokumentet.
 
 ## Vad som testades
 
@@ -53,7 +53,7 @@ Råsvaren ligger i `corpus-invoices/evaluation.json` och `corpus-invoices-blind/
 | Faktura i SEK, avtal i EUR | Jämförelse av olika valutor | Valutakontrollen, och modellen flaggade det själv |
 | Fast höjning 3 % per år | Kan inte uttryckas som index | Prompten (tvetydighet) och grindens ordregel |
 | "Senast publicerade KPI" (blind) | Gissad jämförelsemånad | Prompten svarar `null` och skickar fallet till granskning |
-| Faktura efter tidsbestämd period med option (blind) | Falsk periodavvikelse | Periodkontrollen |
+| Faktura efter tidsbestämd period med option (blind) | Falsk periodavvikelse | Periodkontrollen. `skotsel_2026q2` stoppades också av tvetydigheten kring taket, så optionsregeln prövades inte ensam |
 
 ## Avvikelser, lästa manuellt
 
@@ -101,12 +101,13 @@ Den syntetiska korpusen styrde inga promptändringar. Den skrevs efter gransknin
 - **Samma modelltyp.** Subagenten som skrev den blinda korpusen är samma typ av modell som den som läser dokumenten.
 - **Grindens ordregler är heuristiker.** Exempel är "index" i texten, startåret i texten och beloppet i citatet. De felar åt det försiktiga hållet, men de kostar onödiga granskningar. Den blinda körningen visar det.
 - **Fakturamodellen ser bara avtalets prisrader** med citat, inte hela avtalet. Undantag i andra klausuler syns inte för den.
+- **Fakturakontrollen ärver varje tvetydighet från deadlineextraktionen.** En konflikt i uppsägningstiden, till exempel, skickar varje faktura under det avtalet till granskning även när priserna är tydliga.
 - **API-vägen är inte provad.** Allt körs via `claude -p` på abonnemanget.
 
 ## Villkor och nästa steg
 
 1. **Ordregeln för index ska förstå negationer** ("indexregleras inte", "omfattas inte av index", "fasta priser") innan concierge-fasen. Det var hälften av de onödiga granskningarna i den blinda korpusen. Ändringen ska mätas på en ny blind uppsättning eller på riktiga dokument, inte på den här blinda korpusen.
-2. **Concierge:** kör CLI:t på 5–10 leverantörsfakturor med avtal från 10–15 företag i ditt nätverk. Använd `python -m contract_tracker.invoices check --contract … --invoice … [--terminated-per …] --sender-signature "<kundens namn>"`. Notera per företag:
+2. **Concierge:** kör CLI:t på 5–10 leverantörsfakturor med avtal från 10–15 företag i ditt nätverk. Använd `python -m contract_tracker.invoices check --contract … --invoice … [--terminated-per …] --sender-address "<kundens adress>" --sender-signature "<kundens namn>"`. Notera per företag:
    - antal bekräftade avvikelser
    - värde per år
    - din tidsåtgång, inklusive granskningarna
