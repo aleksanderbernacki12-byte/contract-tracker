@@ -93,6 +93,32 @@ Kodgranskningen efter varje steg hittade vägar till tysta fel i den ursprunglig
 
 Den syntetiska korpusen styrde inga promptändringar. Den skrevs efter granskningarna men före körningen och användes bara som mätning. Den blinda korpusen har inte heller styrt något.
 
+## Uppföljning: negationer i ordregeln (blind korpus 2)
+
+Ordregeln för index släpper nu igenom en indexterm som står direkt ihop med en negation, till exempel "indexregleras inte" eller "not subject to CPI". Mellan negationen och termen får bara en kort lista ofarliga ord stå. Förbehåll som "inte oftare än", "inte före 2027" och "under det första året" räknas fortfarande som omnämnanden.
+
+Ändringen mättes på en ny blind korpus (`corpus-invoices-blind-2/`). Den hade 6 avtal och 10 fakturor och skrevs utan tillgång till koden eller den första blinda korpusen. Tre avtal har fasta priser. Facit kontrollerades oberoende och committades före körningen.
+
+| Korpus | Tysta fel | Exakt utfall och belopp | Precision | Recall | Rena fakturor till granskning |
+|---|---|---|---|---|---|
+| Blind 2 (10) | **0** | 5/8 | 2/5 | 2/2 | 2/3 |
+
+Alla fem avvikelser som facit pekade ut hittades med exakt belopp. Dit hör ett tak på 4 % som ignorerats, fel KPI-månad, KPI-påslag på ett fastprisavtal, fakturering efter avtalets slut och ett pris som ett tilläggsavtal hade sänkt.
+
+**Ordregeln stoppade fortfarande alla tre fastprisfakturor.** Den nya negationsregeln fångade ingen av formuleringarna:
+- "Någon uppräkning enligt KPI eller något annat index görs inte": negationen står långt från "KPI".
+- "will not be adjusted for inflation or by reference to any index": för många ord står mellan negationen och termen.
+- Samma avtal som i första punkten säger också att indexreglering får förhandlas inför en förlängning. Ett ordmönster kan inte skilja det från en riktig indexklausul.
+
+Två av de tre fakturorna hade ändå gått till granskning av andra skäl. Den ena hade en otydlig fakturarad, den andra en tvetydighet som modellen själv flaggade om priserna under förlängningen.
+
+**Slutsats:** ett ordmönster räcker inte för att avgöra att ett avtal saknar indexering. Ett bättre angreppssätt följer samma princip som resten av produkten:
+- Prismodellen citerar meningen som säger att priserna är fasta.
+- Grinden kontrollerar att citatet står ordagrant i avtalet och innehåller en negation.
+- Alla andra indexomnämnanden i avtalet går fortfarande till granskning.
+
+Regeln har inte justerats efter den här körningen.
+
 ## Förbehåll
 
 - **Inga riktiga fakturor är testade.** Båda korpusarna är syntetiska.
@@ -106,7 +132,9 @@ Den syntetiska korpusen styrde inga promptändringar. Den skrevs efter gransknin
 
 ## Villkor och nästa steg
 
-1. **Ordregeln för index ska förstå negationer** ("indexregleras inte", "omfattas inte av index", "fasta priser") innan concierge-fasen. Det var hälften av de onödiga granskningarna i den blinda korpusen. Ändringen ska mätas på en ny blind uppsättning eller på riktiga dokument, inte på den här blinda korpusen.
+1. **Ordregeln för index ska förstå negationer.** Det var hälften av de onödiga granskningarna i den första blinda korpusen.
+   - Gjort: en smal negationsregel, mätt på blind korpus 2. Den räckte inte för formuleringarna där (se uppföljningen ovan).
+   - Kvar: ersätt ordmönstret med ett citat från prismodellen som grinden verifierar. Mät det på riktiga dokument, inte på någon av de blinda korpusarna.
 2. **Concierge:** kör CLI:t på 5–10 leverantörsfakturor med avtal från 10–15 företag i ditt nätverk. Använd `python -m contract_tracker.invoices check --contract … --invoice … [--terminated-per …] --sender-address "<kundens adress>" --sender-signature "<kundens namn>"`. Notera per företag:
    - antal bekräftade avvikelser
    - värde per år

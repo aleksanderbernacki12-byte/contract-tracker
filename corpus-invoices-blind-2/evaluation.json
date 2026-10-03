@@ -1,0 +1,1141 @@
+[
+  {
+    "name": "inv01_rentstad_2026-02",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Rentstad Städ AB",
+        "effective_date": "2023-01-01",
+        "initial_term_months": null,
+        "notice_period": {
+          "value": 6,
+          "unit": "months"
+        },
+        "auto_renews": false,
+        "renewal_term_months": null,
+        "termination_clause_quote": "Avtalet gäller från och med den 1 januari 2023 och löper tills vidare. Avtalet har ingen bestämd slutdag och förlängs därför inte. Var och en av parterna kan säga upp avtalet skriftligen med sex (6) månaders uppsägningstid.",
+        "financial_milestones": [
+          {
+            "description": "Första årliga KPI-indexregleringen av samtliga priser (KPI oktober 2023 jämförs med basmånaden oktober 2022), högst 4 % per justering, ingen sänkning",
+            "due_date": "2024-01-01"
+          },
+          {
+            "description": "Årlig KPI-indexreglering av samtliga priser den 1 januari varje år, stegvis på föregående justerat pris, högst 4 % per justering, ingen sänkning",
+            "due_date": null
+          }
+        ],
+        "extension_option": null,
+        "open_ended": true,
+        "ambiguities": [],
+        "notes": [
+          "Städplanen som avtalet hänvisar till är inte bifogad."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "price_terms": {
+        "supplier_name": "Rentstad Städ AB",
+        "supplier_org_number": "559901-1001",
+        "price_lines": [
+          {
+            "description": "Löpande lokalvård enligt städplan",
+            "amount": "18500",
+            "currency": "SEK",
+            "unit": "month",
+            "quote": "Löpande lokalvård enligt städplan: 18 500 kr per månad."
+          },
+          {
+            "description": "Extra städning utöver städplanen",
+            "amount": "495",
+            "currency": "SEK",
+            "unit": "hour",
+            "quote": "Extra städning utöver städplanen: 495 kr per timme."
+          }
+        ],
+        "indexation": {
+          "series": "SE_KPI",
+          "index_name": "konsumentprisindex (KPI, totalindex 1980=100)",
+          "method": "stepwise",
+          "base_year": 2022,
+          "base_month": 10,
+          "comparison_month": 10,
+          "comparison_year_offset": -1,
+          "first_adjustment_date": "2024-01-01",
+          "cap_percent": "4",
+          "floor_percent": "0",
+          "quote": "Samtliga priser i punkt 3 justeras årligen den 1 januari, första gången den 1 januari 2024, med hänsyn till förändringen i konsumentprisindex (KPI, totalindex 1980=100) som publiceras av SCB.\n\nBasmånad är oktober 2022. Vid den första justeringen jämförs KPI för oktober 2023 med KPI för basmånaden. Vid varje följande justering jämförs KPI för oktober året före justeringen med KPI för den oktobermånad som användes vid den närmast föregående justeringen. Justeringen görs stegvis på det närmast föregående justerade priset.\n\nVarje enskild årlig justering får uppgå till högst fyra (4) procent av det närmast föregående priset. Priserna sänks inte, även om KPI har sjunkit."
+        },
+        "ambiguities": [],
+        "notes": [
+          "Betalningsvillkor 30 dagar netto.",
+          "Månadsavgiften faktureras månadsvis i förskott per kalendermånad; extra städning faktureras i efterskott med angivet antal timmar.",
+          "Avtalet gäller tills vidare från 1 januari 2023 med sex månaders ömsesidig uppsägningstid."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "invoice": {
+        "supplier_name": "Rentstad Städ AB",
+        "supplier_org_number": "559901-1001",
+        "invoice_number": "RS-26-0207",
+        "invoice_date": "2026-02-02",
+        "period_start": "2026-02-01",
+        "period_end": "2026-02-28",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Lokalvård enligt städplan, februari 2026",
+            "quantity": "1",
+            "unit_price": "19723.50",
+            "amount": "19723.50",
+            "contract_line": 0,
+            "match_certain": true
+          },
+          {
+            "description": "Extra städning efter vattenläcka, Kvarnen 4",
+            "quantity": "6",
+            "unit_price": "527.74",
+            "amount": "3166.44",
+            "contract_line": 1,
+            "match_certain": true
+          }
+        ],
+        "ambiguities": [],
+        "extraction_confidence": 0.93
+      }
+    },
+    "outcome": "ok",
+    "reasons": [],
+    "findings": [
+      {
+        "kind": "price_ok",
+        "invoice_line": 0,
+        "difference": "0.00"
+      },
+      {
+        "kind": "price_ok",
+        "invoice_line": 1,
+        "difference": "0.02"
+      }
+    ],
+    "key": {
+      "contract": "stad_rentstad",
+      "terminated_per": null,
+      "needs_review": false,
+      "outcome": "ok",
+      "findings": [],
+      "note": "KPI okt 2022 = 384.04, okt 2023 = 409.07, okt 2024 = 415.51, okt 2025 = 419.35. Stegvis justering: 2024-01-01 kvot 409.07/384.04 = 1.065176 > taket 1,04, så faktor 1,04; 2025-01-01 kvot 415.51/409.07 = 1.015743; 2026-01-01 kvot 419.35/415.51 = 1.009242 (båda under taket och över golvet). Tillåten månadsavgift 2026 = 18 500 × 1,04 × 1.015743 × 1.009242 = 19723.5045 kr. Tillåtet timpris 2026 = 495 × 1,04 × 1.015743 × 1.009242 = 527.7370 kr. Fakturan: månadsavgift 19723.50 kr (differens -0.0045), extra städning 6 × 527.74 = 3166.44 kr mot tillåtet 6 × 527.7370 = 3166.4221 kr (differens 0.0179). Båda inom 1 kr. Ser lågt ut jämfört med en ren KPI-kedja eftersom taket 4 % slog in 2024, men det är rätt."
+    }
+  },
+  {
+    "name": "inv02_rentstad_2026-01",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Rentstad Städ AB",
+        "effective_date": "2023-01-01",
+        "initial_term_months": null,
+        "notice_period": {
+          "value": 6,
+          "unit": "months"
+        },
+        "auto_renews": false,
+        "renewal_term_months": null,
+        "termination_clause_quote": "Avtalet gäller från och med den 1 januari 2023 och löper tills vidare. Avtalet har ingen bestämd slutdag och förlängs därför inte. Var och en av parterna kan säga upp avtalet skriftligen med sex (6) månaders uppsägningstid.",
+        "financial_milestones": [
+          {
+            "description": "Första årliga KPI-indexregleringen av samtliga priser (KPI oktober 2023 jämförs med basmånaden oktober 2022), högst 4 % per justering, ingen sänkning",
+            "due_date": "2024-01-01"
+          },
+          {
+            "description": "Årlig KPI-indexreglering av samtliga priser den 1 januari varje år, stegvis på föregående justerat pris, högst 4 % per justering, ingen sänkning",
+            "due_date": null
+          }
+        ],
+        "extension_option": null,
+        "open_ended": true,
+        "ambiguities": [],
+        "notes": [
+          "Städplanen som avtalet hänvisar till är inte bifogad."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "price_terms": {
+        "supplier_name": "Rentstad Städ AB",
+        "supplier_org_number": "559901-1001",
+        "price_lines": [
+          {
+            "description": "Löpande lokalvård enligt städplan",
+            "amount": "18500",
+            "currency": "SEK",
+            "unit": "month",
+            "quote": "Löpande lokalvård enligt städplan: 18 500 kr per månad."
+          },
+          {
+            "description": "Extra städning utöver städplanen",
+            "amount": "495",
+            "currency": "SEK",
+            "unit": "hour",
+            "quote": "Extra städning utöver städplanen: 495 kr per timme."
+          }
+        ],
+        "indexation": {
+          "series": "SE_KPI",
+          "index_name": "konsumentprisindex (KPI, totalindex 1980=100)",
+          "method": "stepwise",
+          "base_year": 2022,
+          "base_month": 10,
+          "comparison_month": 10,
+          "comparison_year_offset": -1,
+          "first_adjustment_date": "2024-01-01",
+          "cap_percent": "4",
+          "floor_percent": "0",
+          "quote": "Samtliga priser i punkt 3 justeras årligen den 1 januari, första gången den 1 januari 2024, med hänsyn till förändringen i konsumentprisindex (KPI, totalindex 1980=100) som publiceras av SCB.\n\nBasmånad är oktober 2022. Vid den första justeringen jämförs KPI för oktober 2023 med KPI för basmånaden. Vid varje följande justering jämförs KPI för oktober året före justeringen med KPI för den oktobermånad som användes vid den närmast föregående justeringen. Justeringen görs stegvis på det närmast föregående justerade priset.\n\nVarje enskild årlig justering får uppgå till högst fyra (4) procent av det närmast föregående priset. Priserna sänks inte, även om KPI har sjunkit."
+        },
+        "ambiguities": [],
+        "notes": [
+          "Betalningsvillkor 30 dagar netto.",
+          "Månadsavgiften faktureras månadsvis i förskott per kalendermånad; extra städning faktureras i efterskott med angivet antal timmar.",
+          "Avtalet gäller tills vidare från 1 januari 2023 med sex månaders ömsesidig uppsägningstid."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "invoice": {
+        "supplier_name": "Rentstad Städ AB",
+        "supplier_org_number": "559901-1001",
+        "invoice_number": "RS-26-0103",
+        "invoice_date": "2026-01-02",
+        "period_start": "2026-01-01",
+        "period_end": "2026-01-31",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Lokalvård enligt städplan, januari 2026",
+            "quantity": "1",
+            "unit_price": "20200.96",
+            "amount": "20200.96",
+            "contract_line": 0,
+            "match_certain": true
+          },
+          {
+            "description": "Extra städning, storstädning tvättstuga Kvarnen 3",
+            "quantity": "4",
+            "unit_price": "540.51",
+            "amount": "2162.04",
+            "contract_line": 1,
+            "match_certain": true
+          }
+        ],
+        "ambiguities": [],
+        "extraction_confidence": 0.93
+      }
+    },
+    "outcome": "deviation",
+    "reasons": [],
+    "findings": [
+      {
+        "kind": "price",
+        "invoice_line": 0,
+        "difference": "477.46"
+      },
+      {
+        "kind": "price",
+        "invoice_line": 1,
+        "difference": "51.09"
+      }
+    ],
+    "key": {
+      "contract": "stad_rentstad",
+      "terminated_per": null,
+      "needs_review": false,
+      "outcome": "deviation",
+      "findings": [
+        {
+          "kind": "price",
+          "invoice_line": 0,
+          "difference": "477.46"
+        },
+        {
+          "kind": "price",
+          "invoice_line": 1,
+          "difference": "51.09"
+        }
+      ],
+      "note": "KPI okt 2022 = 384.04, okt 2023 = 409.07, okt 2024 = 415.51, okt 2025 = 419.35. Stegvis justering: 2024-01-01 kvot 409.07/384.04 = 1.065176 > taket 1,04, så faktor 1,04; 2025-01-01 kvot 415.51/409.07 = 1.015743; 2026-01-01 kvot 419.35/415.51 = 1.009242 (båda under taket och över golvet). Tillåten månadsavgift 2026 = 18 500 × 1,04 × 1.015743 × 1.009242 = 19723.5045 kr. Tillåtet timpris 2026 = 495 × 1,04 × 1.015743 × 1.009242 = 527.7370 kr. Leverantören har räknat hela KPI-förändringen okt 2022–okt 2025 utan taket: 18 500 × 419.35/384.04 = 20200.96 kr och 495 × samma kvot = 540.51 kr/tim. Rad 0: 20200.96 − 19723.5045 = 477.46 kr. Rad 1: fakturerat 4 × 540.51 = 2162.04 kr, tillåtet 4 × 527.7370 = 2110.9481 kr, differens 51.09 kr. Avrundningsmarginal: rad 0 (19723.50 × 0,0005 + 1) × 3 justeringar × 1 = 32.59 kr; rad 1 (527.74 × 0,0005 + 1) × 3 × 4 tim = 15.17 kr. Båda differenserna ligger över marginalen, alltså avvikelse. Ser rätt ut eftersom KPI-värdena på fakturan stämmer, men taket 4 % per justering är ignorerat."
+    }
+  },
+  {
+    "name": "inv03_driftia_2026-q2",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Driftia Fastighetsservice AB",
+        "effective_date": "2024-04-01",
+        "initial_term_months": 36,
+        "notice_period": {
+          "value": 6,
+          "unit": "months"
+        },
+        "auto_renews": true,
+        "renewal_term_months": 24,
+        "termination_clause_quote": "Avtalet träder i kraft den 1 april 2024 och gäller till och med den 31 mars 2027. Om avtalet inte sägs upp skriftligen senast sex (6) månader före avtalsperiodens utgång förlängs det automatiskt med två (2) år i taget, med samma uppsägningstid.",
+        "financial_milestones": [
+          {
+            "description": "Årlig KPI-indexering av samtliga belopp i § 3 den 1 april varje år, första gången 1 april 2025. Basmånad januari 2024 ligger fast, och varje omräkning görs från de ursprungliga beloppen. Inget tak och inget golv.",
+            "due_date": "2025-04-01"
+          }
+        ],
+        "extension_option": null,
+        "open_ended": false,
+        "ambiguities": [],
+        "notes": [
+          "Bilaga 1 (uppdragsbeskrivning) är inte bifogad."
+        ],
+        "extraction_confidence": 0.95
+      },
+      "price_terms": {
+        "supplier_name": "Driftia Fastighetsservice AB",
+        "supplier_org_number": "559901-1002",
+        "price_lines": [
+          {
+            "description": "Fast ersättning för uppdraget enligt bilaga 1",
+            "amount": "39000.00",
+            "currency": "SEK",
+            "unit": "quarter",
+            "quote": "a) Fast ersättning för uppdraget enligt bilaga 1: 39 000 kronor per kvartal."
+          },
+          {
+            "description": "Tilläggsarbeten som beställs särskilt",
+            "amount": "610.00",
+            "currency": "SEK",
+            "unit": "hour",
+            "quote": "b) Tilläggsarbeten som beställs särskilt: 610 kronor per timme."
+          }
+        ],
+        "indexation": {
+          "series": "SE_KPI",
+          "index_name": "SCB:s konsumentprisindex (KPI, 1980=100)",
+          "method": "from_base",
+          "base_year": 2024,
+          "base_month": 1,
+          "comparison_month": 1,
+          "comparison_year_offset": 0,
+          "first_adjustment_date": "2025-04-01",
+          "cap_percent": null,
+          "floor_percent": null,
+          "quote": "Samtliga belopp i § 3 räknas om den 1 april varje år, första gången den 1 april 2025. Omräkningen sker i proportion till förändringen av SCB:s konsumentprisindex (KPI, 1980=100) mellan basmånaden januari 2024 och januari månad samma år som omräkningen sker. Basmånaden ligger fast under hela avtalstiden, vilket innebär att varje omräkning görs från de ursprungliga beloppen i § 3 och aldrig från ett tidigare omräknat belopp. Ingen begränsning uppåt eller nedåt gäller."
+        },
+        "ambiguities": [],
+        "notes": [
+          "Den fasta ersättningen faktureras kvartalsvis i förskott per kalenderkvartal; tilläggsarbeten faktureras månadsvis i efterskott.",
+          "Betalning sker 30 dagar efter fakturadatum.",
+          "Avtalet gäller 2024-04-01–2027-03-31 och förlängs automatiskt med två år i taget om det inte sägs upp senast sex månader före avtalsperiodens slut."
+        ],
+        "extraction_confidence": 0.95
+      },
+      "invoice": {
+        "supplier_name": "Driftia Fastighetsservice AB",
+        "supplier_org_number": "559901-1002",
+        "invoice_number": "DF-10458",
+        "invoice_date": "2026-04-01",
+        "period_start": "2026-04-01",
+        "period_end": "2026-06-30",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Fastighetsskötsel enligt bilaga 1, kvartal 2 2026 (KPI-omräknad)",
+            "quantity": "1",
+            "unit_price": "39793.72",
+            "amount": "39793.72",
+            "contract_line": 0,
+            "match_certain": true
+          }
+        ],
+        "ambiguities": [],
+        "extraction_confidence": 0.95
+      }
+    },
+    "outcome": "deviation",
+    "reasons": [],
+    "findings": [
+      {
+        "kind": "price",
+        "invoice_line": 0,
+        "difference": "250.40"
+      }
+    ],
+    "key": {
+      "contract": "fastighetsskotsel_driftia",
+      "terminated_per": null,
+      "needs_review": false,
+      "outcome": "deviation",
+      "findings": [
+        {
+          "kind": "price",
+          "invoice_line": 0,
+          "difference": "250.40"
+        }
+      ],
+      "note": "Fast basmånad januari 2024: KPI jan 2024 = 412.74, jan 2026 = 418.49. Omräkning per 2026-04-01 från ursprungsbeloppet: 39 000 × 418.49/412.74 = 39543.3203 kr per kvartal, perioden är ett helt kalenderkvartal (multiplikator 3/3 = 1) och börjar på justeringsdagen. Fakturerat 39793.72 kr motsvarar 39 000 × KPI feb 2026 421.14/412.74, alltså fel jämförelsemånad. Differens 39793.72 − 39543.3203 = 250.40 kr. Avrundningsmarginal (39543.32 × 0,0005 + 1) × 2 justeringar (2025-04-01 och 2026-04-01) × 1 = 41.54 kr, differensen ligger över, alltså avvikelse. Ser rätt ut eftersom fakturan säger KPI-omräknad."
+    }
+  },
+  {
+    "name": "inv04_luftkompaniet_2026-q1",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Luftkompaniet i Mälardalen AB",
+        "effective_date": "2025-01-01",
+        "initial_term_months": 24,
+        "notice_period": {
+          "value": 3,
+          "unit": "months"
+        },
+        "auto_renews": true,
+        "renewal_term_months": 12,
+        "termination_clause_quote": "Avtalet börjar gälla den 1 januari 2025 och löper till och med den 31 december 2026. Därefter förlängs avtalet automatiskt med ett (1) år i taget, om det inte sägs upp av någon av parterna senast tre (3) månader före den löpande avtalsperiodens slut.",
+        "financial_milestones": [],
+        "extension_option": null,
+        "open_ended": false,
+        "ambiguities": [],
+        "notes": [
+          "Priserna är fasta under den inledande avtalsperioden. Indexreglering inför en förlängningsperiod gäller bara om parterna skriftligen kommer överens om det."
+        ],
+        "extraction_confidence": 0.95
+      },
+      "price_terms": {
+        "supplier_name": "Luftkompaniet i Mälardalen AB",
+        "supplier_org_number": "559901-1003",
+        "price_lines": [
+          {
+            "description": "Serviceavgift",
+            "amount": "12600.00",
+            "currency": "SEK",
+            "unit": "quarter",
+            "quote": "- Serviceavgift: 12 600 kr per kvartal."
+          },
+          {
+            "description": "Tilläggsarbete",
+            "amount": "720.00",
+            "currency": "SEK",
+            "unit": "hour",
+            "quote": "- Tilläggsarbete: 720 kr per timme."
+          }
+        ],
+        "indexation": null,
+        "ambiguities": [],
+        "notes": [
+          "Priserna är fasta och utan indexuppräkning. Indexreglering inför en förlängningsperiod gäller bara om parterna skriftligen kommer överens om det. Den inledande avtalsperioden löper till och med 2026-12-31 och förlängs sedan automatiskt ett år i taget.",
+          "Serviceavgiften faktureras i förskott, per kvartal eller för flera kvartal samtidigt. Tilläggsarbete faktureras i efterskott. Betalningsvillkoret är 30 dagar.",
+          "Filter och annat material ingår inte i avtalet och prissätts inte i det."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "invoice": {
+        "supplier_name": "Luftkompaniet i Mälardalen AB",
+        "supplier_org_number": "559901-1003",
+        "invoice_number": "LK-2026-0031",
+        "invoice_date": "2026-01-05",
+        "period_start": "2026-01-01",
+        "period_end": "2026-03-31",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Serviceavgift ventilation kv 1 2026, KPI-justerad +2,4 %",
+            "quantity": "1",
+            "unit_price": "12902.40",
+            "amount": "12902.40",
+            "contract_line": 0,
+            "match_certain": true
+          },
+          {
+            "description": "Tilläggsarbete: felsökning spjällmotor Linden 6",
+            "quantity": "3",
+            "unit_price": "720.00",
+            "amount": "2160.00",
+            "contract_line": 1,
+            "match_certain": true
+          }
+        ],
+        "ambiguities": [],
+        "extraction_confidence": 0.93
+      }
+    },
+    "outcome": "review",
+    "reasons": [
+      "avtalet nämner index eller prisjustering men ingen indexklausul lästes ut"
+    ],
+    "findings": [
+      {
+        "kind": "price",
+        "invoice_line": 0,
+        "difference": "302.40"
+      },
+      {
+        "kind": "price_ok",
+        "invoice_line": 1,
+        "difference": "0.00"
+      }
+    ],
+    "key": {
+      "contract": "ventilation_luftkompaniet",
+      "terminated_per": null,
+      "needs_review": false,
+      "outcome": "deviation",
+      "findings": [
+        {
+          "kind": "price",
+          "invoice_line": 0,
+          "difference": "302.40"
+        }
+      ],
+      "note": "Avtalet har fasta priser under den inledande perioden 2025-01-01–2026-12-31 och ingen indexklausul; omnämnandet av KPI gäller bara en eventuell framtida förhandling inför förlängning. Tillåten serviceavgift 12 600 kr per kvartal × 3/3 = 12 600,00 kr. Fakturerat 12 600 × 1,024 = 12902.40 kr, differens 302.40 kr. Tilläggsarbete 3 × 720 = 2160.00 kr, rätt."
+    }
+  },
+  {
+    "name": "inv05_luftkompaniet_2026-q2q3",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Luftkompaniet i Mälardalen AB",
+        "effective_date": "2025-01-01",
+        "initial_term_months": 24,
+        "notice_period": {
+          "value": 3,
+          "unit": "months"
+        },
+        "auto_renews": true,
+        "renewal_term_months": 12,
+        "termination_clause_quote": "Avtalet börjar gälla den 1 januari 2025 och löper till och med den 31 december 2026. Därefter förlängs avtalet automatiskt med ett (1) år i taget, om det inte sägs upp av någon av parterna senast tre (3) månader före den löpande avtalsperiodens slut.",
+        "financial_milestones": [],
+        "extension_option": null,
+        "open_ended": false,
+        "ambiguities": [],
+        "notes": [
+          "Priserna är fasta under den inledande avtalsperioden. Indexreglering inför en förlängningsperiod gäller bara om parterna skriftligen kommer överens om det."
+        ],
+        "extraction_confidence": 0.95
+      },
+      "price_terms": {
+        "supplier_name": "Luftkompaniet i Mälardalen AB",
+        "supplier_org_number": "559901-1003",
+        "price_lines": [
+          {
+            "description": "Serviceavgift",
+            "amount": "12600.00",
+            "currency": "SEK",
+            "unit": "quarter",
+            "quote": "- Serviceavgift: 12 600 kr per kvartal."
+          },
+          {
+            "description": "Tilläggsarbete",
+            "amount": "720.00",
+            "currency": "SEK",
+            "unit": "hour",
+            "quote": "- Tilläggsarbete: 720 kr per timme."
+          }
+        ],
+        "indexation": null,
+        "ambiguities": [],
+        "notes": [
+          "Priserna är fasta och utan indexuppräkning. Indexreglering inför en förlängningsperiod gäller bara om parterna skriftligen kommer överens om det. Den inledande avtalsperioden löper till och med 2026-12-31 och förlängs sedan automatiskt ett år i taget.",
+          "Serviceavgiften faktureras i förskott, per kvartal eller för flera kvartal samtidigt. Tilläggsarbete faktureras i efterskott. Betalningsvillkoret är 30 dagar.",
+          "Filter och annat material ingår inte i avtalet och prissätts inte i det."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "invoice": {
+        "supplier_name": "Luftkompaniet i Mälardalen AB",
+        "supplier_org_number": "559901-1003",
+        "invoice_number": "LK-2026-0412",
+        "invoice_date": "2026-04-02",
+        "period_start": "2026-04-01",
+        "period_end": "2026-09-30",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Serviceavgift ventilation kv 2 och kv 3 2026",
+            "quantity": "2",
+            "unit_price": "12600.00",
+            "amount": "25200.00",
+            "contract_line": 0,
+            "match_certain": true
+          },
+          {
+            "description": "Tilläggsarbete: byte av fläktrem aggregat LA2, Linden 5",
+            "quantity": "2.5",
+            "unit_price": "690.00",
+            "amount": "1725.00",
+            "contract_line": 1,
+            "match_certain": true
+          },
+          {
+            "description": "Filter F7 592×592×520, påsfilter",
+            "quantity": "12",
+            "unit_price": "189.00",
+            "amount": "2268.00",
+            "contract_line": null,
+            "match_certain": false
+          }
+        ],
+        "ambiguities": [
+          "Serviceavgiften för kv 2 och kv 3 2026 faktureras samlat i förskott, medan tilläggsarbetet och filtren saknar angivet utförande- eller leveransdatum. Det framgår inte om de avser perioden 2026-04-01 – 2026-09-30 eller en tidigare period.",
+          "Filter F7 (påsfilter) prissätts inte i avtalet. Det framgår inte om filtren ska ingå i serviceavgiften eller får faktureras separat."
+        ],
+        "extraction_confidence": 0.85
+      }
+    },
+    "outcome": "review",
+    "reasons": [
+      "avtalet nämner index eller prisjustering men ingen indexklausul lästes ut",
+      "oklar faktura: Serviceavgiften för kv 2 och kv 3 2026 faktureras samlat i förskott, medan tilläggsarbetet och filtren saknar angivet utförande- eller leveransdatum. Det framgår inte om de avser perioden 2026-04-01 – 2026-09-30 eller en tidigare period.",
+      "oklar faktura: Filter F7 (påsfilter) prissätts inte i avtalet. Det framgår inte om filtren ska ingå i serviceavgiften eller får faktureras separat.",
+      "rad 3: osäker koppling av \"Filter F7 592×592×520, påsfilter\" till avtalet"
+    ],
+    "findings": [
+      {
+        "kind": "price_ok",
+        "invoice_line": 0,
+        "difference": "0.00"
+      },
+      {
+        "kind": "price_ok",
+        "invoice_line": 1,
+        "difference": "-75.00"
+      }
+    ],
+    "key": {
+      "contract": "ventilation_luftkompaniet",
+      "terminated_per": null,
+      "needs_review": false,
+      "outcome": "ok",
+      "findings": [],
+      "note": "Fasta priser, ingen indexering. Rad 0: serviceavgift för perioden 2026-04-01–2026-09-30 = 6 hela månader: 12 600 × 6/3 = 25 200,00 kr, fakturerat 25200.00 kr på en enda rad, rätt. Rad 1: 2,5 × 690 = 1725.00 kr, under tillåtet 2,5 × 720 = 1 800,00 kr; lägre pris är ingen avvikelse. Rad 2: filter 2268.00 kr prissätts inte i avtalet (material uttryckligen utanför), upplysning och ingen avvikelse. Ser udda ut (två kvartal på en rad, lägre timpris, material) men är rätt."
+    }
+  },
+  {
+    "name": "inv06_lyftservice_2026-q3",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "LyftService Sverige AB",
+        "effective_date": "2024-07-01",
+        "initial_term_months": 24,
+        "notice_period": null,
+        "auto_renews": false,
+        "renewal_term_months": null,
+        "termination_clause_quote": "3.2 Avtalet upphör vid avtalstidens slut utan föregående uppsägning. Det förlängs inte automatiskt och innehåller ingen option till förlängning. Fortsatt samarbete efter 2026-06-30 kräver ett nytt avtal.",
+        "financial_milestones": [],
+        "extension_option": null,
+        "open_ended": false,
+        "ambiguities": [],
+        "notes": [],
+        "extraction_confidence": 0.95
+      },
+      "price_terms": {
+        "supplier_name": "LyftService Sverige AB",
+        "supplier_org_number": "559901-1004",
+        "price_lines": [
+          {
+            "description": "Serviceavgift",
+            "amount": "46800.00",
+            "currency": "SEK",
+            "unit": "year",
+            "quote": "4.2 Serviceavgift: 46 800 kr per år."
+          },
+          {
+            "description": "Felavhjälpning som inte ingår i det förebyggande underhållet",
+            "amount": "850.00",
+            "currency": "SEK",
+            "unit": "hour",
+            "quote": "4.3 Felavhjälpning som inte ingår i det förebyggande underhållet: 850 kr per timme."
+          }
+        ],
+        "indexation": null,
+        "ambiguities": [],
+        "notes": [
+          "Priserna är fasta och ändras inte under avtalstiden (2024-07-01 – 2026-06-30). Avtalet har löpt ut och förlängs inte automatiskt.",
+          "Serviceavgiften faktureras kvartalsvis i förskott med en fjärdedel av årsavgiften. Felavhjälpning faktureras i efterskott.",
+          "Betalningsvillkor 30 dagar netto."
+        ],
+        "extraction_confidence": 0.96
+      },
+      "invoice": {
+        "supplier_name": "LyftService Sverige AB",
+        "supplier_org_number": "559901-1004",
+        "invoice_number": "LSS-260701",
+        "invoice_date": "2026-07-01",
+        "period_start": "2026-07-01",
+        "period_end": "2026-09-30",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Serviceavgift hissar, kvartal 3 2026 (1/4 av årsavgift)",
+            "quantity": "1",
+            "unit_price": "11700.00",
+            "amount": "11700.00",
+            "contract_line": 0,
+            "match_certain": true
+          }
+        ],
+        "ambiguities": [],
+        "extraction_confidence": 0.95
+      }
+    },
+    "outcome": "deviation",
+    "reasons": [],
+    "findings": [
+      {
+        "kind": "period",
+        "invoice_line": null,
+        "difference": "11700.00"
+      }
+    ],
+    "key": {
+      "contract": "hiss_lyftservice",
+      "terminated_per": null,
+      "needs_review": false,
+      "outcome": "deviation",
+      "findings": [
+        {
+          "kind": "period",
+          "invoice_line": null,
+          "difference": "11700.00"
+        }
+      ],
+      "note": "Avtalet gäller 2024-07-01–2026-06-30, förlängs inte och saknar förlängningsoption. Fakturan avser 2026-07-01–2026-09-30, helt efter avtalets slut. Priset i sig stämmer (46 800 × 3/12 = 11 700,00 kr), men det finns inget avtal för perioden. Periodavvikelse, differens = summan av rader som avtalet prissätter = 11700.00 kr."
+    }
+  },
+  {
+    "name": "inv07_guardline_2026-08",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Guardline Security AB",
+        "effective_date": "2025-03-01",
+        "initial_term_months": 24,
+        "notice_period": {
+          "value": 3,
+          "unit": "months"
+        },
+        "auto_renews": true,
+        "renewal_term_months": 12,
+        "termination_clause_quote": "2.1 This Agreement takes effect on 1 March 2025 and has an initial term of twenty-four (24) months, ending on 28 February 2027.\n2.2 Unless terminated, the Agreement renews automatically for successive periods of twelve (12) months.\n2.3 Either party may terminate the Agreement by written notice given at least three (3) months before the end of the then current term.",
+        "financial_milestones": [],
+        "extension_option": null,
+        "open_ended": false,
+        "ambiguities": [],
+        "notes": [
+          "Avgifterna är fasta endast under den initiala avtalsperioden. Avtalet anger inte hur eller om priserna får justeras under förlängningsperioderna."
+        ],
+        "extraction_confidence": 0.95
+      },
+      "price_terms": {
+        "supplier_name": "Guardline Security AB",
+        "supplier_org_number": "559901-1005",
+        "price_lines": [
+          {
+            "description": "Patrol services",
+            "amount": "9800",
+            "currency": "SEK",
+            "unit": "month",
+            "quote": "3.2 Patrol services: SEK 9,800 per month."
+          },
+          {
+            "description": "Alarm response",
+            "amount": "950",
+            "currency": "SEK",
+            "unit": "item",
+            "quote": "3.3 Alarm response: SEK 950 per call-out."
+          }
+        ],
+        "indexation": null,
+        "ambiguities": [
+          "Avgifterna är fasta under den initiala avtalsperioden (1 mars 2025–28 februari 2027). Avtalet anger inte vilka priser eller vilken prisjustering som gäller under förlängningsperioderna om tolv månader."
+        ],
+        "notes": [
+          "Betalningsvillkor: 30 dagar netto.",
+          "Månadsavgiften för patrullering och utryckningarna under en kalendermånad faktureras tillsammans i efterskott efter månadens slut.",
+          "Priserna är i SEK exklusive moms och ska inte indexregleras under den initiala avtalsperioden."
+        ],
+        "extraction_confidence": 0.9
+      },
+      "invoice": {
+        "supplier_name": "Guardline Security AB",
+        "supplier_org_number": "559901-1005",
+        "invoice_number": "GL-2026-0877",
+        "invoice_date": "2026-09-04",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Night patrol, Björken 1–3, August 2026",
+            "quantity": "1",
+            "unit_price": "9800.00",
+            "amount": "9800.00",
+            "contract_line": 0,
+            "match_certain": true
+          },
+          {
+            "description": "Alarm response, Björken 2 (5 Aug, 23 Aug)",
+            "quantity": "2",
+            "unit_price": "950.00",
+            "amount": "1900.00",
+            "contract_line": 1,
+            "match_certain": true
+          },
+          {
+            "description": "Key safe rental, Björken 1",
+            "quantity": "1",
+            "unit_price": "150.00",
+            "amount": "150.00",
+            "contract_line": null,
+            "match_certain": true
+          }
+        ],
+        "ambiguities": [],
+        "extraction_confidence": 0.93
+      }
+    },
+    "outcome": "review",
+    "reasons": [
+      "oklart prisvillkor: Avgifterna är fasta under den initiala avtalsperioden (1 mars 2025–28 februari 2027). Avtalet anger inte vilka priser eller vilken prisjustering som gäller under förlängningsperioderna om tolv månader.",
+      "avtalet nämner index eller prisjustering men ingen indexklausul lästes ut"
+    ],
+    "findings": [
+      {
+        "kind": "price_ok",
+        "invoice_line": 0,
+        "difference": "0.00"
+      },
+      {
+        "kind": "price_ok",
+        "invoice_line": 1,
+        "difference": "0.00"
+      },
+      {
+        "kind": "unmatched_line",
+        "invoice_line": 2,
+        "difference": null
+      }
+    ],
+    "key": {
+      "contract": "security_guardline",
+      "terminated_per": null,
+      "needs_review": false,
+      "outcome": "ok",
+      "findings": [],
+      "note": "Fasta priser under den inledande perioden 2025-03-01–2027-02-28, ingen indexering. Rad 0: patrullering 9 800 × 1/1 = 9 800,00 kr, rätt. Rad 1: 2 × 950 = 1900.00 kr, rätt. Rad 2: hyra av nyckelskåp 150.00 kr prissätts inte i avtalet, upplysning och ingen avvikelse. Fakturan på engelska, utställd i efterskott 2026-09-04 för augusti, enligt avtalet."
+    }
+  },
+  {
+    "name": "inv08_vinterteamet_2026-01",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Vinterteamet Norrort AB",
+        "effective_date": "2025-11-01",
+        "initial_term_months": 18,
+        "notice_period": {
+          "value": 4,
+          "unit": "months"
+        },
+        "auto_renews": true,
+        "renewal_term_months": 12,
+        "termination_clause_quote": "Avtalet gäller från den 1 november 2025 till och med den 30 april 2027. Avtalet förlängs därefter med tolv (12) månader åt gången om ingen part säger upp det skriftligen senast fyra (4) månader före den aktuella avtalsperiodens slut.",
+        "financial_milestones": [],
+        "extension_option": null,
+        "open_ended": false,
+        "ambiguities": [],
+        "notes": [],
+        "extraction_confidence": 0.9
+      },
+      "price_terms": {
+        "supplier_name": "Vinterteamet Norrort AB",
+        "supplier_org_number": "559901-1006",
+        "price_lines": [
+          {
+            "description": "Beredskapsavgift",
+            "amount": "2800",
+            "currency": "SEK",
+            "unit": "month",
+            "quote": "- Beredskapsavgift: 2 800 kr per månad, för månaderna november–april."
+          },
+          {
+            "description": "Snöröjning eller halkbekämpning, per utryckning",
+            "amount": "2150",
+            "currency": "SEK",
+            "unit": "item",
+            "quote": "1. Priset för snöröjning eller halkbekämpning i punkt 3 ändras från 2 400 kr per utryckning till 2 150 kr per utryckning (exklusive moms)."
+          }
+        ],
+        "indexation": null,
+        "ambiguities": [],
+        "notes": [
+          "Beredskapsavgiften debiteras bara för månaderna november–april. Under maj–oktober ska ingen beredskapsavgift faktureras.",
+          "Tilläggsavtal nr 1 ersätter priset per utryckning (2 400 kr blir 2 150 kr) från avtalets start den 1 november 2025. Priserna är fasta och räknas inte om.",
+          "Utföraren fakturerar månadsvis i efterskott med 30 dagars betalningsvillkor. Antalet utryckningar ska framgå av fakturan."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "invoice": {
+        "supplier_name": "Vinterteamet Norrort AB",
+        "supplier_org_number": "559901-1006",
+        "invoice_number": "VT-2026-014",
+        "invoice_date": "2026-02-03",
+        "period_start": "2026-01-01",
+        "period_end": "2026-01-31",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Beredskapsavgift januari 2026",
+            "quantity": "1",
+            "unit_price": "2800.00",
+            "amount": "2800.00",
+            "contract_line": 0,
+            "match_certain": true
+          },
+          {
+            "description": "Snöröjning/halkbekämpning, utryckningar 4, 9, 15, 22 och 28 jan",
+            "quantity": "5",
+            "unit_price": "2400.00",
+            "amount": "12000.00",
+            "contract_line": 1,
+            "match_certain": true
+          }
+        ],
+        "ambiguities": [],
+        "extraction_confidence": 0.93
+      }
+    },
+    "outcome": "deviation",
+    "reasons": [],
+    "findings": [
+      {
+        "kind": "price_ok",
+        "invoice_line": 0,
+        "difference": "0.00"
+      },
+      {
+        "kind": "price",
+        "invoice_line": 1,
+        "difference": "1250.00"
+      }
+    ],
+    "key": {
+      "contract": "snorojning_vinterteamet",
+      "terminated_per": null,
+      "needs_review": false,
+      "outcome": "deviation",
+      "findings": [
+        {
+          "kind": "price",
+          "invoice_line": 1,
+          "difference": "1250.00"
+        }
+      ],
+      "note": "Fasta priser utan omräkning. Tilläggsavtal nr 1 ersätter priset per utryckning med 2 150 kr från avtalets startdag 2025-11-01, alltså för hela avtalstiden. Rad 0: beredskap 2 800 × 1/1 = 2 800,00 kr, rätt. Rad 1: tillåtet 5 × 2 150 = 10 750,00 kr, fakturerat 5 × 2 400 = 12000.00 kr, differens 1250.00 kr. Ser rätt ut mot huvudavtalet men tilläggsavtalets pris gäller."
+    }
+  },
+  {
+    "name": "inv09_rentstad_2026-03",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "Rentstad Städ AB",
+        "effective_date": "2023-01-01",
+        "initial_term_months": null,
+        "notice_period": {
+          "value": 6,
+          "unit": "months"
+        },
+        "auto_renews": false,
+        "renewal_term_months": null,
+        "termination_clause_quote": "Avtalet gäller från och med den 1 januari 2023 och löper tills vidare. Avtalet har ingen bestämd slutdag och förlängs därför inte. Var och en av parterna kan säga upp avtalet skriftligen med sex (6) månaders uppsägningstid.",
+        "financial_milestones": [
+          {
+            "description": "Första årliga KPI-indexregleringen av samtliga priser (KPI oktober 2023 jämförs med basmånaden oktober 2022), högst 4 % per justering, ingen sänkning",
+            "due_date": "2024-01-01"
+          },
+          {
+            "description": "Årlig KPI-indexreglering av samtliga priser den 1 januari varje år, stegvis på föregående justerat pris, högst 4 % per justering, ingen sänkning",
+            "due_date": null
+          }
+        ],
+        "extension_option": null,
+        "open_ended": true,
+        "ambiguities": [],
+        "notes": [
+          "Städplanen som avtalet hänvisar till är inte bifogad."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "price_terms": {
+        "supplier_name": "Rentstad Städ AB",
+        "supplier_org_number": "559901-1001",
+        "price_lines": [
+          {
+            "description": "Löpande lokalvård enligt städplan",
+            "amount": "18500",
+            "currency": "SEK",
+            "unit": "month",
+            "quote": "Löpande lokalvård enligt städplan: 18 500 kr per månad."
+          },
+          {
+            "description": "Extra städning utöver städplanen",
+            "amount": "495",
+            "currency": "SEK",
+            "unit": "hour",
+            "quote": "Extra städning utöver städplanen: 495 kr per timme."
+          }
+        ],
+        "indexation": {
+          "series": "SE_KPI",
+          "index_name": "konsumentprisindex (KPI, totalindex 1980=100)",
+          "method": "stepwise",
+          "base_year": 2022,
+          "base_month": 10,
+          "comparison_month": 10,
+          "comparison_year_offset": -1,
+          "first_adjustment_date": "2024-01-01",
+          "cap_percent": "4",
+          "floor_percent": "0",
+          "quote": "Samtliga priser i punkt 3 justeras årligen den 1 januari, första gången den 1 januari 2024, med hänsyn till förändringen i konsumentprisindex (KPI, totalindex 1980=100) som publiceras av SCB.\n\nBasmånad är oktober 2022. Vid den första justeringen jämförs KPI för oktober 2023 med KPI för basmånaden. Vid varje följande justering jämförs KPI för oktober året före justeringen med KPI för den oktobermånad som användes vid den närmast föregående justeringen. Justeringen görs stegvis på det närmast föregående justerade priset.\n\nVarje enskild årlig justering får uppgå till högst fyra (4) procent av det närmast föregående priset. Priserna sänks inte, även om KPI har sjunkit."
+        },
+        "ambiguities": [],
+        "notes": [
+          "Betalningsvillkor 30 dagar netto.",
+          "Månadsavgiften faktureras månadsvis i förskott per kalendermånad; extra städning faktureras i efterskott med angivet antal timmar.",
+          "Avtalet gäller tills vidare från 1 januari 2023 med sex månaders ömsesidig uppsägningstid."
+        ],
+        "extraction_confidence": 0.93
+      },
+      "invoice": {
+        "supplier_name": "Rentstad Städ AB",
+        "supplier_org_number": "559901-1001",
+        "invoice_number": "RS-26-0311",
+        "invoice_date": "2026-03-02",
+        "period_start": "2026-03-01",
+        "period_end": "2026-03-31",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Lokalvård enligt städplan, mars 2026",
+            "quantity": "1",
+            "unit_price": "19730.00",
+            "amount": "19730.00",
+            "contract_line": 0,
+            "match_certain": true
+          },
+          {
+            "description": "Extra städning, fönsterputs entré Kvarnen 4",
+            "quantity": "3",
+            "unit_price": "527.74",
+            "amount": "1583.22",
+            "contract_line": 1,
+            "match_certain": true
+          }
+        ],
+        "ambiguities": [],
+        "extraction_confidence": 0.93
+      }
+    },
+    "outcome": "review",
+    "reasons": [
+      "rad 1: skillnaden är så liten att den kan bero på avrundad indexförändring"
+    ],
+    "findings": [
+      {
+        "kind": "price_ok",
+        "invoice_line": 1,
+        "difference": "0.01"
+      }
+    ],
+    "key": {
+      "contract": "stad_rentstad",
+      "terminated_per": null,
+      "needs_review": true,
+      "outcome": "review",
+      "findings": [],
+      "note": "KPI okt 2022 = 384.04, okt 2023 = 409.07, okt 2024 = 415.51, okt 2025 = 419.35. Stegvis justering: 2024-01-01 kvot 409.07/384.04 = 1.065176 > taket 1,04, så faktor 1,04; 2025-01-01 kvot 415.51/409.07 = 1.015743; 2026-01-01 kvot 419.35/415.51 = 1.009242 (båda under taket och över golvet). Tillåten månadsavgift 2026 = 18 500 × 1,04 × 1.015743 × 1.009242 = 19723.5045 kr. Tillåtet timpris 2026 = 495 × 1,04 × 1.015743 × 1.009242 = 527.7370 kr. Rad 0: 19730.00 − 19723.5045 = 6.4955 kr, över 1 kr men inom avrundningsmarginalen (19723.50 × 0,0005 + 1) × 3 justeringar × 1 = 32.59 kr. Differensen kan bero på avrundning i justeringsstegen (leverantören verkar ha avrundat till hela tiotal kronor), så fakturan ska till granskning. Rad 1: 3 × 527.74 = 1583.22 mot tillåtet 1583.2110 kr, inom 1 kr."
+    }
+  },
+  {
+    "name": "inv10_lyftservice_norr_2026-q1",
+    "raw": {
+      "extracted": {
+        "counterparty_name": "LyftService Sverige AB",
+        "effective_date": "2024-07-01",
+        "initial_term_months": 24,
+        "notice_period": null,
+        "auto_renews": false,
+        "renewal_term_months": null,
+        "termination_clause_quote": "3.2 Avtalet upphör vid avtalstidens slut utan föregående uppsägning. Det förlängs inte automatiskt och innehåller ingen option till förlängning. Fortsatt samarbete efter 2026-06-30 kräver ett nytt avtal.",
+        "financial_milestones": [],
+        "extension_option": null,
+        "open_ended": false,
+        "ambiguities": [],
+        "notes": [],
+        "extraction_confidence": 0.95
+      },
+      "price_terms": {
+        "supplier_name": "LyftService Sverige AB",
+        "supplier_org_number": "559901-1004",
+        "price_lines": [
+          {
+            "description": "Serviceavgift",
+            "amount": "46800.00",
+            "currency": "SEK",
+            "unit": "year",
+            "quote": "4.2 Serviceavgift: 46 800 kr per år."
+          },
+          {
+            "description": "Felavhjälpning som inte ingår i det förebyggande underhållet",
+            "amount": "850.00",
+            "currency": "SEK",
+            "unit": "hour",
+            "quote": "4.3 Felavhjälpning som inte ingår i det förebyggande underhållet: 850 kr per timme."
+          }
+        ],
+        "indexation": null,
+        "ambiguities": [],
+        "notes": [
+          "Priserna är fasta och ändras inte under avtalstiden (2024-07-01 – 2026-06-30). Avtalet har löpt ut och förlängs inte automatiskt.",
+          "Serviceavgiften faktureras kvartalsvis i förskott med en fjärdedel av årsavgiften. Felavhjälpning faktureras i efterskott.",
+          "Betalningsvillkor 30 dagar netto."
+        ],
+        "extraction_confidence": 0.96
+      },
+      "invoice": {
+        "supplier_name": "LyftService Norr AB",
+        "supplier_org_number": "559901-1094",
+        "invoice_number": "LSN-2026-0012",
+        "invoice_date": "2026-01-02",
+        "period_start": "2026-01-01",
+        "period_end": "2026-03-31",
+        "currency": "SEK",
+        "lines": [
+          {
+            "description": "Serviceavgift hissar, kvartal 1 2026 (1/4 av årsavgift)",
+            "quantity": "1",
+            "unit_price": "11700.00",
+            "amount": "11700.00",
+            "contract_line": 0,
+            "match_certain": true
+          }
+        ],
+        "ambiguities": [],
+        "extraction_confidence": 0.96
+      }
+    },
+    "outcome": "review",
+    "reasons": [
+      "leverantörens org.nr på fakturan (559901-1094) matchar inte avtalets (559901-1004)"
+    ],
+    "findings": [
+      {
+        "kind": "price_ok",
+        "invoice_line": 0,
+        "difference": "0.00"
+      }
+    ],
+    "key": {
+      "contract": "hiss_lyftservice",
+      "terminated_per": null,
+      "needs_review": true,
+      "outcome": "review",
+      "findings": [],
+      "note": "Belopp och period ser rätt ut mot hissavtalet (46 800 × 3/12 = 11 700,00 kr, inom avtalstiden), men fakturan kommer från LyftService Norr AB, org.nr 559901-1094, medan avtalspart är LyftService Sverige AB, org.nr 559901-1004. Organisationsnumret stämmer inte, så leverantören matchar inte avtalet och fakturan ska till granskning."
+    }
+  }
+]
