@@ -1,0 +1,29 @@
+FAKTURA
+
+Driftia Fastighetsservice AB
+Mätarvägen 7
+141 75 Kungens Kurva
+Org.nr 559901-1002
+Momsreg.nr SE559901100201
+Innehar F-skattsedel
+
+Kund: Fastighets AB Exempelgården
+Org.nr 559900-0001
+Kvarngatan 4
+112 34 Stockholm
+
+Fakturanummer: DF-10458
+Fakturadatum: 2026-04-01
+Förfallodatum: 2026-05-01
+Avser period: 2026-04-01 – 2026-06-30
+Er referens: Granen 1–2
+
+Specifikation (belopp i SEK exklusive moms)
+Beskrivning                                                  Antal Enhet         À-pris        Belopp
+Fastighetsskötsel enligt bilaga 1, kvartal 2 2026 (KPI-omräknad)       1 kvartal    39 793,72     39 793,72
+
+Summa exklusive moms:                        39 793,72 kr
+Moms 25 %:                                    9 948,43 kr
+Att betala:                                  49 742,15 kr
+
+Betalas till bankgiro 5050-1234. Ange fakturanummer vid betalning.

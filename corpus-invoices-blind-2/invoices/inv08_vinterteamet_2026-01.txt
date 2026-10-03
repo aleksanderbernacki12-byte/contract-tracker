@@ -1,0 +1,30 @@
+FAKTURA
+
+Vinterteamet Norrort AB
+Fältvägen 3
+187 66 Täby
+Org.nr 559901-1006
+Momsreg.nr SE559901100601
+Innehar F-skattsedel
+
+Kund: Fastighets AB Exempelgården
+Org.nr 559900-0001
+Kvarngatan 4
+112 34 Stockholm
+
+Fakturanummer: VT-2026-014
+Fakturadatum: 2026-02-03
+Förfallodatum: 2026-03-05
+Avser period: 2026-01-01 – 2026-01-31
+Er referens: Asken 1–2, vinterväghållning
+
+Specifikation (belopp i SEK exklusive moms)
+Beskrivning                                                  Antal Enhet         À-pris        Belopp
+Beredskapsavgift januari 2026                                    1 mån         2 800,00      2 800,00
+Snöröjning/halkbekämpning, utryckningar 4, 9, 15, 22 och 28 jan       5 st          2 400,00     12 000,00
+
+Summa exklusive moms:                        14 800,00 kr
+Moms 25 %:                                    3 700,00 kr
+Att betala:                                  18 500,00 kr
+
+Betalas till bankgiro 5050-1234. Ange fakturanummer vid betalning.

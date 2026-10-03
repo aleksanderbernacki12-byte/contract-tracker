@@ -1,0 +1,33 @@
+FAKTURA
+
+Luftkompaniet i Mälardalen AB
+Verkstadsgatan 2
+721 30 Västerås
+Org.nr 559901-1003
+Momsreg.nr SE559901100301
+Innehar F-skattsedel
+
+Kund: Fastighets AB Exempelgården
+Org.nr 559900-0001
+Kvarngatan 4
+112 34 Stockholm
+
+Fakturanummer: LK-2026-0412
+Fakturadatum: 2026-04-02
+Förfallodatum: 2026-05-02
+Avser period: 2026-04-01 – 2026-09-30
+Er referens: Linden 5–6, ventilation
+
+Serviceavgiften för två kvartal faktureras samlat i förskott enligt avtalets punkt 4.
+
+Specifikation (belopp i SEK exklusive moms)
+Beskrivning                                                  Antal Enhet         À-pris        Belopp
+Serviceavgift ventilation kv 2 och kv 3 2026                     2 kvartal    12 600,00     25 200,00
+Tilläggsarbete: byte av fläktrem aggregat LA2, Linden 5        2,5 tim           690,00      1 725,00
+Filter F7 592×592×520, påsfilter                                12 st            189,00      2 268,00
+
+Summa exklusive moms:                        29 193,00 kr
+Moms 25 %:                                    7 298,25 kr
+Att betala:                                  36 491,25 kr
+
+Betalas till bankgiro 5050-1234. Ange fakturanummer vid betalning.

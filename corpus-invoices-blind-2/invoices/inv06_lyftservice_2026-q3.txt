@@ -1,0 +1,29 @@
+FAKTURA
+
+LyftService Sverige AB
+Hamnvägen 11
+211 20 Malmö
+Org.nr 559901-1004
+Momsreg.nr SE559901100401
+Innehar F-skattsedel
+
+Kund: Fastighets AB Exempelgården
+Org.nr 559900-0001
+Kvarngatan 4
+112 34 Stockholm
+
+Fakturanummer: LSS-260701
+Fakturadatum: 2026-07-01
+Förfallodatum: 2026-07-31
+Avser period: 2026-07-01 – 2026-09-30
+Er referens: Eken 2, hissar
+
+Specifikation (belopp i SEK exklusive moms)
+Beskrivning                                                  Antal Enhet         À-pris        Belopp
+Serviceavgift hissar, kvartal 3 2026 (1/4 av årsavgift)          1 kvartal    11 700,00     11 700,00
+
+Summa exklusive moms:                        11 700,00 kr
+Moms 25 %:                                    2 925,00 kr
+Att betala:                                  14 625,00 kr
+
+Betalas till bankgiro 5050-1234. Ange fakturanummer vid betalning.

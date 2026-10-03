@@ -1,0 +1,14 @@
+{
+  "contract": "ventilation_luftkompaniet",
+  "terminated_per": null,
+  "needs_review": false,
+  "outcome": "deviation",
+  "findings": [
+    {
+      "kind": "price",
+      "invoice_line": 0,
+      "difference": "302.40"
+    }
+  ],
+  "note": "Avtalet har fasta priser under den inledande perioden 2025-01-01–2026-12-31 och ingen indexklausul; omnämnandet av KPI gäller bara en eventuell framtida förhandling inför förlängning. Tillåten serviceavgift 12 600 kr per kvartal × 3/3 = 12 600,00 kr. Fakturerat 12 600 × 1,024 = 12902.40 kr, differens 302.40 kr. Tilläggsarbete 3 × 720 = 2160.00 kr, rätt."
+}

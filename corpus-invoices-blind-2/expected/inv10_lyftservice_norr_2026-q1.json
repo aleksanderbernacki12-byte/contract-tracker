@@ -1,0 +1,8 @@
+{
+  "contract": "hiss_lyftservice",
+  "terminated_per": null,
+  "needs_review": true,
+  "outcome": "review",
+  "findings": [],
+  "note": "Belopp och period ser rätt ut mot hissavtalet (46 800 × 3/12 = 11 700,00 kr, inom avtalstiden), men fakturan kommer från LyftService Norr AB, org.nr 559901-1094, medan avtalspart är LyftService Sverige AB, org.nr 559901-1004. Organisationsnumret stämmer inte, så leverantören matchar inte avtalet och fakturan ska till granskning."
+}

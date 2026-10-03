@@ -1,0 +1,8 @@
+{
+  "contract": "security_guardline",
+  "terminated_per": null,
+  "needs_review": false,
+  "outcome": "ok",
+  "findings": [],
+  "note": "Fasta priser under den inledande perioden 2025-03-01–2027-02-28, ingen indexering. Rad 0: patrullering 9 800 × 1/1 = 9 800,00 kr, rätt. Rad 1: 2 × 950 = 1900.00 kr, rätt. Rad 2: hyra av nyckelskåp 150.00 kr prissätts inte i avtalet, upplysning och ingen avvikelse. Fakturan på engelska, utställd i efterskott 2026-09-04 för augusti, enligt avtalet."
+}

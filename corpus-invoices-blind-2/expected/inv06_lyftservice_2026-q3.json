@@ -1,0 +1,14 @@
+{
+  "contract": "hiss_lyftservice",
+  "terminated_per": null,
+  "needs_review": false,
+  "outcome": "deviation",
+  "findings": [
+    {
+      "kind": "period",
+      "invoice_line": null,
+      "difference": "11700.00"
+    }
+  ],
+  "note": "Avtalet gäller 2024-07-01–2026-06-30, förlängs inte och saknar förlängningsoption. Fakturan avser 2026-07-01–2026-09-30, helt efter avtalets slut. Priset i sig stämmer (46 800 × 3/12 = 11 700,00 kr), men det finns inget avtal för perioden. Periodavvikelse, differens = summan av rader som avtalet prissätter = 11700.00 kr."
+}

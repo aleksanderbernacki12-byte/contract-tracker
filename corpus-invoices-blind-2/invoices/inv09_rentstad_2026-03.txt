@@ -1,0 +1,30 @@
+FAKTURA
+
+Rentstad Städ AB
+Industrivägen 18
+171 48 Solna
+Org.nr 559901-1001
+Momsreg.nr SE559901100101
+Innehar F-skattsedel
+
+Kund: Fastighets AB Exempelgården
+Org.nr 559900-0001
+Kvarngatan 4
+112 34 Stockholm
+
+Fakturanummer: RS-26-0311
+Fakturadatum: 2026-03-02
+Förfallodatum: 2026-04-01
+Avser period: 2026-03-01 – 2026-03-31
+Er referens: Kvarnen 3–4, städavtal
+
+Specifikation (belopp i SEK exklusive moms)
+Beskrivning                                                  Antal Enhet         À-pris        Belopp
+Lokalvård enligt städplan, mars 2026                             1 mån        19 730,00     19 730,00
+Extra städning, fönsterputs entré Kvarnen 4                      3 tim           527,74      1 583,22
+
+Summa exklusive moms:                        21 313,22 kr
+Moms 25 %:                                    5 328,31 kr
+Att betala:                                  26 641,53 kr
+
+Betalas till bankgiro 5050-1234. Ange fakturanummer vid betalning.

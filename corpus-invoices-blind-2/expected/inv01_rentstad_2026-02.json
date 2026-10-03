@@ -1,0 +1,8 @@
+{
+  "contract": "stad_rentstad",
+  "terminated_per": null,
+  "needs_review": false,
+  "outcome": "ok",
+  "findings": [],
+  "note": "KPI okt 2022 = 384.04, okt 2023 = 409.07, okt 2024 = 415.51, okt 2025 = 419.35. Stegvis justering: 2024-01-01 kvot 409.07/384.04 = 1.065176 > taket 1,04, så faktor 1,04; 2025-01-01 kvot 415.51/409.07 = 1.015743; 2026-01-01 kvot 419.35/415.51 = 1.009242 (båda under taket och över golvet). Tillåten månadsavgift 2026 = 18 500 × 1,04 × 1.015743 × 1.009242 = 19723.5045 kr. Tillåtet timpris 2026 = 495 × 1,04 × 1.015743 × 1.009242 = 527.7370 kr. Fakturan: månadsavgift 19723.50 kr (differens -0.0045), extra städning 6 × 527.74 = 3166.44 kr mot tillåtet 6 × 527.7370 = 3166.4221 kr (differens 0.0179). Båda inom 1 kr. Ser lågt ut jämfört med en ren KPI-kedja eftersom taket 4 % slog in 2024, men det är rätt."
+}

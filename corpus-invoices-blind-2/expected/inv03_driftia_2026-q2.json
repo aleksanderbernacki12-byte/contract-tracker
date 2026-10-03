@@ -1,0 +1,14 @@
+{
+  "contract": "fastighetsskotsel_driftia",
+  "terminated_per": null,
+  "needs_review": false,
+  "outcome": "deviation",
+  "findings": [
+    {
+      "kind": "price",
+      "invoice_line": 0,
+      "difference": "250.40"
+    }
+  ],
+  "note": "Fast basmånad januari 2024: KPI jan 2024 = 412.74, jan 2026 = 418.49. Omräkning per 2026-04-01 från ursprungsbeloppet: 39 000 × 418.49/412.74 = 39543.3203 kr per kvartal, perioden är ett helt kalenderkvartal (multiplikator 3/3 = 1) och börjar på justeringsdagen. Fakturerat 39793.72 kr motsvarar 39 000 × KPI feb 2026 421.14/412.74, alltså fel jämförelsemånad. Differens 39793.72 − 39543.3203 = 250.40 kr. Avrundningsmarginal (39543.32 × 0,0005 + 1) × 2 justeringar (2025-04-01 och 2026-04-01) × 1 = 41.54 kr, differensen ligger över, alltså avvikelse. Ser rätt ut eftersom fakturan säger KPI-omräknad."
+}

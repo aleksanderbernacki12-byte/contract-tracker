@@ -1,0 +1,8 @@
+{
+  "contract": "ventilation_luftkompaniet",
+  "terminated_per": null,
+  "needs_review": false,
+  "outcome": "ok",
+  "findings": [],
+  "note": "Fasta priser, ingen indexering. Rad 0: serviceavgift för perioden 2026-04-01–2026-09-30 = 6 hela månader: 12 600 × 6/3 = 25 200,00 kr, fakturerat 25200.00 kr på en enda rad, rätt. Rad 1: 2,5 × 690 = 1725.00 kr, under tillåtet 2,5 × 720 = 1 800,00 kr; lägre pris är ingen avvikelse. Rad 2: filter 2268.00 kr prissätts inte i avtalet (material uttryckligen utanför), upplysning och ingen avvikelse. Ser udda ut (två kvartal på en rad, lägre timpris, material) men är rätt."
+}

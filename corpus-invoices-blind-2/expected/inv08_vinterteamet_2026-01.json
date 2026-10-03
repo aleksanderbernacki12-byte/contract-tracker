@@ -1,0 +1,14 @@
+{
+  "contract": "snorojning_vinterteamet",
+  "terminated_per": null,
+  "needs_review": false,
+  "outcome": "deviation",
+  "findings": [
+    {
+      "kind": "price",
+      "invoice_line": 1,
+      "difference": "1250.00"
+    }
+  ],
+  "note": "Fasta priser utan omräkning. Tilläggsavtal nr 1 ersätter priset per utryckning med 2 150 kr från avtalets startdag 2025-11-01, alltså för hela avtalstiden. Rad 0: beredskap 2 800 × 1/1 = 2 800,00 kr, rätt. Rad 1: tillåtet 5 × 2 150 = 10 750,00 kr, fakturerat 5 × 2 400 = 12000.00 kr, differens 1250.00 kr. Ser rätt ut mot huvudavtalet men tilläggsavtalets pris gäller."
+}
