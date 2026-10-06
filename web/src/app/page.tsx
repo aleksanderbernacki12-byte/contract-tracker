@@ -11,7 +11,7 @@ export default function HomePage() {
           AI proposes. Software verifies. <em className="text-seal">A person approves.</em>
         </h2>
         <p className="mx-auto mt-6 max-w-[34em] text-lg text-ink-soft">
-          Every figure comes with the sentence it came from. When a document is unclear, we say so instead of guessing.
+          Software recomputes every date and amount. When a document is unclear, we say so instead of guessing.
         </p>
         <Link
           href="/security"

@@ -15,7 +15,7 @@ export default function SecurityPage() {
           How we handle <em className="text-seal">your documents.</em>
         </>
       }
-      intro="You send us contracts and invoices, so you should know exactly where they go. This page lists only what is true today."
+      intro="You send us contracts and invoices, so you should know exactly where they go."
       draft
       sections={[
         {
@@ -32,8 +32,8 @@ export default function SecurityPage() {
           heading: "A person checks every answer",
           body: (
             <p>
-              Software recomputes every date and amount from the sentence it came from. A person then reviews each
-              answer before it is sent to you. Nothing reaches you automatically during the pilot.
+              Software checks the key clauses word for word against your document and recomputes every date and
+              amount. During the pilot, a person reviews each answer before it is sent to you.
             </p>
           ),
         },

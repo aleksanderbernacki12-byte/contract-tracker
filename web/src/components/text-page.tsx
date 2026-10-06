@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type TextSection = { heading: string; body: ReactNode };
+type TextSection = { heading: string; body: ReactNode };
 
 type TextPageProps = {
   eyebrow: string;

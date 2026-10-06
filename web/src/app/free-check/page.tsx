@@ -22,8 +22,8 @@ export default async function FreeCheckPage({ searchParams }: PageProps<"/free-c
           Start with <em className="text-seal">one contract.</em>
         </h1>
         <p className="mt-5 max-w-[30em] text-lg text-ink-soft">
-          We are testing Forwardly with a small number of companies. You get a checked answer for free. We learn from
-          real documents.
+          We are testing Forwardly with a small number of companies. You get a checked answer for free. We learn what
+          to build next.
         </p>
         <ul className="mt-8 grid gap-3 text-[15.5px] text-ink-soft">
           {pilotTerms.map((term) => (

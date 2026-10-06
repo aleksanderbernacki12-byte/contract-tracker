@@ -31,8 +31,8 @@ export default function AboutPage() {
           heading: "How we work",
           body: (
             <p>
-              AI proposes. Software verifies. A person approves. Every figure is tied to the sentence it came from, and
-              an unclear document goes to a person instead of a guess.
+              AI proposes. Software verifies. A person approves. Key clauses are checked word for word, and an unclear
+              document goes to a person instead of a guess.
             </p>
           ),
         },

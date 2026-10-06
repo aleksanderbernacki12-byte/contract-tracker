@@ -20,7 +20,7 @@ export default function ContractDeadlinesPage() {
         { title: "Forward the contract.", text: "Email the signed PDF as it is. No login, no new tool." },
         {
           title: "We read the clauses.",
-          text: "Term, renewal, notice period and extension options, each tied to the sentence it came from.",
+          text: "Term, renewal, notice period and extension options, with the termination clause checked word for word.",
         },
         {
           title: "Software sets the date.",

@@ -44,8 +44,8 @@ export default function PrivacyPage() {
           heading: "Who else handles it",
           body: (
             <p>
-              Anthropic reads your documents to find dates and prices. Our email provider,{" "}
-              <Placeholder>email provider</Placeholder>, stores the emails you send us.
+              Anthropic, based in the United States, reads your documents and the emails they arrive in to find dates
+              and prices. Google stores the emails you send us, and we keep working copies on our own computer.
             </p>
           ),
         },
