@@ -30,16 +30,16 @@ export default function InvoiceCheckPage() {
       example={{
         heading: "Invoice 4471 · Northwind Facilities · March 2026",
         rows: [
-          { label: "Agreed monthly fee", value: "SEK 4,200" },
-          { label: "Allowed after indexation, capped at 3 %", value: "SEK 4,326" },
-          { label: "Charged", value: "SEK 4,456 (+6.1 %)" },
-          { label: "Overcharge", value: "SEK 130 a month, excluding VAT", highlighted: true },
+          { label: "Agreed monthly fee", value: "SEK\u00a04,200" },
+          { label: "Allowed after indexation, capped at 3\u00a0%", value: "SEK\u00a04,326" },
+          { label: "Charged", value: "SEK\u00a04,456 (+6.1\u00a0%)" },
+          { label: "Overcharge", value: "SEK\u00a0130 a month, excluding VAT", highlighted: true },
           { label: "Source", value: "Contract §6 Price adjustment" },
         ],
         note: "One line per deviation, with the amount and the clause. When everything matches, we say so. The companies in this example are made up.",
       }}
       limits={[
-        "Checks prices, index increases and billing for periods after the contract ended. Quantities, VAT, discounts and volume terms are not checked.",
+        "Checks prices, index increases and billing outside the contract period. Quantities, VAT, discounts and volume terms are not checked.",
         "Index clauses are checked against Swedish CPI only.",
         "Reads PDFs with selectable text and plain text. Scanned invoices and e-invoices are not supported yet.",
         "Partial periods and unclear price terms go to a person instead of being guessed.",

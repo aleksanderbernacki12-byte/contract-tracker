@@ -33,7 +33,7 @@ export default function ContractDeadlinesPage() {
           { label: "Term", value: "3 years from 1 Jan 2026" },
           { label: "Renewal", value: "12 months at a time, unless terminated" },
           { label: "Notice period", value: "3 months before the end of the term" },
-          { label: "Last day to give notice", value: "Fri 29 Sep 2028", highlighted: true },
+          { label: "Last day to give notice", value: "Fri 29\u00a0Sep\u00a02028", highlighted: true },
           { label: "Source", value: "§4.2 Termination" },
         ],
         note: "A short summary and calendar invites. When the date falls on a weekend or holiday, it moves to the working day before. The companies in this example are made up.",

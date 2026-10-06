@@ -36,7 +36,7 @@ export function ServicePage({ eyebrow, title, intro, steps, example, limits, clo
                 <p className="font-mono text-[12px] tracking-[0.12em] text-ink-soft">
                   0{index + 1} / 0{steps.length}
                 </p>
-                <p className="mt-3 font-serif text-2xl font-light">{step.title}</p>
+                <h3 className="mt-3 font-serif text-2xl font-light">{step.title}</h3>
                 <p className="mt-2 text-[15.5px] text-ink-soft">{step.text}</p>
               </li>
             ))}
@@ -61,14 +61,14 @@ export function ServicePage({ eyebrow, title, intro, steps, example, limits, clo
               {example.rows.map((row) => (
                 <div key={row.label} className="flex flex-wrap justify-between gap-x-6 gap-y-1 py-3">
                   <dt className="text-ink-soft">{row.label}</dt>
-                  <dd
-                    className={
-                      row.highlighted
-                        ? "box-decoration-clone bg-[linear-gradient(transparent_58%,var(--color-highlight)_58%)] px-1 font-medium"
-                        : ""
-                    }
-                  >
-                    {row.value}
+                  <dd>
+                    {row.highlighted ? (
+                      <span className="box-decoration-clone bg-[linear-gradient(transparent_58%,var(--color-highlight)_58%)] px-1 font-medium">
+                        {row.value}
+                      </span>
+                    ) : (
+                      row.value
+                    )}
                   </dd>
                 </div>
               ))}
