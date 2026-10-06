@@ -12,6 +12,7 @@ from contract_tracker.mailbot.contract_text import Attachment
 IMAP_HOST = "imap.gmail.com"
 LOOKBACK_DAYS = 7
 LOOP_HEADERS = ("auto-submitted", "precedence", "x-autoreply", "x-autorespond")
+NO_MESSAGE_ID_SUFFIX = "@no-message-id>"
 
 
 @dataclass(frozen=True)
@@ -44,7 +45,7 @@ def parse_incoming(raw: bytes) -> IncomingMail:
     assert isinstance(message, EmailMessage)
     sender_name, sender_address = parseaddr(str(message["From"] or ""))
     body = message.get_body(preferencelist=("plain",))
-    message_id = str(message["Message-ID"] or "") or f"<{hashlib.sha256(raw).hexdigest()}@no-message-id>"
+    message_id = str(message["Message-ID"] or "") or f"<{hashlib.sha256(raw).hexdigest()}{NO_MESSAGE_ID_SUFFIX}"
     return IncomingMail(
         message_id=message_id,
         sender_address=sender_address.lower(),

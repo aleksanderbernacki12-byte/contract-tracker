@@ -39,11 +39,11 @@ def run_purge(config: MailbotConfig, confirm: bool) -> None:
     # Same lock as Bot.run_once, so a purge never deletes rows the polling loop is writing.
     with open(f"{config.database_path}.lock", "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        message_ids = purge(Store(config.database_path), archive, datetime.now(timezone.utc), confirm)
-    for message_id in message_ids:
-        print(message_id)
+        results = purge(Store(config.database_path), archive, datetime.now(timezone.utc), confirm)
+    for message_id, mails in results:
+        print(f"{message_id}  {f'{mails} mail(s)' if mails else 'not found in Gmail: row kept, delete by hand'}")
     verb = "Deleted" if confirm else "Would delete (run again with --confirm)"
-    print(f"{verb}: {len(message_ids)} conversation(s) answered more than {RETENTION.days} days ago")
+    print(f"{verb}: {sum(1 for _, mails in results if mails)} conversation(s) answered over {RETENTION.days} days ago")
 
 
 def main() -> None:

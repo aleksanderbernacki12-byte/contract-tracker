@@ -14,6 +14,8 @@ HEADER_FIELDS = "(UID BODY.PEEK[HEADER.FIELDS (MESSAGE-ID IN-REPLY-TO FROM)])"
 
 
 class MailArchive(Protocol):
+    def count_conversation(self, message_id: str) -> int: ...
+
     def delete_conversation(self, message_id: str) -> int: ...
 
 
@@ -33,13 +35,13 @@ def conversation_criteria(message_id: str) -> tuple[str, ...]:
     return ("OR", "HEADER", "Message-ID", quoted(message_id), "HEADER", "In-Reply-To", quoted(message_id))
 
 
-def belongs_to_conversation(headers: Message, message_id: str, bot_address: str) -> bool:
+def belongs_to_conversation(headers: Message, message_id: str, bot_addresses: set[str]) -> bool:
     # Only the customer's mail and the bot's own replies: a customer's later reply in the thread is its own
     # conversation with its own retention, and Gmail's header search is not an exact match.
     own_id = str(headers["Message-ID"] or "").strip()
     replying_to = str(headers["In-Reply-To"] or "").strip()
     sender = parseaddr(str(headers["From"] or ""))[1].lower()
-    return own_id == message_id or (replying_to == message_id and sender == bot_address.lower())
+    return own_id == message_id or (replying_to == message_id and sender in bot_addresses)
 
 
 def checked(result: tuple[str, list[Any]], action: str) -> list[Any]:
@@ -59,15 +61,20 @@ class ImapMailArchive:
     ) -> None:
         self.address = address
         self.password = password
-        self.bot_address = bot_address
+        # The bot sends as bot_address, but Gmail may rewrite From to the account it logs in as.
+        self.bot_addresses = {bot_address.lower(), address.lower()}
         self.connect = connect
 
-    def delete_conversation(self, message_id: str) -> int:
+    def count_conversation(self, message_id: str) -> int:
         with self.connect() as imap:
-            checked(imap.login(self.address, self.password), "login")
-            folders = [line for line in checked(imap.list(), "list") if isinstance(line, bytes)]
-            all_mail = quoted(special_folder(folders, "\\All"))
-            trash = quoted(special_folder(folders, "\\Trash"))
+            all_mail, _ = self.special_folders(imap)
+            checked(imap.select(all_mail, readonly=True), "select All Mail")
+            return len(self.conversation_uids(imap, message_id.strip()))
+
+    def delete_conversation(self, message_id: str) -> int:
+        message_id = message_id.strip()
+        with self.connect() as imap:
+            all_mail, trash = self.special_folders(imap)
             # Expunging from a label only removes the label in Gmail; mail is gone for good only once expunged from Trash.
             checked(imap.select(all_mail), "select All Mail")
             found = self.conversation_uids(imap, message_id)
@@ -75,11 +82,18 @@ class ImapMailArchive:
                 checked(imap.uid("MOVE", ",".join(found), trash), "move to Trash")
             checked(imap.select(trash), "select Trash")
             trashed = self.conversation_uids(imap, message_id)
+            if len(trashed) < len(found):
+                raise imaplib.IMAP4.error(f"moved {len(found)} mail(s) but found {len(trashed)} in Trash")
             if trashed:
                 uids = ",".join(trashed)
                 checked(imap.uid("STORE", uids, "+FLAGS", "(\\Deleted)"), "flag as deleted")
                 checked(imap.uid("EXPUNGE", uids), "expunge")
-            return len(found)
+            return len(trashed)
+
+    def special_folders(self, imap: imaplib.IMAP4) -> tuple[str, str]:
+        checked(imap.login(self.address, self.password), "login")
+        folders = [line for line in checked(imap.list(), "list") if isinstance(line, bytes)]
+        return quoted(special_folder(folders, "\\All")), quoted(special_folder(folders, "\\Trash"))
 
     def conversation_uids(self, imap: imaplib.IMAP4, message_id: str) -> list[str]:
         searched = checked(imap.uid("SEARCH", *conversation_criteria(message_id)), "search")
@@ -94,6 +108,6 @@ class ImapMailArchive:
                 continue
             uid = UID_IN_FETCH.search(item[0])
             headers = message_from_bytes(item[1], policy=policy.default)
-            if uid and belongs_to_conversation(headers, message_id, self.bot_address):
+            if uid and belongs_to_conversation(headers, message_id, self.bot_addresses):
                 confirmed.append(uid.group(1).decode())
         return confirmed

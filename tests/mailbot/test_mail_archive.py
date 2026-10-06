@@ -41,7 +41,7 @@ class FakeImap:
     def list(self) -> tuple[str, builtins.list[bytes]]:
         return "OK", SWEDISH_FOLDERS
 
-    def select(self, mailbox: str) -> tuple[str, builtins.list[bytes]]:
+    def select(self, mailbox: str, readonly: bool = False) -> tuple[str, builtins.list[bytes]]:
         self.selected = mailbox
         self.calls.append(("select", mailbox))
         return "OK", [b"1"]
@@ -111,3 +111,31 @@ def test_a_refused_move_raises_instead_of_reporting_success() -> None:
     with pytest.raises(imaplib.IMAP4.error):
         archive_with(fake).delete_conversation(CONVERSATION)
     assert not any(call[0] in ("STORE", "EXPUNGE") for call in fake.calls)
+
+
+def test_replies_sent_from_the_login_account_count_as_the_bot() -> None:
+    reply_from_login = b"Message-ID: <r2@bot>\r\nIn-Reply-To: <abc@kund.se>\r\nFrom: login@example.com\r\n\r\n"
+    fake = FakeImap({
+        ALL_MAIL: {"11": CUSTOMER_MAIL, "12": reply_from_login},
+        TRASH: {"7": CUSTOMER_MAIL, "8": reply_from_login},
+    })
+    archive = ImapMailArchive("login@example.com", "secret", "bot@example.com", connect=lambda: cast(imaplib.IMAP4, fake))
+    assert archive.delete_conversation(CONVERSATION) == 2
+
+
+def test_mail_missing_from_trash_after_the_move_raises_before_expunging() -> None:
+    fake = FakeImap({ALL_MAIL: {"11": CUSTOMER_MAIL, "12": BOT_REPLY}, TRASH: {"7": CUSTOMER_MAIL}})
+    with pytest.raises(imaplib.IMAP4.error):
+        archive_with(fake).delete_conversation(CONVERSATION)
+    assert not any(call[0] in ("STORE", "EXPUNGE") for call in fake.calls)
+
+
+def test_a_retry_finishes_mail_left_in_trash() -> None:
+    fake = FakeImap({TRASH: {"7": CUSTOMER_MAIL, "8": BOT_REPLY}})
+    assert archive_with(fake).delete_conversation(CONVERSATION) == 2
+
+
+def test_counting_a_conversation_only_reads() -> None:
+    fake = FakeImap({ALL_MAIL: {"11": CUSTOMER_MAIL, "12": BOT_REPLY, "13": CUSTOMER_FOLLOW_UP}})
+    assert archive_with(fake).count_conversation(CONVERSATION) == 2
+    assert not any(call[0] in ("MOVE", "STORE", "EXPUNGE") for call in fake.calls)
