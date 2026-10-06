@@ -46,7 +46,7 @@ export const SHEETS: readonly SheetDefinition[] = [
     portraitFan: { x: 1.05, y: 0.4, z: 0.85, rotationY: -0.18 },
     stack: { x: -0.05, y: 0.03, z: -0.03, rotationY: -0.04 },
     phase: 2.1,
-    highlightLine: 10,
+    highlightLine: 13,
     tag: { reference: "§5", text: "CPI increase allowed · not yet invoiced", side: "left" },
   },
   {
@@ -54,10 +54,10 @@ export const SHEETS: readonly SheetDefinition[] = [
     subtitle: "Northwind Facilities · signed Dec 2025",
     invoice: false,
     fan: { x: 0, y: 0.55, z: -0.35, rotationY: 0 },
-    portraitFan: { x: 0, y: 0.05, z: -1.45, rotationY: 0 },
+    portraitFan: { x: 0, y: 0.05, z: -1.7, rotationY: 0 },
     stack: { x: 0, y: 0.06, z: 0, rotationY: 0 },
     phase: 4.3,
-    highlightLine: 5,
-    tag: { reference: "§4.2", text: "Give notice by 29 Sep 2028", side: "right" },
+    highlightLine: 7,
+    tag: { reference: "§4.2", text: "Give notice by 29 Sep 2028", side: "left" },
   },
 ];
