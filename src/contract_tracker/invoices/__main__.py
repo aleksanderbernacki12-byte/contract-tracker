@@ -4,7 +4,8 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-from contract_tracker.extraction import ClaudeCliExtractor, ExtractionError, SenderContext, read_contract_text
+from contract_tracker.api_extraction import ApiExtractor, anthropic_client
+from contract_tracker.extraction import ExtractionError, SenderContext, read_contract_text
 from contract_tracker.invoices.invoice_check import money
 from contract_tracker.invoices.index_source import LocalIndexTable
 from contract_tracker.invoices.invoice_extraction import InvoiceExtractor
@@ -57,15 +58,18 @@ def main() -> None:
     check_command.add_argument("--sender-address", default="")
     check_command.add_argument("--sender-signature", required=True,
                                help="Tells the term extraction which contract party we are")
+    check_command.add_argument("--keychain-account", required=True,
+                               help="Keychain account holding the Anthropic API key, usually the bot's login address")
     arguments = parser.parse_args()
 
     contract_text = read_contract_text(arguments.contract)
     invoice_text = read_contract_text(arguments.invoice)
     sender = SenderContext(address=arguments.sender_address, name="", signature=arguments.sender_signature)
     try:
-        extracted = ClaudeCliExtractor().extract(contract_text, sender)
-        price_terms = PriceExtractor().extract(contract_text)
-        invoice = InvoiceExtractor().extract(invoice_text, price_terms)
+        client = anthropic_client(arguments.keychain_account)
+        extracted = ApiExtractor(client).extract(contract_text, sender)
+        price_terms = PriceExtractor(client).extract(contract_text)
+        invoice = InvoiceExtractor(client).extract(invoice_text, price_terms)
     except ExtractionError as error:
         print(f"Extraktionen misslyckades, kör om: {error}", file=sys.stderr)
         sys.exit(EXTRACTION_FAILED)
