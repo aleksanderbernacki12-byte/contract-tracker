@@ -203,6 +203,11 @@ Rubriken är stor och centrerad. Inga kort och inga listor.
     - Kvar att göra:
       - Kör kommandot dagligen, manuellt eller via launchd. Testkör det först utan `--confirm`.
       - Radera concierge-filerna i `corpus-invoices-real/` för hand.
+      - Radera för hand det som `purge` inte tar:
+        - mejl som fastnat som `pending` längre än botens sju dagars återblick
+        - avtal som aldrig godkänts och ligger kvar i `awaiting_review`
+        - operatörens kopior (bcc) om operatörsadressen är ett annat konto än botens
+      - Ett godkännande utan kalenderhändelser startar inte om klockan. Avtalet raderas då 30 dagar efter att mejlet kom in, inte efter svaret.
   - **Platshållarna är ifyllda:** personuppgiftsansvarig med namn och adress, samt kontaktadress.
   - **En människa granskar varje svar under piloten.**
     - Med `pilot = true` skickar mejlboten bara ett mottagningskvitto. Allt annat väntar på `approve`.

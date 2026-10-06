@@ -1,11 +1,16 @@
 import imaplib
 import re
 from collections.abc import Callable
-from typing import Protocol
+from email import message_from_bytes, policy
+from email.message import Message
+from email.utils import parseaddr
+from typing import Any, Protocol
 
 from contract_tracker.mailbot.mail_source import IMAP_HOST
 
 LIST_LINE = re.compile(r'\((?P<flags>[^)]*)\) "(?P<delimiter>[^"]*)" (?P<name>.+)')
+UID_IN_FETCH = re.compile(rb"UID (\d+)")
+HEADER_FIELDS = "(UID BODY.PEEK[HEADER.FIELDS (MESSAGE-ID IN-REPLY-TO FROM)])"
 
 
 class MailArchive(Protocol):
@@ -25,13 +30,23 @@ def quoted(text: str) -> str:
 
 
 def conversation_criteria(message_id: str) -> tuple[str, ...]:
-    return ("OR", "HEADER", "Message-ID", quoted(message_id), "HEADER", "References", quoted(message_id))
+    return ("OR", "HEADER", "Message-ID", quoted(message_id), "HEADER", "In-Reply-To", quoted(message_id))
 
 
-def search_uids(imap: imaplib.IMAP4, criteria: tuple[str, ...]) -> list[str]:
-    _, data = imap.uid("SEARCH", *criteria)
-    found = data[0] if data else b""
-    return found.decode().split() if isinstance(found, bytes) else []
+def belongs_to_conversation(headers: Message, message_id: str, bot_address: str) -> bool:
+    # Only the customer's mail and the bot's own replies: a customer's later reply in the thread is its own
+    # conversation with its own retention, and Gmail's header search is not an exact match.
+    own_id = str(headers["Message-ID"] or "").strip()
+    replying_to = str(headers["In-Reply-To"] or "").strip()
+    sender = parseaddr(str(headers["From"] or ""))[1].lower()
+    return own_id == message_id or (replying_to == message_id and sender == bot_address.lower())
+
+
+def checked(result: tuple[str, list[Any]], action: str) -> list[Any]:
+    status, data = result
+    if status != "OK":
+        raise imaplib.IMAP4.error(f"{action} failed: {data!r}")
+    return data
 
 
 def connect_to_gmail() -> imaplib.IMAP4:
@@ -39,27 +54,46 @@ def connect_to_gmail() -> imaplib.IMAP4:
 
 
 class ImapMailArchive:
-    def __init__(self, address: str, password: str, connect: Callable[[], imaplib.IMAP4] = connect_to_gmail) -> None:
+    def __init__(
+        self, address: str, password: str, bot_address: str, connect: Callable[[], imaplib.IMAP4] = connect_to_gmail
+    ) -> None:
         self.address = address
         self.password = password
+        self.bot_address = bot_address
         self.connect = connect
 
     def delete_conversation(self, message_id: str) -> int:
-        criteria = conversation_criteria(message_id)
         with self.connect() as imap:
-            imap.login(self.address, self.password)
-            _, listing = imap.list()
-            folders = [line for line in listing if isinstance(line, bytes)]
+            checked(imap.login(self.address, self.password), "login")
+            folders = [line for line in checked(imap.list(), "list") if isinstance(line, bytes)]
             all_mail = quoted(special_folder(folders, "\\All"))
             trash = quoted(special_folder(folders, "\\Trash"))
             # Expunging from a label only removes the label in Gmail; mail is gone for good only once expunged from Trash.
-            imap.select(all_mail)
-            found = search_uids(imap, criteria)
+            checked(imap.select(all_mail), "select All Mail")
+            found = self.conversation_uids(imap, message_id)
             if found:
-                imap.uid("MOVE", ",".join(found), trash)
-            imap.select(trash)
-            trashed = search_uids(imap, criteria)
+                checked(imap.uid("MOVE", ",".join(found), trash), "move to Trash")
+            checked(imap.select(trash), "select Trash")
+            trashed = self.conversation_uids(imap, message_id)
             if trashed:
-                imap.uid("STORE", ",".join(trashed), "+FLAGS", "(\\Deleted)")
-                imap.expunge()
+                uids = ",".join(trashed)
+                checked(imap.uid("STORE", uids, "+FLAGS", "(\\Deleted)"), "flag as deleted")
+                checked(imap.uid("EXPUNGE", uids), "expunge")
             return len(found)
+
+    def conversation_uids(self, imap: imaplib.IMAP4, message_id: str) -> list[str]:
+        searched = checked(imap.uid("SEARCH", *conversation_criteria(message_id)), "search")
+        found = searched[0] if searched else b""
+        candidates = found.decode().split() if isinstance(found, bytes) else []
+        if not candidates:
+            return []
+        fetched = checked(imap.uid("FETCH", ",".join(candidates), HEADER_FIELDS), "fetch headers")
+        confirmed = []
+        for item in fetched:
+            if not isinstance(item, tuple):
+                continue
+            uid = UID_IN_FETCH.search(item[0])
+            headers = message_from_bytes(item[1], policy=policy.default)
+            if uid and belongs_to_conversation(headers, message_id, self.bot_address):
+                confirmed.append(uid.group(1).decode())
+        return confirmed

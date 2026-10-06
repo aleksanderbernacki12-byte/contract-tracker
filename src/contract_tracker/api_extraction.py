@@ -1,5 +1,5 @@
 import anthropic
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 
 from contract_tracker.extraction import SYSTEM_PROMPT, ExtractionError, SenderContext, build_user_content
 from contract_tracker.mailbot.config import ANTHROPIC_KEYCHAIN_SERVICE, keychain_secret
@@ -20,7 +20,7 @@ def run_claude_api[SchemaT: BaseModel](
             messages=[{"role": "user", "content": user_content}],
             output_format=schema,
         )
-    except anthropic.APIError as error:
+    except (anthropic.APIError, ValidationError) as error:
         raise ExtractionError(str(error)) from error
     if response.stop_reason == "refusal" or response.parsed_output is None:
         raise ExtractionError(f"no structured output, stop_reason={response.stop_reason}")

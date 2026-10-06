@@ -1,4 +1,5 @@
 import argparse
+import fcntl
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -32,6 +33,19 @@ def build_bot(config: MailbotConfig) -> Bot:
     )
 
 
+def run_purge(config: MailbotConfig, confirm: bool) -> None:
+    password = keychain_secret(GMAIL_KEYCHAIN_SERVICE, config.login_address)
+    archive = ImapMailArchive(config.login_address, password, config.bot_address)
+    # Same lock as Bot.run_once, so a purge never deletes rows the polling loop is writing.
+    with open(f"{config.database_path}.lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        message_ids = purge(Store(config.database_path), archive, datetime.now(timezone.utc), confirm)
+    for message_id in message_ids:
+        print(message_id)
+    verb = "Deleted" if confirm else "Would delete (run again with --confirm)"
+    print(f"{verb}: {len(message_ids)} conversation(s) answered more than {RETENTION.days} days ago")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="python -m contract_tracker.mailbot")
     parser.add_argument("--config", type=Path, default=Path("mailbot.toml"))
@@ -47,6 +61,9 @@ def main() -> None:
     arguments = parser.parse_args()
 
     config = load_config(arguments.config)
+    if arguments.command == "purge":
+        run_purge(config, arguments.confirm)
+        return
     bot = build_bot(config)
     if arguments.command == "run":
         bot.run_forever()
@@ -57,13 +74,6 @@ def main() -> None:
             print(f"ct-{contract.id}  {contract.sender_address}  {contract.subject}")
             for reason in contract.reasons:
                 print(f"    - {reason}")
-    elif arguments.command == "purge":
-        archive = ImapMailArchive(config.login_address, keychain_secret(GMAIL_KEYCHAIN_SERVICE, config.login_address))
-        message_ids = purge(bot.store, archive, datetime.now(timezone.utc), arguments.confirm)
-        for message_id in message_ids:
-            print(message_id)
-        verb = "Deleted" if arguments.confirm else "Would delete (run again with --confirm)"
-        print(f"{verb}: {len(message_ids)} conversation(s) older than {RETENTION.days} days")
     else:
         approve(bot, int(arguments.contract.removeprefix("ct-")), parse_overrides(arguments.set))
         print(f"Sent invitations for {arguments.contract}")

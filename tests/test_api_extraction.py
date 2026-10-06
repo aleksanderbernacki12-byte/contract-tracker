@@ -3,6 +3,7 @@ from typing import Any, cast
 
 import anthropic
 import pytest
+from pydantic import ValidationError
 
 from contract_tracker.api_extraction import API_MODEL, ApiExtractor
 from contract_tracker.extraction import ExtractionError, SenderContext
@@ -85,3 +86,9 @@ def test_price_extractor_api_refusal_becomes_extraction_error() -> None:
     messages = FakeMessages(SimpleNamespace(stop_reason="refusal", parsed_output=None))
     with pytest.raises(ExtractionError):
         PriceExtractor(client_with(messages)).extract("text")
+
+
+def test_truncated_structured_output_becomes_extraction_error() -> None:
+    messages = FakeMessages(error=ValidationError.from_exception_data("ExtractedTerms", []))
+    with pytest.raises(ExtractionError):
+        extractor_with(messages).extract("text", SENDER)
