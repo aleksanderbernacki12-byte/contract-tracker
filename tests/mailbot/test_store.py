@@ -1,6 +1,8 @@
 from datetime import date
 from pathlib import Path
 
+import pytest
+
 from contract_tracker.date_engine import CalendarEvent
 from contract_tracker.mailbot.store import Store
 
@@ -48,3 +50,64 @@ def test_sent_events_are_recorded(tmp_path: Path) -> None:
     event = CalendarEvent(date=date(2028, 9, 29), kind="deadline", title="T", period=0)
     store.record_sent_event(contract_id=1, event=event, uid="uid-1")
     assert store.sent_event_uids(1) == ["uid-1"]
+
+
+OLD = "2026-01-01T00:00:00+00:00"
+CUTOFF = "2026-06-01T00:00:00+00:00"
+
+
+def finished_message(store: Store, message_id: str) -> None:
+    store.record_attempt(message_id, "anna@kund.se", "Avtal")
+    store.mark_done(message_id)
+
+
+def age_everything(store: Store) -> None:
+    with store.connection:
+        store.connection.execute("UPDATE messages SET received_at = ?", (OLD,))
+        store.connection.execute("UPDATE contracts SET created_at = ?", (OLD,))
+        store.connection.execute("UPDATE sent_events SET sent_at = ?", (OLD,))
+
+
+def test_old_finished_message_is_purgeable(tmp_path: Path) -> None:
+    store = Store(tmp_path / "db.sqlite3")
+    finished_message(store, "<a@x>")
+    age_everything(store)
+    assert store.purgeable_messages(CUTOFF) == ["<a@x>"]
+
+
+def test_recent_and_pending_messages_are_kept(tmp_path: Path) -> None:
+    store = Store(tmp_path / "db.sqlite3")
+    finished_message(store, "<recent@x>")
+    store.record_attempt("<pending@x>", "anna@kund.se", "Avtal")
+    with store.connection:
+        store.connection.execute("UPDATE messages SET received_at = ? WHERE message_id = '<pending@x>'", (OLD,))
+    assert store.purgeable_messages(CUTOFF) == []
+
+
+def test_message_awaiting_review_is_kept_however_old(tmp_path: Path) -> None:
+    store = Store(tmp_path / "db.sqlite3")
+    finished_message(store, "<a@x>")
+    store.save_contract("<a@x>", "anna@kund.se", "Avtal", "{}", "ok", [], "awaiting_review")
+    age_everything(store)
+    assert store.purgeable_messages(CUTOFF) == []
+
+
+def test_a_recent_reply_keeps_an_old_message(tmp_path: Path) -> None:
+    store = Store(tmp_path / "db.sqlite3")
+    finished_message(store, "<a@x>")
+    contract_id = store.save_contract("<a@x>", "anna@kund.se", "Avtal", "{}", "ok", [], "approved")
+    age_everything(store)
+    store.record_sent_event(contract_id, CalendarEvent(date=date(2028, 9, 29), kind="deadline", title="Säg upp", period=0), "uid-1")
+    assert store.purgeable_messages(CUTOFF) == []
+
+
+def test_delete_message_removes_its_contract_and_events(tmp_path: Path) -> None:
+    store = Store(tmp_path / "db.sqlite3")
+    finished_message(store, "<a@x>")
+    contract_id = store.save_contract("<a@x>", "anna@kund.se", "Avtal", "{}", "ok", [], "sent")
+    store.record_sent_event(contract_id, CalendarEvent(date=date(2028, 9, 29), kind="deadline", title="Säg upp", period=0), "uid-1")
+    store.delete_message("<a@x>")
+    assert store.message_status("<a@x>") is None
+    assert store.sent_event_uids(contract_id) == []
+    with pytest.raises(KeyError):
+        store.contract(contract_id)

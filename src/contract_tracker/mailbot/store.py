@@ -137,6 +137,38 @@ class Store:
         rows = self.connection.execute("SELECT uid FROM sent_events WHERE contract_id = ?", (contract_id,)).fetchall()
         return [row[0] for row in rows]
 
+    def purgeable_messages(self, cutoff: str) -> list[str]:
+        rows = self.connection.execute(
+            """
+            SELECT message_id FROM messages AS message
+            WHERE status IN ('done', 'failed')
+              AND NOT EXISTS (
+                  SELECT 1 FROM contracts
+                  WHERE contracts.message_id = message.message_id AND contracts.status = 'awaiting_review'
+              )
+              AND MAX(
+                  received_at,
+                  COALESCE((SELECT MAX(created_at) FROM contracts
+                            WHERE contracts.message_id = message.message_id), ''),
+                  COALESCE((SELECT MAX(sent_at) FROM sent_events
+                            JOIN contracts ON contracts.id = sent_events.contract_id
+                            WHERE contracts.message_id = message.message_id), '')
+              ) < ?
+            ORDER BY received_at
+            """,
+            (cutoff,),
+        ).fetchall()
+        return [row[0] for row in rows]
+
+    def delete_message(self, message_id: str) -> None:
+        with self.connection:
+            self.connection.execute(
+                "DELETE FROM sent_events WHERE contract_id IN (SELECT id FROM contracts WHERE message_id = ?)",
+                (message_id,),
+            )
+            self.connection.execute("DELETE FROM contracts WHERE message_id = ?", (message_id,))
+            self.connection.execute("DELETE FROM messages WHERE message_id = ?", (message_id,))
+
 
 def to_contract(row: tuple[int, str, str, str, str, Decision, str, ContractStatus]) -> StoredContract:
     contract_id, message_id, sender_address, subject, extracted_json, decision, reasons_json, status = row
