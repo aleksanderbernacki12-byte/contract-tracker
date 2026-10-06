@@ -2,12 +2,12 @@ const inputClass =
   "w-full rounded-lg border border-line bg-card px-3.5 py-3 text-[15px] text-ink focus:border-transparent focus:outline-2 focus:-outline-offset-1 focus:outline-ink";
 
 const checkOptions = [
-  { value: "contract-deadlines", label: "Contract deadlines", defaultChecked: true },
-  { value: "invoice-check", label: "Invoice against contract", defaultChecked: true },
-  { value: "revenue-check", label: "Revenue check (coming soon): I’m interested", defaultChecked: false },
+  { value: "contract-deadlines", label: "Contract deadlines" },
+  { value: "invoice-check", label: "Invoice against contract" },
+  { value: "revenue-check", label: "Revenue check (coming soon): I’m interested" },
 ];
 
-export function PilotRequestForm() {
+export function PilotRequestForm({ revenueCheckInterest }: { revenueCheckInterest: boolean }) {
   return (
     <form className="grid gap-4 text-left">
       <div className="grid gap-4 sm:grid-cols-2">
@@ -25,7 +25,7 @@ export function PilotRequestForm() {
         <legend className="mb-1.5 text-sm font-medium">What should we check?</legend>
         {checkOptions.map((option) => (
           <label key={option.value} className="flex items-center gap-2.5 text-[15px] text-ink-soft">
-            <input type="checkbox" name="checks" value={option.value} defaultChecked={option.defaultChecked} className="size-4 accent-seal" />
+            <input type="checkbox" name="checks" value={option.value} defaultChecked={option.value === "revenue-check" ? revenueCheckInterest : true} className="size-4 accent-seal" />
             {option.label}
           </label>
         ))}

@@ -12,7 +12,8 @@ const pilotTerms = [
   "English and Swedish documents",
 ];
 
-export default function FreeCheckPage() {
+export default async function FreeCheckPage({ searchParams }: PageProps<"/free-check">) {
+  const { interest } = await searchParams;
   return (
     <section className="page-container grid gap-12 py-20 md:grid-cols-[0.9fr_1.1fr] md:py-28">
       <div>
@@ -33,7 +34,7 @@ export default function FreeCheckPage() {
         </ul>
       </div>
       <div className="rounded-2xl border border-line bg-card p-7">
-        <PilotRequestForm />
+        <PilotRequestForm revenueCheckInterest={interest === "revenue-check"} />
       </div>
     </section>
   );
