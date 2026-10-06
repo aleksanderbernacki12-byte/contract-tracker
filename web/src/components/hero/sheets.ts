@@ -5,6 +5,7 @@ export type SheetDefinition = {
   subtitle: string;
   invoice: boolean;
   fan: Pose;
+  portraitFan: Pose;
   stack: Pose;
   phase: number;
   highlightLine: number;
@@ -31,6 +32,7 @@ export const SHEETS: readonly SheetDefinition[] = [
     subtitle: "Northwind Facilities · March 2026",
     invoice: true,
     fan: { x: -2.85, y: 0.25, z: 0.35, rotationY: 0.12 },
+    portraitFan: { x: -1.05, y: 0.35, z: 0.85, rotationY: 0.18 },
     stack: { x: 0.06, y: 0, z: 0.05, rotationY: 0.05 },
     phase: 0.4,
     highlightLine: 8,
@@ -41,6 +43,7 @@ export const SHEETS: readonly SheetDefinition[] = [
     subtitle: "Linden Retail · signed 2024",
     invoice: false,
     fan: { x: 2.85, y: 0.25, z: 0.35, rotationY: -0.12 },
+    portraitFan: { x: 1.05, y: 0.4, z: 0.85, rotationY: -0.18 },
     stack: { x: -0.05, y: 0.03, z: -0.03, rotationY: -0.04 },
     phase: 2.1,
     highlightLine: 10,
@@ -51,6 +54,7 @@ export const SHEETS: readonly SheetDefinition[] = [
     subtitle: "Northwind Facilities · signed Dec 2025",
     invoice: false,
     fan: { x: 0, y: 0.55, z: -0.35, rotationY: 0 },
+    portraitFan: { x: 0, y: 0.05, z: -1.45, rotationY: 0 },
     stack: { x: 0, y: 0.06, z: 0, rotationY: 0 },
     phase: 4.3,
     highlightLine: 5,

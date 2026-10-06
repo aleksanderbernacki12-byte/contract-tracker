@@ -14,6 +14,7 @@ type PaperSheetProps = {
   progressRef: RefObject<ScrollProgress>;
   groupRef: RefObject<THREE.Group | null>;
   anchorRef: RefObject<THREE.Object3D | null>;
+  portrait: boolean;
   children?: ReactNode;
 };
 
@@ -21,7 +22,7 @@ const lerp = THREE.MathUtils.lerp;
 const toLocalX = (pixels: number) => -SHEET_WIDTH / 2 + (pixels / TEXTURE_WIDTH) * SHEET_WIDTH;
 const toLocalY = (pixels: number) => (0.5 - pixels / TEXTURE_HEIGHT) * SHEET_DEPTH;
 
-export function PaperSheet({ definition, index, fonts, progressRef, groupRef, anchorRef, children }: PaperSheetProps) {
+export function PaperSheet({ definition, index, fonts, progressRef, groupRef, anchorRef, portrait, children }: PaperSheetProps) {
   const highlightRef = useRef<THREE.Mesh>(null);
   const swayTimeRef = useRef(0);
   const sheetTexture = useMemo(() => createDocumentTexture(definition, fonts), [definition, fonts]);
@@ -56,7 +57,8 @@ export function PaperSheet({ definition, index, fonts, progressRef, groupRef, an
     const sway = 1 - stacking;
     swayTimeRef.current += delta;
     const time = swayTimeRef.current;
-    const { fan, stack, phase } = definition;
+    const { stack, phase } = definition;
+    const fan = portrait ? definition.portraitFan : definition.fan;
     group.position.set(
       lerp(fan.x, stack.x, stacking),
       lerp(fan.y, stack.y, stacking) + Math.sin(time * 0.8 + phase) * 0.06 * sway,

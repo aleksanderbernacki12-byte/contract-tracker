@@ -82,7 +82,7 @@ export default function PaperScene({ progressRef, overlayRef, fonts, animated, p
       }}
     >
       <color attach="background" args={[SCENE_COLORS.paper]} />
-      <SceneDirector progressRef={progressRef} overlayRef={overlayRef} anchorRefs={anchorRefs} animated={animated} />
+      <SceneDirector progressRef={progressRef} overlayRef={overlayRef} anchorRefs={anchorRefs} animated={animated} portrait={portrait} />
       <Lighting />
       {SHEETS.map((sheet, index) => (
         <PaperSheet
@@ -93,6 +93,7 @@ export default function PaperScene({ progressRef, overlayRef, fonts, animated, p
           progressRef={progressRef}
           groupRef={sheetRefs[index]}
           anchorRef={anchorRefs[index]}
+          portrait={portrait}
         >
           {index === topIndex && <Seal sansFont={fonts.sans} progressRef={progressRef} sealRef={sealRef} />}
         </PaperSheet>

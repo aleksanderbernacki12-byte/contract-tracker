@@ -11,11 +11,14 @@ type StampProps = {
   topSheetRef: RefObject<THREE.Group | null>;
 };
 
+const LIFT_OFFSET = { x: 1.9, y: 1.1, z: -0.4 };
+const PORTRAIT_LIFT_OFFSET = { x: 0.7, y: 2.4, z: -1.6 };
+
 export function Stamp({ progressRef, sealRef, topSheetRef }: StampProps) {
   const groupRef = useRef<THREE.Group>(null);
   const sealPosition = useMemo(() => new THREE.Vector3(), []);
 
-  useFrame(() => {
+  useFrame(({ size }) => {
     const group = groupRef.current;
     const seal = sealRef.current;
     const topSheet = topSheetRef.current;
@@ -26,7 +29,12 @@ export function Stamp({ progressRef, sealRef, topSheetRef }: StampProps) {
     seal.getWorldPosition(sealPosition);
     const surfaceY = topSheet.position.y + SHEET_THICKNESS / 2;
     group.visible = visible;
-    group.position.set(sealPosition.x + lift * 1.9, surfaceY + (1 - descend) * 6 + lift * 1.1, sealPosition.z - lift * 0.4);
+    const offset = size.width < size.height ? PORTRAIT_LIFT_OFFSET : LIFT_OFFSET;
+    group.position.set(
+      sealPosition.x + lift * offset.x,
+      surfaceY + (1 - descend) * 6 + lift * offset.y,
+      sealPosition.z + lift * offset.z,
+    );
     group.rotation.y = -0.22 + (1 - descend) * 0.8;
   });
 

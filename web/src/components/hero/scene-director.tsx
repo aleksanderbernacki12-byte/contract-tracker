@@ -52,11 +52,12 @@ type SceneDirectorProps = {
   overlayRef: RefObject<HTMLElement | null>;
   anchorRefs: RefObject<THREE.Object3D | null>[];
   animated: boolean;
+  portrait: boolean;
 };
 
 const lerp = THREE.MathUtils.lerp;
 
-export function SceneDirector({ progressRef, overlayRef, anchorRefs, animated }: SceneDirectorProps) {
+export function SceneDirector({ progressRef, overlayRef, anchorRefs, animated, portrait }: SceneDirectorProps) {
   const elementsRef = useRef<OverlayElements | null>(null);
   const shownStepRef = useRef(0);
   const projected = useMemo(() => new THREE.Vector3(), []);
@@ -68,14 +69,14 @@ export function SceneDirector({ progressRef, overlayRef, anchorRefs, animated }:
     const stacking = stackingProgress(p);
 
     if (camera instanceof THREE.PerspectiveCamera) {
-      const fov = size.width < size.height ? 76 : 34;
+      const fov = size.width < size.height ? 50 : 34;
       if (camera.fov !== fov) {
         camera.fov = fov;
         camera.updateProjectionMatrix();
       }
     }
     camera.position.set(0, lerp(8.6, 7.6, stacking), lerp(7.6, 6.2, stacking));
-    camera.lookAt(0, lerp(-1.2, -0.25, cameraSettle(p)), lerp(0.3, 0, stacking));
+    camera.lookAt(0, lerp(portrait ? -2.3 : -1.2, -0.25, cameraSettle(p)), lerp(0.3, 0, stacking));
     camera.updateMatrixWorld();
 
     if (!animated) {
@@ -118,6 +119,10 @@ export function SceneDirector({ progressRef, overlayRef, anchorRefs, animated }:
       const opacity = tagOpacity(p, index);
       strongestTag = Math.max(strongestTag, opacity);
       tag.style.opacity = String(opacity);
+      if (portrait) {
+        tag.style.transform = "";
+        return;
+      }
       const anchor = anchorRefs[index]?.current;
       if (opacity === 0 || !anchor) {
         return;

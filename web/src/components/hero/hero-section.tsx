@@ -93,7 +93,7 @@ export function HeroSection() {
             Request a free check
           </Link>
         </div>
-        {animated && <SceneOverlay />}
+        {animated && <SceneOverlay portrait={portrait} />}
       </div>
       <ol className={animated ? "sr-only" : "page-container grid gap-6 py-16 md:grid-cols-4"}>
         {HERO_STEPS.map((step, index) => (
@@ -110,7 +110,7 @@ export function HeroSection() {
   );
 }
 
-function SceneOverlay() {
+function SceneOverlay({ portrait }: { portrait: boolean }) {
   return (
     <>
       <div data-caption aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-[6vh] z-10 px-6 text-center opacity-0">
@@ -137,17 +137,25 @@ function SceneOverlay() {
           />
         ))}
       </div>
-      {SHEETS.map((sheet) => (
-        <div
-          key={sheet.title}
-          data-tag
-          data-side={sheet.tag.side}
-          className="pointer-events-none absolute left-0 top-0 z-10 whitespace-nowrap rounded border border-ink/10 bg-card px-2.5 py-1.5 text-[12.5px] opacity-0 shadow-[0_10px_24px_-14px_rgba(0,0,0,0.35)] data-[side=left]:border-r-[3px] data-[side=left]:border-r-seal data-[side=right]:border-l-[3px] data-[side=right]:border-l-seal"
-        >
-          <b className="mr-1.5 font-mono text-[11.5px] font-medium text-seal">{sheet.tag.reference}</b>
-          {sheet.tag.text}
-        </div>
-      ))}
+      <div
+        className={
+          portrait
+            ? "pointer-events-none absolute inset-x-6 top-6 z-10 flex flex-col items-start gap-1.5"
+            : "pointer-events-none absolute inset-0 z-10"
+        }
+      >
+        {SHEETS.map((sheet) => (
+          <div
+            key={sheet.title}
+            data-tag
+            data-side={portrait ? "right" : sheet.tag.side}
+            className={`${portrait ? "" : "absolute left-0 top-0 whitespace-nowrap"} rounded border border-ink/10 bg-card px-2.5 py-1.5 text-[12.5px] opacity-0 shadow-[0_10px_24px_-14px_rgba(0,0,0,0.35)] data-[side=left]:border-r-[3px] data-[side=left]:border-r-seal data-[side=right]:border-l-[3px] data-[side=right]:border-l-seal`}
+          >
+            <b className="mr-1.5 font-mono text-[11.5px] font-medium text-seal">{sheet.tag.reference}</b>
+            {sheet.tag.text}
+          </div>
+        ))}
+      </div>
     </>
   );
 }
