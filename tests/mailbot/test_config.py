@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 from contract_tracker.mailbot.config import is_allowed, load_config
 
 EXAMPLE = """
@@ -56,3 +58,22 @@ def test_plus_alias_logs_in_to_the_base_account(tmp_path: Path) -> None:
     assert config.bot_address == "bot+avtal@example.com"
     assert config.login_address == "bot@example.com"
     assert config.imap_folder == "Avtal"
+
+
+def test_pilot_is_off_by_default(tmp_path: Path) -> None:
+    path = tmp_path / "mailbot.toml"
+    path.write_text(EXAMPLE)
+    assert load_config(path).pilot is False
+
+
+def test_pilot_with_the_api_is_accepted(tmp_path: Path) -> None:
+    path = tmp_path / "mailbot.toml"
+    path.write_text(EXAMPLE.replace('extractor = "cli"', 'extractor = "api"') + "pilot = true\n")
+    assert load_config(path).pilot is True
+
+
+def test_pilot_refuses_the_subscription_extractor(tmp_path: Path) -> None:
+    path = tmp_path / "mailbot.toml"
+    path.write_text(EXAMPLE + "pilot = true\n")
+    with pytest.raises(ValueError, match="pilot"):
+        load_config(path)

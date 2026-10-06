@@ -19,6 +19,8 @@ class MailbotConfig:
     # The account to log in to; differs from bot_address when the bot uses a plus alias of a personal Gmail.
     login_address: str
     imap_folder: str
+    # Real customers: every answer waits for a person, and documents must go through the API.
+    pilot: bool = False
 
 
 def load_config(path: Path) -> MailbotConfig:
@@ -26,6 +28,9 @@ def load_config(path: Path) -> MailbotConfig:
     extractor = raw["extractor"]
     if extractor not in ("cli", "api"):
         raise ValueError(f"extractor must be 'cli' or 'api', got {extractor!r}")
+    pilot = bool(raw.get("pilot", False))
+    if pilot and extractor != "api":
+        raise ValueError("pilot mode needs extractor = 'api' so customer documents go through the Anthropic API")
     return MailbotConfig(
         bot_address=raw["bot_address"],
         operator_address=raw["operator_address"],
@@ -36,6 +41,7 @@ def load_config(path: Path) -> MailbotConfig:
         poll_interval_seconds=int(raw["poll_interval_seconds"]),
         login_address=raw.get("login_address", raw["bot_address"]),
         imap_folder=raw.get("imap_folder", "INBOX"),
+        pilot=pilot,
     )
 
 

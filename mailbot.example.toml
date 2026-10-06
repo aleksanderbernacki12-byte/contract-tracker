@@ -11,3 +11,5 @@ allowed_senders = ["din.adress@example.com"]
 extractor = "cli"
 database_path = "mailbot.sqlite3"
 poll_interval_seconds = 60
+# true for real customers: every answer waits for `approve`, and extractor must be "api"
+pilot = false
