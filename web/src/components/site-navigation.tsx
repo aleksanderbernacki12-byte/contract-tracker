@@ -1,15 +1,45 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useRef, useState, type FocusEvent, type KeyboardEvent } from "react";
+import { usePathname } from "next/navigation";
+import { useId, useRef, useState, type FocusEvent, type KeyboardEvent, type PointerEvent } from "react";
 import { PRIMARY_LINKS, SERVICES, type ServiceLink } from "@/components/services";
 
 export function SiteNavigation() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
+  const [previousPathname, setPreviousPathname] = useState(pathname);
   const servicesButtonRef = useRef<HTMLButtonElement>(null);
+  const openedByHoverRef = useRef(false);
   const servicesMenuId = useId();
   const mobileMenuId = useId();
+
+  if (pathname !== previousPathname) {
+    setPreviousPathname(pathname);
+    setServicesOpen(false);
+    setMobileOpen(false);
+  }
+
+  function handleServicesPointerEnter(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "mouse") return;
+    openedByHoverRef.current = true;
+    setServicesOpen(true);
+  }
+
+  function handleServicesPointerLeave(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "mouse") return;
+    openedByHoverRef.current = false;
+    setServicesOpen(false);
+  }
+
+  function handleServicesButtonClick() {
+    if (openedByHoverRef.current) {
+      openedByHoverRef.current = false;
+      return;
+    }
+    setServicesOpen((open) => !open);
+  }
 
   function handleServicesKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key === "Escape") {
@@ -29,8 +59,8 @@ export function SiteNavigation() {
       <nav aria-label="Main" className="hidden items-center gap-8 text-[14.5px] text-ink-soft md:flex">
         <div
           className="relative"
-          onMouseEnter={() => setServicesOpen(true)}
-          onMouseLeave={() => setServicesOpen(false)}
+          onPointerEnter={handleServicesPointerEnter}
+          onPointerLeave={handleServicesPointerLeave}
           onKeyDown={handleServicesKeyDown}
           onBlur={handleServicesBlur}
         >
@@ -39,7 +69,7 @@ export function SiteNavigation() {
             type="button"
             aria-expanded={servicesOpen}
             aria-controls={servicesMenuId}
-            onClick={() => setServicesOpen((open) => !open)}
+            onClick={handleServicesButtonClick}
             className="flex items-center gap-1 hover:text-ink"
           >
             Services
@@ -65,7 +95,7 @@ export function SiteNavigation() {
       </nav>
 
       <div className="flex items-center gap-3">
-        <Link href="/free-check" className="rounded-lg bg-ink px-4 py-2.5 text-[14px] font-medium text-paper hover:bg-ink/85">
+        <Link href="/free-check" onClick={() => setMobileOpen(false)} className="rounded-lg bg-ink px-4 py-2.5 text-[14px] font-medium text-paper hover:bg-ink/85">
           Free check
         </Link>
         <button
@@ -79,7 +109,7 @@ export function SiteNavigation() {
         </button>
       </div>
 
-      <div id={mobileMenuId} hidden={!mobileOpen} className="absolute inset-x-0 top-full border-b border-line bg-paper px-6 pb-6 md:hidden">
+      <nav aria-label="Mobile" id={mobileMenuId} hidden={!mobileOpen} className="absolute inset-x-0 top-full border-b border-line bg-paper px-6 pb-6 md:hidden">
         <p className="pb-2 pt-4 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-faint">Services</p>
         <ul className="grid gap-1">
           {SERVICES.map((service) => (
@@ -97,7 +127,7 @@ export function SiteNavigation() {
             </li>
           ))}
         </ul>
-      </div>
+      </nav>
     </>
   );
 }
