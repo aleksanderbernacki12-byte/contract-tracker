@@ -1,12 +1,15 @@
 import argparse
+from datetime import datetime, timezone
 from pathlib import Path
 
 from contract_tracker.extraction import ClaudeCliExtractor, Extractor
 from contract_tracker.mailbot.bot import Bot
 from contract_tracker.mailbot.config import GMAIL_KEYCHAIN_SERVICE, MailbotConfig, keychain_secret, load_config
+from contract_tracker.mailbot.mail_archive import ImapMailArchive
 from contract_tracker.mailbot.mail_sender import SmtpMailSender
 from contract_tracker.mailbot.mail_source import ImapMailSource
 from contract_tracker.mailbot.operator import approve, parse_overrides
+from contract_tracker.mailbot.purge import RETENTION, purge
 from contract_tracker.mailbot.store import Store
 
 
@@ -39,9 +42,12 @@ def main() -> None:
     approve_parser = commands.add_parser("approve", help="Send invitations for a reviewed contract")
     approve_parser.add_argument("contract", help="Contract id, e.g. ct-12 or 12")
     approve_parser.add_argument("--set", action="append", default=[], metavar="FIELD=VALUE")
+    purge_parser = commands.add_parser("purge", help="Delete conversations answered more than 30 days ago")
+    purge_parser.add_argument("--confirm", action="store_true", help="Delete for real; without it, only list")
     arguments = parser.parse_args()
 
-    bot = build_bot(load_config(arguments.config))
+    config = load_config(arguments.config)
+    bot = build_bot(config)
     if arguments.command == "run":
         bot.run_forever()
     elif arguments.command == "once":
@@ -51,6 +57,13 @@ def main() -> None:
             print(f"ct-{contract.id}  {contract.sender_address}  {contract.subject}")
             for reason in contract.reasons:
                 print(f"    - {reason}")
+    elif arguments.command == "purge":
+        archive = ImapMailArchive(config.login_address, keychain_secret(GMAIL_KEYCHAIN_SERVICE, config.login_address))
+        message_ids = purge(bot.store, archive, datetime.now(timezone.utc), arguments.confirm)
+        for message_id in message_ids:
+            print(message_id)
+        verb = "Deleted" if arguments.confirm else "Would delete (run again with --confirm)"
+        print(f"{verb}: {len(message_ids)} conversation(s) older than {RETENTION.days} days")
     else:
         approve(bot, int(arguments.contract.removeprefix("ct-")), parse_overrides(arguments.set))
         print(f"Sent invitations for {arguments.contract}")
