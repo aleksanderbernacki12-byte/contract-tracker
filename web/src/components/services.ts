@@ -16,3 +16,9 @@ export const PRIMARY_LINKS = [
   { label: "Security", href: "/security" },
   { label: "About", href: "/about" },
 ] as const;
+
+export const FOOTER_LINKS = [
+  { label: "Security", href: "/security" },
+  { label: "Privacy", href: "/privacy" },
+  { label: "About", href: "/about" },
+] as const;

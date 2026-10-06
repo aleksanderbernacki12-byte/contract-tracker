@@ -193,6 +193,13 @@ Rubriken är stor och centrerad. Inga kort och inga listor.
   - Dokumenten läses av vår AI-leverantör, Anthropic.
   - En människa granskar varje svar.
   - Påståenden om lagring, radering och träning skrivs som utkast, och **ägaren bekräftar dem innan sajten publiceras**.
+- **Att bekräfta innan publicering (utkasten från steg 3):**
+  - **Alla kunddokument går via Anthropics API**, där de kommersiella villkoren gäller: ingen träning och radering inom 30 dagar. I dag kör fakturaverktygen och CLI:t via Claude Code på en prenumeration, där konsumentvillkoren gäller. Bara mejlbotens `extractor = "api"` använder API:t.
+  - **Dokumenten raderas faktiskt 30 dagar efter svaret**, manuellt tills det är automatiserat.
+  - **Platshållarna är ifyllda:** personuppgiftsansvarig med namn och adress, kontaktadress och e-postleverantör.
+  - **Pilotanmälningar sparas tills piloten slutar.** Bekräfta eller ändra.
+  - **"No cookies, no analytics" stämmer fortfarande** efter Vercel och Neon.
+  - **Utkastmärkningen "Draft · to be confirmed before launch" är borttagen** från Security och Privacy.
 
 ## Verifiering
 

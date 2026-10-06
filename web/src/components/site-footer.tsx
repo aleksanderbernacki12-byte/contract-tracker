@@ -1,10 +1,5 @@
 import Link from "next/link";
-
-const footerLinks = [
-  { label: "Security", href: "/security" },
-  { label: "Privacy", href: "/privacy" },
-  { label: "About", href: "/about" },
-];
+import { FOOTER_LINKS } from "@/components/services";
 
 export function SiteFooter() {
   return (
@@ -14,7 +9,7 @@ export function SiteFooter() {
           © 2026 Forwardly <span className="opacity-70">(working name)</span>
         </span>
         <nav aria-label="Footer" className="flex gap-6">
-          {footerLinks.map((link) => (
+          {FOOTER_LINKS.map((link) => (
             <Link key={link.href} href={link.href} className="hover:text-ink">
               {link.label}
             </Link>
