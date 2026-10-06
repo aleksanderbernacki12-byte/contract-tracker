@@ -194,10 +194,19 @@ Rubriken är stor och centrerad. Inga kort och inga listor.
   - En människa granskar varje svar.
   - Påståenden om lagring, radering och träning skrivs som utkast, och **ägaren bekräftar dem innan sajten publiceras**.
 - **Att bekräfta innan publicering (utkasten från steg 3):**
-  - **Alla kunddokument går via Anthropics API**, där de kommersiella villkoren gäller: ingen träning och radering inom 30 dagar. I dag kör fakturaverktygen och CLI:t via Claude Code på en prenumeration, där konsumentvillkoren gäller. Bara mejlbotens `extractor = "api"` använder API:t.
-  - **Dokumenten raderas faktiskt 30 dagar efter svaret**, manuellt tills det är automatiserat. Det gäller både mejlen i Gmail och raderna i mejlbotens SQLite-databas, som i dag sparas för alltid.
+  - **Alla kunddokument går via Anthropics API**, där de kommersiella villkoren gäller: ingen träning och radering inom 30 dagar.
+    - Fakturaverktyget för concierge kör alltid via API:t (`--keychain-account`).
+    - Mejlboten kräver API:t när `pilot = true`.
+    - Kvar att göra: `python -m contract_tracker` och utvärderingsskripten kör fortfarande på prenumerationen. De får bara användas för syntetiska dokument.
+  - **Dokumenten raderas faktiskt 30 dagar efter svaret.**
+    - Kommandot `python -m contract_tracker.mailbot purge --confirm` raderar hela konversationen ur Gmail och raderna ur databasen. Utan `--confirm` listar det bara.
+    - Kvar att göra:
+      - Kör kommandot dagligen, manuellt eller via launchd. Testkör det först utan `--confirm`.
+      - Radera concierge-filerna i `corpus-invoices-real/` för hand.
   - **Platshållarna är ifyllda:** personuppgiftsansvarig med namn och adress, samt kontaktadress.
-  - **En människa granskar varje svar under piloten.** Mejlboten skickar i dag svaret automatiskt när granskningsgrinden godkänner (`mailbot/bot.py`). Piloten måste därför köras manuellt, eller så måste boten skicka allt till granskning.
+  - **En människa granskar varje svar under piloten.**
+    - Med `pilot = true` skickar mejlboten bara ett mottagningskvitto. Allt annat väntar på `approve`.
+    - Kvar att göra: sätt `pilot = true` i `mailbot.toml` innan den första riktiga kunden.
   - **Juridisk grund, roll och personuppgiftsbiträdesavtal är bestämda.** Kundernas dokument innehåller tredje parters namn, så Forwardly är troligen personuppgiftsbiträde för dem. Privacy saknar också uppgift om juridisk grund.
   - **Formuläret på `/free-check` skickar inte e-post i URL:en.** Utan `action` blir det i dag en GET med adressen i frågesträngen.
   - **Pilotanmälningar sparas tills piloten slutar.** Bekräfta eller ändra.
