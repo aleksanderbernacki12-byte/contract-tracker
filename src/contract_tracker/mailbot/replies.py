@@ -136,6 +136,17 @@ def review_reply(
     )
 
 
+def received_reply(thread: Thread, contract_id: int, operator_address: str) -> OutgoingMail:
+    body = (
+        "Hej!\n\nTack, vi har tagit emot avtalet. Under piloten går en person igenom varje svar innan vi skickar det, "
+        f"och du får svaret inom två arbetsdagar.\n\n{SIGNATURE}\n\nAvtals-id: ct-{contract_id}"
+    )
+    return OutgoingMail(
+        to=thread.sender_address, subject=reply_subject(thread.subject), body=body,
+        bcc=operator_address, in_reply_to=thread.message_id,
+    )
+
+
 def unreadable_reply(thread: Thread, reason: str) -> OutgoingMail:
     return OutgoingMail(
         to=thread.sender_address, subject=reply_subject(thread.subject),

@@ -6,11 +6,12 @@ from pathlib import Path
 from typing import Any
 
 from contract_tracker.extraction import ExtractionError, SenderContext
-from contract_tracker.mailbot.bot import MAX_ATTEMPTS, Bot
+from contract_tracker.mailbot.bot import MAX_ATTEMPTS, PILOT_REVIEW_REASON, Bot
 from contract_tracker.mailbot.config import MailbotConfig
 from contract_tracker.mailbot.contract_text import Attachment
 from contract_tracker.mailbot.mail_sender import OutgoingMail
 from contract_tracker.mailbot.mail_source import IncomingMail
+from contract_tracker.mailbot.operator import approve
 from contract_tracker.mailbot.store import Store
 from contract_tracker.models import ExtractedTerms
 
@@ -65,8 +66,11 @@ class FakeSource:
         return self.mails
 
 
-def make_bot(tmp_path: Path, extractor: FakeExtractor | None = None) -> tuple[Bot, FakeSender]:
-    config = MailbotConfig("bot@example.com", "op@example.com", ("@kund.se",), "cli", tmp_path / "db.sqlite3", 60, "bot@example.com", "INBOX")
+def make_bot(tmp_path: Path, extractor: FakeExtractor | None = None, pilot: bool = False) -> tuple[Bot, FakeSender]:
+    config = MailbotConfig(
+        "bot@example.com", "op@example.com", ("@kund.se",), "api" if pilot else "cli", tmp_path / "db.sqlite3", 60,
+        "bot@example.com", "INBOX", pilot,
+    )
     sender = FakeSender()
     bot = Bot(
         config, FakeSource([MAIL]), extractor or FakeExtractor(), sender, Store(config.database_path),
@@ -166,3 +170,35 @@ def test_parallel_bot_processes_do_not_answer_the_same_mail_twice(tmp_path: Path
     for thread in threads:
         thread.join()
     assert sum(len(sender.sent) for sender in senders) == 3
+
+
+def test_pilot_holds_a_clear_contract_and_only_acknowledges(tmp_path: Path) -> None:
+    bot, sender = make_bot(tmp_path, pilot=True)
+    bot.process(MAIL)
+    [acknowledgement] = sender.sent
+    assert acknowledgement.invite is None
+    assert "går en person igenom" in acknowledgement.body
+    assert acknowledgement.bcc == "op@example.com"
+    [waiting] = bot.store.awaiting_review()
+    assert waiting.reasons == [PILOT_REVIEW_REASON]
+    assert bot.store.message_status(MAIL.message_id) == "done"
+
+
+def test_pilot_does_not_send_model_text_for_an_unclear_contract(tmp_path: Path) -> None:
+    ambiguity = "§5 och Bilaga 2 anger olika uppsägningstid"
+    bot, sender = make_bot(tmp_path, FakeExtractor({**GOOD_TERMS, "ambiguities": [ambiguity]}), pilot=True)
+    bot.process(MAIL)
+    [acknowledgement] = sender.sent
+    assert ambiguity not in acknowledgement.body
+    [waiting] = bot.store.awaiting_review()
+    assert waiting.reasons[0] == PILOT_REVIEW_REASON
+    assert any(ambiguity in reason for reason in waiting.reasons)
+
+
+def test_approving_a_pilot_contract_sends_the_summary_and_invites(tmp_path: Path) -> None:
+    bot, sender = make_bot(tmp_path, pilot=True)
+    bot.process(MAIL)
+    [waiting] = bot.store.awaiting_review()
+    approve(bot, waiting.id, {})
+    assert [mail.invite is not None for mail in sender.sent] == [False, False, True, True]
+    assert bot.store.awaiting_review() == []

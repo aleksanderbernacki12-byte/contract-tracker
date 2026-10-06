@@ -14,6 +14,7 @@ from contract_tracker.mailbot.mail_source import IncomingMail, MailSource, Threa
 from contract_tracker.mailbot.replies import (
     actionable_events,
     invite_mails,
+    received_reply,
     result_reply,
     review_reply,
     technical_error_reply,
@@ -25,6 +26,7 @@ from contract_tracker.review_gate import review
 
 MAX_ATTEMPTS = 3
 BULK_PRECEDENCE = ("bulk", "auto_reply", "list", "junk")
+PILOT_REVIEW_REASON = "pilot: a person reviews every answer before it is sent"
 
 
 @dataclass
@@ -77,6 +79,15 @@ class Bot:
                 self.store.mark_failed(mail.message_id)
             return
         decision = review(extracted, text, self.today())
+        if self.config.pilot:
+            contract_id = self.store.save_contract(
+                mail.message_id, mail.sender_address, mail.subject, extracted.model_dump_json(),
+                "needs_review" if decision.needs_review else "ok", [PILOT_REVIEW_REASON, *decision.reasons],
+                "awaiting_review",
+            )
+            self.sender.send(received_reply(thread, contract_id, self.config.operator_address))
+            self.store.mark_done(mail.message_id)
+            return
         if decision.needs_review:
             contract_id = self.store.save_contract(
                 mail.message_id, mail.sender_address, mail.subject, extracted.model_dump_json(),
