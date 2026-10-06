@@ -146,7 +146,7 @@ Rubriken är stor och centrerad. Inga kort och inga listor.
 
 ## Teknik
 
-**Nya beroenden:** `three`, `@react-three/fiber`, `@react-three/drei` och `@types/three`. Inga andra animationsbibliotek används.
+**Nya beroenden:** `three`, `@react-three/fiber` och `@types/three`, plus `vitest` för tidslinjens tester. drei behövdes inte: miljöljuset kommer från three.js egen RoomEnvironment. Inga andra animationsbibliotek används.
 
 **Filer i `web/src/`:**
 
