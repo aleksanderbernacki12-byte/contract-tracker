@@ -54,7 +54,13 @@ export function HeroSection() {
     <section ref={trackRef} aria-labelledby="hero-title" className={animated ? "relative h-[520vh]" : "relative"}>
       <div
         ref={stageRef}
-        className={animated ? "sticky top-[72px] h-[calc(100svh-72px)] overflow-hidden" : "relative h-[78svh] overflow-hidden"}
+        className={
+          animated
+            ? "sticky top-[72px] h-[calc(100svh-72px)] overflow-hidden"
+            : mode === "text"
+              ? "relative overflow-hidden py-24"
+              : "relative h-[78svh] overflow-hidden"
+        }
       >
         {mode !== "text" && fonts && (
           <div aria-hidden="true" className={animated ? "absolute inset-0" : "absolute inset-x-0 top-0 bottom-[42%]"}>
@@ -68,7 +74,14 @@ export function HeroSection() {
             />
           </div>
         )}
-        <div data-hero-copy className="pointer-events-none absolute inset-x-0 bottom-[8vh] z-10 px-6 text-center">
+        <div
+          data-hero-copy
+          className={
+            mode === "text"
+              ? "relative z-10 px-6 text-center"
+              : "pointer-events-none absolute inset-x-0 bottom-[8vh] z-10 px-6 text-center"
+          }
+        >
           <h1 id="hero-title" className="text-[clamp(44px,6.4vw,88px)] leading-[0.98]">
             Your contracts, <em className="text-seal">checked.</em>
           </h1>
@@ -100,7 +113,7 @@ export function HeroSection() {
 function SceneOverlay() {
   return (
     <>
-      <div data-caption className="pointer-events-none absolute inset-x-0 bottom-[6vh] z-10 px-6 text-center opacity-0">
+      <div data-caption aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-[6vh] z-10 px-6 text-center opacity-0">
         <p data-example-label className="mb-3 font-mono text-[11px] tracking-[0.12em] text-ink-soft opacity-0">
           EXAMPLE DOCUMENTS
         </p>
@@ -114,7 +127,7 @@ function SceneOverlay() {
           {HERO_STEPS[0].text}
         </p>
       </div>
-      <div className="absolute right-8 top-1/2 z-10 hidden -translate-y-1/2 flex-col gap-2.5 md:flex">
+      <div aria-hidden="true" className="absolute right-8 top-1/2 z-10 hidden -translate-y-1/2 flex-col gap-2.5 md:flex">
         {HERO_STEPS.map((step, index) => (
           <i
             key={step.title}

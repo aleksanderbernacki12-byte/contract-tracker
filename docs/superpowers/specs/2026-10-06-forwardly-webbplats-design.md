@@ -97,7 +97,7 @@ Texterna är arbetsversioner och kan bytas utan att designen ändras.
 - **Sigillet** har en dubbelring och texten "FORWARDLY / CHECKED / EVERY FIGURE VERIFIED" i `seal`, med en nött bläckstruktur. Det ligger på det översta dokumentet, roterat −0,22 rad.
 - **Stämpeln** har en fot i `seal`, ett handtag och en knopp i mörkt trä (`#3b2d23`).
 - **Ljus och skugga:** riktat ljus snett ovanifrån med mjuka skuggor (VSM) på ett osynligt golv, samt miljöljus från RoomEnvironment.
-- **Kameran** har bildvinkeln 34° på desktop och 50° i stående format.
+- **Kameran** har bildvinkeln 34° på desktop och 76° i stående format, så att de solfjädrade arken och stämpeln ryms på 390 px bredd.
 
 **Tidslinje.** Scrollprogressen `p` går från 0 till 1 och jämnas ut mot målvärdet med faktorn 0,075 per bildruta.
 

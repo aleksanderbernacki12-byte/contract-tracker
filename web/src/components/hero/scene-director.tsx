@@ -79,6 +79,13 @@ export function SceneDirector({ progressRef, overlayRef, anchorRefs, animated }:
     camera.updateMatrixWorld();
 
     if (!animated) {
+      if (elementsRef.current) {
+        const staleHero = elementsRef.current.hero;
+        staleHero.style.opacity = "";
+        staleHero.style.transform = "";
+        staleHero.style.visibility = "";
+        elementsRef.current = null;
+      }
       return;
     }
     if (!elementsRef.current && overlayRef.current) {
@@ -89,7 +96,9 @@ export function SceneDirector({ progressRef, overlayRef, anchorRefs, animated }:
       return;
     }
 
-    elements.hero.style.opacity = String(heroOpacity(p));
+    const heroOpacityNow = heroOpacity(p);
+    elements.hero.style.opacity = String(heroOpacityNow);
+    elements.hero.style.visibility = heroOpacityNow > 0.01 ? "visible" : "hidden";
     elements.hero.style.transform = `translateY(${-p * 140}px)`;
     elements.caption.style.opacity = String(captionOpacity(p));
 
