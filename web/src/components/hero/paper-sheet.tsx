@@ -23,6 +23,7 @@ const toLocalY = (pixels: number) => (0.5 - pixels / TEXTURE_HEIGHT) * SHEET_DEP
 
 export function PaperSheet({ definition, index, fonts, progressRef, groupRef, anchorRef, children }: PaperSheetProps) {
   const highlightRef = useRef<THREE.Mesh>(null);
+  const swayTimeRef = useRef(0);
   const sheetTexture = useMemo(() => createDocumentTexture(definition, fonts), [definition, fonts]);
   const materials = useMemo(() => {
     const side = new THREE.MeshStandardMaterial({ color: SCENE_COLORS.sheetSide, roughness: 0.95 });
@@ -44,7 +45,7 @@ export function PaperSheet({ definition, index, fonts, progressRef, groupRef, an
   const fullWidth = (sheetTexture.highlightLineWidth / TEXTURE_WIDTH) * SHEET_WIDTH + 0.06;
   const anchorX = definition.tag.side === "left" ? startX : startX + fullWidth;
 
-  useFrame(({ clock }) => {
+  useFrame((_, delta) => {
     const group = groupRef.current;
     const highlight = highlightRef.current;
     if (!group || !highlight) {
@@ -53,7 +54,8 @@ export function PaperSheet({ definition, index, fonts, progressRef, groupRef, an
     const progress = progressRef.current.current;
     const stacking = stackingProgress(progress);
     const sway = 1 - stacking;
-    const time = clock.elapsedTime;
+    swayTimeRef.current += delta;
+    const time = swayTimeRef.current;
     const { fan, stack, phase } = definition;
     group.position.set(
       lerp(fan.x, stack.x, stacking),

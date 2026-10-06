@@ -22,20 +22,23 @@ type PaperSceneProps = {
 };
 
 function Lighting() {
-  const { gl, scene } = useThree();
+  const { gl, scene, invalidate } = useThree();
 
   useEffect(() => {
     const generator = new THREE.PMREMGenerator(gl);
-    const environment = generator.fromScene(new RoomEnvironment(), 0.04).texture;
+    const room = new RoomEnvironment();
+    const environment = generator.fromScene(room, 0.04).texture;
+    room.dispose();
     // eslint-disable-next-line react-hooks/immutability
     scene.environment = environment;
     scene.environmentIntensity = 0.7;
+    invalidate();
     return () => {
       scene.environment = null;
       environment.dispose();
       generator.dispose();
     };
-  }, [gl, scene]);
+  }, [gl, scene, invalidate]);
 
   return (
     <>

@@ -61,9 +61,9 @@ export function SceneDirector({ progressRef, overlayRef, anchorRefs, animated }:
   const shownStepRef = useRef(0);
   const projected = useMemo(() => new THREE.Vector3(), []);
 
-  useFrame(({ camera, size }) => {
+  useFrame(({ camera, size }, delta) => {
     const progress = progressRef.current;
-    progress.current += (progress.target - progress.current) * SMOOTHING;
+    progress.current += (progress.target - progress.current) * (1 - Math.pow(1 - SMOOTHING, delta * 60));
     const p = progress.current;
     const stacking = stackingProgress(p);
 
