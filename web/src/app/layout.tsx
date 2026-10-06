@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
-import { Inter, Newsreader } from "next/font/google";
+import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const geist = Geist({
+  variable: "--font-geist",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
@@ -17,14 +22,14 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: "Forwardly — Forward it. We handle it.",
+  title: "Forwardly — Your contracts, checked.",
   description:
-    "Free pilot: send a contract and a supplier invoice. We find your notice deadlines and check the invoice against the contract. A person reviews every answer.",
+    "Forward a contract or an invoice. We find your notice deadlines and check what you are charged against what you agreed. Free during the pilot.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${newsreader.variable} antialiased`}>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${newsreader.variable} antialiased`}>
       <body className="flex min-h-screen flex-col font-sans leading-relaxed">
         <SiteHeader />
         <main className="flex-1">{children}</main>
