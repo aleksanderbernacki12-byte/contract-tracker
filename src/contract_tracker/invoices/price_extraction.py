@@ -1,3 +1,6 @@
+import anthropic
+
+from contract_tracker.api_extraction import run_claude_api
 from contract_tracker.extraction import run_claude_cli
 from contract_tracker.invoices.price_models import PriceTerms
 
@@ -72,5 +75,12 @@ def build_price_content(contract_text: str) -> str:
 
 
 class PriceExtractor:
+    def __init__(self, client: anthropic.Anthropic | None = None) -> None:
+        # Without a client it runs on the Claude Code subscription, which is only for synthetic test documents.
+        self.client = client
+
     def extract(self, contract_text: str) -> PriceTerms:
-        return run_claude_cli(PRICE_SYSTEM_PROMPT, build_price_content(contract_text), PriceTerms)
+        content = build_price_content(contract_text)
+        if self.client is None:
+            return run_claude_cli(PRICE_SYSTEM_PROMPT, content, PriceTerms)
+        return run_claude_api(self.client, PRICE_SYSTEM_PROMPT, content, PriceTerms)

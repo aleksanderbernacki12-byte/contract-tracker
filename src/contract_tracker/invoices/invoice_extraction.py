@@ -1,3 +1,6 @@
+import anthropic
+
+from contract_tracker.api_extraction import run_claude_api
 from contract_tracker.extraction import run_claude_cli
 from contract_tracker.invoices.price_models import InvoiceData, PriceTerms
 from contract_tracker.review_gate import normalize_whitespace
@@ -55,5 +58,12 @@ def build_invoice_content(invoice_text: str, price_terms: PriceTerms) -> str:
 
 
 class InvoiceExtractor:
+    def __init__(self, client: anthropic.Anthropic | None = None) -> None:
+        # Without a client it runs on the Claude Code subscription, which is only for synthetic test documents.
+        self.client = client
+
     def extract(self, invoice_text: str, price_terms: PriceTerms) -> InvoiceData:
-        return run_claude_cli(INVOICE_SYSTEM_PROMPT, build_invoice_content(invoice_text, price_terms), InvoiceData)
+        content = build_invoice_content(invoice_text, price_terms)
+        if self.client is None:
+            return run_claude_cli(INVOICE_SYSTEM_PROMPT, content, InvoiceData)
+        return run_claude_api(self.client, INVOICE_SYSTEM_PROMPT, content, InvoiceData)

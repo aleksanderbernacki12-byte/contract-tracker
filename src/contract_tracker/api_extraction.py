@@ -1,4 +1,5 @@
 import anthropic
+from pydantic import BaseModel
 
 from contract_tracker.extraction import SYSTEM_PROMPT, ExtractionError, SenderContext, build_user_content
 from contract_tracker.mailbot.config import ANTHROPIC_KEYCHAIN_SERVICE, keychain_secret
@@ -8,26 +9,36 @@ API_MODEL = "claude-opus-5-5"
 MAX_TOKENS = 16000
 
 
+def run_claude_api[SchemaT: BaseModel](
+    client: anthropic.Anthropic, system_prompt: str, user_content: str, schema: type[SchemaT]
+) -> SchemaT:
+    try:
+        response = client.messages.parse(
+            model=API_MODEL,
+            max_tokens=MAX_TOKENS,
+            system=system_prompt,
+            messages=[{"role": "user", "content": user_content}],
+            output_format=schema,
+        )
+    except anthropic.APIError as error:
+        raise ExtractionError(str(error)) from error
+    if response.stop_reason == "refusal" or response.parsed_output is None:
+        raise ExtractionError(f"no structured output, stop_reason={response.stop_reason}")
+    return response.parsed_output
+
+
 class ApiExtractor:
     def __init__(self, client: anthropic.Anthropic) -> None:
         self.client = client
 
     def extract(self, contract_text: str, sender: SenderContext) -> ExtractedTerms:
-        try:
-            response = self.client.messages.parse(
-                model=API_MODEL,
-                max_tokens=MAX_TOKENS,
-                system=SYSTEM_PROMPT,
-                messages=[{"role": "user", "content": build_user_content(contract_text, sender)}],
-                output_format=ExtractedTerms,
-            )
-        except anthropic.APIError as error:
-            raise ExtractionError(str(error)) from error
-        if response.stop_reason == "refusal" or response.parsed_output is None:
-            raise ExtractionError(f"no structured output, stop_reason={response.stop_reason}")
-        return response.parsed_output
+        return run_claude_api(self.client, SYSTEM_PROMPT, build_user_content(contract_text, sender), ExtractedTerms)
+
+
+def anthropic_client(account: str) -> anthropic.Anthropic:
+    # The key lives in the Keychain under the bot's address, like the Gmail app password.
+    return anthropic.Anthropic(api_key=keychain_secret(ANTHROPIC_KEYCHAIN_SERVICE, account))
 
 
 def build_api_extractor(account: str) -> ApiExtractor:
-    # The key lives in the Keychain under the bot's address, like the Gmail app password.
-    return ApiExtractor(anthropic.Anthropic(api_key=keychain_secret(ANTHROPIC_KEYCHAIN_SERVICE, account)))
+    return ApiExtractor(anthropic_client(account))

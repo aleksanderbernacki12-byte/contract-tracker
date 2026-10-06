@@ -6,7 +6,11 @@ import pytest
 
 from contract_tracker.api_extraction import API_MODEL, ApiExtractor
 from contract_tracker.extraction import ExtractionError, SenderContext
+from contract_tracker.invoices.invoice_extraction import INVOICE_SYSTEM_PROMPT, InvoiceExtractor
+from contract_tracker.invoices.price_extraction import PRICE_SYSTEM_PROMPT, PriceExtractor
+from contract_tracker.invoices.price_models import InvoiceData, PriceTerms
 from contract_tracker.models import ExtractedTerms
+from tests.invoices.helpers import invoice, invoice_line, price_terms
 
 SENDER = SenderContext("anna@exempelgarden.se", "Anna", "Mvh Anna")
 TERMS = ExtractedTerms.model_validate({
@@ -52,3 +56,32 @@ def test_api_error_becomes_extraction_error() -> None:
     messages = FakeMessages(error=anthropic.APIConnectionError(request=cast(Any, None)))
     with pytest.raises(ExtractionError):
         extractor_with(messages).extract("text", SENDER)
+
+
+def client_with(messages: FakeMessages) -> anthropic.Anthropic:
+    return cast(anthropic.Anthropic, SimpleNamespace(messages=messages))
+
+
+def test_price_extractor_with_a_client_sends_the_price_prompt_to_the_api() -> None:
+    parsed = price_terms()
+    messages = FakeMessages(SimpleNamespace(stop_reason="end_turn", parsed_output=parsed))
+    assert PriceExtractor(client_with(messages)).extract("§ 2 Avgift") == parsed
+    assert messages.kwargs["model"] == API_MODEL
+    assert messages.kwargs["system"] == PRICE_SYSTEM_PROMPT
+    assert messages.kwargs["output_format"] is PriceTerms
+    assert messages.kwargs["messages"][0]["content"].endswith("§ 2 Avgift")
+
+
+def test_invoice_extractor_with_a_client_sends_the_invoice_prompt_to_the_api() -> None:
+    parsed = invoice([invoice_line("14500.00")])
+    messages = FakeMessages(SimpleNamespace(stop_reason="end_turn", parsed_output=parsed))
+    assert InvoiceExtractor(client_with(messages)).extract("Faktura 1001", price_terms()) == parsed
+    assert messages.kwargs["system"] == INVOICE_SYSTEM_PROMPT
+    assert messages.kwargs["output_format"] is InvoiceData
+    assert "Faktura 1001" in messages.kwargs["messages"][0]["content"]
+
+
+def test_price_extractor_api_refusal_becomes_extraction_error() -> None:
+    messages = FakeMessages(SimpleNamespace(stop_reason="refusal", parsed_output=None))
+    with pytest.raises(ExtractionError):
+        PriceExtractor(client_with(messages)).extract("text")
