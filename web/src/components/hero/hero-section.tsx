@@ -57,7 +57,7 @@ export function HeroSection() {
         className={animated ? "sticky top-[72px] h-[calc(100svh-72px)] overflow-hidden" : "relative h-[78svh] overflow-hidden"}
       >
         {mode !== "text" && fonts && (
-          <div aria-hidden="true" className="absolute inset-0">
+          <div aria-hidden="true" className={animated ? "absolute inset-0" : "absolute inset-x-0 top-0 bottom-[42%]"}>
             <PaperScene
               progressRef={progressRef}
               overlayRef={stageRef}

@@ -68,7 +68,7 @@ export function SceneDirector({ progressRef, overlayRef, anchorRefs, animated }:
     const stacking = stackingProgress(p);
 
     if (camera instanceof THREE.PerspectiveCamera) {
-      const fov = size.width < size.height ? 50 : 34;
+      const fov = size.width < size.height ? 76 : 34;
       if (camera.fov !== fov) {
         camera.fov = fov;
         camera.updateProjectionMatrix();
