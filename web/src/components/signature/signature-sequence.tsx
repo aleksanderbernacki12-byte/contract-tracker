@@ -165,21 +165,20 @@ function AnimatedSequence() {
 
 function SequenceCaptions() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[3vh] z-10 min-[900px]:top-[5vh]">
+    <div className="pointer-events-none absolute inset-x-0 top-[3vh] z-10 min-[900px]:top-[5vh]">
       {SEQUENCE_STEPS.map((step, index) => (
         <div key={step.lead} data-part="caption" className="absolute inset-x-0 px-5 text-center opacity-0">
-          <p className="font-mono text-xs tracking-[0.12em] text-ink-soft">
+          <p aria-hidden="true" className="font-mono text-xs tracking-[0.12em] text-ink-soft">
             0{index + 1} / 0{SEQUENCE_STEPS.length}
           </p>
-          <p className="mt-2 font-serif text-2xl font-light leading-[1.1] tracking-[-0.02em] min-[900px]:text-[clamp(26px,2.8vw,38px)]">
+          <p aria-hidden="true" className="mt-2 font-serif text-2xl font-light leading-[1.1] tracking-[-0.02em] min-[900px]:text-[clamp(26px,2.8vw,38px)]">
             {step.lead}
             {step.emphasis && <em className="text-seal">{step.emphasis}</em>}
           </p>
-          <p className="mt-1.5 text-[15.5px] text-ink-soft">{step.text}</p>
+          <p aria-hidden="true" className="mt-1.5 text-[15.5px] text-ink-soft">{step.text}</p>
           {index === SEQUENCE_STEPS.length - 1 && (
             <Link
               href="/free-check"
-              tabIndex={-1}
               className="pointer-events-auto mt-[18px] hidden rounded-lg bg-ink px-5 py-3 text-[15px] font-medium text-paper hover:bg-ink/85 min-[900px]:inline-block"
             >
               Request a free check
