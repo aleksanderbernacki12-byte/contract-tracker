@@ -9,7 +9,7 @@ export function HeroCopy() {
       <p className="mt-3 max-w-[26em] text-base text-ink-soft min-[900px]:mt-[22px] min-[900px]:text-lg">
         We check contract deadlines and invoice prices against what you signed, with the source clause attached.
       </p>
-      <div className="mt-[18px] flex flex-wrap gap-3 min-[900px]:mt-[30px]">
+      <div data-part="hero-actions" className="mt-[18px] flex flex-wrap gap-3 min-[900px]:mt-[30px]">
         <Link
           href="/free-check"
           className="rounded-lg bg-ink px-5 py-3 text-[15px] font-medium text-paper hover:bg-ink/85"

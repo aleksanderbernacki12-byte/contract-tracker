@@ -23,6 +23,7 @@ const CARRIER_TEXT_FADE = { start: 0.35, end: 0.8 } as const;
 
 export type SequenceParts = {
   hero: HTMLElement;
+  heroActions: HTMLElement;
   document: HTMLElement;
   sheet: HTMLElement;
   backSheets: HTMLElement[];
@@ -50,6 +51,7 @@ export type SequenceParts = {
 export function collectSequenceParts(stage: HTMLElement): SequenceParts {
   return {
     hero: requirePart(stage, "hero"),
+    heroActions: requirePart(stage, "hero-actions"),
     document: requirePart(stage, "document"),
     sheet: requirePart(stage, "sheet"),
     backSheets: requireParts(stage, "back-sheet"),
@@ -114,7 +116,7 @@ export function applyFrame(stage: HTMLElement, parts: SequenceParts, progress: n
 
   setOpacity(parts.hero, frame.heroOpacity);
   parts.hero.style.transform = `translateY(${-HERO_LIFT[layout] * frame.heroLift}px)`;
-  parts.hero.style.visibility = frame.heroOpacity === 0 ? "hidden" : "";
+  parts.heroActions.style.visibility = frame.heroOpacity === 0 ? "hidden" : "";
   parts.hero.style.pointerEvents = frame.heroOpacity < 0.5 ? "none" : "";
 
   parts.document.style.opacity = "1";
