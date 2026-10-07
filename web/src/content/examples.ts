@@ -31,7 +31,7 @@ export type DeadlineExample = {
 };
 
 const NOTICE_SENTENCE: Sentence = {
-  text: "It renews for 12 months at a time unless terminated three months before the end of the term.",
+  text: "The agreement renews for 12 months at a time unless terminated three months before the end of the term.",
   keyPhrase: "three months before the end of the term",
 };
 
