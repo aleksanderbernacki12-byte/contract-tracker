@@ -13,21 +13,27 @@ import { StaticSequence } from "./static-sequence";
 import { WireOverlay } from "./wire-overlay";
 
 const HEADER_HEIGHT = 72;
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+// Below these sizes the animated final frame cuts off the calendar card or lets the caption, labels and contract collide.
+const STATIC_SEQUENCE_QUERY = [
+  "(prefers-reduced-motion: reduce)",
+  "(width < 900px) and (height < 1300px)",
+  "(width < 1300px) and (height < 960px)",
+  "(height < 800px)",
+].join(", ");
 
-function subscribeToMotionPreference(onChange: () => void): () => void {
-  const query = window.matchMedia(REDUCED_MOTION_QUERY);
+function subscribeToStaticSequenceQuery(onChange: () => void): () => void {
+  const query = window.matchMedia(STATIC_SEQUENCE_QUERY);
   query.addEventListener("change", onChange);
   return () => query.removeEventListener("change", onChange);
 }
 
-function prefersReducedMotion(): boolean {
-  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+function prefersStaticSequence(): boolean {
+  return window.matchMedia(STATIC_SEQUENCE_QUERY).matches;
 }
 
 export function SignatureSequence() {
-  const reducedMotion = useSyncExternalStore(subscribeToMotionPreference, prefersReducedMotion, () => false);
-  return reducedMotion ? <StaticSequence /> : <AnimatedSequence />;
+  const staticSequence = useSyncExternalStore(subscribeToStaticSequenceQuery, prefersStaticSequence, () => false);
+  return staticSequence ? <StaticSequence /> : <AnimatedSequence />;
 }
 
 function AnimatedSequence() {
