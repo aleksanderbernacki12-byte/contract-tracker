@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { CAPTION_WINDOWS, TIMELINE_RANGE, easeInOutCubic, layoutFor, sequenceFrame, timelineOffset } from "./sequence-timeline";
+import {
+  CAPTION_WINDOWS,
+  TIMELINE_RANGE,
+  easeInOutCubic,
+  layoutFor,
+  sequenceFrame,
+  timelineOffset,
+  wideDocumentFit,
+} from "./sequence-timeline";
 
 const samples = Array.from({ length: 1001 }, (_, index) => index / 1000);
 
@@ -98,6 +106,27 @@ describe("choreography order", () => {
         expect(frame.card).toBeGreaterThan(0.9);
       }
     }
+  });
+});
+
+describe("wideDocumentFit", () => {
+  it("leaves the contract alone when it already sits below the captions", () => {
+    expect(wideDocumentFit(928, 147, 483, 574)).toEqual({ scale: 1, offsetY: 0 });
+  });
+
+  it("only moves the contract down when it fits but would touch the captions", () => {
+    const fit = wideDocumentFit(828, 142, 431, 574);
+    expect(fit.scale).toBe(1);
+    expect(fit.offsetY).toBeCloseTo(142 + 16 + 287 - 431);
+  });
+
+  it("shrinks the contract into the band below the captions on a short stage", () => {
+    const fit = wideDocumentFit(578, 127, 301, 574);
+    const height = 574 * fit.scale;
+    const top = 301 + fit.offsetY - height / 2;
+    expect(fit.scale).toBeLessThan(1);
+    expect(top).toBeCloseTo(127 + 16);
+    expect(top + height).toBeCloseTo(578 - 24);
   });
 });
 

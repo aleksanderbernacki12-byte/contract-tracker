@@ -106,6 +106,25 @@ function documentPose(focus: number, slide: number, layout: SequenceLayout): Doc
   };
 }
 
+export type DocumentFit = { scale: number; offsetY: number };
+
+const WIDE_CAPTION_GAP = 16;
+const WIDE_BOTTOM_GAP = 24;
+
+// On short wide screens the contract at full size would run under the captions, so it shrinks into the band
+// between the caption text and the bottom of the stage and moves down just enough to clear the captions.
+export function wideDocumentFit(
+  stageHeight: number,
+  captionBottom: number,
+  documentCenter: number,
+  documentHeight: number,
+): DocumentFit {
+  const bandTop = captionBottom + WIDE_CAPTION_GAP;
+  const bandBottom = stageHeight - WIDE_BOTTOM_GAP;
+  const scale = Math.min(1, (bandBottom - bandTop) / documentHeight);
+  return { scale, offsetY: Math.max(0, bandTop + (documentHeight * scale) / 2 - documentCenter) };
+}
+
 export function sequenceFrame(progress: number, layout: SequenceLayout): SequenceFrame {
   const focus = eased(progress, [0.04, 0.24]);
   const slide = eased(progress, [0.47, 0.58]);

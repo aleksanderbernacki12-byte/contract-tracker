@@ -17,8 +17,8 @@ const HEADER_HEIGHT = 72;
 const STATIC_SEQUENCE_QUERY = [
   "(prefers-reduced-motion: reduce)",
   "(width < 900px) and (height < 1300px)",
-  "(width < 1300px) and (height < 960px)",
-  "(height < 800px)",
+  "(width < 1000px) and (height < 660px)",
+  "(height < 640px)",
 ].join(", ");
 
 function subscribeToStaticSequenceQuery(onChange: () => void): () => void {
@@ -181,11 +181,14 @@ function SequenceCaptions() {
             {step.lead}
             {step.emphasis && <em className="text-seal">{step.emphasis}</em>}
           </p>
-          <p aria-hidden="true" className="mt-1.5 text-[15.5px] text-ink-soft">{step.text}</p>
+          <p data-part="caption-text" aria-hidden="true" className="mt-1.5 text-[15.5px] text-ink-soft">
+            {step.text}
+          </p>
           {index === SEQUENCE_STEPS.length - 1 && (
+            // On shorter stages the button would cover the contract or the timeline; the header still links to the free check.
             <Link
               href="/free-check"
-              className="pointer-events-auto mt-[18px] hidden rounded-lg bg-ink px-5 py-3 text-[15px] font-medium text-paper hover:bg-ink/85 min-[900px]:inline-block"
+              className="pointer-events-auto mt-[18px] hidden rounded-lg bg-ink px-5 py-3 text-[15px] font-medium text-paper hover:bg-ink/85 min-[900px]:inline-block [@media(height<800px),(width<1300px)_and_(height<960px)]:hidden"
             >
               Request a free check
             </Link>

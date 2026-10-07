@@ -10,6 +10,9 @@ import {
   lerp,
   sequenceFrame,
   timelineOffset,
+  wideDocumentFit,
+  type DocumentFit,
+  type SequenceLayout,
 } from "./sequence-timeline";
 import { collectWireParts, drawWire, firstLineBox, relativeBox, type Box, type WireParts } from "./sequence-wire";
 
@@ -28,6 +31,7 @@ export type SequenceParts = {
   sheet: HTMLElement;
   backSheets: HTMLElement[];
   captions: HTMLElement[];
+  captionTexts: HTMLElement[];
   railMarks: HTMLElement[];
   highlights: HTMLElement[];
   keyPhrases: HTMLElement[];
@@ -56,6 +60,7 @@ export function collectSequenceParts(stage: HTMLElement): SequenceParts {
     sheet: requirePart(stage, "sheet"),
     backSheets: requireParts(stage, "back-sheet"),
     captions: requireParts(stage, "caption"),
+    captionTexts: requireParts(stage, "caption-text"),
     railMarks: requireParts(stage, "rail-mark"),
     highlights: requireParts(stage, "highlight"),
     keyPhrases: requireParts(stage, "key-phrase"),
@@ -105,14 +110,30 @@ function placeCarrier(
   carrier.style.setProperty("--carrier-text-scale", String(lerp(sourceTextScale, 1, flight)));
 }
 
+function bottomWithin(element: HTMLElement, ancestor: HTMLElement): number {
+  let bottom = element.offsetHeight;
+  for (let node: Element | null = element; node instanceof HTMLElement && node !== ancestor; node = node.offsetParent) {
+    bottom += node.offsetTop;
+  }
+  return bottom;
+}
+
+function documentFit(stage: HTMLElement, parts: SequenceParts, layout: SequenceLayout): DocumentFit {
+  if (layout === "narrow") {
+    return { scale: Math.min(1, (stage.clientWidth - NARROW_GUTTER) / DOCUMENT_WIDTH), offsetY: 0 };
+  }
+  const captionBottom = Math.max(...parts.captionTexts.map((text) => bottomWithin(text, stage)));
+  return wideDocumentFit(stage.clientHeight, captionBottom, parts.document.offsetTop, parts.document.offsetHeight);
+}
+
 export function applyFrame(stage: HTMLElement, parts: SequenceParts, progress: number): void {
   const width = stage.clientWidth;
   const height = stage.clientHeight;
   const layout = layoutFor(window.innerWidth);
   const frame = sequenceFrame(progress, layout);
-  const fit = layout === "wide" ? 1 : Math.min(1, (width - NARROW_GUTTER) / DOCUMENT_WIDTH);
+  const fit = documentFit(stage, parts, layout);
   const pose = frame.documentPose;
-  const textScale = pose.scale * fit;
+  const textScale = pose.scale * fit.scale;
 
   setOpacity(parts.hero, frame.heroOpacity);
   parts.hero.style.transform = `translateY(${-HERO_LIFT[layout] * frame.heroLift}px)`;
@@ -121,8 +142,8 @@ export function applyFrame(stage: HTMLElement, parts: SequenceParts, progress: n
 
   parts.document.style.opacity = "1";
   parts.document.style.transform =
-    `translate3d(${pose.x * width}px, ${pose.y * height}px, ${pose.z}px) ` +
-    `rotateX(${pose.rotateX}deg) rotateZ(${pose.rotateZ}deg) scale(${pose.scale * fit})`;
+    `translate3d(${pose.x * width}px, ${pose.y * height + fit.offsetY}px, ${pose.z}px) ` +
+    `rotateX(${pose.rotateX}deg) rotateZ(${pose.rotateZ}deg) scale(${textScale})`;
   const lift = frame.documentLift;
   parts.sheet.style.boxShadow =
     `0 ${lerp(24, 70, lift)}px ${lerp(40, 100, lift)}px -36px rgba(23, 25, 30, ${lerp(0.3, 0.42, lift)}), ` +
