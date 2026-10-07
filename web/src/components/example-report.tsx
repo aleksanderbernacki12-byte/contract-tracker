@@ -89,7 +89,7 @@ export function ExampleReport() {
             <div
               role="img"
               aria-label="Checked: every figure verified"
-              className="grid size-[82px] flex-none -rotate-10 place-items-center rounded-full border-2 border-seal text-center text-seal"
+              className="grid size-[92px] flex-none -rotate-10 place-items-center rounded-full border-2 border-seal text-center text-seal"
             >
               <span>
                 <span className="block font-serif text-[13px] font-medium tracking-[0.08em]">CHECKED</span>

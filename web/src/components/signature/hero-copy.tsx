@@ -17,7 +17,7 @@ export function HeroCopy({ titleId }: { titleId: string }) {
           Request a free check
         </Link>
         <Link
-          href="/services/contract-deadlines"
+          href="#example"
           className="rounded-lg px-5 py-3 text-[15px] font-medium text-ink shadow-[inset_0_0_0_1px_rgba(23,25,30,0.25)] hover:bg-ink/5"
         >
           See an example

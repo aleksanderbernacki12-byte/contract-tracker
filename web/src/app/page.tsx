@@ -1,39 +1,32 @@
 import Link from "next/link";
-import { SignatureSequence } from "@/components/signature/signature-sequence";
+import { ExampleReport } from "@/components/example-report";
 import { InvoiceComparison } from "@/components/invoice-comparison";
+import { PhotoBand } from "@/components/photo-band";
+import { PilotTerms } from "@/components/pilot-terms";
+import { SignatureSequence } from "@/components/signature/signature-sequence";
+import { TrustSection } from "@/components/trust-section";
 
 export default function HomePage() {
   return (
     <>
       <SignatureSequence />
       <InvoiceComparison />
+      <PhotoBand />
+      <ExampleReport />
+      <TrustSection />
+      <PilotTerms />
 
-      <section className="page-container py-32 text-center md:py-44">
-        <h2 className="mx-auto max-w-[16em] text-[clamp(36px,5vw,68px)] leading-[1.02]">
-          AI proposes. Software verifies. <em className="text-seal">A person approves.</em>
+      <section className="page-container py-28 text-center md:py-32">
+        <h2 className="text-[clamp(36px,4.6vw,62px)] leading-[1.04]">
+          Start with <mark className="marker bg-transparent text-ink">one contract</mark>.
         </h2>
-        <p className="mx-auto mt-6 max-w-[34em] text-lg text-ink-soft">
-          Software recomputes every date and amount. When a document is unclear, we say so instead of guessing.
-        </p>
+        <p className="mb-8 mt-3.5 text-lg text-ink-soft">We reply within two working days.</p>
         <Link
-          href="/security"
-          className="mt-8 inline-block text-[15px] font-medium underline decoration-highlight decoration-[3px] underline-offset-[6px] hover:decoration-seal"
+          href="/free-check"
+          className="inline-block rounded-lg bg-ink px-6 py-3.5 text-[15px] font-medium text-paper hover:bg-ink/85"
         >
-          How we handle your documents →
+          Request a free check
         </Link>
-      </section>
-
-      <section className="border-t border-line">
-        <div className="page-container py-28 text-center md:py-36">
-          <h2 className="text-[clamp(34px,4.4vw,58px)] leading-[1.04]">Start with one contract.</h2>
-          <p className="mt-5 text-lg text-ink-soft">Free during the pilot. A personal reply within two working days.</p>
-          <Link
-            href="/free-check"
-            className="mt-9 inline-block rounded-lg bg-ink px-6 py-3.5 text-[15px] font-medium text-paper hover:bg-ink/85"
-          >
-            Request a free check
-          </Link>
-        </div>
       </section>
     </>
   );
