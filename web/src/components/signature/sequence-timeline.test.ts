@@ -130,6 +130,11 @@ describe("wideDocumentFit", () => {
     expect(top).toBeCloseTo(127 + 16);
     expect(top + height).toBeCloseTo(578 - 24);
   });
+
+  it("keeps a usable scale when the band below the captions is empty or the contract has no height", () => {
+    expect(wideDocumentFit(300, 400, 150, 574).scale).toBe(0.5);
+    expect(wideDocumentFit(300, 400, 150, 0)).toEqual({ scale: 1, offsetY: 0 });
+  });
 });
 
 describe("timelineOffset", () => {

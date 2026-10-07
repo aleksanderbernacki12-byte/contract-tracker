@@ -119,6 +119,7 @@ export type DocumentFit = { scale: number; offsetY: number };
 
 const WIDE_CAPTION_GAP = 16;
 const WIDE_BOTTOM_GAP = 24;
+const MIN_WIDE_DOCUMENT_SCALE = 0.5;
 
 // On short wide screens the contract at full size would run under the captions, so it shrinks into the band
 // between the caption text and the bottom of the stage and moves down just enough to clear the captions.
@@ -130,7 +131,10 @@ export function wideDocumentFit(
 ): DocumentFit {
   const bandTop = captionBottom + WIDE_CAPTION_GAP;
   const bandBottom = stageHeight - WIDE_BOTTOM_GAP;
-  const scale = Math.min(1, (bandBottom - bandTop) / documentHeight);
+  if (documentHeight <= 0) {
+    return { scale: 1, offsetY: 0 };
+  }
+  const scale = Math.min(1, Math.max(MIN_WIDE_DOCUMENT_SCALE, (bandBottom - bandTop) / documentHeight));
   return { scale, offsetY: Math.max(0, bandTop + (documentHeight * scale) / 2 - documentCenter) };
 }
 
