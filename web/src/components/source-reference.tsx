@@ -46,7 +46,7 @@ export function SourceReference({ trail }: { trail: SourceTrail }) {
         role="region"
         aria-label={`Source ${trail.reference}`}
         hidden={!open}
-        className="absolute left-0 top-full z-20 mt-2 block w-[min(320px,calc(100vw-48px))] rounded-xl bg-sheet p-4 text-left shadow-[0_30px_50px_-28px_rgba(0,0,0,0.45),0_0_0_1px_rgba(23,25,30,0.1)] md:left-full md:top-0 md:ml-3 md:mt-0"
+        className="absolute left-0 top-full z-20 mt-2 block w-[min(320px,calc(100vw-48px))] rounded-xl bg-sheet p-4 text-left text-ink shadow-[0_30px_50px_-28px_rgba(0,0,0,0.45),0_0_0_1px_rgba(23,25,30,0.1)] md:left-full md:top-0 md:ml-3 md:mt-0"
       >
         <span className="block font-mono text-[10.5px] uppercase tracking-[0.12em] text-ink-soft">
           Source · {trail.reference} {trail.heading}
