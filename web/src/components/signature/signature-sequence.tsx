@@ -72,13 +72,14 @@ function AnimatedSequence() {
 
     function handleScroll() {
       readScroll();
-      if (frameRequest === 0) {
+      if (frameRequest === 0 && target !== current) {
         frameRequest = requestAnimationFrame(step);
       }
     }
 
     function handleResize() {
       readScroll();
+      current = target;
       render();
     }
 
