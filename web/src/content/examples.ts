@@ -125,6 +125,8 @@ export const PERIOD_CHECK = {
   charged: 2450,
 } as const;
 
+export const REVIEW_CHECK = { windowCleaning: 900 } as const;
+
 export type ComparisonContractLine = { reference: string; heading: string; text: string; highlight?: string };
 export type ComparisonInvoiceLine = { description: string; amount: number; highlighted?: boolean };
 export type ComparisonRow = { contract?: ComparisonContractLine; invoice?: ComparisonInvoiceLine };
@@ -183,6 +185,18 @@ const FACILITY_SERVICES: ComparisonInvoiceLine = { description: "Facility servic
 const overchargeConclusion = `Overcharge SEK ${formatAmount(PRICE_CHECK.overcharge)} a month`;
 const outsidePeriodConclusion = `Billed outside the contract period: SEK ${formatAmount(PERIOD_CHECK.charged)}`;
 
+export const PRICE_ADJUSTMENT_TRAIL: SourceTrail = {
+  reference: PRICE_ADJUSTMENT_LINE.reference,
+  heading: PRICE_ADJUSTMENT_LINE.heading,
+  quote: PRICE_ADJUSTMENT_LINE.text,
+  phrase: `capped at ${PRICE_CHECK.capPercent} % a year`,
+  calculation: [
+    `${formatAmount(PRICE_CHECK.monthlyFee)} × ${((100 + PRICE_CHECK.capPercent) / 100).toFixed(2)} = ${formatAmount(PRICE_CHECK.allowedAfterIndexation)}`,
+    `${formatAmount(PRICE_CHECK.charged)} − ${formatAmount(PRICE_CHECK.allowedAfterIndexation)} = ${formatAmount(PRICE_CHECK.overcharge)}`,
+  ],
+  conclusion: overchargeConclusion,
+};
+
 export const INVOICE_COMPARISONS: readonly InvoiceComparisonExample[] = [
   {
     id: "over-price",
@@ -208,17 +222,7 @@ export const INVOICE_COMPARISONS: readonly InvoiceComparisonExample[] = [
         { label: "Charged", amount: PRICE_CHECK.charged },
       ],
       verdict: { label: "Overcharge", amount: PRICE_CHECK.overcharge, suffix: "a month" },
-      source: {
-        reference: PRICE_ADJUSTMENT_LINE.reference,
-        heading: PRICE_ADJUSTMENT_LINE.heading,
-        quote: PRICE_ADJUSTMENT_LINE.text,
-        phrase: `capped at ${PRICE_CHECK.capPercent} % a year`,
-        calculation: [
-          `${formatAmount(PRICE_CHECK.monthlyFee)} × ${((100 + PRICE_CHECK.capPercent) / 100).toFixed(2)} = ${formatAmount(PRICE_CHECK.allowedAfterIndexation)}`,
-          `${formatAmount(PRICE_CHECK.charged)} − ${formatAmount(PRICE_CHECK.allowedAfterIndexation)} = ${formatAmount(PRICE_CHECK.overcharge)}`,
-        ],
-        conclusion: overchargeConclusion,
-      },
+      source: PRICE_ADJUSTMENT_TRAIL,
     },
   },
   {
@@ -254,7 +258,7 @@ export const INVOICE_COMPARISONS: readonly InvoiceComparisonExample[] = [
     invoice: NORTHWIND_INVOICE,
     rows: [
       { contract: FEE_LINE, invoice: FACILITY_SERVICES },
-      { invoice: { description: "Window cleaning", amount: 900 } },
+      { invoice: { description: "Window cleaning", amount: REVIEW_CHECK.windowCleaning } },
     ],
     linkedRow: null,
     reviewRow: 1,
@@ -267,3 +271,71 @@ export const INVOICE_COMPARISONS: readonly InvoiceComparisonExample[] = [
     },
   },
 ];
+
+const FEE_TRAIL: SourceTrail = {
+  reference: FEE_LINE.reference,
+  heading: FEE_LINE.heading,
+  quote: FEE_LINE.text,
+  phrase: `SEK ${formatAmount(PRICE_CHECK.monthlyFee)}`,
+  calculation: [
+    `Charged: ${formatAmount(PRICE_CHECK.monthlyFee)}`,
+    `Contract allows: ${formatAmount(PRICE_CHECK.monthlyFee)}`,
+  ],
+  conclusion: "Verified",
+};
+
+export type ReportStatus = "verified" | "over" | "needs-review";
+
+export type ReportLine = {
+  description: string;
+  charged: number;
+  allowed: number | null;
+  basis: string;
+  source?: SourceTrail;
+  status: ReportStatus;
+  statusLabel: string;
+};
+
+export type CheckReport = {
+  invoice: string;
+  against: string;
+  period: string;
+  lines: readonly ReportLine[];
+  signoff: string;
+};
+
+export const CHECK_REPORT: CheckReport = {
+  invoice: `${NORTHWIND_INVOICE.title} · Northwind Facilities`,
+  against: "Service Agreement, Dec 2025",
+  period: "March 2026",
+  lines: [
+    {
+      description: FACILITY_SERVICES.description,
+      charged: PRICE_CHECK.monthlyFee,
+      allowed: PRICE_CHECK.monthlyFee,
+      basis: "Monthly fee",
+      source: FEE_TRAIL,
+      status: "verified",
+      statusLabel: "Verified",
+    },
+    {
+      description: `Price adjustment +${PRICE_CHECK.chargedIncreasePercent} %`,
+      charged: PRICE_CHECK.chargedAdjustment,
+      allowed: PRICE_CHECK.allowedAdjustment,
+      basis: `CPI, capped at ${PRICE_CHECK.capPercent} %`,
+      source: PRICE_ADJUSTMENT_TRAIL,
+      status: "over",
+      statusLabel: `Over by SEK ${formatAmount(PRICE_CHECK.overcharge)}`,
+    },
+    {
+      description: "Window cleaning",
+      charged: REVIEW_CHECK.windowCleaning,
+      allowed: null,
+      basis: "No price for this in the contract",
+      status: "needs-review",
+      statusLabel: "Needs review",
+    },
+  ],
+  signoff:
+    "The window cleaning line has no price in the contract, so we flagged it instead of guessing. Ask Northwind which agreement it falls under.",
+};

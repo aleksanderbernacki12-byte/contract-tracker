@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { DEADLINE_EXAMPLE, INVOICE_COMPARISONS, PERIOD_CHECK, PRICE_CHECK, formatAmount, keyPhrasesOf } from "./examples";
+import {
+  CHECK_REPORT,
+  DEADLINE_EXAMPLE,
+  INVOICE_COMPARISONS,
+  PERIOD_CHECK,
+  PRICE_CHECK,
+  formatAmount,
+  keyPhrasesOf,
+} from "./examples";
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -161,6 +169,52 @@ describe("the invoice comparisons", () => {
       if (example.linkedRow !== null) {
         expect(example.rows[example.linkedRow].contract).toBeDefined();
       }
+    }
+  });
+});
+
+describe("the check report", () => {
+  const lines = CHECK_REPORT.lines;
+
+  it("charges what invoice 4471 shows in the comparisons", () => {
+    const invoiceLines = INVOICE_COMPARISONS.filter((example) => example.invoice.title === "Invoice 4471").flatMap(
+      (example) => example.rows.flatMap((row) => (row.invoice ? [row.invoice] : [])),
+    );
+    for (const line of lines) {
+      expect(invoiceLines).toContainEqual(expect.objectContaining({ description: line.description, amount: line.charged }));
+    }
+  });
+
+  it("is over by exactly the overcharge", () => {
+    const overLines = lines.filter((line) => line.status === "over");
+    expect(overLines).toHaveLength(1);
+    const [overLine] = overLines;
+    expect(overLine.charged - (overLine.allowed ?? 0)).toBe(PRICE_CHECK.overcharge);
+    expect(overLine.statusLabel).toBe(`Over by SEK ${formatAmount(PRICE_CHECK.overcharge)}`);
+  });
+
+  it("verifies only lines charged at what the contract allows", () => {
+    for (const line of lines.filter((candidate) => candidate.status === "verified")) {
+      expect(line.charged).toBe(line.allowed);
+    }
+  });
+
+  it("sends exactly the unpriced lines to review", () => {
+    for (const line of lines) {
+      expect(line.allowed === null).toBe(line.status === "needs-review");
+    }
+  });
+
+  it("quotes every report source word for word", () => {
+    const contractLines = INVOICE_COMPARISONS.flatMap((example) =>
+      example.rows.flatMap((row) => (row.contract ? [row.contract] : [])),
+    );
+    for (const line of lines) {
+      if (!line.source) continue;
+      expect(contractLines).toContainEqual(
+        expect.objectContaining({ reference: line.source.reference, text: line.source.quote }),
+      );
+      expect(line.source.quote).toContain(line.source.phrase);
     }
   });
 });
