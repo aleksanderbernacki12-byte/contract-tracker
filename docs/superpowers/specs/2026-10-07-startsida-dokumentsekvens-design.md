@@ -79,7 +79,7 @@ Bildtexterna ligger centrerat överst på scenen och har en räknare i Geist Mon
 
 ### Koreografi
 
-Koreografin gäller den animerade versionen (se "När den statiska versionen visas"). Spåret är 340vh på bred skärm och 300vh på smal, med en scen som sitter fast (`position: sticky`, 100vh). Scrollen ger ett värde `p` mellan 0 och 1. Det utjämnas med faktorn 0,12 per bildruta. Alla övergångar använder `easeInOutCubic`.
+Koreografin gäller den animerade versionen (se "När den statiska versionen visas"). Spåret är 340vh på bred skärm och 300vh på smal, med en scen som sitter fast (`position: sticky` under den 72px höga headern, höjd `100svh − 72px`). Scrollen ger ett värde `p` mellan 0 och 1. Det utjämnas med faktorn 0,12 per bildruta. Alla övergångar använder `easeInOutCubic`.
 
 | p | Händelse |
 |---|---|
