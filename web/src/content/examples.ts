@@ -101,3 +101,169 @@ export function keyPhrasesOf(clauses: readonly ContractClause[]): string[] {
     clause.sentences.flatMap((sentence) => (sentence.keyPhrase ? [sentence.keyPhrase] : [])),
   );
 }
+
+const AMOUNT_FORMAT = new Intl.NumberFormat("en-US");
+
+export function formatAmount(amount: number): string {
+  return AMOUNT_FORMAT.format(amount);
+}
+
+export const PRICE_CHECK = {
+  monthlyFee: 4200,
+  capPercent: 3,
+  chargedIncreasePercent: 6.1,
+  chargedAdjustment: 256,
+  allowedAdjustment: 126,
+  allowedAfterIndexation: 4326,
+  charged: 4456,
+  overcharge: 130,
+} as const;
+
+export const PERIOD_CHECK = {
+  contractEnds: "2026-08-31",
+  invoicePeriodStart: "2026-09-01",
+  charged: 2450,
+} as const;
+
+export type ComparisonContractLine = { reference: string; heading: string; text: string; highlight?: string };
+export type ComparisonInvoiceLine = { description: string; amount: number; highlighted?: boolean };
+export type ComparisonRow = { contract?: ComparisonContractLine; invoice?: ComparisonInvoiceLine };
+
+export type SourceTrail = {
+  reference: string;
+  heading: string;
+  quote: string;
+  phrase: string;
+  calculation: readonly string[];
+  conclusion: string;
+};
+
+export type ComparisonVerdict = { label: string; amount?: number; suffix?: string; explanation?: string };
+
+export type InvoiceComparisonExample = {
+  id: "over-price" | "after-end" | "needs-review";
+  tabLabel: string;
+  contract: { title: string; subtitle: string };
+  invoice: { title: string; subtitle: string };
+  rows: readonly ComparisonRow[];
+  linkedRow: number | null;
+  reviewRow: number | null;
+  result: {
+    details: readonly { label: string; amount: number }[];
+    verdict: ComparisonVerdict;
+    source?: SourceTrail;
+  };
+};
+
+const NORTHWIND_CONTRACT = { title: "Service Agreement", subtitle: "Northwind Facilities AB · signed Dec 2025" };
+const NORTHWIND_INVOICE = { title: "Invoice 4471", subtitle: "Northwind Facilities · March 2026" };
+
+const FEE_LINE: ComparisonContractLine = {
+  reference: "§2",
+  heading: "Fees",
+  text: `The monthly fee is SEK ${formatAmount(PRICE_CHECK.monthlyFee)}, excluding VAT.`,
+};
+
+const PRICE_ADJUSTMENT_LINE: ComparisonContractLine = {
+  reference: "§6",
+  heading: "Price adjustment",
+  text: `Prices may be adjusted once a year by CPI, capped at ${PRICE_CHECK.capPercent} % a year.`,
+  highlight: `capped at ${PRICE_CHECK.capPercent} % a year`,
+};
+
+const CONTRACT_END_LINE: ComparisonContractLine = {
+  reference: "§3",
+  heading: "Term",
+  text: "The agreement ends on 31 August 2026 without further notice.",
+  highlight: "ends on 31 August 2026",
+};
+
+const FACILITY_SERVICES: ComparisonInvoiceLine = { description: "Facility services, March", amount: PRICE_CHECK.monthlyFee };
+
+const overchargeConclusion = `Overcharge SEK ${formatAmount(PRICE_CHECK.overcharge)} a month`;
+const outsidePeriodConclusion = `Billed outside the contract period: SEK ${formatAmount(PERIOD_CHECK.charged)}`;
+
+export const INVOICE_COMPARISONS: readonly InvoiceComparisonExample[] = [
+  {
+    id: "over-price",
+    tabLabel: "Over the agreed price",
+    contract: NORTHWIND_CONTRACT,
+    invoice: NORTHWIND_INVOICE,
+    rows: [
+      { contract: FEE_LINE, invoice: FACILITY_SERVICES },
+      {
+        contract: PRICE_ADJUSTMENT_LINE,
+        invoice: {
+          description: `Price adjustment +${PRICE_CHECK.chargedIncreasePercent} %`,
+          amount: PRICE_CHECK.chargedAdjustment,
+          highlighted: true,
+        },
+      },
+    ],
+    linkedRow: 1,
+    reviewRow: null,
+    result: {
+      details: [
+        { label: "Allowed after indexation", amount: PRICE_CHECK.allowedAfterIndexation },
+        { label: "Charged", amount: PRICE_CHECK.charged },
+      ],
+      verdict: { label: "Overcharge", amount: PRICE_CHECK.overcharge, suffix: "a month" },
+      source: {
+        reference: PRICE_ADJUSTMENT_LINE.reference,
+        heading: PRICE_ADJUSTMENT_LINE.heading,
+        quote: PRICE_ADJUSTMENT_LINE.text,
+        phrase: `capped at ${PRICE_CHECK.capPercent} % a year`,
+        calculation: [
+          `${formatAmount(PRICE_CHECK.monthlyFee)} × ${((100 + PRICE_CHECK.capPercent) / 100).toFixed(2)} = ${formatAmount(PRICE_CHECK.allowedAfterIndexation)}`,
+          `${formatAmount(PRICE_CHECK.charged)} − ${formatAmount(PRICE_CHECK.allowedAfterIndexation)} = ${formatAmount(PRICE_CHECK.overcharge)}`,
+        ],
+        conclusion: overchargeConclusion,
+      },
+    },
+  },
+  {
+    id: "after-end",
+    tabLabel: "Billed after the contract ended",
+    contract: { title: "Security Agreement", subtitle: "Guardline Security AB" },
+    invoice: { title: "Invoice 2290", subtitle: "Guardline Security · September 2026" },
+    rows: [
+      {
+        contract: CONTRACT_END_LINE,
+        invoice: { description: "Security patrol, September", amount: PERIOD_CHECK.charged, highlighted: true },
+      },
+    ],
+    linkedRow: 0,
+    reviewRow: null,
+    result: {
+      details: [],
+      verdict: { label: "Billed outside the contract period:", amount: PERIOD_CHECK.charged },
+      source: {
+        reference: CONTRACT_END_LINE.reference,
+        heading: CONTRACT_END_LINE.heading,
+        quote: CONTRACT_END_LINE.text,
+        phrase: "ends on 31 August 2026",
+        calculation: ["Contract ends: 31 Aug 2026", "Invoice period: September 2026"],
+        conclusion: outsidePeriodConclusion,
+      },
+    },
+  },
+  {
+    id: "needs-review",
+    tabLabel: "Needs review",
+    contract: NORTHWIND_CONTRACT,
+    invoice: NORTHWIND_INVOICE,
+    rows: [
+      { contract: FEE_LINE, invoice: FACILITY_SERVICES },
+      { invoice: { description: "Window cleaning", amount: 900 } },
+    ],
+    linkedRow: null,
+    reviewRow: 1,
+    result: {
+      details: [],
+      verdict: {
+        label: "Needs review",
+        explanation: "No price for this line in the contract, so a person checks it instead of guessing.",
+      },
+    },
+  },
+];

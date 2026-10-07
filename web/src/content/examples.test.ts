@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEADLINE_EXAMPLE, keyPhrasesOf } from "./examples";
+import { DEADLINE_EXAMPLE, INVOICE_COMPARISONS, PERIOD_CHECK, PRICE_CHECK, formatAmount, keyPhrasesOf } from "./examples";
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -87,5 +87,80 @@ describe("the deadline example", () => {
       "three years from 1 January 2026",
       "three months before the end of the term",
     ]);
+  });
+});
+
+describe("the price check example", () => {
+  const check = PRICE_CHECK;
+
+  it("allows the monthly fee raised by the capped index", () => {
+    expect(Math.round((check.monthlyFee * (100 + check.capPercent)) / 100)).toBe(check.allowedAfterIndexation);
+    expect(Math.round((check.monthlyFee * check.capPercent) / 100)).toBe(check.allowedAdjustment);
+  });
+
+  it("charges the fee plus the uncapped increase", () => {
+    expect(Math.round((check.monthlyFee * check.chargedIncreasePercent) / 100)).toBe(check.chargedAdjustment);
+    expect(check.monthlyFee + check.chargedAdjustment).toBe(check.charged);
+  });
+
+  it("overcharges by the difference", () => {
+    expect(check.charged - check.allowedAfterIndexation).toBe(check.overcharge);
+    expect(check.chargedAdjustment - check.allowedAdjustment).toBe(check.overcharge);
+  });
+});
+
+describe("the period check example", () => {
+  it("bills a period that starts the day after the contract ends", () => {
+    expect(addDays(PERIOD_CHECK.contractEnds, 1)).toBe(PERIOD_CHECK.invoicePeriodStart);
+  });
+});
+
+describe("the invoice comparisons", () => {
+  it("formats amounts with thousands separators", () => {
+    expect(formatAmount(4200)).toBe("4,200");
+    expect(formatAmount(130)).toBe("130");
+  });
+
+  it("has one tab per outcome", () => {
+    expect(INVOICE_COMPARISONS.map((example) => example.id)).toEqual(["over-price", "after-end", "needs-review"]);
+  });
+
+  it("quotes every source word for word from its own excerpt", () => {
+    for (const example of INVOICE_COMPARISONS) {
+      const source = example.result.source;
+      if (!source) continue;
+      const excerptLines = example.rows.flatMap((row) => (row.contract ? [row.contract] : []));
+      const quotedLine = excerptLines.find((line) => line.reference === source.reference);
+      expect(quotedLine?.text).toBe(source.quote);
+      expect(quotedLine?.heading).toBe(source.heading);
+      expect(source.quote).toContain(source.phrase);
+    }
+  });
+
+  it("highlights only phrases that are in the text", () => {
+    for (const row of INVOICE_COMPARISONS.flatMap((example) => example.rows)) {
+      if (row.contract?.highlight) {
+        expect(row.contract.text).toContain(row.contract.highlight);
+      }
+    }
+  });
+
+  it("links or flags a row that exists, never both", () => {
+    for (const example of INVOICE_COMPARISONS) {
+      for (const index of [example.linkedRow, example.reviewRow]) {
+        if (index !== null) {
+          expect(example.rows[index]?.invoice).toBeDefined();
+        }
+      }
+      expect(example.linkedRow === null || example.reviewRow === null).toBe(true);
+    }
+  });
+
+  it("links a contract line to an invoice line on the same row", () => {
+    for (const example of INVOICE_COMPARISONS) {
+      if (example.linkedRow !== null) {
+        expect(example.rows[example.linkedRow].contract).toBeDefined();
+      }
+    }
   });
 });
