@@ -40,9 +40,17 @@ export function wireGeometry(phrase: Box, quote: Box, layout: SequenceLayout): W
   };
 }
 
-export function relativeBox(element: Element, origin: DOMRect): Box {
-  const rect = element.getBoundingClientRect();
+function boxRelativeTo(rect: DOMRect, origin: DOMRect): Box {
   return { left: rect.left - origin.left, top: rect.top - origin.top, width: rect.width, height: rect.height };
+}
+
+export function relativeBox(element: Element, origin: DOMRect): Box {
+  return boxRelativeTo(element.getBoundingClientRect(), origin);
+}
+
+function lastLineBox(element: Element, origin: DOMRect): Box {
+  const lines = element.getClientRects();
+  return boxRelativeTo(lines.length > 0 ? lines[lines.length - 1] : element.getBoundingClientRect(), origin);
 }
 
 export function collectWireParts(root: HTMLElement): WireParts {
@@ -58,7 +66,7 @@ export function collectWireParts(root: HTMLElement): WireParts {
 
 export function drawWire(root: HTMLElement, parts: WireParts, layout: SequenceLayout, drawn: number): void {
   const origin = root.getBoundingClientRect();
-  const geometry = wireGeometry(relativeBox(parts.phrase, origin), relativeBox(parts.quote, origin), layout);
+  const geometry = wireGeometry(lastLineBox(parts.phrase, origin), relativeBox(parts.quote, origin), layout);
   parts.path.setAttribute("d", geometry.path);
   parts.path.style.strokeDashoffset = String(1 - drawn);
   parts.start.setAttribute("cx", String(geometry.start.x));
