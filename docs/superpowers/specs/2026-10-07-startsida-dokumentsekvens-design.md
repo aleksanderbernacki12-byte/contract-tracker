@@ -75,11 +75,11 @@ Bildtexterna ligger centrerat överst på scenen och har en räknare i Geist Mon
 | 01 | A contract, as it is. | Forward it by email. No login, no new tool. |
 | 02 | We find the clause *that matters.* | Quoted word for word. The early-termination clause is not the one. |
 | 03 | Software works out *the date.* | Three months back from the end of the term. Weekends move to the working day before. |
-| 04 | You get *the day to act.* | In your calendar, with the clause it came from. Följs av knappen "Request a free check" (bara på desktop). |
+| 04 | You get *the day to act.* | In your calendar, with the clause it came from. Följs av knappen "Request a free check", som döljs när skärmen är för kort (se Koreografi). |
 
 ### Koreografi
 
-Spåret är 340vh på desktop och 300vh på mobil, med en scen som sitter fast (`position: sticky`, 100vh). Scrollen ger ett värde `p` mellan 0 och 1. Det utjämnas med faktorn 0,12 per bildruta. Alla övergångar använder `easeInOutCubic`.
+Koreografin gäller den animerade versionen (se "När den statiska versionen visas"). Spåret är 340vh på bred skärm och 300vh på smal, med en scen som sitter fast (`position: sticky`, 100vh). Scrollen ger ett värde `p` mellan 0 och 1. Det utjämnas med faktorn 0,12 per bildruta. Alla övergångar använder `easeInOutCubic`.
 
 | p | Händelse |
 |---|---|
@@ -92,13 +92,18 @@ Spåret är 340vh på desktop och 300vh på mobil, med en scen som sitter fast (
 | 0,30–0,42 | Övriga stycken dimmas till 68 % opacitet (WCAG AA för brödtext). Marginalnumret 4.2 byts mot ett blått märke "§4.2". |
 | 0,47–0,58 | Avtalet glider åt vänster (−0,23 × bredden) och får skala 0,84. |
 | 0,52–0,61 | Frasen "three years from 1 January 2026" lyfter ur texten och flyger till tidslinjen. Texten tonas bort under flygningen. |
-| 0,60–0,67 | Tidslinjens axel ritas från vänster. Årtal och startpunkten "1 Jan 2026" visas. |
+| 0,60–0,67 | Tidslinjens axel ritas från vänster. Frasen har landat på axeln och tonas ut medan axeln ritas, i stället för att försvinna. Årtal och startpunkten "1 Jan 2026" visas. |
 | 0,64–0,67 | Slutpunkten "Term ends · 31 Dec 2028" visas. |
 | 0,64–0,735 | Frasen "three months before the end of the term" flyger till tidslinjen och blir det gula uppsägningsfältet (30 Sep–31 Dec 2028). |
+| 0,73–0,76 | Uppsägningsfältet visas med full bredd direkt, utan växt från 40 % till 100 %. Frasen tonas ut över fältet. |
 | 0,75–0,80 | En blå nål växer upp vid 29 Sep 2028. Etikett: "Last day to give notice · Fri 29 Sep 2028". |
 | 0,79–0,83 | Not: "30 Sep 2028 is a Saturday, so the last day moves to Friday." |
 | 0,81–0,89 | Kalenderposten växer fram under tidslinjen (26px uppåt, skala 0,94 → 1). |
 | 0,87–0,96 | En blå linje (1,5px, med en prick i varje ände) ritas från markeringen i avtalet till källcitatet i kalenderposten. |
+
+De flygande fraserna lyfter från frasens första rad, i samma textstorlek som avtalet, och växer till full storlek under flygningen.
+
+På bred skärm anpassas avtalet efter skärmhöjden. `wideDocumentFit` skalar ner det och flyttar det nedåt så att det ryms mellan bildtexten och scenens nederkant. Skalan är aldrig under 0,5. Knappen "Request a free check" i steg 04 döljs när skärmen är för kort: under 800px höjd, eller under 960px höjd när bredden är under 1300px. "Free check" i menyn finns kvar. Knappen går att nå med tangentbordet så länge den syns.
 
 Bildtexternas fönster: steg 01 0,10–0,27, steg 02 0,27–0,47, steg 03 0,47–0,78, steg 04 från 0,78 till slutet. Varje övergång tonas över 0,025.
 
@@ -110,20 +115,31 @@ Kalenderposten innehåller:
 - "Fri 29 Sep 2028 · Service Agreement · Northwind"
 - källraden "Source · §4.2 Term and termination" med citatet av den andra meningen och en gul vänsterkant
 
-### Mobil (under 900px)
+### Linjens väg
 
-Samma koreografi, men staplad vertikalt:
-- Hero-texten ligger överst och avtalet under.
-- I fokusläget centreras avtalet. När resultatet visas flyttas det upp och skalas till 0,62 av full bredd.
-- Tidslinjen och kalenderposten ligger i nedre halvan.
-- Linjen går via vänstermarginalen från markeringen till källcitatet. Den får inte korsa tidslinjens etiketter.
-- Stegskenan och knappen i steg 04 visas inte.
+- **Bred:** linjen går vågrätt från slutet av ordet "term" och böjer sedan ner till citatet.
+- **Smal och statisk:** linjen faller från frasen till en lodrät skena vid x=10 i vänstermarginalen, går rakt ner och svänger in mot citatet. Den korsar aldrig tidslinjens etiketter.
+- Startpunkten mäts på frasens sista rad, vilket spelar roll när frasen bryts över flera rader.
 
-### Reducerad rörelse
+### När den statiska versionen visas
 
-Med `prefers-reduced-motion: reduce` finns inget spår och ingen sticky-scen. I stället visas, i den här ordningen:
+Den animerade versionen visas bara när slutläget ryms. `STATIC_SEQUENCE_QUERY` (i `sequence-timeline.ts`) skickar de här skärmarna till den statiska versionen:
+- `prefers-reduced-motion: reduce`
+- telefoner: bredd under 900px och höjd under 1300px
+- korta fönster: höjd under 640px
+- fönster 900–999px breda och lägre än 660px
+
+Skälet är att det animerade slutläget inte fick plats på de skärmarna: kalenderkortet klipptes, etiketter krockade och bildtexten låg över avtalet. Det mättes vid realistiska höjder, inklusive webbläsarens verktygsfält.
+
+Alla telefoner och stående surfplattor får alltså den statiska berättelsen. Laptops från 1000px bredd och 640px höjd får den animerade.
+
+Båda varianterna renderas på servern. En CSS-media query med samma lista (verktygsklasserna `static-sequence-only` och `animated-sequence-only` i `globals.css`) väljer vilken som syns innan JS körs, så att inget hoppar vid hydrering. Efter hydrering är bara den valda varianten monterad.
+
+### Statisk version
+
+Den statiska versionen har inget spår och ingen sticky-scen. I stället visas, i den här ordningen:
 1. rubrik, ingress och knappar
-2. de fyra stegen i ett rutnät (fyra kolumner på desktop, två på mobil)
+2. de fyra stegen i ett rutnät (fyra kolumner på bred skärm, två på smal)
 3. slutläget statiskt: avtal med markering, tidslinje, kalenderpost och linje
 
 Det får inte finnas någon tom yta mellan stegen och slutläget.
@@ -131,7 +147,9 @@ Det får inte finnas någon tom yta mellan stegen och slutläget.
 ### Tillgänglighet
 
 - All text i scenen är riktig text i DOM:en.
-- Bildtexterna är `aria-hidden`. En dold ordnad lista med de fyra stegen läses i stället av skärmläsare.
+- Bildtexterna (texten) är `aria-hidden`. En dold ordnad lista med de fyra stegen (`sr-only`) läses i stället av skärmläsare.
+- Efter scroll döljs bara heroens knapprad. Rubriken (h1) och ingressen finns kvar för skärmläsare.
+- Knappen i steg 04 går att nå med tangentbordet så länge den syns.
 - Linjen och de flygande fraserna är `aria-hidden`.
 - Ingen rörelse om det inte syns: animationen pausas när scenen är utanför skärmen.
 
@@ -218,7 +236,7 @@ Panelen visar kedjan **källa → beräkning → slutsats**, till exempel:
 | `signature/signature-sequence.tsx` | klient | Spår, sticky-scen, scroll och utjämning. Skriver stilar direkt på element via refs, inte via React-state. |
 | `signature/contract-sheet.tsx` | server | Avtalet med markerbara fraser. |
 | `signature/deadline-result.tsx` | server | Tidslinjen och kalenderposten. |
-| `signature/static-sequence.tsx` | server | Versionen för reducerad rörelse. |
+| `signature/static-sequence.tsx` | server | Den statiska versionen: reducerad rörelse, telefoner och korta fönster. |
 | `invoice-comparison.tsx` | klient | Flikar, utdrag, faktura och linje. |
 | `source-reference.tsx` | klient | §-märket och panelen. |
 | `example-report.tsx`, `trust-section.tsx`, `pilot-terms.tsx`, `photo-band.tsx` | server | Statiska sektioner. |
@@ -243,13 +261,14 @@ Tjänstesidan för Invoice check använder samma siffror. Den importerar dem fr�
 ## Verifiering
 
 - `tsc --noEmit`, `pnpm lint` och `pnpm test` efter varje steg.
-- Playwright på desktop (1280 × 900) och mobil (390 × 844) vid `p` = 0; 0,4; 0,56; 0,8 och 1. Inga fel i konsolen, ingen horisontell scroll, och linjen ska inte korsa någon etikett.
+- Playwright på desktop (1280 × 900) och mobil (390 × 844) vid `p` = 0; 0,4; 0,56; 0,8 och 1. Inga fel i konsolen, ingen horisontell scroll, och linjen ska inte korsa någon etikett. Kontrollen på 390 × 844 provar den statiska versionen.
+- Den animerade versionen verifieras på laptopstorlekar som 1280 × 720, 1440 × 790 och 1440 × 900.
 - Samma sida med emulerad reducerad rörelse: allt innehåll syns och inga tomma ytor finns.
 - Flikarna och källmärkena kontrolleras med tangentbordet: Tab, piltangenter, Enter och Escape.
 
 ## Ordning
 
-1. **Steg 1:** exempeldata och tidslinje med tester. Signatursekvensen, inklusive mobil och reducerad rörelse. 3D-heron tas bort.
+1. **Steg 1:** exempeldata och tidslinje med tester. Signatursekvensen, inklusive den statiska versionen för mobil och reducerad rörelse. 3D-heron tas bort.
 2. **Steg 2:** avtal och faktura möts, samt källhänvisningarna.
 3. **Steg 3:** exempelrapport, förtroende, pilotvillkor, avslutning och fotoband med platshållare.
 4. **Steg 4 (efter godkännande):** fotot genereras i Higgsfield.
