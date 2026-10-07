@@ -9,6 +9,8 @@ import { layoutFor } from "./sequence-timeline";
 import { collectWireParts, drawWire } from "./sequence-wire";
 import { WireOverlay } from "./wire-overlay";
 
+const STATIC_TITLE_ID = "static-hero-title";
+
 export function StaticSequence() {
   const figureRef = useRef<HTMLDivElement>(null);
 
@@ -43,9 +45,9 @@ export function StaticSequence() {
   }, []);
 
   return (
-    <section aria-labelledby="hero-title" className="page-container py-16 min-[900px]:py-24">
+    <section aria-labelledby={STATIC_TITLE_ID} className="page-container py-16 min-[900px]:py-24">
       <div className="max-w-[640px]">
-        <HeroCopy />
+        <HeroCopy titleId={STATIC_TITLE_ID} />
       </div>
       <ol className="mt-14 grid grid-cols-2 gap-6 min-[900px]:grid-cols-4">
         {SEQUENCE_STEPS.map((step, index) => (

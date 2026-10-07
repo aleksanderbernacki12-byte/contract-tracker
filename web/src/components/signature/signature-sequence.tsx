@@ -8,18 +8,12 @@ import { ContractSheet } from "./contract-sheet";
 import { DeadlineResult } from "./deadline-result";
 import { HeroCopy } from "./hero-copy";
 import { SEQUENCE_STEPS } from "./sequence-steps";
-import { SETTLE_THRESHOLD, SMOOTHING, clamp01 } from "./sequence-timeline";
+import { SETTLE_THRESHOLD, SMOOTHING, STATIC_SEQUENCE_QUERY, clamp01 } from "./sequence-timeline";
 import { StaticSequence } from "./static-sequence";
 import { WireOverlay } from "./wire-overlay";
 
 const HEADER_HEIGHT = 72;
-// Below these sizes the animated final frame cuts off the calendar card or lets the caption, labels and contract collide.
-const STATIC_SEQUENCE_QUERY = [
-  "(prefers-reduced-motion: reduce)",
-  "(width < 900px) and (height < 1300px)",
-  "(width < 1000px) and (height < 660px)",
-  "(height < 640px)",
-].join(", ");
+const ANIMATED_TITLE_ID = "hero-title";
 
 function subscribeToStaticSequenceQuery(onChange: () => void): () => void {
   const query = window.matchMedia(STATIC_SEQUENCE_QUERY);
@@ -27,13 +21,30 @@ function subscribeToStaticSequenceQuery(onChange: () => void): () => void {
   return () => query.removeEventListener("change", onChange);
 }
 
-function prefersStaticSequence(): boolean {
-  return window.matchMedia(STATIC_SEQUENCE_QUERY).matches;
+type SequenceMode = "unknown" | "static" | "animated";
+
+function clientSequenceMode(): SequenceMode {
+  return window.matchMedia(STATIC_SEQUENCE_QUERY).matches ? "static" : "animated";
 }
 
+function serverSequenceMode(): SequenceMode {
+  return "unknown";
+}
+
+// The server cannot evaluate the media query, so it renders both variants and CSS shows the right one before
+// hydration. The slots stay in place afterwards so the visible variant keeps its DOM when the other one unmounts.
 export function SignatureSequence() {
-  const staticSequence = useSyncExternalStore(subscribeToStaticSequenceQuery, prefersStaticSequence, () => false);
-  return staticSequence ? <StaticSequence /> : <AnimatedSequence />;
+  const mode = useSyncExternalStore(subscribeToStaticSequenceQuery, clientSequenceMode, serverSequenceMode);
+  return (
+    <>
+      <div className={mode === "unknown" ? "static-sequence-only" : undefined}>
+        {mode !== "animated" && <StaticSequence />}
+      </div>
+      <div className={mode === "unknown" ? "animated-sequence-only" : undefined}>
+        {mode !== "static" && <AnimatedSequence />}
+      </div>
+    </>
+  );
 }
 
 function AnimatedSequence() {
@@ -111,7 +122,7 @@ function AnimatedSequence() {
   }, []);
 
   return (
-    <section ref={trackRef} aria-labelledby="hero-title" className="relative h-[300vh] min-[900px]:h-[340vh]">
+    <section ref={trackRef} aria-labelledby={ANIMATED_TITLE_ID} className="relative h-[300vh] min-[900px]:h-[340vh]">
       <div
         ref={stageRef}
         className="sticky top-[72px] h-[calc(100svh-72px)] overflow-hidden [perspective:1600px]"
@@ -120,7 +131,7 @@ function AnimatedSequence() {
           data-part="hero"
           className="absolute inset-x-5 top-[6vh] z-10 min-[900px]:inset-x-auto min-[900px]:left-[max(20px,calc((100vw-1180px)/2+24px))] min-[900px]:top-1/2 min-[900px]:w-[min(520px,42vw)] min-[900px]:-translate-y-1/2"
         >
-          <HeroCopy />
+          <HeroCopy titleId={ANIMATED_TITLE_ID} />
         </div>
         <SequenceCaptions />
         <ol className="sr-only">

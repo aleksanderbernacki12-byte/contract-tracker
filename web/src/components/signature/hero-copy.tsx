@@ -1,9 +1,9 @@
 import Link from "next/link";
 
-export function HeroCopy() {
+export function HeroCopy({ titleId }: { titleId: string }) {
   return (
     <>
-      <h1 id="hero-title" className="text-[40px] leading-[0.98] min-[900px]:text-[clamp(46px,5.4vw,78px)]">
+      <h1 id={titleId} className="text-[40px] leading-[0.98] min-[900px]:text-[clamp(46px,5.4vw,78px)]">
         Know what you owe. <em className="text-seal">And when to act.</em>
       </h1>
       <p className="mt-3 max-w-[26em] text-base text-ink-soft min-[900px]:mt-[22px] min-[900px]:text-lg">

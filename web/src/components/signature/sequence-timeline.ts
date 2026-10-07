@@ -35,6 +35,15 @@ export const SETTLE_THRESHOLD = 0.0004;
 export const WIDE_BREAKPOINT = 900;
 export const DIMMED_OPACITY = 0.68;
 
+// Below these sizes the animated final frame cuts off the calendar card or lets the caption, labels and contract collide.
+// globals.css repeats this list so the server-rendered page shows the right variant before hydration.
+export const STATIC_SEQUENCE_QUERY = [
+  "(prefers-reduced-motion: reduce)",
+  "(width < 900px) and (height < 1300px)",
+  "(width < 1000px) and (height < 660px)",
+  "(height < 640px)",
+].join(", ");
+
 const CAPTION_FADE = 0.025;
 export const CAPTION_WINDOWS: readonly TimeWindow[] = [
   [0.1, 0.27],

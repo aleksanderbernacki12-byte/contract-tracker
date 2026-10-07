@@ -1,6 +1,8 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   CAPTION_WINDOWS,
+  STATIC_SEQUENCE_QUERY,
   TIMELINE_RANGE,
   easeInOutCubic,
   layoutFor,
@@ -142,5 +144,12 @@ describe("timelineOffset", () => {
     expect(lastDay).toBeGreaterThan(0.8);
     expect(termEnd).toBeGreaterThan(lastDay);
     expect(termEnd).toBeLessThan(1);
+  });
+});
+
+describe("STATIC_SEQUENCE_QUERY", () => {
+  it("matches the media query globals.css uses to pick the variant before hydration", () => {
+    const css = readFileSync(new URL("../../app/globals.css", import.meta.url), "utf8");
+    expect(css.split(`@media ${STATIC_SEQUENCE_QUERY} {`)).toHaveLength(3);
   });
 });

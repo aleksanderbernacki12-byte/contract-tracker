@@ -24,6 +24,21 @@
   padding-inline: 1.5rem;
 }
 
+/* Same list as STATIC_SEQUENCE_QUERY; picks the home sequence variant before hydration. */
+@utility static-sequence-only {
+  display: none;
+
+  @media (prefers-reduced-motion: reduce), (width < 900px) and (height < 1300px), (width < 1000px) and (height < 660px), (height < 640px) {
+    display: block;
+  }
+}
+
+@utility animated-sequence-only {
+  @media (prefers-reduced-motion: reduce), (width < 900px) and (height < 1300px), (width < 1000px) and (height < 660px), (height < 640px) {
+    display: none;
+  }
+}
+
 @layer base {
   body {
     background: var(--color-paper);
