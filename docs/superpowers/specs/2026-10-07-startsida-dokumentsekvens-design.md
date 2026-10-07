@@ -58,7 +58,7 @@ Dokumentet är HTML med riktig text i Newsreader 15px/1,62, och är 480px brett.
 > **§3 Invoicing.** The Supplier invoices the monthly fee in advance. Invoices are payable within 30 days.
 > **§4 Term and termination**
 > **4.1** The agreement enters into force when signed by both parties.
-> **4.2** The agreement runs for *three years from 1 January 2026*. It renews for 12 months at a time unless terminated *three months before the end of the term*.
+> **4.2** The agreement runs for *three years from 1 January 2026*. The agreement renews for 12 months at a time unless terminated *three months before the end of the term*.
 > **4.3** Either party may terminate the agreement with immediate effect if the other party materially breaches it.
 > **§5 Liability.** Each party's liability is limited to the fees paid in the twelve months before the claim.
 
@@ -89,7 +89,7 @@ Spåret är 340vh på desktop och 300vh på mobil, med en scen som sitter fast (
 | 0,08–0,30 | Papperen bakom glider isär. De tonas ut mellan 0,16 och 0,30. |
 | 0,29–0,36 | Första meningen i 4.2 stryks över, från vänster till höger. |
 | 0,35–0,45 | Andra meningen stryks över. |
-| 0,30–0,42 | Övriga stycken dimmas till 32 % opacitet. Marginalnumret 4.2 byts mot ett blått märke "§4.2". |
+| 0,30–0,42 | Övriga stycken dimmas till 68 % opacitet (WCAG AA för brödtext). Marginalnumret 4.2 byts mot ett blått märke "§4.2". |
 | 0,47–0,58 | Avtalet glider åt vänster (−0,23 × bredden) och får skala 0,84. |
 | 0,52–0,61 | Frasen "three years from 1 January 2026" lyfter ur texten och flyger till tidslinjen. Texten tonas bort under flygningen. |
 | 0,60–0,67 | Tidslinjens axel ritas från vänster. Årtal och startpunkten "1 Jan 2026" visas. |
