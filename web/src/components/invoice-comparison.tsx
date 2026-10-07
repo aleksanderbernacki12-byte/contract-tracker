@@ -13,7 +13,7 @@ import { SourceReference } from "./source-reference";
 import { tabIndexAfterKey } from "./tab-navigation";
 
 const SHEET_CLASS =
-  "rounded-[3px] bg-sheet px-6 py-6 shadow-[0_24px_40px_-36px_rgba(23,25,30,0.3),0_0_0_1px_rgba(23,25,30,0.05)] md:row-span-full md:grid md:grid-rows-subgrid md:gap-y-3";
+  "rounded-[3px] bg-sheet px-6 py-6 shadow-[0_24px_40px_-36px_rgba(23,25,30,0.3),0_0_0_1px_rgba(23,25,30,0.05)] flex flex-col gap-y-3 md:row-span-full md:grid md:grid-rows-subgrid";
 
 export function InvoiceComparison() {
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -89,7 +89,7 @@ function ComparisonSheets({ example }: { example: InvoiceComparisonExample }) {
       <article aria-label="Contract excerpt" className={`${SHEET_CLASS} md:col-start-1`}>
         <SheetHeader title={example.contract.title} subtitle={example.contract.subtitle} />
         {example.rows.map((row, index) => (
-          <div key={index} className="md:self-center">
+          <div key={index} className={row.contract ? "md:self-center" : "hidden md:block"}>
             {row.contract && <ContractLine line={row.contract} />}
           </div>
         ))}
@@ -97,7 +97,7 @@ function ComparisonSheets({ example }: { example: InvoiceComparisonExample }) {
       <article aria-label="Invoice" className={`${SHEET_CLASS} md:col-start-3`}>
         <SheetHeader title={example.invoice.title} subtitle={example.invoice.subtitle} />
         {example.rows.map((row, index) => (
-          <div key={index} className="md:self-center">
+          <div key={index} className={row.invoice ? "md:self-center" : "hidden md:block"}>
             {row.invoice && <InvoiceLine line={row.invoice} flagged={index === example.reviewRow} />}
           </div>
         ))}
@@ -119,7 +119,7 @@ function ComparisonSheets({ example }: { example: InvoiceComparisonExample }) {
 
 function SheetHeader({ title, subtitle }: { title: string; subtitle: string }) {
   return (
-    <div className="mb-3 md:mb-0">
+    <div>
       <p className="font-serif text-[22px] tracking-[-0.01em]">{title}</p>
       <p className="mt-0.5 text-[11px] text-ink-faint">{subtitle}</p>
     </div>
