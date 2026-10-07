@@ -143,7 +143,6 @@ export function applyFrame(stage: HTMLElement, parts: SequenceParts, progress: n
   setOpacity(parts.startMarks, frame.startMark);
   setOpacity(parts.endMarks, frame.endMark);
   parts.noticeBar.style.opacity = frame.noticeBar > 0 ? "1" : "0";
-  parts.noticeBar.style.transform = `scaleX(${lerp(0.4, 1, frame.noticeBar)})`;
   setOpacity(parts.pin, frame.pin);
   parts.pin.style.transform = `scaleY(${frame.pin})`;
   setOpacity(parts.pinLabel, frame.pinLabel);
@@ -179,7 +178,7 @@ export function applyFrame(stage: HTMLElement, parts: SequenceParts, progress: n
       height: TIMELINE_GEOMETRY.barHeight,
     },
     frame.noticeFlight,
-    0,
+    1 - frame.noticeBar,
   );
 
   drawWire(stage, parts.wire, layout, frame.wire);

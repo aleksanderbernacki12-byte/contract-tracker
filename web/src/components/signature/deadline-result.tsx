@@ -50,7 +50,7 @@ export function DeadlineResult({ settled }: { settled: boolean }) {
         />
         <div
           data-part="notice-bar"
-          className="absolute origin-right rounded-[2px] bg-highlight"
+          className="absolute rounded-[2px] bg-highlight"
           style={{
             left: `${barStart * 100}%`,
             width: `${(barEnd - barStart) * 100}%`,
