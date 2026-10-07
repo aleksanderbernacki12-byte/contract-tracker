@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { SignatureSequence } from "@/components/signature/signature-sequence";
+import { InvoiceComparison } from "@/components/invoice-comparison";
 
 export default function HomePage() {
   return (
     <>
       <SignatureSequence />
+      <InvoiceComparison />
 
       <section className="page-container py-32 text-center md:py-44">
         <h2 className="mx-auto max-w-[16em] text-[clamp(36px,5vw,68px)] leading-[1.02]">
