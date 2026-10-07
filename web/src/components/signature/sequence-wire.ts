@@ -51,6 +51,11 @@ export function relativeBox(element: Element, origin: DOMRect): Box {
   return boxRelativeTo(element.getBoundingClientRect(), origin);
 }
 
+export function firstLineBox(element: Element, origin: DOMRect): Box {
+  const lines = element.getClientRects();
+  return boxRelativeTo(lines.length > 0 ? lines[0] : element.getBoundingClientRect(), origin);
+}
+
 function lastLineBox(element: Element, origin: DOMRect): Box {
   const lines = element.getClientRects();
   return boxRelativeTo(lines.length > 0 ? lines[lines.length - 1] : element.getBoundingClientRect(), origin);

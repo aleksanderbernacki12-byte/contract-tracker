@@ -155,7 +155,7 @@ function AnimatedSequence() {
             aria-hidden="true"
             className="pointer-events-none absolute left-0 top-0 z-[6] overflow-hidden whitespace-nowrap rounded-[2px] bg-highlight/90 px-0.5 font-serif text-[15px] leading-[1.3] text-[#2b2e33] opacity-0 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.35)]"
           >
-            {phrase}
+            <span className="inline-block origin-top-left scale-[var(--carrier-text-scale,1)]">{phrase}</span>
           </span>
         ))}
       </div>

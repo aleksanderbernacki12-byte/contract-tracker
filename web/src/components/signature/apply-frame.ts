@@ -11,7 +11,7 @@ import {
   sequenceFrame,
   timelineOffset,
 } from "./sequence-timeline";
-import { collectWireParts, drawWire, relativeBox, type Box, type WireParts } from "./sequence-wire";
+import { collectWireParts, drawWire, firstLineBox, relativeBox, type Box, type WireParts } from "./sequence-wire";
 
 const DOCUMENT_WIDTH = 480;
 const NARROW_GUTTER = 40;
@@ -81,7 +81,14 @@ function setOpacity(elements: HTMLElement | HTMLElement[], opacity: number): voi
   }
 }
 
-function placeCarrier(carrier: HTMLElement, from: Box, to: Box, flight: number, landedOpacity: number): void {
+function placeCarrier(
+  carrier: HTMLElement,
+  from: Box,
+  to: Box,
+  flight: number,
+  landedOpacity: number,
+  sourceTextScale: number,
+): void {
   const opacity = flight >= 1 ? landedOpacity : 1;
   if (flight <= 0 || opacity <= 0) {
     carrier.style.opacity = "0";
@@ -93,6 +100,7 @@ function placeCarrier(carrier: HTMLElement, from: Box, to: Box, flight: number, 
   carrier.style.height = `${lerp(from.height, to.height, flight)}px`;
   carrier.style.transform = `translate(${lerp(from.left, to.left, flight)}px, ${lerp(from.top, to.top, flight)}px)`;
   carrier.style.color = `rgba(43, 46, 51, ${1 - textFade})`;
+  carrier.style.setProperty("--carrier-text-scale", String(lerp(sourceTextScale, 1, flight)));
 }
 
 export function applyFrame(stage: HTMLElement, parts: SequenceParts, progress: number): void {
@@ -102,6 +110,7 @@ export function applyFrame(stage: HTMLElement, parts: SequenceParts, progress: n
   const frame = sequenceFrame(progress, layout);
   const fit = layout === "wide" ? 1 : Math.min(1, (width - NARROW_GUTTER) / DOCUMENT_WIDTH);
   const pose = frame.documentPose;
+  const textScale = pose.scale * fit;
 
   setOpacity(parts.hero, frame.heroOpacity);
   parts.hero.style.transform = `translateY(${-HERO_LIFT[layout] * frame.heroLift}px)`;
@@ -158,7 +167,7 @@ export function applyFrame(stage: HTMLElement, parts: SequenceParts, progress: n
   const [termCarrier, noticeCarrier] = parts.carriers;
   placeCarrier(
     termCarrier,
-    relativeBox(termPhrase, origin),
+    firstLineBox(termPhrase, origin),
     {
       left: timeline.left,
       top: timeline.top + TIMELINE_GEOMETRY.axisTop - AXIS_CARRIER_HEIGHT / 2,
@@ -167,10 +176,11 @@ export function applyFrame(stage: HTMLElement, parts: SequenceParts, progress: n
     },
     frame.termFlight,
     1 - frame.axis,
+    textScale,
   );
   placeCarrier(
     noticeCarrier,
-    relativeBox(noticePhrase, origin),
+    firstLineBox(noticePhrase, origin),
     {
       left: timeline.left + barStart * timeline.width,
       top: timeline.top + TIMELINE_GEOMETRY.barTop,
@@ -179,6 +189,7 @@ export function applyFrame(stage: HTMLElement, parts: SequenceParts, progress: n
     },
     frame.noticeFlight,
     1 - frame.noticeBar,
+    textScale,
   );
 
   drawWire(stage, parts.wire, layout, frame.wire);
