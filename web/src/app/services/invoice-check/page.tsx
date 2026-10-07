@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ServicePage } from "@/components/service-page";
+import { PRICE_CHECK, formatAmount } from "@/content/examples";
 
 export const metadata: Metadata = {
   title: "Invoice check — Forwardly",
@@ -30,10 +31,20 @@ export default function InvoiceCheckPage() {
       example={{
         heading: "Invoice 4471 · Northwind Facilities · March 2026",
         rows: [
-          { label: "Agreed monthly fee", value: "SEK\u00a04,200" },
-          { label: "Allowed after indexation, capped at 3\u00a0%", value: "SEK\u00a04,326" },
-          { label: "Charged", value: "SEK\u00a04,456 (+6.1\u00a0%)" },
-          { label: "Overcharge", value: "SEK\u00a0130 a month, excluding VAT", highlighted: true },
+          { label: "Agreed monthly fee", value: `SEK ${formatAmount(PRICE_CHECK.monthlyFee)}` },
+          {
+            label: `Allowed after indexation, capped at ${PRICE_CHECK.capPercent} %`,
+            value: `SEK ${formatAmount(PRICE_CHECK.allowedAfterIndexation)}`,
+          },
+          {
+            label: "Charged",
+            value: `SEK ${formatAmount(PRICE_CHECK.charged)} (+${PRICE_CHECK.chargedIncreasePercent} %)`,
+          },
+          {
+            label: "Overcharge",
+            value: `SEK ${formatAmount(PRICE_CHECK.overcharge)} a month, excluding VAT`,
+            highlighted: true,
+          },
           { label: "Source", value: "Contract §6 Price adjustment" },
         ],
         note: "One line per deviation, with the amount and the clause. When everything matches, we say so. The companies in this example are made up.",
