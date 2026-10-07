@@ -19,6 +19,12 @@ describe("wireGeometry", () => {
     );
   });
 
+  it("never curls back past the phrase on wide screens when the phrase ends right next to the quote", () => {
+    expect(wireGeometry({ ...phrase, left: 500 }, quote, "wide").path).toBe(
+      "M650,310 L650,310 C650,310 650,512 694,512",
+    );
+  });
+
   it("drops from the phrase onto a rail in the left margin and runs straight down it to the quote on narrow screens", () => {
     expect(wireGeometry(phrase, quote, "narrow")).toEqual({
       start: { x: 200, y: 316 },
