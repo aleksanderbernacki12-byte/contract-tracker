@@ -184,7 +184,7 @@ function SequenceCaptions() {
   return (
     <div className="pointer-events-none absolute inset-x-0 top-[3vh] z-10 min-[900px]:top-[5vh]">
       {SEQUENCE_STEPS.map((step, index) => (
-        <div key={step.lead} data-part="caption" className="absolute inset-x-0 px-5 text-center opacity-0">
+        <div key={step.lead} data-part="caption" className="invisible absolute inset-x-0 px-5 text-center opacity-0">
           <p aria-hidden="true" className="font-mono text-xs tracking-[0.12em] text-ink-soft">
             0{index + 1} / 0{SEQUENCE_STEPS.length}
           </p>

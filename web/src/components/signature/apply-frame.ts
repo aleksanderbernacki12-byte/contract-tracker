@@ -157,7 +157,7 @@ export function applyFrame(stage: HTMLElement, parts: SequenceParts, progress: n
     const opacity = frame.captionOpacities[index];
     caption.style.opacity = String(opacity);
     caption.style.transform = `translateY(${(1 - opacity) * CAPTION_RISE}px)`;
-    caption.style.visibility = opacity === 0 ? "hidden" : "";
+    caption.style.visibility = opacity === 0 ? "hidden" : "visible";
   });
   parts.railMarks.forEach((mark, index) => {
     mark.dataset.active = String(index === frame.activeStep);
