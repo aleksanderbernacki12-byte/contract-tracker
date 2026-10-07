@@ -33,6 +33,7 @@ export type SequenceFrame = {
 export const SMOOTHING = 0.12;
 export const SETTLE_THRESHOLD = 0.0004;
 export const WIDE_BREAKPOINT = 900;
+export const DIMMED_OPACITY = 0.32;
 
 const CAPTION_FADE = 0.025;
 export const CAPTION_WINDOWS: readonly TimeWindow[] = [

@@ -1,9 +1,8 @@
 import { Fragment } from "react";
 import { DEADLINE_EXAMPLE, type ContractClause, type Sentence } from "@/content/examples";
-import { BACK_SHEETS, backSheetTransform } from "./sequence-timeline";
+import { BACK_SHEETS, DIMMED_OPACITY, backSheetTransform } from "./sequence-timeline";
 
 const HIGHLIGHT_IMAGE = "linear-gradient(rgba(242, 201, 76, 0.8), rgba(242, 201, 76, 0.8))";
-const DIMMED_OPACITY = 0.32;
 const CLAUSE_NUMBER_CLASS = "absolute -left-[46px] top-0.5 font-mono text-[11.5px] font-medium text-ink-faint";
 
 export function ContractSheet({ settled }: { settled: boolean }) {
