@@ -32,6 +32,7 @@ export type SequenceParts = {
   backSheets: HTMLElement[];
   captions: HTMLElement[];
   captionTexts: HTMLElement[];
+  captionAction: HTMLElement;
   railMarks: HTMLElement[];
   highlights: HTMLElement[];
   keyPhrases: HTMLElement[];
@@ -61,6 +62,7 @@ export function collectSequenceParts(stage: HTMLElement): SequenceParts {
     backSheets: requireParts(stage, "back-sheet"),
     captions: requireParts(stage, "caption"),
     captionTexts: requireParts(stage, "caption-text"),
+    captionAction: requirePart(stage, "caption-action"),
     railMarks: requireParts(stage, "rail-mark"),
     highlights: requireParts(stage, "highlight"),
     keyPhrases: requireParts(stage, "key-phrase"),
@@ -122,7 +124,9 @@ function documentFit(stage: HTMLElement, parts: SequenceParts, layout: SequenceL
   if (layout === "narrow") {
     return { scale: Math.min(1, (stage.clientWidth - NARROW_GUTTER) / DOCUMENT_WIDTH), offsetY: 0 };
   }
-  const captionBottom = Math.max(...parts.captionTexts.map((text) => bottomWithin(text, stage)));
+  const captionBottom = Math.max(
+    ...[...parts.captionTexts, parts.captionAction].map((element) => bottomWithin(element, stage)),
+  );
   return wideDocumentFit(stage.clientHeight, captionBottom, parts.document.offsetTop, parts.document.offsetHeight);
 }
 

@@ -198,6 +198,7 @@ function SequenceCaptions() {
           {index === SEQUENCE_STEPS.length - 1 && (
             // On shorter stages the button would cover the contract or the timeline; the header still links to the free check.
             <Link
+              data-part="caption-action"
               href="/free-check"
               className="pointer-events-auto mt-[18px] hidden rounded-lg bg-ink px-5 py-3 text-[15px] font-medium text-paper hover:bg-ink/85 min-[900px]:inline-block [@media(height<800px),(width<1300px)_and_(height<960px)]:hidden"
             >
