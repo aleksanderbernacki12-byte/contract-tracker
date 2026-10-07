@@ -13,8 +13,8 @@ export type WireParts = {
 };
 
 const WIDE_CURVE = 90;
-const NARROW_MARGIN = 6;
-const NARROW_DROP = 40;
+const NARROW_RAIL = 10;
+const NARROW_DROP = 47;
 const QUOTE_GAP = 6;
 const QUOTE_FIRST_LINE = 12;
 const PHRASE_BASELINE_INSET = 4;
@@ -34,8 +34,9 @@ export function wireGeometry(phrase: Box, quote: Box, layout: SequenceLayout): W
     start,
     end,
     path:
-      `M${start.x},${start.y} C${NARROW_MARGIN},${start.y + NARROW_DROP} ` +
-      `${NARROW_MARGIN},${end.y - NARROW_DROP} ${end.x},${end.y}`,
+      `M${start.x},${start.y} C${start.x},${start.y + NARROW_DROP} ` +
+      `${NARROW_RAIL},${start.y + NARROW_DROP} ${NARROW_RAIL},${start.y + 2 * NARROW_DROP} ` +
+      `L${NARROW_RAIL},${end.y - NARROW_DROP} C${NARROW_RAIL},${end.y} ${NARROW_RAIL},${end.y} ${end.x},${end.y}`,
   };
 }
 

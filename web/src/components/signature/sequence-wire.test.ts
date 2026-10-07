@@ -13,11 +13,11 @@ describe("wireGeometry", () => {
     });
   });
 
-  it("runs down the left margin on narrow screens so it never crosses the timeline labels", () => {
+  it("drops from the phrase onto a rail in the left margin and runs straight down it to the quote on narrow screens", () => {
     expect(wireGeometry(phrase, quote, "narrow")).toEqual({
       start: { x: 200, y: 316 },
       end: { x: 694, y: 512 },
-      path: "M200,316 C6,356 6,472 694,512",
+      path: "M200,316 C200,363 10,363 10,410 L10,465 C10,512 10,512 694,512",
     });
   });
 });
