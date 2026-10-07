@@ -81,13 +81,14 @@ function setOpacity(elements: HTMLElement | HTMLElement[], opacity: number): voi
   }
 }
 
-function placeCarrier(carrier: HTMLElement, from: Box, to: Box, flight: number): void {
-  if (flight <= 0 || flight >= 1) {
+function placeCarrier(carrier: HTMLElement, from: Box, to: Box, flight: number, landedOpacity: number): void {
+  const opacity = flight >= 1 ? landedOpacity : 1;
+  if (flight <= 0 || opacity <= 0) {
     carrier.style.opacity = "0";
     return;
   }
   const textFade = clamp01((flight - CARRIER_TEXT_FADE.start) / (CARRIER_TEXT_FADE.end - CARRIER_TEXT_FADE.start));
-  carrier.style.opacity = "1";
+  carrier.style.opacity = String(opacity);
   carrier.style.width = `${lerp(from.width, to.width, flight)}px`;
   carrier.style.height = `${lerp(from.height, to.height, flight)}px`;
   carrier.style.transform = `translate(${lerp(from.left, to.left, flight)}px, ${lerp(from.top, to.top, flight)}px)`;
@@ -166,6 +167,7 @@ export function applyFrame(stage: HTMLElement, parts: SequenceParts, progress: n
       height: AXIS_CARRIER_HEIGHT,
     },
     frame.termFlight,
+    1 - frame.axis,
   );
   placeCarrier(
     noticeCarrier,
@@ -177,6 +179,7 @@ export function applyFrame(stage: HTMLElement, parts: SequenceParts, progress: n
       height: TIMELINE_GEOMETRY.barHeight,
     },
     frame.noticeFlight,
+    0,
   );
 
   drawWire(stage, parts.wire, layout, frame.wire);
