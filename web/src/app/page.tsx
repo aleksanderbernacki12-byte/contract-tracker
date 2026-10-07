@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { HeroSection } from "@/components/hero/hero-section";
+import { SignatureSequence } from "@/components/signature/signature-sequence";
 
 export default function HomePage() {
   return (
     <>
-      <HeroSection />
+      <SignatureSequence />
 
       <section className="page-container py-32 text-center md:py-44">
         <h2 className="mx-auto max-w-[16em] text-[clamp(36px,5vw,68px)] leading-[1.02]">
