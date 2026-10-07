@@ -1,0 +1,69 @@
+import { requirePart, requireParts } from "./dom-parts";
+import type { SequenceLayout } from "./sequence-timeline";
+
+export type Box = { left: number; top: number; width: number; height: number };
+export type Point = { x: number; y: number };
+export type WireGeometry = { start: Point; end: Point; path: string };
+export type WireParts = {
+  path: SVGPathElement;
+  start: SVGCircleElement;
+  end: SVGCircleElement;
+  phrase: HTMLElement;
+  quote: HTMLElement;
+};
+
+const WIDE_CURVE = 90;
+const NARROW_MARGIN = 6;
+const NARROW_DROP = 40;
+const QUOTE_GAP = 6;
+const QUOTE_FIRST_LINE = 12;
+const PHRASE_BASELINE_INSET = 4;
+
+export function wireGeometry(phrase: Box, quote: Box, layout: SequenceLayout): WireGeometry {
+  const end = { x: quote.left - QUOTE_GAP, y: quote.top + QUOTE_FIRST_LINE };
+  if (layout === "wide") {
+    const start = { x: phrase.left + phrase.width, y: phrase.top + phrase.height / 2 };
+    return {
+      start,
+      end,
+      path: `M${start.x},${start.y} C${start.x + WIDE_CURVE},${start.y} ${end.x - WIDE_CURVE},${end.y} ${end.x},${end.y}`,
+    };
+  }
+  const start = { x: phrase.left, y: phrase.top + phrase.height - PHRASE_BASELINE_INSET };
+  return {
+    start,
+    end,
+    path:
+      `M${start.x},${start.y} C${NARROW_MARGIN},${start.y + NARROW_DROP} ` +
+      `${NARROW_MARGIN},${end.y - NARROW_DROP} ${end.x},${end.y}`,
+  };
+}
+
+export function relativeBox(element: Element, origin: DOMRect): Box {
+  const rect = element.getBoundingClientRect();
+  return { left: rect.left - origin.left, top: rect.top - origin.top, width: rect.width, height: rect.height };
+}
+
+export function collectWireParts(root: HTMLElement): WireParts {
+  const [, noticePhrase] = requireParts<HTMLElement>(root, "key-phrase");
+  return {
+    path: requirePart<SVGPathElement>(root, "wire-path"),
+    start: requirePart<SVGCircleElement>(root, "wire-start"),
+    end: requirePart<SVGCircleElement>(root, "wire-end"),
+    phrase: noticePhrase,
+    quote: requirePart<HTMLElement>(root, "source-quote"),
+  };
+}
+
+export function drawWire(root: HTMLElement, parts: WireParts, layout: SequenceLayout, drawn: number): void {
+  const origin = root.getBoundingClientRect();
+  const geometry = wireGeometry(relativeBox(parts.phrase, origin), relativeBox(parts.quote, origin), layout);
+  parts.path.setAttribute("d", geometry.path);
+  parts.path.style.strokeDashoffset = String(1 - drawn);
+  parts.start.setAttribute("cx", String(geometry.start.x));
+  parts.start.setAttribute("cy", String(geometry.start.y));
+  parts.end.setAttribute("cx", String(geometry.end.x));
+  parts.end.setAttribute("cy", String(geometry.end.y));
+  parts.start.style.opacity = drawn > 0 ? "1" : "0";
+  parts.end.style.opacity = drawn >= 1 ? "1" : "0";
+}
