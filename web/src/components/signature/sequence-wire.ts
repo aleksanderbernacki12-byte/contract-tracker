@@ -23,10 +23,13 @@ export function wireGeometry(phrase: Box, quote: Box, layout: SequenceLayout): W
   const end = { x: quote.left - QUOTE_GAP, y: quote.top + QUOTE_FIRST_LINE };
   if (layout === "wide") {
     const start = { x: phrase.left + phrase.width, y: phrase.top + phrase.height / 2 };
+    const curveStart = Math.max(start.x, end.x - 2 * WIDE_CURVE);
     return {
       start,
       end,
-      path: `M${start.x},${start.y} C${start.x + WIDE_CURVE},${start.y} ${end.x - WIDE_CURVE},${end.y} ${end.x},${end.y}`,
+      path:
+        `M${start.x},${start.y} L${curveStart},${start.y} ` +
+        `C${end.x - WIDE_CURVE},${start.y} ${end.x - WIDE_CURVE},${end.y} ${end.x},${end.y}`,
     };
   }
   const start = { x: phrase.left, y: phrase.top + phrase.height - PHRASE_BASELINE_INSET };

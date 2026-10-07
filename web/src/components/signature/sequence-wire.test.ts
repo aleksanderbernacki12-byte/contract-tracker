@@ -5,12 +5,18 @@ const phrase = { left: 200, top: 300, width: 150, height: 20 };
 const quote = { left: 700, top: 500, width: 300, height: 40 };
 
 describe("wireGeometry", () => {
-  it("runs sideways from the end of the phrase to the quote on wide screens", () => {
+  it("runs level from the end of the phrase, then curves down to the quote on wide screens", () => {
     expect(wireGeometry(phrase, quote, "wide")).toEqual({
       start: { x: 350, y: 310 },
       end: { x: 694, y: 512 },
-      path: "M350,310 C440,310 604,512 694,512",
+      path: "M350,310 L514,310 C604,310 604,512 694,512",
     });
+  });
+
+  it("skips the level run on wide screens when the phrase ends close to the quote", () => {
+    expect(wireGeometry({ ...phrase, left: 400 }, quote, "wide").path).toBe(
+      "M550,310 L550,310 C604,310 604,512 694,512",
+    );
   });
 
   it("drops from the phrase onto a rail in the left margin and runs straight down it to the quote on narrow screens", () => {
