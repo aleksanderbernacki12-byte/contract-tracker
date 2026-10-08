@@ -95,7 +95,8 @@ export function SiteNavigation() {
       </nav>
 
       <div className="flex items-center gap-3">
-        <Link href="/free-check" onClick={() => setMobileOpen(false)} className="rounded-lg bg-ink px-4 py-2.5 text-[14px] font-medium text-paper hover:bg-ink/85">
+        {/* Below 360px the logo, this button and Menu cannot share one line, so the button moves into the menu. */}
+        <Link href="/free-check" onClick={() => setMobileOpen(false)} className="whitespace-nowrap rounded-lg bg-ink px-4 py-2.5 text-[14px] font-medium text-paper hover:bg-ink/85 max-[359px]:hidden">
           Free check
         </Link>
         <button
@@ -127,6 +128,13 @@ export function SiteNavigation() {
             </li>
           ))}
         </ul>
+        <Link
+          href="/free-check"
+          onClick={() => setMobileOpen(false)}
+          className="mt-4 block rounded-lg bg-ink px-4 py-3 text-center text-[15px] font-medium text-paper hover:bg-ink/85 min-[360px]:hidden"
+        >
+          Request a free check
+        </Link>
       </nav>
     </>
   );
