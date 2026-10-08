@@ -202,3 +202,30 @@ def test_approving_a_pilot_contract_sends_the_summary_and_invites(tmp_path: Path
     approve(bot, waiting.id, {})
     assert [mail.invite is not None for mail in sender.sent] == [False, False, True, True]
     assert bot.store.awaiting_review() == []
+
+
+class CrashingExtractor(FakeExtractor):
+    def extract(self, contract_text: str, sender: SenderContext) -> ExtractedTerms:
+        if "KRASCH" in contract_text:
+            raise RuntimeError("unexpected bug")
+        return super().extract(contract_text, sender)
+
+
+def test_a_mail_that_crashes_does_not_stop_the_mails_after_it(tmp_path: Path) -> None:
+    broken = replace(MAIL, message_id="<broken@kund.se>", attachments=[Attachment("avtal.txt", b"KRASCH")])
+    bot, sender = make_bot(tmp_path, CrashingExtractor())
+    bot.source = FakeSource([broken, MAIL])
+    bot.run_once()
+    assert bot.store.message_status(MAIL.message_id) == "done"
+    assert bot.store.message_status(broken.message_id) == "pending"
+
+
+def test_a_mail_that_keeps_crashing_is_reported_and_given_up(tmp_path: Path) -> None:
+    broken = replace(MAIL, attachments=[Attachment("avtal.txt", b"KRASCH")])
+    bot, sender = make_bot(tmp_path, CrashingExtractor())
+    bot.source = FakeSource([broken])
+    for _ in range(MAX_ATTEMPTS + 1):
+        bot.run_once()
+    [reply] = sender.sent
+    assert "tekniskt fel" in reply.body
+    assert bot.store.message_status(broken.message_id) == "failed"

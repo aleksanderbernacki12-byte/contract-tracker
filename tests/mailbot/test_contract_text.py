@@ -42,3 +42,9 @@ def test_pdf_without_text_layer_is_unreadable() -> None:
 def test_unsupported_files_next_to_a_contract_are_ignored() -> None:
     text = contract_text([Attachment("logo.png", b"\x89PNG"), Attachment("avtal.txt", b"Avtalstid 12 manader")])
     assert isinstance(text, str) and "logo.png" not in text
+
+
+def test_corrupt_pdf_is_unreadable_instead_of_crashing() -> None:
+    result = contract_text([Attachment("avtal.pdf", b"%PDF-1.4 truncated")])
+    assert isinstance(result, Unreadable)
+    assert "gick inte att öppna" in result.reason

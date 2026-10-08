@@ -1,4 +1,5 @@
 import fcntl
+import logging
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -28,6 +29,8 @@ MAX_ATTEMPTS = 3
 BULK_PRECEDENCE = ("bulk", "auto_reply", "list", "junk")
 PILOT_REVIEW_REASON = "pilot: a person reviews every answer before it is sent"
 
+logger = logging.getLogger(__name__)
+
 
 @dataclass
 class Bot:
@@ -48,7 +51,11 @@ class Bot:
         with open(f"{self.config.database_path}.lock", "w") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
             for mail in self.source.fetch_new():
-                self.process(mail)
+                # One broken mail must not stop the ones after it; it is retried and given up after MAX_ATTEMPTS.
+                try:
+                    self.process(mail)
+                except Exception:
+                    logger.exception("could not process %s", mail.message_id)
 
     def should_handle(self, mail: IncomingMail) -> bool:
         if mail.sender_address == self.config.bot_address.lower():
@@ -66,6 +73,10 @@ class Bot:
             return
         attempts = self.store.record_attempt(mail.message_id, mail.sender_address, mail.subject)
         thread = mail.thread()
+        if attempts > MAX_ATTEMPTS:
+            self.sender.send(technical_error_reply(thread, self.config.operator_address))
+            self.store.mark_failed(mail.message_id)
+            return
         text = contract_text(mail.attachments)
         if isinstance(text, Unreadable):
             self.sender.send(unreadable_reply(thread, text.reason))

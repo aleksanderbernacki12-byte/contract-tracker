@@ -3,6 +3,7 @@ from io import BytesIO
 from pathlib import PurePath
 
 from pypdf import PdfReader
+from pypdf.errors import PyPdfError
 
 SUPPORTED_SUFFIXES = (".pdf", ".txt")
 
@@ -25,7 +26,10 @@ def contract_text(attachments: list[Attachment]) -> str | Unreadable:
     if not supported:
         return Unreadable("Bilagan har ett format vi inte läser än. Skicka avtalet som PDF.")
     # Main contract and appendices often arrive as separate files but must be read as one contract.
-    sections = [(item.filename, attachment_text(item)) for item in supported]
+    try:
+        sections = [(item.filename, attachment_text(item)) for item in supported]
+    except PyPdfError:
+        return Unreadable("PDF:en gick inte att öppna. Exportera den på nytt och skicka igen.")
     if not any(text.strip() for _, text in sections):
         return Unreadable("PDF:en saknar text och verkar vara inskannad. Skicka en PDF med sökbar text.")
     return "\n\n".join(f"=== {filename} ===\n{text}" for filename, text in sections)
