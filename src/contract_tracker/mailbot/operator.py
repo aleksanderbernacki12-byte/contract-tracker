@@ -22,6 +22,8 @@ def parse_overrides(assignments: list[str]) -> dict[str, Any]:
 
 def approve(bot: Bot, contract_id: int, overrides: dict[str, Any]) -> None:
     stored = bot.store.contract(contract_id)
+    if stored.status != "awaiting_review":
+        raise ValueError(f"ct-{contract_id} is already {stored.status}; nothing was sent")
     try:
         extracted = json.loads(stored.extracted_json)
         terms = ContractTerms.model_validate({**extracted, **overrides})

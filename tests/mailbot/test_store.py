@@ -111,3 +111,11 @@ def test_delete_message_removes_its_contract_and_events(tmp_path: Path) -> None:
     assert store.sent_event_uids(contract_id) == []
     with pytest.raises(KeyError):
         store.contract(contract_id)
+
+
+def test_saving_a_contract_again_for_the_same_mail_keeps_the_first(tmp_path: Path) -> None:
+    store = Store(tmp_path / "db.sqlite3")
+    first = store.save_contract("<a@x>", "anna@kund.se", "Avtal", "{}", "ok", [], "awaiting_review")
+    again = store.save_contract("<a@x>", "anna@kund.se", "Avtal", "{}", "ok", [], "awaiting_review")
+    assert again == first
+    assert [contract.id for contract in store.awaiting_review()] == [first]

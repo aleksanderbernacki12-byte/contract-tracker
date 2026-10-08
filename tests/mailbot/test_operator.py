@@ -44,3 +44,11 @@ def test_approve_without_needed_correction_is_refused(tmp_path: Path) -> None:
     with pytest.raises(ValueError):
         approve(bot, contract_id, {})
     assert sender.sent == []
+
+
+def test_approving_twice_sends_nothing_the_second_time(tmp_path: Path) -> None:
+    bot, sender, contract_id = bot_with_waiting_contract(tmp_path)
+    approve(bot, contract_id, {"notice_period": {"value": 6, "unit": "months"}})
+    with pytest.raises(ValueError, match="already approved"):
+        approve(bot, contract_id, {"notice_period": {"value": 6, "unit": "months"}})
+    assert len(sender.sent) == 3

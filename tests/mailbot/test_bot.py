@@ -248,3 +248,23 @@ def test_a_forged_customer_address_is_not_answered(tmp_path: Path) -> None:
     bot.process(forged)
     assert sender.sent == [] and extractor.calls == 0
     assert bot.store.message_status(forged.message_id) == "failed"
+
+
+class FailingOnceSender(FakeSender):
+    def __init__(self) -> None:
+        super().__init__()
+        self.failed = False
+
+    def send(self, mail: OutgoingMail) -> None:
+        if not self.failed:
+            self.failed = True
+            raise OSError("smtp unavailable")
+        super().send(mail)
+
+
+def test_a_pilot_retry_after_a_send_failure_keeps_one_contract(tmp_path: Path) -> None:
+    bot, _ = make_bot(tmp_path, pilot=True)
+    bot.sender = FailingOnceSender()
+    bot.run_once()
+    bot.run_once()
+    assert len(bot.store.awaiting_review()) == 1

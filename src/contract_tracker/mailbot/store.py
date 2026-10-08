@@ -99,6 +99,13 @@ class Store:
         reasons: list[str],
         status: ContractStatus,
     ) -> int:
+        # A mail retried after a failed send must not leave a second contract behind.
+        existing = self.connection.execute(
+            "SELECT id FROM contracts WHERE message_id = ? ORDER BY id LIMIT 1", (message_id,)
+        ).fetchone()
+        if existing is not None:
+            existing_id: int = existing[0]
+            return existing_id
         with self.connection:
             cursor = self.connection.execute(
                 "INSERT INTO contracts (message_id, sender_address, subject, extracted_json, decision, reasons_json,"
