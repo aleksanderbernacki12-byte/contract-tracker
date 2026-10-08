@@ -10,7 +10,7 @@ from contract_tracker.mailbot.bot import MAX_ATTEMPTS, PILOT_REVIEW_REASON, Bot
 from contract_tracker.mailbot.config import MailbotConfig
 from contract_tracker.mailbot.contract_text import Attachment
 from contract_tracker.mailbot.mail_sender import OutgoingMail
-from contract_tracker.mailbot.mail_source import IncomingMail
+from contract_tracker.mailbot.mail_source import IncomingMail, WantedMail
 from contract_tracker.mailbot.operator import approve
 from contract_tracker.mailbot.store import Store
 from contract_tracker.models import ExtractedTerms
@@ -62,7 +62,7 @@ class FakeSource:
     def __init__(self, mails: list[IncomingMail]) -> None:
         self.mails = mails
 
-    def fetch_new(self) -> list[IncomingMail]:
+    def fetch_new(self, wanted: WantedMail) -> list[IncomingMail]:
         return self.mails
 
 
@@ -229,3 +229,12 @@ def test_a_mail_that_keeps_crashing_is_reported_and_given_up(tmp_path: Path) -> 
     [reply] = sender.sent
     assert "tekniskt fel" in reply.body
     assert bot.store.message_status(broken.message_id) == "failed"
+
+
+def test_only_unanswered_mail_from_allowed_senders_is_downloaded(tmp_path: Path) -> None:
+    bot, _ = make_bot(tmp_path)
+    assert bot.wants(MAIL.message_id, MAIL.sender_address)
+    assert not bot.wants("<x@gmail.com>", "stranger@gmail.com")
+    assert not bot.wants("<own@example.com>", "bot@example.com")
+    bot.process(MAIL)
+    assert not bot.wants(MAIL.message_id, MAIL.sender_address)

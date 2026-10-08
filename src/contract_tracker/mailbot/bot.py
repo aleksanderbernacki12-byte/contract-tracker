@@ -50,23 +50,29 @@ class Bot:
         # The launchd loop and a manual `once` share the database; the lock keeps them from answering a mail twice.
         with open(f"{self.config.database_path}.lock", "w") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
-            for mail in self.source.fetch_new():
+            for mail in self.source.fetch_new(self.wants):
                 # One broken mail must not stop the ones after it; it is retried and given up after MAX_ATTEMPTS.
                 try:
                     self.process(mail)
                 except Exception:
                     logger.exception("could not process %s", mail.message_id)
 
+    def is_customer(self, sender_address: str) -> bool:
+        return sender_address != self.config.bot_address.lower() and is_allowed(
+            sender_address, self.config.allowed_senders
+        )
+
+    def wants(self, message_id: str, sender_address: str) -> bool:
+        return self.is_customer(sender_address) and self.store.message_status(message_id) not in ("done", "failed")
+
     def should_handle(self, mail: IncomingMail) -> bool:
-        if mail.sender_address == self.config.bot_address.lower():
-            return False
         if mail.headers.get("auto-submitted", "no").lower() != "no":
             return False
         if mail.headers.get("precedence", "").lower() in BULK_PRECEDENCE:
             return False
         if "x-autoreply" in mail.headers or "x-autorespond" in mail.headers:
             return False
-        return is_allowed(mail.sender_address, self.config.allowed_senders)
+        return self.is_customer(mail.sender_address)
 
     def process(self, mail: IncomingMail) -> None:
         if not self.should_handle(mail) or self.store.message_status(mail.message_id) in ("done", "failed"):

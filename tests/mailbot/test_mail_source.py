@@ -1,6 +1,8 @@
+import imaplib
 from email.message import EmailMessage
+from typing import Any, cast
 
-from contract_tracker.mailbot.mail_source import Thread, parse_incoming
+from contract_tracker.mailbot.mail_source import ImapMailSource, Thread, parse_incoming
 
 
 def raw_mail(**headers: str) -> bytes:
@@ -34,3 +36,45 @@ def test_parse_keeps_loop_relevant_headers_lowercased() -> None:
 
 def test_thread_points_back_to_original_mail() -> None:
     assert parse_incoming(raw_mail()).thread() == Thread("<abc@kund.se>", "anna@kund.se", "Fwd: Avtal städ")
+
+
+class FakeImap:
+    def __init__(self, messages: dict[str, bytes]) -> None:
+        self.messages = messages
+        self.fetches: list[tuple[str, str]] = []
+
+    def __enter__(self) -> "FakeImap":
+        return self
+
+    def __exit__(self, *exception: object) -> None:
+        return None
+
+    def login(self, user: str, password: str) -> tuple[str, list[bytes]]:
+        return "OK", [b""]
+
+    def select(self, mailbox: str, readonly: bool = False) -> tuple[str, list[bytes]]:
+        return "OK", [b"1"]
+
+    def uid(self, command: str, *arguments: str) -> tuple[str, list[Any]]:
+        if command == "SEARCH":
+            return "OK", [" ".join(self.messages).encode()]
+        uids, spec = arguments
+        self.fetches.append((uids, spec))
+        fetched: list[Any] = []
+        for uid in uids.split(","):
+            fetched += [(f"{uid} (UID {uid} BODY[] {{1}}".encode(), self.messages[uid]), b")"]
+        return "OK", fetched
+
+
+def test_only_new_mail_from_wanted_senders_is_downloaded() -> None:
+    answered = raw_mail()
+    new = raw_mail().replace(b"<abc@kund.se>", b"<new@kund.se>")
+    stranger = raw_mail().replace(b"<abc@kund.se>", b"<spam@x.se>").replace(b"anna@kund.se", b"spam@x.se")
+    fake = FakeImap({"1": answered, "2": new, "3": stranger})
+    source = ImapMailSource("bot@example.com", "secret", "Avtal", connect=lambda: cast(imaplib.IMAP4, fake))
+
+    mails = source.fetch_new(lambda message_id, sender: message_id != "<abc@kund.se>" and sender == "anna@kund.se")
+
+    assert [mail.message_id for mail in mails] == ["<new@kund.se>"]
+    full_downloads = [uids for uids, spec in fake.fetches if "HEADER.FIELDS" not in spec]
+    assert full_downloads == ["2"]

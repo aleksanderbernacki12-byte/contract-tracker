@@ -1,11 +1,13 @@
 import hashlib
 import imaplib
+import re
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date, timedelta
 from email import message_from_bytes, policy
 from email.message import EmailMessage
 from email.utils import parseaddr
-from typing import Protocol
+from typing import Any, Protocol
 
 from contract_tracker.mailbot.contract_text import Attachment
 
@@ -13,6 +15,9 @@ IMAP_HOST = "imap.gmail.com"
 LOOKBACK_DAYS = 7
 LOOP_HEADERS = ("auto-submitted", "precedence", "x-autoreply", "x-autorespond")
 NO_MESSAGE_ID_SUFFIX = "@no-message-id>"
+UID_IN_FETCH = re.compile(rb"UID (\d+)")
+ENVELOPE_FIELDS = "(UID BODY.PEEK[HEADER.FIELDS (MESSAGE-ID FROM)])"
+FULL_MAIL = "(UID BODY.PEEK[])"
 
 
 @dataclass(frozen=True)
@@ -36,8 +41,16 @@ class IncomingMail:
         return Thread(self.message_id, self.sender_address, self.subject)
 
 
+# Takes a mail's Message-ID and lowercased sender address, and says whether its full content is worth downloading.
+WantedMail = Callable[[str, str], bool]
+
+
 class MailSource(Protocol):
-    def fetch_new(self) -> list[IncomingMail]: ...
+    def fetch_new(self, wanted: WantedMail) -> list[IncomingMail]: ...
+
+
+def connect_to_gmail() -> imaplib.IMAP4:
+    return imaplib.IMAP4_SSL(IMAP_HOST)
 
 
 def parse_incoming(raw: bytes) -> IncomingMail:
@@ -62,22 +75,46 @@ def attachment_of(part: EmailMessage) -> Attachment:
     return Attachment(part.get_filename() or "bilaga", payload if isinstance(payload, bytes) else b"")
 
 
+def envelopes(fetched: list[Any]) -> list[tuple[str, str, str]]:
+    found = []
+    for item in fetched:
+        if not isinstance(item, tuple):
+            continue
+        uid = UID_IN_FETCH.search(item[0])
+        headers = message_from_bytes(item[1], policy=policy.default)
+        if uid:
+            sender = parseaddr(str(headers["From"] or ""))[1].lower()
+            found.append((uid.group(1).decode(), str(headers["Message-ID"] or ""), sender))
+    return found
+
+
 class ImapMailSource:
-    def __init__(self, address: str, password: str, folder: str) -> None:
+    def __init__(
+        self, address: str, password: str, folder: str, connect: Callable[[], imaplib.IMAP4] = connect_to_gmail
+    ) -> None:
         self.address = address
         self.password = password
         self.folder = folder
+        self.connect = connect
 
-    def fetch_new(self) -> list[IncomingMail]:
-        # Re-reads the last week every poll; the store decides what is new. BODY.PEEK leaves Gmail's read flags alone.
+    def fetch_new(self, wanted: WantedMail) -> list[IncomingMail]:
+        # Every poll re-reads the last week's headers, but downloads a mail only while it is still wanted: Gmail caps
+        # IMAP downloads at 2,500 MB a day, which re-fetching attachments every minute would pass with one contract.
+        # BODY.PEEK leaves Gmail's read flags alone.
         since = (date.today() - timedelta(days=LOOKBACK_DAYS)).strftime("%d-%b-%Y")
-        with imaplib.IMAP4_SSL(IMAP_HOST) as imap:
+        with self.connect() as imap:
             imap.login(self.address, self.password)
             imap.select(f'"{self.folder}"', readonly=True)
-            _, data = imap.search(None, "SINCE", since)
+            _, data = imap.uid("SEARCH", "SINCE", since)
+            uids = data[0].decode().split() if data and isinstance(data[0], bytes) else []
+            if not uids:
+                return []
+            _, fetched = imap.uid("FETCH", ",".join(uids), ENVELOPE_FIELDS)
             mails = []
-            for number in data[0].split():
-                _, parts = imap.fetch(number.decode(), "(BODY.PEEK[])")
+            for uid, message_id, sender in envelopes(fetched):
+                if not wanted(message_id, sender):
+                    continue
+                _, parts = imap.uid("FETCH", uid, FULL_MAIL)
                 raw = parts[0][1] if parts and isinstance(parts[0], tuple) else None
                 if isinstance(raw, bytes):
                     mails.append(parse_incoming(raw))

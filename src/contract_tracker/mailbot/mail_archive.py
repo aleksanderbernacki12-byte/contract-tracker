@@ -6,10 +6,9 @@ from email.message import Message
 from email.utils import parseaddr
 from typing import Any, Protocol
 
-from contract_tracker.mailbot.mail_source import IMAP_HOST
+from contract_tracker.mailbot.mail_source import UID_IN_FETCH, connect_to_gmail
 
 LIST_LINE = re.compile(r'\((?P<flags>[^)]*)\) "(?P<delimiter>[^"]*)" (?P<name>.+)')
-UID_IN_FETCH = re.compile(rb"UID (\d+)")
 HEADER_FIELDS = "(UID BODY.PEEK[HEADER.FIELDS (MESSAGE-ID IN-REPLY-TO FROM)])"
 
 
@@ -49,10 +48,6 @@ def checked(result: tuple[str, list[Any]], action: str) -> list[Any]:
     if status != "OK":
         raise imaplib.IMAP4.error(f"{action} failed: {data!r}")
     return data
-
-
-def connect_to_gmail() -> imaplib.IMAP4:
-    return imaplib.IMAP4_SSL(IMAP_HOST)
 
 
 class ImapMailArchive:
