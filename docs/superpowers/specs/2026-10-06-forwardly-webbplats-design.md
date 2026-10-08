@@ -213,7 +213,7 @@ Rubriken är stor och centrerad. Inga kort och inga listor.
     - Med `pilot = true` skickar mejlboten bara ett mottagningskvitto. Allt annat väntar på `approve`.
     - Kvar att göra: sätt `pilot = true` i `mailbot.toml` innan den första riktiga kunden.
   - **Juridisk grund, roll och personuppgiftsbiträdesavtal är bestämda.** Kundernas dokument innehåller tredje parters namn, så Forwardly är troligen personuppgiftsbiträde för dem. Privacy saknar också uppgift om juridisk grund.
-  - **Formuläret på `/free-check` skickar inte e-post i URL:en.** Klart 2026-10-07 (220a929): formuläret skickar inget och säger det, och `method="post"` håller adressen borta från URL:en även före hydrering. Kvar: koppla det till Neon.
+  - **Formuläret på `/free-check` skickar inte e-post i URL:en.** Klart 2026-10-07 (220a929): formuläret skickar inget och säger det, och `method="post"` håller adressen borta från URL:en även före hydrering. Kopplat till Neon 2026-10-08: en server action validerar och sparar i `pilot_requests`. Kvar: skapa databasen via Vercel Marketplace (Frankfurt), kör `web/db/pilot-requests.sql` och sätt `DATABASE_URL`.
   - **Pilotanmälningar sparas tills piloten slutar.** Bekräfta eller ändra.
   - **"No cookies, no analytics" stämmer fortfarande** efter Vercel och Neon.
   - **Utkastmärkningen "Draft · to be confirmed before launch" är borttagen** från Security och Privacy.
