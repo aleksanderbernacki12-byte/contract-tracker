@@ -208,7 +208,7 @@ Rubriken är stor och centrerad. Inga kort och inga listor.
         - avtal som aldrig godkänts och ligger kvar i `awaiting_review`
         - operatörens kopior (bcc) om operatörsadressen är ett annat konto än botens
       - Ett godkännande utan kalenderhändelser startar inte om klockan. Avtalet raderas då 30 dagar efter att mejlet kom in, inte efter svaret.
-  - **Platshållarna är ifyllda:** ort för personuppgiftsansvarig (beslut 2026-10-08: namn + ort, ingen gatuadress) och en ny dedikerad kontaktadress på Privacy, Security och Data processing.
+  - **Platshållarna är ifyllda:** ort klar (Örebro, 2026-10-08). Kvar: en ny dedikerad kontaktadress på Privacy, Security och Data processing.
   - **En människa granskar varje svar under piloten.**
     - Med `pilot = true` skickar mejlboten bara ett mottagningskvitto. Allt annat väntar på `approve`.
     - Kvar att göra: sätt `pilot = true` i `mailbot.toml` innan den första riktiga kunden.

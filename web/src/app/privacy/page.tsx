@@ -23,8 +23,8 @@ export default function PrivacyPage() {
           heading: "Who is responsible",
           body: (
             <p>
-              Forwardly is not yet a registered company. During the pilot, Aleksander Bernacki,{" "}
-              <Placeholder>town</Placeholder>, Sweden, is responsible for the details you give us on this site.
+              Forwardly is not yet a registered company. During the pilot, Aleksander Bernacki, Örebro, Sweden,
+              is responsible for the details you give us on this site.
             </p>
           ),
         },
