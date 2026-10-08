@@ -16,10 +16,21 @@ function isCheckValue(value: string): value is CheckValue {
   return CHECK_OPTIONS.some((option) => option.value === value);
 }
 
+export type PilotRequestFields = { email: string; company: string; checks: string[] };
+
+export function readPilotRequestFields(formData: FormData): PilotRequestFields {
+  return {
+    email: String(formData.get("email") ?? ""),
+    company: String(formData.get("company") ?? ""),
+    checks: formData.getAll("checks").map(String),
+  };
+}
+
 export function parsePilotRequest(formData: FormData): { ok: true; request: PilotRequest } | { ok: false } {
-  const email = String(formData.get("email") ?? "").trim().toLowerCase();
-  const company = String(formData.get("company") ?? "").trim();
-  const submittedChecks = [...new Set(formData.getAll("checks").map(String))];
+  const fields = readPilotRequestFields(formData);
+  const email = fields.email.trim().toLowerCase();
+  const company = fields.company.trim();
+  const submittedChecks = [...new Set(fields.checks)];
   const checks = submittedChecks.filter(isCheckValue);
 
   const valid =
