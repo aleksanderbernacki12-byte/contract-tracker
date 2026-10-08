@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { requestPilot, type PilotRequestState } from "@/app/free-check/actions";
 import { CHECK_OPTIONS } from "@/lib/pilot-request";
@@ -45,7 +46,12 @@ export function PilotRequestForm({ revenueCheckInterest }: { revenueCheckInteres
         {statusMessages[state.status]}
       </p>
       <p className="text-[13px] text-ink-faint">
-        No documents go through this form. We reply by email with the address to forward them to.
+        No documents go through this form. We reply by email with the address to forward them to. Documents you
+        send are handled under our{" "}
+        <Link href="/data-processing" className="underline underline-offset-4">
+          data processing terms
+        </Link>
+        .
       </p>
     </form>
   );

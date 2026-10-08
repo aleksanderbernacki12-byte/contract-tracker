@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Placeholder, TextPage } from "@/components/text-page";
 
 export const metadata: Metadata = {
@@ -22,8 +23,8 @@ export default function PrivacyPage() {
           heading: "Who is responsible",
           body: (
             <p>
-              Forwardly is not yet a registered company. During the pilot, the person responsible for your data is{" "}
-              <Placeholder>name and address</Placeholder>.
+              Forwardly is not yet a registered company. During the pilot, Aleksander Bernacki,{" "}
+              <Placeholder>town</Placeholder>, Sweden, is responsible for the details you give us on this site.
             </p>
           ),
         },
@@ -37,15 +38,32 @@ export default function PrivacyPage() {
           ),
         },
         {
-          heading: "Why",
-          body: <p>Only to reply to your request and to run the check you asked for.</p>,
+          heading: "Why, and on what basis",
+          body: (
+            <>
+              <p>
+                We use your email and company name only to reply to your request and follow up on the pilot. Our basis
+                is our legitimate interest in answering a request you sent us (GDPR Article 6(1)(f)).
+              </p>
+              <p className="mt-4">
+                The documents you send belong to your company, and so do the names in them. Your company decides what
+                is checked, and we handle the documents only on its behalf, under our{" "}
+                <Link href="/data-processing" className="text-ink underline underline-offset-4">
+                  data processing terms
+                </Link>
+                .
+              </p>
+            </>
+          ),
         },
         {
           heading: "Who else handles it",
           body: (
             <p>
-              Anthropic, based in the United States, reads your documents and the emails they arrive in to find dates
-              and prices. Google stores the emails you send us, and we keep working copies on our own computer.
+              Vercel hosts this site, and Neon stores pilot requests in Frankfurt. Anthropic reads your documents and
+              the emails they arrive in to find dates and prices. Google Workspace stores the emails you send us. We
+              keep working copies on our own computer. Anthropic and Vercel are based in the United States; each
+              handles data under data processing terms that include the EU Standard Contractual Clauses.
             </p>
           ),
         },
@@ -53,8 +71,8 @@ export default function PrivacyPage() {
           heading: "How long we keep it",
           body: (
             <p>
-              Documents are deleted 30 days after we reply. Your request is kept until the pilot ends, unless you ask
-              us to delete it sooner.
+              Documents are deleted 30 days after we reply. Your request is deleted 12 months after we were last in
+              touch, or sooner if you ask.
             </p>
           ),
         },
@@ -62,8 +80,9 @@ export default function PrivacyPage() {
           heading: "Your rights",
           body: (
             <p>
-              You can ask to see, correct or delete your data by writing to <Placeholder>contact address</Placeholder>.
-              You can also complain to the Swedish Authority for Privacy Protection (IMY).
+              You can ask to see, correct or delete your data, or object to how we use it, by writing to{" "}
+              <Placeholder>contact address</Placeholder>. You can also complain to the Swedish Authority for Privacy
+              Protection (IMY).
             </p>
           ),
         },

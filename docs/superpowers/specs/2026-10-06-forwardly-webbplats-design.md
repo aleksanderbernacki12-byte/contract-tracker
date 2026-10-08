@@ -208,13 +208,14 @@ Rubriken är stor och centrerad. Inga kort och inga listor.
         - avtal som aldrig godkänts och ligger kvar i `awaiting_review`
         - operatörens kopior (bcc) om operatörsadressen är ett annat konto än botens
       - Ett godkännande utan kalenderhändelser startar inte om klockan. Avtalet raderas då 30 dagar efter att mejlet kom in, inte efter svaret.
-  - **Platshållarna är ifyllda:** personuppgiftsansvarig med namn och adress, samt kontaktadress.
+  - **Platshållarna är ifyllda:** ort för personuppgiftsansvarig (beslut 2026-10-08: namn + ort, ingen gatuadress) och en ny dedikerad kontaktadress på Privacy, Security och Data processing.
   - **En människa granskar varje svar under piloten.**
     - Med `pilot = true` skickar mejlboten bara ett mottagningskvitto. Allt annat väntar på `approve`.
     - Kvar att göra: sätt `pilot = true` i `mailbot.toml` innan den första riktiga kunden.
-  - **Juridisk grund, roll och personuppgiftsbiträdesavtal är bestämda.** Kundernas dokument innehåller tredje parters namn, så Forwardly är troligen personuppgiftsbiträde för dem. Privacy saknar också uppgift om juridisk grund.
+  - **Juridisk grund, roll och personuppgiftsbiträdesavtal är bestämda.** Klart 2026-10-08: Forwardly är biträde för dokumenten under `/data-processing`, som kunden godtar genom att skicka dokument. Anmälningar sparas på berättigat intresse.
+  - **Mejlboten ligger på Google Workspace, inte konsument-Gmail.** Konsument-Gmail har inget biträdesavtal, så som biträde behöver Forwardly Workspace med Googles Cloud Data Processing Addendum. Sidorna säger redan "Google Workspace".
   - **Formuläret på `/free-check` skickar inte e-post i URL:en.** Klart 2026-10-07 (220a929): formuläret skickar inget och säger det, och `method="post"` håller adressen borta från URL:en även före hydrering. Kopplat till Neon 2026-10-08: en server action validerar och sparar i `pilot_requests`. Kvar: skapa databasen via Vercel Marketplace (Frankfurt), kör `web/db/pilot-requests.sql` och sätt `DATABASE_URL`.
-  - **Pilotanmälningar sparas tills piloten slutar.** Bekräfta eller ändra.
+  - **Pilotanmälningar sparas i 12 månader efter senaste kontakt.** Beslut 2026-10-08. Ingenting raderar dem automatiskt än.
   - **"No cookies, no analytics" stämmer fortfarande** efter Vercel och Neon.
   - **Utkastmärkningen "Draft · to be confirmed before launch" är borttagen** från Security och Privacy.
 
