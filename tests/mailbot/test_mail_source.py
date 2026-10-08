@@ -78,3 +78,10 @@ def test_only_new_mail_from_wanted_senders_is_downloaded() -> None:
     assert [mail.message_id for mail in mails] == ["<new@kund.se>"]
     full_downloads = [uids for uids, spec in fake.fetches if "HEADER.FIELDS" not in spec]
     assert full_downloads == ["2"]
+
+
+def test_parse_keeps_only_the_topmost_authentication_results() -> None:
+    raw = b"Authentication-Results: mx.google.com; dmarc=pass header.from=kund.se\r\n" + raw_mail(
+        Authentication_Results="evil.example; dmarc=pass header.from=kund.se"
+    )
+    assert parse_incoming(raw).headers["authentication-results"].startswith("mx.google.com")

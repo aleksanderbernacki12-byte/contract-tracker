@@ -13,7 +13,8 @@ from contract_tracker.mailbot.contract_text import Attachment
 
 IMAP_HOST = "imap.gmail.com"
 LOOKBACK_DAYS = 7
-LOOP_HEADERS = ("auto-submitted", "precedence", "x-autoreply", "x-autorespond")
+# Loop-prevention headers, plus the Authentication-Results line; message[name] returns the topmost, which is Gmail's.
+KEPT_HEADERS = ("auto-submitted", "precedence", "x-autoreply", "x-autorespond", "authentication-results")
 NO_MESSAGE_ID_SUFFIX = "@no-message-id>"
 UID_IN_FETCH = re.compile(rb"UID (\d+)")
 ENVELOPE_FIELDS = "(UID BODY.PEEK[HEADER.FIELDS (MESSAGE-ID FROM)])"
@@ -65,7 +66,7 @@ def parse_incoming(raw: bytes) -> IncomingMail:
         sender_name=sender_name,
         subject=str(message["Subject"] or ""),
         body_text=body.get_content() if isinstance(body, EmailMessage) else "",
-        headers={name: str(message[name]) for name in LOOP_HEADERS if message[name] is not None},
+        headers={name: str(message[name]) for name in KEPT_HEADERS if message[name] is not None},
         attachments=[attachment_of(part) for part in message.iter_attachments() if isinstance(part, EmailMessage)],
     )
 

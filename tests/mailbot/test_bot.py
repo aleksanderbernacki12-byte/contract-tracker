@@ -33,7 +33,8 @@ GOOD_TERMS: dict[str, Any] = {
 }
 MAIL = IncomingMail(
     message_id="<abc@kund.se>", sender_address="anna@kund.se", sender_name="Anna", subject="Avtal",
-    body_text="Mvh Anna", headers={}, attachments=[Attachment("avtal.txt", QUOTE.encode())],
+    body_text="Mvh Anna", headers={"authentication-results": "mx.google.com; dmarc=pass header.from=kund.se"},
+    attachments=[Attachment("avtal.txt", QUOTE.encode())],
 )
 
 
@@ -238,3 +239,12 @@ def test_only_unanswered_mail_from_allowed_senders_is_downloaded(tmp_path: Path)
     assert not bot.wants("<own@example.com>", "bot@example.com")
     bot.process(MAIL)
     assert not bot.wants(MAIL.message_id, MAIL.sender_address)
+
+
+def test_a_forged_customer_address_is_not_answered(tmp_path: Path) -> None:
+    forged = replace(MAIL, headers={"authentication-results": "mx.google.com; dmarc=fail header.from=kund.se"})
+    extractor = FakeExtractor()
+    bot, sender = make_bot(tmp_path, extractor)
+    bot.process(forged)
+    assert sender.sent == [] and extractor.calls == 0
+    assert bot.store.message_status(forged.message_id) == "failed"

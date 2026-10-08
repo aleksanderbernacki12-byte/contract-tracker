@@ -21,6 +21,7 @@ from contract_tracker.mailbot.replies import (
     technical_error_reply,
     unreadable_reply,
 )
+from contract_tracker.mailbot.sender_auth import is_authentic
 from contract_tracker.mailbot.store import Store
 from contract_tracker.models import ContractTerms
 from contract_tracker.review_gate import review
@@ -76,6 +77,12 @@ class Bot:
 
     def process(self, mail: IncomingMail) -> None:
         if not self.should_handle(mail) or self.store.message_status(mail.message_id) in ("done", "failed"):
+            return
+        if not is_authentic(mail.headers.get("authentication-results"), mail.sender_address, self.config.login_address):
+            # Someone wrote a customer's address in From. Never reply: the answer would carry their text to the customer.
+            logger.warning("ignoring %s: %s failed sender authentication", mail.message_id, mail.sender_address)
+            self.store.record_attempt(mail.message_id, mail.sender_address, mail.subject)
+            self.store.mark_failed(mail.message_id)
             return
         attempts = self.store.record_attempt(mail.message_id, mail.sender_address, mail.subject)
         thread = mail.thread()
