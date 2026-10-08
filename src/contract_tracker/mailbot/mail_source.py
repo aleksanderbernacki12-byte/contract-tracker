@@ -13,6 +13,8 @@ from contract_tracker.mailbot.contract_text import Attachment
 
 IMAP_HOST = "imap.gmail.com"
 LOOKBACK_DAYS = 7
+# Without a timeout a connection that dies mid-read, after sleep or a network change, blocks the bot and its lock forever.
+NETWORK_TIMEOUT_SECONDS = 60
 # Loop-prevention headers, plus the Authentication-Results line; message[name] returns the topmost, which is Gmail's.
 KEPT_HEADERS = ("auto-submitted", "precedence", "x-autoreply", "x-autorespond", "authentication-results")
 NO_MESSAGE_ID_SUFFIX = "@no-message-id>"
@@ -51,7 +53,7 @@ class MailSource(Protocol):
 
 
 def connect_to_gmail() -> imaplib.IMAP4:
-    return imaplib.IMAP4_SSL(IMAP_HOST)
+    return imaplib.IMAP4_SSL(IMAP_HOST, timeout=NETWORK_TIMEOUT_SECONDS)
 
 
 def parse_incoming(raw: bytes) -> IncomingMail:

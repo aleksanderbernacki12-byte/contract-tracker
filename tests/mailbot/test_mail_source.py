@@ -85,3 +85,12 @@ def test_parse_keeps_only_the_topmost_authentication_results() -> None:
         Authentication_Results="evil.example; dmarc=pass header.from=kund.se"
     )
     assert parse_incoming(raw).headers["authentication-results"].startswith("mx.google.com")
+
+
+def test_gmail_connections_give_up_instead_of_hanging(monkeypatch: Any) -> None:
+    opened: dict[str, Any] = {}
+    monkeypatch.setattr(imaplib, "IMAP4_SSL", lambda host, **options: opened.update(options))
+    from contract_tracker.mailbot.mail_source import connect_to_gmail
+
+    connect_to_gmail()
+    assert opened["timeout"] > 0

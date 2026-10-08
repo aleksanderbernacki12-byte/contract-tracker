@@ -3,6 +3,8 @@ from dataclasses import dataclass
 from email.message import EmailMessage
 from typing import Protocol
 
+from contract_tracker.mailbot.mail_source import NETWORK_TIMEOUT_SECONDS
+
 SMTP_HOST = "smtp.gmail.com"
 SMTP_PORT = 465
 
@@ -49,6 +51,6 @@ class SmtpMailSender:
 
     def send(self, mail: OutgoingMail) -> None:
         recipients = [mail.to] + ([mail.bcc] if mail.bcc else [])
-        with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT) as smtp:
+        with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, timeout=NETWORK_TIMEOUT_SECONDS) as smtp:
             smtp.login(self.login_address, self.password)
             smtp.send_message(build_mime(mail, self.address), to_addrs=recipients)
