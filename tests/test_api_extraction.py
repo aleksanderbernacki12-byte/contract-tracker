@@ -44,6 +44,7 @@ def test_parsed_output_is_returned_and_request_uses_opus_and_schema() -> None:
     assert extractor_with(messages).extract("§ 4 Avtalstid", SENDER) == TERMS
     assert messages.kwargs["model"] == API_MODEL == "claude-opus-5-5"
     assert messages.kwargs["output_format"] is ExtractedTerms
+    assert messages.kwargs["output_config"] == {"effort": "high"}
     assert "anna@exempelgarden.se" in messages.kwargs["messages"][0]["content"]
 
 

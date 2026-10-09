@@ -1,3 +1,5 @@
+from typing import Final
+
 import anthropic
 from pydantic import BaseModel, ValidationError
 
@@ -7,6 +9,9 @@ from contract_tracker.models import ExtractedTerms
 
 API_MODEL = "claude-opus-5-5"
 MAX_TOKENS = 16000
+# Opus 5.5 defaults to medium; reading contract terms is the kind of work Anthropic advises at least high for.
+# Not yet measured on the corpora through the API, which ran on the CLI.
+API_EFFORT: Final = "high"
 
 
 def run_claude_api[SchemaT: BaseModel](
@@ -19,6 +24,7 @@ def run_claude_api[SchemaT: BaseModel](
             system=system_prompt,
             messages=[{"role": "user", "content": user_content}],
             output_format=schema,
+            output_config={"effort": API_EFFORT},
         )
     except (anthropic.APIError, ValidationError) as error:
         raise ExtractionError(str(error)) from error
