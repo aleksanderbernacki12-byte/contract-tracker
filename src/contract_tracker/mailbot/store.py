@@ -43,6 +43,7 @@ CREATE TABLE IF NOT EXISTS sent_events (
     uid TEXT NOT NULL,
     sent_at TEXT NOT NULL
 );
+CREATE UNIQUE INDEX IF NOT EXISTS contracts_message_id ON contracts (message_id);
 CREATE UNIQUE INDEX IF NOT EXISTS sent_events_contract_uid ON sent_events (contract_id, uid);
 """
 ADDED_CONTRACT_COLUMNS = ("replied_at", "approved_json", "overrides_json", "approved_at")
@@ -118,20 +119,15 @@ class Store:
         status: ContractStatus,
     ) -> int:
         # A mail retried after a failed send must not leave a second contract behind.
-        existing = self.connection.execute(
-            "SELECT id FROM contracts WHERE message_id = ? ORDER BY id LIMIT 1", (message_id,)
-        ).fetchone()
-        if existing is not None:
-            existing_id: int = existing[0]
-            return existing_id
         with self.connection:
-            cursor = self.connection.execute(
+            self.connection.execute(
                 "INSERT INTO contracts (message_id, sender_address, subject, extracted_json, decision, reasons_json,"
-                " status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                " status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(message_id) DO NOTHING",
                 (message_id, sender_address, subject, extracted_json, decision, json.dumps(reasons), status, now()),
             )
-        assert cursor.lastrowid is not None
-        return cursor.lastrowid
+        row = self.connection.execute("SELECT id FROM contracts WHERE message_id = ?", (message_id,)).fetchone()
+        contract_id: int = row[0]
+        return contract_id
 
     def contract(self, contract_id: int) -> StoredContract:
         row = self.connection.execute(

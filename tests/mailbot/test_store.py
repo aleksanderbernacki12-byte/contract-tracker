@@ -133,3 +133,13 @@ def test_a_database_from_before_approvals_were_stored_is_upgraded(tmp_path: Path
         connection.execute("INSERT INTO contracts VALUES (1, '<a@x>', 'a@kund.se', 'Avtal', '{}', 'ok', '[]', 'sent', 'x')")
     stored = Store(path).contract(1)
     assert stored.status == "sent" and stored.approved_json is None
+
+
+def test_the_database_itself_refuses_a_second_contract_for_one_mail(tmp_path: Path) -> None:
+    store = Store(tmp_path / "db.sqlite3")
+    store.save_contract("<a@x>", "anna@kund.se", "Avtal", "{}", "ok", [], "sent")
+    with pytest.raises(sqlite3.IntegrityError):
+        store.connection.execute(
+            "INSERT INTO contracts (message_id, sender_address, subject, extracted_json, decision, reasons_json,"
+            " status, created_at) VALUES ('<a@x>', 'a', 's', '{}', 'ok', '[]', 'sent', 'x')"
+        )
