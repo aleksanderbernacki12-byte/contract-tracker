@@ -3,6 +3,8 @@ from email.message import EmailMessage
 from pathlib import Path
 from typing import Any, cast
 
+import pytest
+
 from contract_tracker.mailbot.mail_source import (
     MAX_DOWNLOADS_PER_POLL,
     NO_MESSAGE_ID_SUFFIX,
@@ -52,6 +54,8 @@ class FakeImap:
         self.uid_validity = uid_validity
         self.fetches: list[tuple[str, str]] = []
         self.searches: list[tuple[str, ...]] = []
+        self.header_status = "OK"
+        self.hidden_from_headers: set[str] = set()
 
     def __enter__(self) -> "FakeImap":
         return self
@@ -79,8 +83,12 @@ class FakeImap:
             return "OK", [" ".join(found).encode()]
         uids, spec = arguments
         self.fetches.append((uids, spec))
+        if "HEADER.FIELDS" in spec and self.header_status != "OK":
+            return self.header_status, [b"[UNAVAILABLE] Temporary failure"]
         fetched: list[Any] = []
         for uid in uids.split(","):
+            if "HEADER.FIELDS" in spec and uid in self.hidden_from_headers:
+                continue
             fetched += [(f"{uid} (UID {uid} BODY[] {{1}}".encode(), self.messages[uid]), b")"]
         return "OK", fetched
 
@@ -167,3 +175,25 @@ def test_a_mail_without_message_id_has_the_same_id_when_listed_and_downloaded(tm
     mails = source_for(fake, tmp_path).fetch_new(wanted)
     assert [mail.message_id for mail in mails] == listed
     assert listed[0].endswith(NO_MESSAGE_ID_SUFFIX)
+
+
+def test_a_failed_header_fetch_raises_and_keeps_the_position(tmp_path: Path) -> None:
+    fake = FakeImap({"1": mail_with_id(1), "2": mail_with_id(2)})
+    source = source_for(fake, tmp_path)
+    source.fetch_new(lambda message_id, sender: True)
+    fake.header_status = "NO"
+    with pytest.raises(imaplib.IMAP4.error):
+        source.fetch_new(lambda message_id, sender: True)
+    fake.header_status = "OK"
+    mails = source.fetch_new(lambda message_id, sender: True)
+    assert [mail.message_id for mail in mails] == ["<1@kund.se>", "<2@kund.se>"]
+
+
+def test_the_position_never_passes_a_mail_the_server_left_out(tmp_path: Path) -> None:
+    fake = FakeImap({"1": mail_with_id(1), "2": mail_with_id(2), "3": mail_with_id(3)})
+    fake.hidden_from_headers = {"2"}
+    source = source_for(fake, tmp_path)
+    source.fetch_new(lambda message_id, sender: False)
+    fake.hidden_from_headers = set()
+    mails = source.fetch_new(lambda message_id, sender: message_id == "<2@kund.se>")
+    assert [mail.message_id for mail in mails] == ["<2@kund.se>"]

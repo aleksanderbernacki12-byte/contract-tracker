@@ -54,6 +54,13 @@ class MailSource(Protocol):
     def fetch_new(self, wanted: WantedMail) -> list[IncomingMail]: ...
 
 
+def checked(result: tuple[str, list[Any]], action: str) -> list[Any]:
+    status, data = result
+    if status != "OK":
+        raise imaplib.IMAP4.error(f"{action} failed: {data!r}")
+    return data
+
+
 def connect_to_gmail() -> imaplib.IMAP4:
     return imaplib.IMAP4_SSL(IMAP_HOST, timeout=NETWORK_TIMEOUT_SECONDS)
 
@@ -121,26 +128,29 @@ class ImapMailSource:
             _, validity_data = imap.response("UIDVALIDITY")
             uid_validity = validity_data[0].decode() if validity_data and isinstance(validity_data[0], bytes) else ""
             cursor = self.store.mailbox_cursor(self.folder)
+            # imaplib raises only on BAD; a NO must not read as an empty inbox, or the position skips unread mail.
             if cursor is not None and cursor[0] == uid_validity:
                 first_uid = cursor[1]
-                _, data = imap.uid("SEARCH", "UID", f"{first_uid}:*")
+                data = checked(imap.uid("SEARCH", "UID", f"{first_uid}:*"), "SEARCH")
             else:
                 # First poll, or Gmail renumbered the folder so the saved position means nothing.
                 first_uid = 0
                 since = (date.today() - timedelta(days=LOOKBACK_DAYS)).strftime("%d-%b-%Y")
-                _, data = imap.uid("SEARCH", "SINCE", since)
+                data = checked(imap.uid("SEARCH", "SINCE", since), "SEARCH")
             found = data[0].decode().split() if data and isinstance(data[0], bytes) else []
             uids = [uid for uid in found if int(uid) >= first_uid]
             if not uids:
                 return []
-            _, fetched = imap.uid("FETCH", ",".join(uids), ENVELOPE_FIELDS)
+            listed = envelopes(checked(imap.uid("FETCH", ",".join(uids), ENVELOPE_FIELDS), "FETCH headers"))
             # A mail without Message-ID gets one from its place in the folder, so listing and download agree on it.
             wanted_uids = [
                 uid
-                for uid, message_id, sender in envelopes(fetched)
+                for uid, message_id, sender in listed
                 if wanted(message_id or fallback_message_id(uid_validity, uid), sender)
             ]
-            next_uid = wanted_uids[0] if wanted_uids else max(int(uid) for uid in uids) + 1
+            unseen = {int(uid) for uid in uids} - {uid for uid, _, _ in listed}
+            held_back = [*wanted_uids, *unseen]
+            next_uid = min(held_back) if held_back else max(int(uid) for uid in uids) + 1
             self.store.save_mailbox_cursor(self.folder, uid_validity, next_uid)
             mails = []
             for uid in wanted_uids[:MAX_DOWNLOADS_PER_POLL]:

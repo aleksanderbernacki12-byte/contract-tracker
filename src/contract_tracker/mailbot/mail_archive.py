@@ -6,7 +6,7 @@ from email.message import Message
 from email.utils import parseaddr
 from typing import Any, Protocol
 
-from contract_tracker.mailbot.mail_source import UID_IN_FETCH, connect_to_gmail
+from contract_tracker.mailbot.mail_source import UID_IN_FETCH, checked, connect_to_gmail
 
 LIST_LINE = re.compile(r'\((?P<flags>[^)]*)\) "(?P<delimiter>[^"]*)" (?P<name>.+)')
 HEADER_FIELDS = "(UID BODY.PEEK[HEADER.FIELDS (MESSAGE-ID IN-REPLY-TO FROM)])"
@@ -41,13 +41,6 @@ def belongs_to_conversation(headers: Message, message_id: str, bot_addresses: se
     replying_to = str(headers["In-Reply-To"] or "").strip()
     sender = parseaddr(str(headers["From"] or ""))[1].lower()
     return own_id == message_id or (replying_to == message_id and sender in bot_addresses)
-
-
-def checked(result: tuple[str, list[Any]], action: str) -> list[Any]:
-    status, data = result
-    if status != "OK":
-        raise imaplib.IMAP4.error(f"{action} failed: {data!r}")
-    return data
 
 
 class ImapMailArchive:
