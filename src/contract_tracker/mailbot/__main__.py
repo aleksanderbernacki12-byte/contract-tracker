@@ -24,12 +24,13 @@ def build_extractor(config: MailbotConfig) -> Extractor:
 
 def build_bot(config: MailbotConfig) -> Bot:
     password = keychain_secret(GMAIL_KEYCHAIN_SERVICE, config.login_address)
+    store = Store(config.database_path)
     return Bot(
         config,
-        ImapMailSource(config.login_address, password, config.imap_folder),
+        ImapMailSource(config.login_address, password, config.imap_folder, store),
         build_extractor(config),
         SmtpMailSender(config.bot_address, config.login_address, password),
-        Store(config.database_path),
+        store,
     )
 
 

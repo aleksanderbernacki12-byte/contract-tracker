@@ -43,6 +43,11 @@ CREATE TABLE IF NOT EXISTS sent_events (
     uid TEXT NOT NULL,
     sent_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS mailbox_cursor (
+    folder TEXT PRIMARY KEY,
+    uid_validity TEXT NOT NULL,
+    next_uid INTEGER NOT NULL
+);
 CREATE UNIQUE INDEX IF NOT EXISTS contracts_message_id ON contracts (message_id);
 CREATE UNIQUE INDEX IF NOT EXISTS sent_events_contract_uid ON sent_events (contract_id, uid);
 """
@@ -171,6 +176,20 @@ class Store:
     def sent_event_uids(self, contract_id: int) -> list[str]:
         rows = self.connection.execute("SELECT uid FROM sent_events WHERE contract_id = ?", (contract_id,)).fetchall()
         return [row[0] for row in rows]
+
+    def mailbox_cursor(self, folder: str) -> tuple[str, int] | None:
+        row = self.connection.execute(
+            "SELECT uid_validity, next_uid FROM mailbox_cursor WHERE folder = ?", (folder,)
+        ).fetchone()
+        return (row[0], row[1]) if row else None
+
+    def save_mailbox_cursor(self, folder: str, uid_validity: str, next_uid: int) -> None:
+        with self.connection:
+            self.connection.execute(
+                "INSERT INTO mailbox_cursor VALUES (?, ?, ?)"
+                " ON CONFLICT(folder) DO UPDATE SET uid_validity = excluded.uid_validity, next_uid = excluded.next_uid",
+                (folder, uid_validity, next_uid),
+            )
 
     def purgeable_messages(self, cutoff: str) -> list[str]:
         rows = self.connection.execute(

@@ -145,6 +145,12 @@ def test_auto_replies_and_own_mails_are_ignored(tmp_path: Path) -> None:
     assert sender.sent == []
 
 
+def test_an_ignored_auto_reply_is_not_wanted_again(tmp_path: Path) -> None:
+    bot, _ = make_bot(tmp_path)
+    bot.process(replace(MAIL, headers={**MAIL.headers, "auto-submitted": "auto-replied"}))
+    assert not bot.wants(MAIL.message_id, MAIL.sender_address)
+
+
 def test_notes_reach_the_customer_without_review(tmp_path: Path) -> None:
     noted = {**GOOD_TERMS, "notes": ["Priserna är fasta de första 12 månaderna."]}
     bot, sender = make_bot(tmp_path, FakeExtractor(noted))

@@ -72,17 +72,13 @@ class Bot:
     def wants(self, message_id: str, sender_address: str) -> bool:
         return self.is_customer(sender_address) and self.store.message_status(message_id) not in ("done", "failed")
 
-    def should_handle(self, mail: IncomingMail) -> bool:
-        if mail.headers.get("auto-submitted", "no").lower() != "no":
-            return False
-        if mail.headers.get("precedence", "").lower() in BULK_PRECEDENCE:
-            return False
-        if "x-autoreply" in mail.headers or "x-autorespond" in mail.headers:
-            return False
-        return self.is_customer(mail.sender_address)
-
     def process(self, mail: IncomingMail) -> None:
-        if not self.should_handle(mail) or self.store.message_status(mail.message_id) in ("done", "failed"):
+        if not self.is_customer(mail.sender_address) or self.store.message_status(mail.message_id) in ("done", "failed"):
+            return
+        if is_automated(mail):
+            # Never answered, but marked done so the inbox position moves past it instead of waiting on it forever.
+            self.store.record_attempt(mail.message_id, mail.sender_address, mail.subject)
+            self.store.mark_done(mail.message_id)
             return
         if not is_authentic(mail.headers.get("authentication-results"), mail.sender_address, self.config.login_address):
             # Someone wrote a customer's address in From. Never reply: the answer would carry their text to the customer.
@@ -152,3 +148,12 @@ class Bot:
             if uid not in already_sent:
                 self.sender.send(invite)
                 self.store.record_sent_event(contract_id, event, uid)
+
+
+def is_automated(mail: IncomingMail) -> bool:
+    return (
+        mail.headers.get("auto-submitted", "no").lower() != "no"
+        or mail.headers.get("precedence", "").lower() in BULK_PRECEDENCE
+        or "x-autoreply" in mail.headers
+        or "x-autorespond" in mail.headers
+    )
