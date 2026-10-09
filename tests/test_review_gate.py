@@ -61,6 +61,11 @@ def test_quote_not_in_source_needs_review() -> None:
     assert any("quote" in reason for reason in decision.reasons)
 
 
+def test_blank_quote_needs_review() -> None:
+    decision = review(make_extracted(termination_clause_quote=" \n"), SOURCE, TODAY)
+    assert any("quote" in reason for reason in decision.reasons)
+
+
 def test_quote_matches_despite_different_whitespace() -> None:
     decision = review(make_extracted(termination_clause_quote=f"  {QUOTE}\n"), SOURCE, TODAY)
     assert not decision.needs_review

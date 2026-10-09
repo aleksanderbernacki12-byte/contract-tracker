@@ -33,8 +33,12 @@ def extraction_problems(extracted: ExtractedTerms, source_text: str) -> list[str
     reasons: list[str] = []
 
     quote = extracted.termination_clause_quote
-    if quote is not None and normalize_whitespace(quote) not in normalize_whitespace(source_text):
-        reasons.append("termination_clause_quote not found verbatim in source text")
+    if quote is not None:
+        normalized_quote = normalize_whitespace(quote)
+        if not normalized_quote:
+            reasons.append("termination_clause_quote is blank")
+        elif normalized_quote not in normalize_whitespace(source_text):
+            reasons.append("termination_clause_quote not found verbatim in source text")
 
     reasons.extend(f"ambiguity reported: {ambiguity}" for ambiguity in extracted.ambiguities)
 
