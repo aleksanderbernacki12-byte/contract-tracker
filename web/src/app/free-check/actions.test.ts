@@ -20,6 +20,15 @@ describe("requestPilot", () => {
     expect(state).toEqual({ status: "invalid", fields: { email: "anna", company: "Northwind", checks: ["invoice-check"] } });
   });
 
+  it("pretends to accept a bot that filled the hidden field, without touching the database", async () => {
+    vi.stubEnv("DATABASE_URL", "");
+    const state = await requestPilot(
+      { status: "idle" },
+      formData({ email: "anna@northwind.example", company: "Northwind", checks: "invoice-check", website: "spam.example" }),
+    );
+    expect(state).toEqual({ status: "sent" });
+  });
+
   it("reports a failure and keeps the fields when the database cannot be reached", async () => {
     vi.stubEnv("DATABASE_URL", "");
     const logged = vi.spyOn(console, "error").mockImplementation(() => {});

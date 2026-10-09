@@ -38,6 +38,13 @@ export function PilotRequestForm({ revenueCheckInterest }: { revenueCheckInteres
         </label>
       </div>
 
+      <div aria-hidden="true" className="absolute -left-[9999px]">
+        <label>
+          Leave this field empty
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
+
       <fieldset className="grid gap-2">
         <legend className="mb-1.5 text-sm font-medium">What should we check?</legend>
         {CHECK_OPTIONS.map((option) => (
