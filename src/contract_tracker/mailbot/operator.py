@@ -21,14 +21,19 @@ def parse_overrides(assignments: list[str]) -> dict[str, Any]:
 
 
 def approve(bot: Bot, contract_id: int, overrides: dict[str, Any]) -> None:
-    stored = bot.store.contract(contract_id)
-    if stored.status != "awaiting_review":
-        raise ValueError(f"ct-{contract_id} is already {stored.status}; nothing was sent")
-    try:
+    with bot.exclusive():
+        stored = bot.store.contract(contract_id)
         extracted = json.loads(stored.extracted_json)
-        terms = ContractTerms.model_validate({**extracted, **overrides})
-    except ValidationError as error:
-        raise ValueError(f"ct-{contract_id} is still incomplete, add --set for: {error}") from error
-    thread = Thread(stored.message_id, stored.sender_address, stored.subject)
-    bot.send_result(thread, terms, calendar_events(terms, bot.today()), extracted.get("notes", []), contract_id)
-    bot.store.set_contract_status(contract_id, "approved")
+        if stored.status == "approved" and stored.approved_json is not None and not overrides:
+            # Resumes a delivery that was cut off; send_result skips the mails that already went out.
+            terms = ContractTerms.model_validate_json(stored.approved_json)
+        elif stored.status != "awaiting_review":
+            raise ValueError(f"ct-{contract_id} is already {stored.status}; nothing was sent")
+        else:
+            try:
+                terms = ContractTerms.model_validate({**extracted, **overrides})
+            except ValidationError as error:
+                raise ValueError(f"ct-{contract_id} is still incomplete, add --set for: {error}") from error
+            bot.store.approve_contract(contract_id, terms.model_dump_json(), json.dumps(overrides))
+        thread = Thread(stored.message_id, stored.sender_address, stored.subject)
+        bot.send_result(thread, terms, calendar_events(terms, bot.today()), extracted.get("notes", []), contract_id)

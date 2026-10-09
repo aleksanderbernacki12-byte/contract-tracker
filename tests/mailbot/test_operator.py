@@ -52,3 +52,13 @@ def test_approving_twice_sends_nothing_the_second_time(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="already approved"):
         approve(bot, contract_id, {"notice_period": {"value": 6, "unit": "months"}})
     assert len(sender.sent) == 3
+
+
+def test_approval_stores_the_corrected_terms_and_the_corrections(tmp_path: Path) -> None:
+    bot, _, contract_id = bot_with_waiting_contract(tmp_path)
+    approve(bot, contract_id, {"notice_period": {"value": 6, "unit": "months"}})
+    stored = bot.store.contract(contract_id)
+    assert stored.approved_json is not None and stored.approved_at is not None
+    assert json.loads(stored.approved_json)["notice_period"] == {"value": 6, "unit": "months"}
+    assert json.loads(stored.overrides_json or "") == {"notice_period": {"value": 6, "unit": "months"}}
+    assert stored.replied_at is not None

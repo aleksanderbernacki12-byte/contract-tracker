@@ -1,3 +1,4 @@
+import sqlite3
 from datetime import date
 from pathlib import Path
 
@@ -119,3 +120,16 @@ def test_saving_a_contract_again_for_the_same_mail_keeps_the_first(tmp_path: Pat
     again = store.save_contract("<a@x>", "anna@kund.se", "Avtal", "{}", "ok", [], "awaiting_review")
     assert again == first
     assert [contract.id for contract in store.awaiting_review()] == [first]
+
+
+def test_a_database_from_before_approvals_were_stored_is_upgraded(tmp_path: Path) -> None:
+    path = tmp_path / "db.sqlite3"
+    with sqlite3.connect(path) as connection:
+        connection.execute(
+            "CREATE TABLE contracts (id INTEGER PRIMARY KEY AUTOINCREMENT, message_id TEXT NOT NULL,"
+            " sender_address TEXT NOT NULL, subject TEXT NOT NULL, extracted_json TEXT NOT NULL,"
+            " decision TEXT NOT NULL, reasons_json TEXT NOT NULL, status TEXT NOT NULL, created_at TEXT NOT NULL)"
+        )
+        connection.execute("INSERT INTO contracts VALUES (1, '<a@x>', 'a@kund.se', 'Avtal', '{}', 'ok', '[]', 'sent', 'x')")
+    stored = Store(path).contract(1)
+    assert stored.status == "sent" and stored.approved_json is None

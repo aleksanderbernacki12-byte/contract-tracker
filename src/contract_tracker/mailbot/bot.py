@@ -1,7 +1,8 @@
 import fcntl
 import logging
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import date
 
@@ -24,7 +25,7 @@ from contract_tracker.mailbot.replies import (
 from contract_tracker.mailbot.sender_auth import is_authentic
 from contract_tracker.mailbot.store import Store
 from contract_tracker.models import ContractTerms
-from contract_tracker.review_gate import review
+from contract_tracker.review_gate import ReviewDecision, review
 
 MAX_ATTEMPTS = 3
 BULK_PRECEDENCE = ("bulk", "auto_reply", "list", "junk")
@@ -47,10 +48,15 @@ class Bot:
             self.run_once()
             time.sleep(self.config.poll_interval_seconds)
 
-    def run_once(self) -> None:
-        # The launchd loop and a manual `once` share the database; the lock keeps them from answering a mail twice.
+    @contextmanager
+    def exclusive(self) -> Iterator[None]:
+        # The launchd loop, a manual `once` and `approve` share the database; the lock keeps them from answering twice.
         with open(f"{self.config.database_path}.lock", "w") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
+            yield
+
+    def run_once(self) -> None:
+        with self.exclusive():
             for mail in self.source.fetch_new(self.wants):
                 # One broken mail must not stop the ones after it; it is retried and given up after MAX_ATTEMPTS.
                 try:
@@ -96,13 +102,13 @@ class Bot:
             self.store.mark_done(mail.message_id)
             return
         try:
-            extracted = self.extractor.extract(text, SenderContext(mail.sender_address, mail.sender_name, mail.body_text))
+            extracted = self.extractor.extract(text.text, SenderContext(mail.sender_address, mail.sender_name, mail.body_text))
         except ExtractionError:
             if attempts >= MAX_ATTEMPTS:
                 self.sender.send(technical_error_reply(thread, self.config.operator_address))
                 self.store.mark_failed(mail.message_id)
             return
-        decision = review(extracted, text, self.today())
+        decision = ReviewDecision([*text.omitted, *review(extracted, text.text, self.today()).reasons])
         if self.config.pilot:
             contract_id = self.store.save_contract(
                 mail.message_id, mail.sender_address, mail.subject, extracted.model_dump_json(),
@@ -133,9 +139,16 @@ class Bot:
     def send_result(
         self, thread: Thread, terms: ContractTerms, events: list[CalendarEvent], notes: list[str], contract_id: int
     ) -> None:
+        # Each mail is logged right after it leaves, so a retry sends only what is missing. A crash between send and
+        # log resends that one mail: a duplicate is better than a customer missing a deadline.
         reference = f"ct-{contract_id}"
-        self.sender.send(result_reply(thread, terms, events, notes))
-        for invite in invite_mails(thread, events, reference, self.config.bot_address):
-            self.sender.send(invite)
-        for event in actionable_events(events):
-            self.store.record_sent_event(contract_id, event, event_uid(reference, event))
+        if self.store.contract(contract_id).replied_at is None:
+            self.sender.send(result_reply(thread, terms, events, notes))
+            self.store.mark_replied(contract_id)
+        already_sent = set(self.store.sent_event_uids(contract_id))
+        invites = invite_mails(thread, events, reference, self.config.bot_address)
+        for event, invite in zip(actionable_events(events), invites, strict=True):
+            uid = event_uid(reference, event)
+            if uid not in already_sent:
+                self.sender.send(invite)
+                self.store.record_sent_event(contract_id, event, uid)

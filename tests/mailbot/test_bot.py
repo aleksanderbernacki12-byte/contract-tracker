@@ -5,6 +5,8 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+import pytest
+
 from contract_tracker.extraction import ExtractionError, SenderContext
 from contract_tracker.mailbot.bot import MAX_ATTEMPTS, PILOT_REVIEW_REASON, Bot
 from contract_tracker.mailbot.config import MailbotConfig
@@ -268,3 +270,46 @@ def test_a_pilot_retry_after_a_send_failure_keeps_one_contract(tmp_path: Path) -
     bot.run_once()
     bot.run_once()
     assert len(bot.store.awaiting_review()) == 1
+
+
+def test_an_omitted_attachment_holds_a_clear_contract_for_review(tmp_path: Path) -> None:
+    bot, sender = make_bot(tmp_path)
+    bot.process(replace(MAIL, attachments=[*MAIL.attachments, Attachment("tillagg.docx", b"PK\x03\x04")]))
+    [reply] = sender.sent
+    assert reply.invite is None
+    [waiting] = bot.store.awaiting_review()
+    assert "tillagg.docx: format not read" in waiting.reasons
+
+
+class FailingSecondSendSender(FakeSender):
+    def __init__(self) -> None:
+        super().__init__()
+        self.calls = 0
+
+    def send(self, mail: OutgoingMail) -> None:
+        self.calls += 1
+        if self.calls == 2:
+            raise OSError("smtp dropped the connection")
+        super().send(mail)
+
+
+def test_a_retry_after_a_partial_send_sends_only_what_is_missing(tmp_path: Path) -> None:
+    bot, _ = make_bot(tmp_path)
+    sender = FailingSecondSendSender()
+    bot.sender = sender
+    bot.run_once()
+    bot.run_once()
+    assert [mail.invite is not None for mail in sender.sent] == [False, True, True]
+    assert bot.store.message_status(MAIL.message_id) == "done"
+
+
+def test_an_interrupted_approval_is_resumed_without_repeating_mails(tmp_path: Path) -> None:
+    bot, _ = make_bot(tmp_path, pilot=True)
+    bot.process(MAIL)
+    [waiting] = bot.store.awaiting_review()
+    sender = FailingSecondSendSender()
+    bot.sender = sender
+    with pytest.raises(OSError):
+        approve(bot, waiting.id, {})
+    approve(bot, waiting.id, {})
+    assert [mail.invite is not None for mail in sender.sent] == [False, True, True]

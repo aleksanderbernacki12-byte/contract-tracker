@@ -29,7 +29,11 @@ CREATE TABLE IF NOT EXISTS contracts (
     decision TEXT NOT NULL,
     reasons_json TEXT NOT NULL,
     status TEXT NOT NULL,
-    created_at TEXT NOT NULL
+    created_at TEXT NOT NULL,
+    replied_at TEXT,
+    approved_json TEXT,
+    overrides_json TEXT,
+    approved_at TEXT
 );
 CREATE TABLE IF NOT EXISTS sent_events (
     contract_id INTEGER NOT NULL,
@@ -39,8 +43,13 @@ CREATE TABLE IF NOT EXISTS sent_events (
     uid TEXT NOT NULL,
     sent_at TEXT NOT NULL
 );
+CREATE UNIQUE INDEX IF NOT EXISTS sent_events_contract_uid ON sent_events (contract_id, uid);
 """
-CONTRACT_COLUMNS = "id, message_id, sender_address, subject, extracted_json, decision, reasons_json, status"
+ADDED_CONTRACT_COLUMNS = ("replied_at", "approved_json", "overrides_json", "approved_at")
+CONTRACT_COLUMNS = (
+    "id, message_id, sender_address, subject, extracted_json, decision, reasons_json, status,"
+    " replied_at, approved_json, overrides_json, approved_at"
+)
 
 
 @dataclass(frozen=True)
@@ -53,6 +62,10 @@ class StoredContract:
     decision: Decision
     reasons: list[str]
     status: ContractStatus
+    replied_at: str | None
+    approved_json: str | None
+    overrides_json: str | None
+    approved_at: str | None
 
 
 def now() -> str:
@@ -63,6 +76,11 @@ class Store:
     def __init__(self, path: Path) -> None:
         self.connection = sqlite3.connect(path)
         self.connection.executescript(SCHEMA)
+        existing = {row[1] for row in self.connection.execute("PRAGMA table_info(contracts)")}
+        with self.connection:
+            for column in ADDED_CONTRACT_COLUMNS:
+                if column not in existing:
+                    self.connection.execute(f"ALTER TABLE contracts ADD COLUMN {column} TEXT")
 
     def message_status(self, message_id: str) -> MessageStatus | None:
         row = self.connection.execute("SELECT status FROM messages WHERE message_id = ?", (message_id,)).fetchone()
@@ -133,6 +151,20 @@ class Store:
         with self.connection:
             self.connection.execute("UPDATE contracts SET status = ? WHERE id = ?", (status, contract_id))
 
+    def approve_contract(self, contract_id: int, approved_json: str, overrides_json: str) -> None:
+        with self.connection:
+            cursor = self.connection.execute(
+                "UPDATE contracts SET status = 'approved', approved_json = ?, overrides_json = ?, approved_at = ?"
+                " WHERE id = ? AND status = 'awaiting_review'",
+                (approved_json, overrides_json, now(), contract_id),
+            )
+        if cursor.rowcount != 1:
+            raise ValueError(f"ct-{contract_id} is no longer awaiting review; nothing was sent")
+
+    def mark_replied(self, contract_id: int) -> None:
+        with self.connection:
+            self.connection.execute("UPDATE contracts SET replied_at = ? WHERE id = ?", (now(), contract_id))
+
     def record_sent_event(self, contract_id: int, event: CalendarEvent, uid: str) -> None:
         with self.connection:
             self.connection.execute(
@@ -155,7 +187,7 @@ class Store:
               )
               AND MAX(
                   received_at,
-                  COALESCE((SELECT MAX(created_at) FROM contracts
+                  COALESCE((SELECT MAX(MAX(created_at, COALESCE(replied_at, ''))) FROM contracts
                             WHERE contracts.message_id = message.message_id), ''),
                   COALESCE((SELECT MAX(sent_at) FROM sent_events
                             JOIN contracts ON contracts.id = sent_events.contract_id
@@ -177,8 +209,12 @@ class Store:
             self.connection.execute("DELETE FROM messages WHERE message_id = ?", (message_id,))
 
 
-def to_contract(row: tuple[int, str, str, str, str, Decision, str, ContractStatus]) -> StoredContract:
-    contract_id, message_id, sender_address, subject, extracted_json, decision, reasons_json, status = row
+def to_contract(
+    row: tuple[int, str, str, str, str, Decision, str, ContractStatus, str | None, str | None, str | None, str | None],
+) -> StoredContract:
+    (contract_id, message_id, sender_address, subject, extracted_json, decision, reasons_json, status,
+     replied_at, approved_json, overrides_json, approved_at) = row
     return StoredContract(
-        contract_id, message_id, sender_address, subject, extracted_json, decision, json.loads(reasons_json), status
+        contract_id, message_id, sender_address, subject, extracted_json, decision, json.loads(reasons_json), status,
+        replied_at, approved_json, overrides_json, approved_at,
     )

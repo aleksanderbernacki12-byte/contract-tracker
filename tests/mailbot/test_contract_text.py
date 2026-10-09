@@ -2,7 +2,7 @@ from io import BytesIO
 
 from pypdf import PdfWriter
 
-from contract_tracker.mailbot.contract_text import Attachment, Unreadable, contract_text
+from contract_tracker.mailbot.contract_text import Attachment, ContractText, Unreadable, contract_text
 
 
 def blank_pdf() -> bytes:
@@ -18,9 +18,10 @@ def test_all_attachments_become_one_contract_with_file_headings() -> None:
         Attachment("avtal.txt", "§ 5 Avtalstid 36 månader".encode()),
         Attachment("bilaga2.txt", "Uppsägningstid sex månader".encode()),
     ])
-    assert isinstance(text, str)
-    assert "=== avtal.txt ===" in text and "=== bilaga2.txt ===" in text
-    assert text.index("avtal.txt") < text.index("bilaga2.txt")
+    assert isinstance(text, ContractText)
+    assert "=== avtal.txt ===" in text.text and "=== bilaga2.txt ===" in text.text
+    assert text.text.index("avtal.txt") < text.text.index("bilaga2.txt")
+    assert text.omitted == []
 
 
 def test_no_attachment_is_unreadable() -> None:
@@ -39,9 +40,16 @@ def test_pdf_without_text_layer_is_unreadable() -> None:
     assert "inskannad" in result.reason
 
 
-def test_unsupported_files_next_to_a_contract_are_ignored() -> None:
+def test_unsupported_files_next_to_a_contract_are_reported_as_omitted() -> None:
     text = contract_text([Attachment("logo.png", b"\x89PNG"), Attachment("avtal.txt", b"Avtalstid 12 manader")])
-    assert isinstance(text, str) and "logo.png" not in text
+    assert isinstance(text, ContractText) and "logo.png" not in text.text
+    assert text.omitted == ["logo.png: format not read"]
+
+
+def test_scanned_appendix_next_to_a_readable_contract_is_reported_as_omitted() -> None:
+    text = contract_text([Attachment("avtal.txt", b"Avtalstid 12 manader"), Attachment("tillagg.pdf", blank_pdf())])
+    assert isinstance(text, ContractText) and "tillagg.pdf" not in text.text
+    assert text.omitted == ["tillagg.pdf: no readable text"]
 
 
 def test_corrupt_pdf_is_unreadable_instead_of_crashing() -> None:

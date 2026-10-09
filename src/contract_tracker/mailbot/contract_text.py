@@ -19,7 +19,14 @@ class Unreadable:
     reason: str
 
 
-def contract_text(attachments: list[Attachment]) -> str | Unreadable:
+@dataclass(frozen=True)
+class ContractText:
+    text: str
+    # A scanned amendment can change the notice period, so a person must judge every file that was left out.
+    omitted: list[str]
+
+
+def contract_text(attachments: list[Attachment]) -> ContractText | Unreadable:
     if not attachments:
         return Unreadable("Mejlet saknade bilaga. Skicka avtalet som PDF-bilaga.")
     supported = [item for item in attachments if PurePath(item.filename).suffix.lower() in SUPPORTED_SUFFIXES]
@@ -30,9 +37,12 @@ def contract_text(attachments: list[Attachment]) -> str | Unreadable:
         sections = [(item.filename, attachment_text(item)) for item in supported]
     except PyPdfError:
         return Unreadable("PDF:en gick inte att öppna. Exportera den på nytt och skicka igen.")
-    if not any(text.strip() for _, text in sections):
+    readable = [(filename, text) for filename, text in sections if text.strip()]
+    if not readable:
         return Unreadable("PDF:en saknar text och verkar vara inskannad. Skicka en PDF med sökbar text.")
-    return "\n\n".join(f"=== {filename} ===\n{text}" for filename, text in sections)
+    omitted = [f"{item.filename}: format not read" for item in attachments if item not in supported]
+    omitted += [f"{filename}: no readable text" for filename, text in sections if not text.strip()]
+    return ContractText("\n\n".join(f"=== {filename} ===\n{text}" for filename, text in readable), omitted)
 
 
 def attachment_text(attachment: Attachment) -> str:
