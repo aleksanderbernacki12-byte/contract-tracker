@@ -3,7 +3,6 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from contract_tracker.date_engine import calendar_events
 from contract_tracker.mailbot.bot import Bot
 from contract_tracker.mailbot.mail_source import Thread
 from contract_tracker.models import ContractTerms
@@ -36,4 +35,4 @@ def approve(bot: Bot, contract_id: int, overrides: dict[str, Any]) -> None:
                 raise ValueError(f"ct-{contract_id} is still incomplete, add --set for: {error}") from error
             bot.store.approve_contract(contract_id, terms.model_dump_json(), json.dumps(overrides))
         thread = Thread(stored.message_id, stored.sender_address, stored.subject)
-        bot.send_result(thread, terms, calendar_events(terms, bot.today()), extracted.get("notes", []), contract_id)
+        bot.send_result(thread, terms, extracted.get("notes", []), contract_id)

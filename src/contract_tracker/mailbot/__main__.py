@@ -75,6 +75,9 @@ def main() -> None:
             print(f"ct-{contract.id}  {contract.sender_address}  {contract.subject}")
             for reason in contract.reasons:
                 print(f"    - {reason}")
+        for contract in bot.store.undelivered():
+            print(f"ct-{contract.id}  {contract.sender_address}  {contract.subject}")
+            print("    - delivery was cut off: run `approve` again without --set to send the rest")
     else:
         approve(bot, int(arguments.contract.removeprefix("ct-")), parse_overrides(arguments.set))
         print(f"Sent invitations for {arguments.contract}")

@@ -319,3 +319,46 @@ def test_an_interrupted_approval_is_resumed_without_repeating_mails(tmp_path: Pa
         approve(bot, waiting.id, {})
     approve(bot, waiting.id, {})
     assert [mail.invite is not None for mail in sender.sent] == [False, True, True]
+
+
+class ChangingExtractor(FakeExtractor):
+    def extract(self, contract_text: str, sender: SenderContext) -> ExtractedTerms:
+        self.calls += 1
+        notice = 3 if self.calls == 1 else 6
+        return ExtractedTerms.model_validate({**GOOD_TERMS, "notice_period": {"value": notice, "unit": "months"}})
+
+
+def test_a_retry_resumes_the_first_reading_instead_of_asking_the_model_again(tmp_path: Path) -> None:
+    extractor = ChangingExtractor()
+    bot, _ = make_bot(tmp_path, extractor)
+    sender = FailingSecondSendSender()
+    bot.sender = sender
+    bot.run_once()
+    bot.run_once()
+    assert extractor.calls == 1
+    summary, *invites = sender.sent
+    assert "3 månader" in summary.body
+    assert len(invites) == 2
+
+
+def test_rerunning_a_finished_approval_after_a_new_period_sends_nothing(tmp_path: Path) -> None:
+    bot, sender = make_bot(tmp_path, pilot=True)
+    bot.process(MAIL)
+    [waiting] = bot.store.awaiting_review()
+    approve(bot, waiting.id, {})
+    sent_before = len(sender.sent)
+    bot.today = lambda: date(2028, 11, 1)
+    approve(bot, waiting.id, {})
+    assert len(sender.sent) == sent_before
+
+
+def test_an_approval_cut_off_mid_delivery_is_listed_until_it_is_finished(tmp_path: Path) -> None:
+    bot, _ = make_bot(tmp_path, pilot=True)
+    bot.process(MAIL)
+    [waiting] = bot.store.awaiting_review()
+    bot.sender = FailingSecondSendSender()
+    with pytest.raises(OSError):
+        approve(bot, waiting.id, {})
+    assert [contract.id for contract in bot.store.undelivered()] == [waiting.id]
+    approve(bot, waiting.id, {})
+    assert bot.store.undelivered() == []

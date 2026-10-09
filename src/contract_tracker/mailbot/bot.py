@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from datetime import date
 
 from contract_tracker.calendar_export import event_uid
-from contract_tracker.date_engine import CalendarEvent, calendar_events
+from contract_tracker.date_engine import calendar_events
 from contract_tracker.extraction import ExtractionError, Extractor, SenderContext
 from contract_tracker.mailbot.config import MailbotConfig, is_allowed
 from contract_tracker.mailbot.contract_text import Unreadable, contract_text
@@ -23,8 +23,8 @@ from contract_tracker.mailbot.replies import (
     unreadable_reply,
 )
 from contract_tracker.mailbot.sender_auth import is_authentic
-from contract_tracker.mailbot.store import Store
-from contract_tracker.models import ContractTerms
+from contract_tracker.mailbot.store import ContractStatus, Store, StoredContract
+from contract_tracker.models import ContractTerms, ExtractedTerms
 from contract_tracker.review_gate import ReviewDecision, review
 
 MAX_ATTEMPTS = 3
@@ -92,6 +92,13 @@ class Bot:
             self.sender.send(technical_error_reply(thread, self.config.operator_address))
             self.store.mark_failed(mail.message_id)
             return
+        existing = self.store.contract_for_message(mail.message_id)
+        if existing is not None:
+            # A retry after a failed send: the reading is already decided, and a second model call could disagree
+            # with the summary the customer already has.
+            self.answer(existing, thread)
+            self.store.mark_done(mail.message_id)
+            return
         text = contract_text(mail.attachments)
         if isinstance(text, Unreadable):
             self.sender.send(unreadable_reply(thread, text.reason))
@@ -105,38 +112,41 @@ class Bot:
                 self.store.mark_failed(mail.message_id)
             return
         decision = ReviewDecision([*text.omitted, *review(extracted, text.text, self.today()).reasons])
+        status: ContractStatus
         if self.config.pilot:
-            contract_id = self.store.save_contract(
-                mail.message_id, mail.sender_address, mail.subject, extracted.model_dump_json(),
-                "needs_review" if decision.needs_review else "ok", [PILOT_REVIEW_REASON, *decision.reasons],
-                "awaiting_review",
-            )
-            self.sender.send(received_reply(thread, contract_id, self.config.operator_address))
-            self.store.mark_done(mail.message_id)
-            return
-        if decision.needs_review:
-            contract_id = self.store.save_contract(
-                mail.message_id, mail.sender_address, mail.subject, extracted.model_dump_json(),
-                "needs_review", decision.reasons, "awaiting_review",
-            )
-            self.sender.send(
-                review_reply(thread, extracted.counterparty_name, decision.reasons, contract_id,
-                             self.config.operator_address)
-            )
-            self.store.mark_done(mail.message_id)
-            return
-        terms = ContractTerms.model_validate(extracted.model_dump())
+            reasons, status = [PILOT_REVIEW_REASON, *decision.reasons], "awaiting_review"
+        elif decision.needs_review:
+            reasons, status = decision.reasons, "awaiting_review"
+        else:
+            reasons, status = [], "sent"
         contract_id = self.store.save_contract(
-            mail.message_id, mail.sender_address, mail.subject, extracted.model_dump_json(), "ok", [], "sent",
+            mail.message_id, mail.sender_address, mail.subject, extracted.model_dump_json(),
+            "needs_review" if decision.needs_review else "ok", reasons, status,
         )
-        self.send_result(thread, terms, calendar_events(terms, self.today()), extracted.notes, contract_id)
+        self.answer(self.store.contract(contract_id), thread)
         self.store.mark_done(mail.message_id)
 
-    def send_result(
-        self, thread: Thread, terms: ContractTerms, events: list[CalendarEvent], notes: list[str], contract_id: int
-    ) -> None:
-        # Each mail is logged right after it leaves, so a retry sends only what is missing. A crash between send and
-        # log resends that one mail: a duplicate is better than a customer missing a deadline.
+    def answer(self, contract: StoredContract, thread: Thread) -> None:
+        extracted = ExtractedTerms.model_validate_json(contract.extracted_json)
+        if contract.status == "awaiting_review" and self.config.pilot:
+            self.sender.send(received_reply(thread, contract.id, self.config.operator_address))
+        elif contract.status == "awaiting_review":
+            self.sender.send(
+                review_reply(thread, extracted.counterparty_name, contract.reasons, contract.id,
+                             self.config.operator_address)
+            )
+        elif contract.status == "sent":
+            terms = ContractTerms.model_validate(extracted.model_dump())
+            self.send_result(thread, terms, extracted.notes, contract.id)
+
+    def send_result(self, thread: Thread, terms: ContractTerms, notes: list[str], contract_id: int) -> None:
+        # The plan is fixed when delivery starts, so a resumed delivery repeats the same dates even after a deadline
+        # has rolled into a new period. Each mail is logged right after it leaves, so a retry sends only what is
+        # missing; a crash between send and log resends that one mail, as a duplicate beats a missed deadline.
+        events = self.store.planned_events(contract_id)
+        if events is None:
+            events = calendar_events(terms, self.today())
+            self.store.plan_events(contract_id, events)
         reference = f"ct-{contract_id}"
         if self.store.contract(contract_id).replied_at is None:
             self.sender.send(result_reply(thread, terms, events, notes))
@@ -148,6 +158,7 @@ class Bot:
             if uid not in already_sent:
                 self.sender.send(invite)
                 self.store.record_sent_event(contract_id, event, uid)
+        self.store.mark_delivered(contract_id)
 
 
 def is_automated(mail: IncomingMail) -> bool:

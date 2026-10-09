@@ -1,9 +1,9 @@
 import json
 import sqlite3
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 from contract_tracker.date_engine import CalendarEvent
 
@@ -33,7 +33,9 @@ CREATE TABLE IF NOT EXISTS contracts (
     replied_at TEXT,
     approved_json TEXT,
     overrides_json TEXT,
-    approved_at TEXT
+    approved_at TEXT,
+    planned_events_json TEXT,
+    delivered_at TEXT
 );
 CREATE TABLE IF NOT EXISTS sent_events (
     contract_id INTEGER NOT NULL,
@@ -51,10 +53,12 @@ CREATE TABLE IF NOT EXISTS mailbox_cursor (
 CREATE UNIQUE INDEX IF NOT EXISTS contracts_message_id ON contracts (message_id);
 CREATE UNIQUE INDEX IF NOT EXISTS sent_events_contract_uid ON sent_events (contract_id, uid);
 """
-ADDED_CONTRACT_COLUMNS = ("replied_at", "approved_json", "overrides_json", "approved_at")
+ADDED_CONTRACT_COLUMNS = (
+    "replied_at", "approved_json", "overrides_json", "approved_at", "planned_events_json", "delivered_at",
+)
 CONTRACT_COLUMNS = (
     "id, message_id, sender_address, subject, extracted_json, decision, reasons_json, status,"
-    " replied_at, approved_json, overrides_json, approved_at"
+    " replied_at, approved_json, overrides_json, approved_at, planned_events_json, delivered_at"
 )
 
 
@@ -72,6 +76,8 @@ class StoredContract:
     approved_json: str | None
     overrides_json: str | None
     approved_at: str | None
+    planned_events_json: str | None
+    delivered_at: str | None
 
 
 def now() -> str:
@@ -142,6 +148,12 @@ class Store:
             raise KeyError(f"no contract with id {contract_id}")
         return to_contract(row)
 
+    def contract_for_message(self, message_id: str) -> StoredContract | None:
+        row = self.connection.execute(
+            f"SELECT {CONTRACT_COLUMNS} FROM contracts WHERE message_id = ?", (message_id,)
+        ).fetchone()
+        return to_contract(row) if row else None
+
     def awaiting_review(self) -> list[StoredContract]:
         rows = self.connection.execute(
             f"SELECT {CONTRACT_COLUMNS} FROM contracts WHERE status = 'awaiting_review' ORDER BY id"
@@ -161,6 +173,36 @@ class Store:
             )
         if cursor.rowcount != 1:
             raise ValueError(f"ct-{contract_id} is no longer awaiting review; nothing was sent")
+
+    def undelivered(self) -> list[StoredContract]:
+        rows = self.connection.execute(
+            f"SELECT {CONTRACT_COLUMNS} FROM contracts"
+            " WHERE planned_events_json IS NOT NULL AND delivered_at IS NULL ORDER BY id"
+        ).fetchall()
+        return [to_contract(row) for row in rows]
+
+    def planned_events(self, contract_id: int) -> list[CalendarEvent] | None:
+        planned_json = self.contract(contract_id).planned_events_json
+        if planned_json is None:
+            return None
+        return [
+            CalendarEvent(date.fromisoformat(item["date"]), item["kind"], item["title"], item["period"])
+            for item in json.loads(planned_json)
+        ]
+
+    def plan_events(self, contract_id: int, events: list[CalendarEvent]) -> None:
+        planned = [
+            {"date": event.date.isoformat(), "kind": event.kind, "title": event.title, "period": event.period}
+            for event in events
+        ]
+        with self.connection:
+            self.connection.execute(
+                "UPDATE contracts SET planned_events_json = ? WHERE id = ?", (json.dumps(planned), contract_id)
+            )
+
+    def mark_delivered(self, contract_id: int) -> None:
+        with self.connection:
+            self.connection.execute("UPDATE contracts SET delivered_at = ? WHERE id = ?", (now(), contract_id))
 
     def mark_replied(self, contract_id: int) -> None:
         with self.connection:
@@ -224,12 +266,9 @@ class Store:
             self.connection.execute("DELETE FROM messages WHERE message_id = ?", (message_id,))
 
 
-def to_contract(
-    row: tuple[int, str, str, str, str, Decision, str, ContractStatus, str | None, str | None, str | None, str | None],
-) -> StoredContract:
-    (contract_id, message_id, sender_address, subject, extracted_json, decision, reasons_json, status,
-     replied_at, approved_json, overrides_json, approved_at) = row
+def to_contract(row: tuple[Any, ...]) -> StoredContract:
+    contract_id, message_id, sender_address, subject, extracted_json, decision, reasons_json, status, *delivery = row
     return StoredContract(
         contract_id, message_id, sender_address, subject, extracted_json, decision, json.loads(reasons_json), status,
-        replied_at, approved_json, overrides_json, approved_at,
+        *delivery,
     )

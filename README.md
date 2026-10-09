@@ -41,7 +41,7 @@ scripts/check.sh   # Python tests, mypy, web tests, tsc, ESLint
 ```sh
 .venv/bin/python -m contract_tracker.mailbot once        # poll the inbox once
 .venv/bin/python scripts/install_launchd.py              # poll every minute in the background
-.venv/bin/python -m contract_tracker.mailbot list        # contracts waiting for review
+.venv/bin/python -m contract_tracker.mailbot list        # contracts waiting for review or cut off mid-delivery
 .venv/bin/python -m contract_tracker.mailbot approve ct-12 --set 'notice_period={"value": 3, "unit": "months"}'
 .venv/bin/python -m contract_tracker.mailbot purge       # list conversations past retention; add --confirm to delete
 ```
