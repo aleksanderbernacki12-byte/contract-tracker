@@ -6,6 +6,11 @@ from pypdf import PdfReader
 from pypdf.errors import PyPdfError
 
 SUPPORTED_SUFFIXES = (".pdf", ".txt")
+# Far above the largest real contract seen (116 pages, 163,000 characters), low enough to stop a runaway file before
+# it costs parsing time and a model call.
+MAX_ATTACHMENT_BYTES = 40 * 1024 * 1024
+MAX_PAGES = 500
+MAX_TEXT_CHARACTERS = 600_000
 
 
 @dataclass(frozen=True)
@@ -17,6 +22,12 @@ class Attachment:
 @dataclass(frozen=True)
 class Unreadable:
     reason: str
+
+
+TOO_LARGE = Unreadable(
+    "Avtalet är för stort för att läsas automatiskt. Skicka huvudavtalet och de bilagor som styr avtalstid,"
+    " uppsägning och pris."
+)
 
 
 @dataclass(frozen=True)
@@ -32,9 +43,14 @@ def contract_text(attachments: list[Attachment]) -> ContractText | Unreadable:
     supported = [item for item in attachments if PurePath(item.filename).suffix.lower() in SUPPORTED_SUFFIXES]
     if not supported:
         return Unreadable("Bilagan har ett format vi inte läser än. Skicka avtalet som PDF.")
+    if sum(len(item.content) for item in supported) > MAX_ATTACHMENT_BYTES:
+        return TOO_LARGE
     # Main contract and appendices often arrive as separate files but must be read as one contract.
     try:
-        sections = [(item.filename, attachment_text(item)) for item in supported]
+        opened = [(item, PdfReader(BytesIO(item.content)) if is_pdf(item) else None) for item in supported]
+        if sum(len(reader.pages) for _, reader in opened if reader is not None) > MAX_PAGES:
+            return TOO_LARGE
+        sections = [(item.filename, attachment_text(item, reader)) for item, reader in opened]
     except PyPdfError:
         return Unreadable("PDF:en gick inte att öppna. Exportera den på nytt och skicka igen.")
     readable = [(filename, text) for filename, text in sections if text.strip()]
@@ -42,10 +58,17 @@ def contract_text(attachments: list[Attachment]) -> ContractText | Unreadable:
         return Unreadable("PDF:en saknar text och verkar vara inskannad. Skicka en PDF med sökbar text.")
     omitted = [f"{item.filename}: format not read" for item in attachments if item not in supported]
     omitted += [f"{filename}: no readable text" for filename, text in sections if not text.strip()]
-    return ContractText("\n\n".join(f"=== {filename} ===\n{text}" for filename, text in readable), omitted)
+    text = "\n\n".join(f"=== {filename} ===\n{text}" for filename, text in readable)
+    if len(text) > MAX_TEXT_CHARACTERS:
+        return TOO_LARGE
+    return ContractText(text, omitted)
 
 
-def attachment_text(attachment: Attachment) -> str:
-    if attachment.filename.lower().endswith(".pdf"):
-        return "\n".join(page.extract_text() or "" for page in PdfReader(BytesIO(attachment.content)).pages)
+def is_pdf(attachment: Attachment) -> bool:
+    return attachment.filename.lower().endswith(".pdf")
+
+
+def attachment_text(attachment: Attachment, reader: PdfReader | None) -> str:
+    if reader is not None:
+        return "\n".join(page.extract_text() or "" for page in reader.pages)
     return attachment.content.decode("utf-8", errors="replace")
