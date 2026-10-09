@@ -6,5 +6,6 @@ cd "$(dirname "$0")/.."
 .venv/bin/mypy src tests
 cd web
 pnpm vitest run
+pnpm next typegen
 pnpm tsc --noEmit
 pnpm eslint
