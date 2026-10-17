@@ -18,31 +18,31 @@ EXTRACTION_FAILED = 3
 
 
 def render(assessment: Assessment, invoice: InvoiceData, notes: list[str]) -> str:
-    supplier = invoice.supplier_name or invoice.supplier_org_number or "(okänd leverantör)"
+    supplier = invoice.supplier_name or invoice.supplier_org_number or "(unknown supplier)"
     total = sum((line.amount for line in invoice.lines), Decimal(0))
     lines = [
-        f"Faktura {invoice.invoice_number or '(utan nummer)'} från {supplier}, "
+        f"Invoice {invoice.invoice_number or '(no number)'} from {supplier}, "
         f"period {invoice.period_start} – {invoice.period_end}. "
-        f"{len(invoice.lines)} rader, summa {money(total, invoice.currency or '')} exkl. moms."
+        f"{len(invoice.lines)} lines, total {money(total, invoice.currency or '')} excluding VAT."
     ]
     if assessment.outcome == "review":
-        lines.append("GRANSKNING: underlaget räcker inte för ett säkert besked.")
+        lines.append("REVIEW: the documents are not enough for a safe answer.")
         lines.extend(f"  - {reason}" for reason in assessment.reasons)
     else:
         assert assessment.result is not None
         unmatched = sum(1 for finding in assessment.result.findings if finding.kind == "unmatched_line")
         if assessment.outcome == "deviation":
-            lines.append("AVVIKELSE")
+            lines.append("DEVIATION")
         elif unmatched:
-            lines.append(f"INGA AVVIKELSER bland avtalade rader ({unmatched} rad(er) finns inte i avtalet, kontrollera)")
+            lines.append(f"NO DEVIATIONS among contracted lines ({unmatched} line(s) not in the contract, check them)")
         else:
-            lines.append("INGA AVVIKELSER")
+            lines.append("NO DEVIATIONS")
         for finding in assessment.result.findings:
             lines.append(f"  - {finding.explanation}")
             if finding.quote:
-                lines.append(f"    Avtalet: \"{finding.quote}\"")
+                lines.append(f"    Contract: \"{finding.quote}\"")
     if notes:
-        lines.append("Anteckningar från avtalsläsningen:")
+        lines.append("Notes from reading the contract:")
         lines.extend(f"  - {note}" for note in notes)
     return "\n".join(lines)
 
@@ -71,7 +71,7 @@ def main() -> None:
         price_terms = PriceExtractor(client).extract(contract_text)
         invoice = InvoiceExtractor(client).extract(invoice_text, price_terms)
     except ExtractionError as error:
-        print(f"Extraktionen misslyckades, kör om: {error}", file=sys.stderr)
+        print(f"Extraction failed, run again: {error}", file=sys.stderr)
         sys.exit(EXTRACTION_FAILED)
 
     assessment = assess(extracted, price_terms, invoice, contract_text, LocalIndexTable(), arguments.terminated_per)

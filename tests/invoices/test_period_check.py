@@ -39,14 +39,14 @@ def test_auto_renewing_contract_without_termination_has_no_end() -> None:
 def test_period_across_the_end_cannot_be_decided() -> None:
     across = invoice([invoice_line("43500.00")], start=date(2026, 8, 1), end=date(2026, 10, 31))
     result = check(price_terms(), FIXED_TERM, across, NO_INDEX, None)
-    assert any("avtalets slut" in problem for problem in result.problems)
+    assert any("end of the contract" in problem for problem in result.problems)
     assert result.findings == []
 
 
 def test_period_across_the_start_cannot_be_decided() -> None:
     across = invoice([invoice_line("29000.00")], start=date(2023, 12, 1), end=date(2024, 1, 31))
     result = check(price_terms(), contract_terms(), across, NO_INDEX, None)
-    assert any("avtalets start" in problem for problem in result.problems)
+    assert any("contract start" in problem for problem in result.problems)
     assert result.findings == []
 
 
@@ -62,18 +62,18 @@ def test_extension_option_may_have_extended_the_contract() -> None:
 
 def test_invoice_without_period_cannot_be_decided() -> None:
     result = check(price_terms(), contract_terms(), invoice([invoice_line("14500.00")], start=None, end=None), NO_INDEX, None)
-    assert "fakturan anger ingen period" in result.problems
+    assert "the invoice states no period" in result.problems
 
 
 def test_reversed_period_cannot_be_decided() -> None:
     reversed_period = invoice([invoice_line("14500.00")], start=date(2026, 9, 30), end=date(2026, 9, 1))
-    assert any("slutar före" in p for p in check(price_terms(), FIXED_TERM, reversed_period, NO_INDEX, None).problems)
+    assert any("ends before" in p for p in check(price_terms(), FIXED_TERM, reversed_period, NO_INDEX, None).problems)
 
 
 def test_credit_line_after_the_end_cannot_be_decided() -> None:
     late = invoice([invoice_line("-3000.00", contract_line=None)], start=date(2026, 9, 1), end=date(2026, 9, 30))
     result = check(price_terms(), FIXED_TERM, late, NO_INDEX, None)
-    assert any("kreditrad" in p for p in result.problems)
+    assert any("credit lines" in p for p in result.problems)
     assert not any(f.kind == "period" for f in result.findings)
 
 
@@ -89,7 +89,7 @@ def test_unmatched_line_after_the_end_is_not_counted() -> None:
 
 def test_uncertain_line_after_the_end_cannot_be_decided() -> None:
     late = invoice([invoice_line("900.00", certain=False)], start=date(2026, 9, 1), end=date(2026, 9, 30))
-    assert any("osäker koppling" in p for p in check(price_terms(), FIXED_TERM, late, NO_INDEX, None).problems)
+    assert any("uncertain match" in p for p in check(price_terms(), FIXED_TERM, late, NO_INDEX, None).problems)
 
 
 def test_other_currency_after_the_end_cannot_be_decided() -> None:
@@ -100,19 +100,19 @@ def test_other_currency_after_the_end_cannot_be_decided() -> None:
 def test_invoice_without_lines_after_the_end_cannot_be_decided() -> None:
     late = invoice([], start=date(2026, 9, 1), end=date(2026, 9, 30))
     result = check(price_terms(), FIXED_TERM, late, NO_INDEX, None)
-    assert any("inga avtalade belopp" in p for p in result.problems)
+    assert any("no contracted amounts" in p for p in result.problems)
     assert not any(f.kind == "period" for f in result.findings)
 
 
 def test_single_day_on_a_fixed_fee_after_the_end_cannot_be_decided() -> None:
     late = invoice([invoice_line("14500.00")], start=date(2026, 9, 15), end=date(2026, 9, 15))
-    assert any("delperiod" in p for p in check(price_terms(), FIXED_TERM, late, NO_INDEX, None).problems)
+    assert any("partial period" in p for p in check(price_terms(), FIXED_TERM, late, NO_INDEX, None).problems)
 
 
 def test_termination_before_the_start_cannot_be_decided() -> None:
     after = invoice([invoice_line("14500.00")], start=date(2026, 1, 1), end=date(2026, 1, 31))
     result = check(price_terms(), contract_terms(), after, NO_INDEX, date(2023, 12, 31))
-    assert any("uppsägningsdatumet" in p for p in result.problems)
+    assert any("termination date" in p for p in result.problems)
 
 
 def test_terminated_per_is_the_last_contract_day() -> None:
@@ -124,7 +124,7 @@ def test_terminated_per_is_the_last_contract_day() -> None:
 def test_period_across_termination_cannot_be_decided() -> None:
     across = invoice([invoice_line("43500.00")], start=date(2025, 11, 1), end=date(2026, 1, 31))
     result = check(price_terms(), contract_terms(), across, NO_INDEX, date(2025, 12, 31))
-    assert any("avtalets slut" in p for p in result.problems)
+    assert any("end of the contract" in p for p in result.problems)
     assert result.findings == []
 
 
@@ -144,7 +144,7 @@ def test_earlier_problems_are_kept_next_to_a_period_finding() -> None:
                    supplier_org_number="556677-8899")
     result = check(price_terms(), FIXED_TERM, late, NO_INDEX, None)
     assert any(f.kind == "period" for f in result.findings)
-    assert any("leverantör" in p and "556677-8899" in p for p in result.problems)
+    assert any("supplier" in p and "556677-8899" in p for p in result.problems)
 
 
 def test_outside_the_period_the_unit_price_times_quantity_must_match_the_total() -> None:
@@ -152,4 +152,4 @@ def test_outside_the_period_the_unit_price_times_quantity_must_match_the_total()
     misread = invoice([invoice_line("120000.00", quantity="10", unit_price="1200.00")],
                       start=date(2026, 4, 1), end=date(2026, 4, 30))
     result = check(hourly, contract_terms(), misread, NO_INDEX, date(2026, 3, 31))
-    assert any("á-pris × antal" in problem for problem in result.problems)
+    assert any("unit price × quantity" in problem for problem in result.problems)

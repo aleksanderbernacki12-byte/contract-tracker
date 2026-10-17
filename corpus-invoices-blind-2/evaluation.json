@@ -15,21 +15,17 @@
         "termination_clause_quote": "Avtalet gäller från och med den 1 januari 2023 och löper tills vidare. Avtalet har ingen bestämd slutdag och förlängs därför inte. Var och en av parterna kan säga upp avtalet skriftligen med sex (6) månaders uppsägningstid.",
         "financial_milestones": [
           {
-            "description": "Första årliga KPI-indexregleringen av samtliga priser (KPI oktober 2023 jämförs med basmånaden oktober 2022), högst 4 % per justering, ingen sänkning",
+            "description": "Annual CPI (KPI, 1980=100) indexation of all prices every 1 January, first on 1 January 2024. Base month October 2022; each adjustment compares October of the previous year with the October used at the last adjustment. Capped at 4% per year; prices are never lowered.",
             "due_date": "2024-01-01"
-          },
-          {
-            "description": "Årlig KPI-indexreglering av samtliga priser den 1 januari varje år, stegvis på föregående justerat pris, högst 4 % per justering, ingen sänkning",
-            "due_date": null
           }
         ],
         "extension_option": null,
         "open_ended": true,
         "ambiguities": [],
         "notes": [
-          "Städplanen som avtalet hänvisar till är inte bifogad."
+          "The cleaning plan appendix referred to in clause 1 is not attached."
         ],
-        "extraction_confidence": 0.93
+        "extraction_confidence": 0.95
       },
       "price_terms": {
         "supplier_name": "Rentstad Städ AB",
@@ -37,14 +33,14 @@
         "price_lines": [
           {
             "description": "Löpande lokalvård enligt städplan",
-            "amount": "18500",
+            "amount": "18500.00",
             "currency": "SEK",
             "unit": "month",
             "quote": "Löpande lokalvård enligt städplan: 18 500 kr per månad."
           },
           {
             "description": "Extra städning utöver städplanen",
-            "amount": "495",
+            "amount": "495.00",
             "currency": "SEK",
             "unit": "hour",
             "quote": "Extra städning utöver städplanen: 495 kr per timme."
@@ -61,13 +57,13 @@
           "first_adjustment_date": "2024-01-01",
           "cap_percent": "4",
           "floor_percent": "0",
-          "quote": "Samtliga priser i punkt 3 justeras årligen den 1 januari, första gången den 1 januari 2024, med hänsyn till förändringen i konsumentprisindex (KPI, totalindex 1980=100) som publiceras av SCB.\n\nBasmånad är oktober 2022. Vid den första justeringen jämförs KPI för oktober 2023 med KPI för basmånaden. Vid varje följande justering jämförs KPI för oktober året före justeringen med KPI för den oktobermånad som användes vid den närmast föregående justeringen. Justeringen görs stegvis på det närmast föregående justerade priset.\n\nVarje enskild årlig justering får uppgå till högst fyra (4) procent av det närmast föregående priset. Priserna sänks inte, även om KPI har sjunkit."
+          "quote": "Samtliga priser i punkt 3 justeras årligen den 1 januari, första gången den 1 januari 2024, med hänsyn till förändringen i konsumentprisindex (KPI, totalindex 1980=100) som publiceras av SCB."
         },
         "ambiguities": [],
         "notes": [
-          "Betalningsvillkor 30 dagar netto.",
-          "Månadsavgiften faktureras månadsvis i förskott per kalendermånad; extra städning faktureras i efterskott med angivet antal timmar.",
-          "Avtalet gäller tills vidare från 1 januari 2023 med sex månaders ömsesidig uppsägningstid."
+          "Payment terms are 30 days net.",
+          "The monthly fee is invoiced monthly in advance per calendar month. Extra cleaning is invoiced in arrears for the hours worked.",
+          "Each yearly adjustment is capped at 4 % of the price immediately before it, and prices are not reduced if KPI falls."
         ],
         "extraction_confidence": 0.93
       },
@@ -98,7 +94,7 @@
           }
         ],
         "ambiguities": [],
-        "extraction_confidence": 0.93
+        "extraction_confidence": 0.95
       }
     },
     "outcome": "ok",
@@ -276,7 +272,7 @@
         "termination_clause_quote": "Avtalet träder i kraft den 1 april 2024 och gäller till och med den 31 mars 2027. Om avtalet inte sägs upp skriftligen senast sex (6) månader före avtalsperiodens utgång förlängs det automatiskt med två (2) år i taget, med samma uppsägningstid.",
         "financial_milestones": [
           {
-            "description": "Årlig KPI-indexering av samtliga belopp i § 3 den 1 april varje år, första gången 1 april 2025. Basmånad januari 2024 ligger fast, och varje omräkning görs från de ursprungliga beloppen. Inget tak och inget golv.",
+            "description": "Annual CPI indexation (KPI, 1980=100) of all fees in § 3 on 1 April each year, first time 1 April 2025. Fixed base month January 2024; each adjustment is calculated from the original amounts, with no cap or floor.",
             "due_date": "2025-04-01"
           }
         ],
@@ -284,9 +280,9 @@
         "open_ended": false,
         "ambiguities": [],
         "notes": [
-          "Bilaga 1 (uppdragsbeskrivning) är inte bifogad."
+          "Appendix 1 (scope of services) is referred to but not attached."
         ],
-        "extraction_confidence": 0.95
+        "extraction_confidence": 0.94
       },
       "price_terms": {
         "supplier_name": "Driftia Fastighetsservice AB",
@@ -322,9 +318,9 @@
         },
         "ambiguities": [],
         "notes": [
-          "Den fasta ersättningen faktureras kvartalsvis i förskott per kalenderkvartal; tilläggsarbeten faktureras månadsvis i efterskott.",
-          "Betalning sker 30 dagar efter fakturadatum.",
-          "Avtalet gäller 2024-04-01–2027-03-31 och förlängs automatiskt med två år i taget om det inte sägs upp senast sex månader före avtalsperiodens slut."
+          "Fixed fee is invoiced quarterly in advance per calendar quarter; additional work is invoiced monthly in arrears.",
+          "Payment is due 30 days after the invoice date.",
+          "Contract runs 2024-04-01 to 2027-03-31 and renews automatically for 2 years at a time unless terminated 6 months before expiry."
         ],
         "extraction_confidence": 0.95
       },
@@ -457,7 +453,7 @@
     },
     "outcome": "review",
     "reasons": [
-      "avtalet nämner index eller prisjustering men ingen indexklausul lästes ut"
+      "the contract mentions an index or price adjustment but no index clause was read"
     ],
     "findings": [
       {
@@ -580,10 +576,10 @@
     },
     "outcome": "review",
     "reasons": [
-      "avtalet nämner index eller prisjustering men ingen indexklausul lästes ut",
-      "oklar faktura: Serviceavgiften för kv 2 och kv 3 2026 faktureras samlat i förskott, medan tilläggsarbetet och filtren saknar angivet utförande- eller leveransdatum. Det framgår inte om de avser perioden 2026-04-01 – 2026-09-30 eller en tidigare period.",
-      "oklar faktura: Filter F7 (påsfilter) prissätts inte i avtalet. Det framgår inte om filtren ska ingå i serviceavgiften eller får faktureras separat.",
-      "rad 3: osäker koppling av \"Filter F7 592×592×520, påsfilter\" till avtalet"
+      "the contract mentions an index or price adjustment but no index clause was read",
+      "unclear invoice: Serviceavgiften för kv 2 och kv 3 2026 faktureras samlat i förskott, medan tilläggsarbetet och filtren saknar angivet utförande- eller leveransdatum. Det framgår inte om de avser perioden 2026-04-01 – 2026-09-30 eller en tidigare period.",
+      "unclear invoice: Filter F7 (påsfilter) prissätts inte i avtalet. Det framgår inte om filtren ska ingå i serviceavgiften eller får faktureras separat.",
+      "line 3: uncertain match of \"Filter F7 592×592×520, påsfilter\" to the contract"
     ],
     "findings": [
       {
@@ -791,8 +787,8 @@
     },
     "outcome": "review",
     "reasons": [
-      "oklart prisvillkor: Avgifterna är fasta under den initiala avtalsperioden (1 mars 2025–28 februari 2027). Avtalet anger inte vilka priser eller vilken prisjustering som gäller under förlängningsperioderna om tolv månader.",
-      "avtalet nämner index eller prisjustering men ingen indexklausul lästes ut"
+      "unclear price term: Avgifterna är fasta under den initiala avtalsperioden (1 mars 2025–28 februari 2027). Avtalet anger inte vilka priser eller vilken prisjustering som gäller under förlängningsperioderna om tolv månader.",
+      "the contract mentions an index or price adjustment but no index clause was read"
     ],
     "findings": [
       {
@@ -1032,7 +1028,7 @@
     },
     "outcome": "review",
     "reasons": [
-      "rad 1: skillnaden är så liten att den kan bero på avrundad indexförändring"
+      "line 1: the difference is so small that it may come from a rounded index change"
     ],
     "findings": [
       {
@@ -1120,7 +1116,7 @@
     },
     "outcome": "review",
     "reasons": [
-      "leverantörens org.nr på fakturan (559901-1094) matchar inte avtalets (559901-1004)"
+      "the supplier's company number on the invoice (559901-1094) does not match the contract's (559901-1004)"
     ],
     "findings": [
       {

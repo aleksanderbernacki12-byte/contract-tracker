@@ -72,7 +72,7 @@ def assess(
     result = check(price_terms, contract_terms, invoice, index_source, terminated_per)
     reasons += result.problems
     if not any(finding.kind in COMPARED_KINDS for finding in result.findings):
-        reasons.append("ingen fakturarad kunde jämföras med avtalet")
+        reasons.append("no invoice line could be compared with the contract")
     return Assessment(result, reasons)
 
 
@@ -81,13 +81,13 @@ def start_date_problems(contract_terms: ContractTerms, invoice: InvoiceData, con
     problems: list[str] = []
     start_year = contract_terms.effective_date.year
     if str(start_year) not in contract_text:
-        problems.append(f"avtalets startår {start_year} står inte i avtalet")
+        problems.append(f"the contract start year {start_year} does not appear in the contract")
     reference = invoice.period_start or invoice.invoice_date
     if reference is not None:
         horizon = relativedelta(years=MAX_YEARS_FROM_TODAY)
         if not reference - horizon <= contract_terms.effective_date <= reference + horizon:
             problems.append(
-                f"avtalets startdatum {contract_terms.effective_date} ligger mer än {MAX_YEARS_FROM_TODAY} år från fakturan"
+                f"the contract start date {contract_terms.effective_date} is more than {MAX_YEARS_FROM_TODAY} years from the invoice"
             )
     return problems
 
@@ -98,7 +98,7 @@ def counterparty_problems(extracted: ExtractedTerms, price_terms: PriceTerms) ->
     if company_key(extracted.counterparty_name) == company_key(price_terms.supplier_name):
         return []
     return [
-        f"leverantören i prisvillkoren ({price_terms.supplier_name}) är inte avtalets motpart "
+        f"the supplier in the price terms ({price_terms.supplier_name}) is not the contract's counterparty "
         f"({extracted.counterparty_name})"
     ]
 
@@ -108,42 +108,42 @@ def numbers_in(text: str) -> set[int]:
 
 
 def price_problems(price_terms: PriceTerms, contract_text: str) -> list[str]:
-    reasons = [f"oklart prisvillkor: {ambiguity}" for ambiguity in price_terms.ambiguities]
+    reasons = [f"unclear price term: {ambiguity}" for ambiguity in price_terms.ambiguities]
     if price_terms.extraction_confidence < CONFIDENCE_THRESHOLD:
-        reasons.append(f"låg säkerhet i prisvillkoren ({price_terms.extraction_confidence})")
+        reasons.append(f"low confidence in the price terms ({price_terms.extraction_confidence})")
     if not price_terms.price_lines:
-        reasons.append("avtalet anger inga priser att jämföra med")
+        reasons.append("the contract states no prices to compare with")
     quotes = [line.quote for line in price_terms.price_lines]
     if price_terms.indexation is not None:
         quotes.append(price_terms.indexation.quote)
     source = normalize_whitespace(contract_text)
     for quote in quotes:
         if len(normalize_whitespace(quote)) < MIN_QUOTE_LENGTH:
-            reasons.append(f"citatet \"{quote[:QUOTE_PREVIEW]}\" är för kort för att kontrolleras")
+            reasons.append(f"the quote \"{quote[:QUOTE_PREVIEW]}\" is too short to verify")
         elif normalize_whitespace(quote) not in source:
-            reasons.append(f"citatet \"{quote[:QUOTE_PREVIEW]}\" finns inte ordagrant i avtalet")
+            reasons.append(f"the quote \"{quote[:QUOTE_PREVIEW]}\" is not in the contract word for word")
     reasons += [
-        f"beloppet {line.amount} för \"{line.description}\" står inte i avtalets citat"
+        f"the amount {line.amount} for \"{line.description}\" is not in the contract quote"
         for line in price_terms.price_lines
         if int(line.amount) not in numbers_in(line.quote)
     ]
     first_adjustment = price_terms.indexation.first_adjustment_date if price_terms.indexation else None
     if first_adjustment is not None and str(first_adjustment.year) not in contract_text:
-        reasons.append(f"indexklausulens första justeringsår {first_adjustment.year} står inte i avtalet")
+        reasons.append(f"the index clause's first adjustment year {first_adjustment.year} does not appear in the contract")
     if price_terms.indexation is None and INDEX_MENTION.search(NEGATED_INDEX.sub(" ", contract_text)):
-        reasons.append("avtalet nämner index eller prisjustering men ingen indexklausul lästes ut")
+        reasons.append("the contract mentions an index or price adjustment but no index clause was read")
     return reasons
 
 
 def invoice_problems(invoice: InvoiceData) -> list[str]:
-    reasons = [f"oklar faktura: {ambiguity}" for ambiguity in invoice.ambiguities]
+    reasons = [f"unclear invoice: {ambiguity}" for ambiguity in invoice.ambiguities]
     if invoice.extraction_confidence < CONFIDENCE_THRESHOLD:
-        reasons.append(f"låg säkerhet i fakturaläsningen ({invoice.extraction_confidence})")
+        reasons.append(f"low confidence in reading the invoice ({invoice.extraction_confidence})")
     if invoice.invoice_date and invoice.period_start:
         year = relativedelta(years=1)
         period_end = invoice.period_end or invoice.period_start
         if not invoice.period_start - year <= invoice.invoice_date <= period_end + year:
             reasons.append(
-                f"fakturadatum {invoice.invoice_date} ligger mer än ett år från fakturaperioden {invoice.period_start}"
+                f"the invoice date {invoice.invoice_date} is more than a year from the invoice period {invoice.period_start}"
             )
     return reasons

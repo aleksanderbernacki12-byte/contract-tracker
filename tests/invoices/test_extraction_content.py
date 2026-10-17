@@ -13,14 +13,14 @@ def test_price_content_carries_the_contract() -> None:
 def test_invoice_content_numbers_the_contract_lines_before_the_invoice() -> None:
     terms = price_terms([price_line(), price_line(amount="450.00", unit="hour")])
     content = build_invoice_content("Faktura 1001", terms)
-    assert "Avtalsrad 0: Lokalvård — 14500.00 SEK per månad" in content
-    assert "Avtalsrad 1: Lokalvård — 450.00 SEK per timme" in content
+    assert "Contract line 0: Lokalvård — 14500.00 SEK per month" in content
+    assert "Contract line 1: Lokalvård — 450.00 SEK per hour" in content
     assert FEE_QUOTE in content
-    assert content.index("Avtalsrad 1") < content.index("Faktura 1001")
+    assert content.index("Contract line 1") < content.index("Faktura 1001")
 
 
 def test_invoice_content_says_when_the_contract_has_no_prices() -> None:
-    assert "inga prisrader" in build_invoice_content("Faktura 1001", price_terms(lines=[]))
+    assert "no price lines" in build_invoice_content("Faktura 1001", price_terms(lines=[]))
 
 
 def test_prompts_forbid_calculation() -> None:
@@ -54,7 +54,7 @@ def test_price_prompt_requires_a_stated_year_for_the_first_adjustment() -> None:
 
 def test_one_off_lines_are_labelled_as_one_off_amounts() -> None:
     content = build_invoice_content("Faktura", price_terms([price_line(amount="5000.00", unit="one_off")]))
-    assert "5000.00 SEK engångsbelopp" in content
+    assert "5000.00 SEK one-off amount" in content
 
 
 def test_price_prompt_covers_relative_base_months_unnamed_periods_and_unclear_caps() -> None:
@@ -72,4 +72,4 @@ def test_invoice_prompt_answers_null_for_relative_periods() -> None:
 
 def test_quote_with_a_line_break_is_rendered_on_one_line() -> None:
     content = build_invoice_content("Faktura", price_terms([price_line(quote="Avgiften är\n14 500 kronor")]))
-    assert 'Avtalstext: "Avgiften är 14 500 kronor"' in content
+    assert 'Contract text: "Avgiften är 14 500 kronor"' in content

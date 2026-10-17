@@ -56,14 +56,14 @@ def test_hourly_line_compares_the_stated_total() -> None:
 def test_hourly_total_that_differs_from_price_times_quantity_cannot_be_decided() -> None:
     terms = price_terms([price_line(amount="450.00", unit="hour")])
     result = check(terms, CONTRACT, invoice([invoice_line("3600.00", quantity="6", unit_price="450.00")]), NO_INDEX, None)
-    assert any("á-pris × antal" in problem for problem in result.problems)
+    assert any("unit price × quantity" in problem for problem in result.problems)
     assert all(finding.kind != "price" for finding in result.findings)
 
 
 def test_hourly_line_without_unit_price_cannot_be_decided() -> None:
     terms = price_terms([price_line(amount="450.00", unit="hour")])
     result = check(terms, CONTRACT, invoice([invoice_line("3120.00")]), NO_INDEX, None)
-    assert any("á-pris" in problem for problem in result.problems)
+    assert any("unit price" in problem for problem in result.problems)
 
 
 def test_line_outside_the_contract_is_reported_not_accused() -> None:
@@ -75,7 +75,7 @@ def test_line_outside_the_contract_is_reported_not_accused() -> None:
 
 def test_uncertain_line_match_cannot_be_decided() -> None:
     result = check(price_terms(), CONTRACT, invoice([invoice_line("14500.00", certain=False)]), NO_INDEX, None)
-    assert any("osäker koppling" in problem for problem in result.problems)
+    assert any("uncertain match" in problem for problem in result.problems)
 
 
 def test_other_currency_cannot_be_decided() -> None:
@@ -86,7 +86,7 @@ def test_other_currency_cannot_be_decided() -> None:
 def test_partial_month_cannot_be_decided() -> None:
     partial = invoice([invoice_line("7250.00")], start=date(2026, 3, 15), end=date(2026, 4, 14))
     result = check(price_terms(), CONTRACT, partial, NO_INDEX, None)
-    assert any("delperiod" in problem for problem in result.problems)
+    assert any("partial period" in problem for problem in result.problems)
 
 
 def test_period_spanning_an_adjustment_cannot_be_decided() -> None:
@@ -94,7 +94,7 @@ def test_period_spanning_an_adjustment_cannot_be_decided() -> None:
     spanning = invoice([invoice_line("43500.00")], start=date(2025, 12, 1), end=date(2026, 2, 28))
     index = FakeIndex({(2024, 10): "400", (2025, 10): "410"})
     result = check(terms, CONTRACT, spanning, index, None)
-    assert any("indexjustering" in problem for problem in result.problems)
+    assert any("index adjustment" in problem for problem in result.problems)
 
 
 def test_indexed_price_is_the_ceiling() -> None:
@@ -111,19 +111,19 @@ def test_small_difference_on_an_indexed_line_goes_to_review() -> None:
     index = FakeIndex({(2024, 10): "400", (2025, 10): "410"})
     # Allowed 14 862,50. Band = (14 862.5 × 0.0005 + 1) × 1 adjustment = 8,43, so 5 kr over is not an accusation.
     result = check(terms, CONTRACT, invoice([invoice_line("14867.50")]), index, None)
-    assert any("avrundad indexförändring" in problem for problem in result.problems)
+    assert any("rounded index change" in problem for problem in result.problems)
 
 
 def test_first_adjustment_before_the_contract_start_cannot_be_decided() -> None:
     terms = price_terms(index=indexation(first_adjustment_date=date(2023, 1, 1)))
     index = FakeIndex({(2022, 10): "380", (2023, 10): "400", (2024, 10): "410", (2025, 10): "418.2"})
     result = check(terms, CONTRACT, invoice([invoice_line("14500.00")]), index, None)
-    assert any("första justering" in problem for problem in result.problems)
+    assert any("first adjustment" in problem for problem in result.problems)
 
 
 def test_supplier_with_another_org_number_cannot_be_decided() -> None:
     other = invoice([invoice_line("14500.00")], supplier_org_number="556677-8899")
-    assert any("leverantör" in problem for problem in check(price_terms(), CONTRACT, other, NO_INDEX, None).problems)
+    assert any("supplier" in problem for problem in check(price_terms(), CONTRACT, other, NO_INDEX, None).problems)
 
 
 def test_supplier_name_ignores_case_and_company_form() -> None:
@@ -131,20 +131,20 @@ def test_supplier_name_ignores_case_and_company_form() -> None:
     assert check(price_terms(), CONTRACT, renamed, NO_INDEX, None).problems == []
 
 
-def test_money_is_written_the_swedish_way() -> None:
-    assert money(Decimal("4288.2"), "SEK") == "4 288,20 SEK"
+def test_money_is_written_the_english_way() -> None:
+    assert money(Decimal("4288.2"), "SEK") == "4,288.20 SEK"
 
 
 def test_two_lines_on_the_same_fixed_fee_cannot_be_decided() -> None:
     lines = [invoice_line("14500.00"), invoice_line("14500.00")]
     result = check(price_terms(), CONTRACT, invoice(lines), NO_INDEX, None)
-    assert any("flera fakturarader" in problem for problem in result.problems)
+    assert any("several invoice lines" in problem for problem in result.problems)
 
 
 def test_monthly_itemisation_of_a_quarter_cannot_be_decided() -> None:
     quarter = invoice([invoice_line("20000.00") for _ in range(3)], start=date(2026, 1, 1), end=date(2026, 3, 31))
     result = check(price_terms(), CONTRACT, quarter, NO_INDEX, None)
-    assert any("flera fakturarader" in problem for problem in result.problems)
+    assert any("several invoice lines" in problem for problem in result.problems)
 
 
 def test_several_hourly_lines_on_one_rate_are_checked_one_by_one() -> None:
@@ -159,13 +159,13 @@ def test_several_hourly_lines_on_one_rate_are_checked_one_by_one() -> None:
 def test_unit_price_times_quantity_must_match_the_line_total() -> None:
     terms = price_terms([price_line(amount="450.00", unit="hour")])
     misread = invoice([invoice_line("3120.00", quantity="7", unit_price="520.00")])
-    assert any("á-pris × antal" in problem for problem in check(terms, CONTRACT, misread, NO_INDEX, None).problems)
+    assert any("unit price × quantity" in problem for problem in check(terms, CONTRACT, misread, NO_INDEX, None).problems)
 
 
 def test_stated_quantity_on_a_fixed_fee_must_fit_the_period() -> None:
     three_months = invoice([invoice_line("43500.00", quantity="3", unit_price="14500.00")])
     result = check(price_terms(), CONTRACT, three_months, NO_INDEX, None)
-    assert any("angivet antal" in problem for problem in result.problems)
+    assert any("stated quantity" in problem for problem in result.problems)
 
 
 def test_quantity_one_on_a_quarterly_share_of_a_yearly_fee_is_accepted() -> None:
@@ -179,19 +179,19 @@ def test_quantity_one_on_a_quarterly_share_of_a_yearly_fee_is_accepted() -> None
 def test_one_off_with_quantity_two_cannot_be_decided() -> None:
     terms = price_terms([price_line(amount="5000.00", unit="one_off")])
     two = invoice([invoice_line("10000.00", quantity="2", unit_price="5000.00")])
-    assert any("angivet antal" in problem for problem in check(terms, CONTRACT, two, NO_INDEX, None).problems)
+    assert any("stated quantity" in problem for problem in check(terms, CONTRACT, two, NO_INDEX, None).problems)
 
 
 def test_uncertain_unmatched_line_goes_to_review() -> None:
     lines = [invoice_line("14500.00"), invoice_line("3200.00", contract_line=None, certain=False)]
     result = check(price_terms(), CONTRACT, invoice(lines), NO_INDEX, None)
-    assert any("osäker koppling" in problem for problem in result.problems)
+    assert any("uncertain match" in problem for problem in result.problems)
 
 
 def test_credit_line_cannot_be_decided() -> None:
     lines = [invoice_line("14500.00"), invoice_line("-14500.00", contract_line=None)]
     result = check(price_terms(), CONTRACT, invoice(lines), NO_INDEX, None)
-    assert any("kreditrad" in problem for problem in result.problems)
+    assert any("credit lines" in problem for problem in result.problems)
 
 
 def test_difference_of_exactly_one_krona_is_within_tolerance() -> None:
@@ -216,5 +216,5 @@ def test_supplier_matches_on_org_number_even_when_names_differ() -> None:
 def test_inconsistent_total_on_a_fixed_fee_cannot_be_decided() -> None:
     quarter = invoice([invoice_line("52000.00", quantity="3", unit_price="14500.00")], start=date(2026, 1, 1), end=date(2026, 3, 31))
     result = check(price_terms(), CONTRACT, quarter, NO_INDEX, None)
-    assert any("á-pris × antal" in problem for problem in result.problems)
+    assert any("unit price × quantity" in problem for problem in result.problems)
     assert not any(finding.kind == "price" for finding in result.findings)

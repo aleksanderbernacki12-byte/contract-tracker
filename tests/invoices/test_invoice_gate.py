@@ -72,21 +72,21 @@ def test_implausible_start_date_needs_review() -> None:
     misread = extracted(effective_date="1925-01-01")
     assessment = assess(misread, price_terms(), invoice([invoice_line("14500.00")]), CONTRACT_TEXT, NO_INDEX, None)
     assert assessment.outcome == "review"
-    assert any("startdatum" in reason for reason in assessment.reasons)
+    assert any("start date" in reason for reason in assessment.reasons)
 
 
 def test_check_problems_become_reasons() -> None:
     other = invoice([invoice_line("14500.00")], supplier_org_number="556677-8899")
     assessment = assess(extracted(), price_terms(), other, CONTRACT_TEXT, NO_INDEX, None)
     assert assessment.outcome == "review"
-    assert any("leverantören" in reason for reason in assessment.reasons)
+    assert any("supplier" in reason for reason in assessment.reasons)
 
 
 def test_invoice_without_compared_lines_needs_review() -> None:
     unmatched_only = invoice([invoice_line("99999.00", contract_line=None)])
     assessment = assess(extracted(), price_terms(), unmatched_only, CONTRACT_TEXT, NO_INDEX, None)
     assert assessment.outcome == "review"
-    assert any("ingen fakturarad" in reason for reason in assessment.reasons)
+    assert any("no invoice line" in reason for reason in assessment.reasons)
 
 
 def test_empty_invoice_needs_review() -> None:
@@ -103,7 +103,7 @@ def test_amount_must_appear_in_its_quote() -> None:
     misread = price_terms(lines=[price_line(amount="1450.00")])
     assessment = assess(extracted(), misread, invoice([invoice_line("14500.00")]), CONTRACT_TEXT, NO_INDEX, None)
     assert assessment.outcome == "review"
-    assert any("beloppet" in reason for reason in assessment.reasons)
+    assert any("the amount" in reason for reason in assessment.reasons)
 
 
 def test_index_clause_in_the_text_without_extracted_indexation_needs_review() -> None:
@@ -117,7 +117,7 @@ def test_invoice_date_far_from_the_period_needs_review() -> None:
     misread = invoice([invoice_line("14500.00")], start=date(2024, 3, 1), end=date(2024, 3, 31),
                       invoice_date=date(2026, 3, 5))
     assessment = assess(extracted(), price_terms(), misread, CONTRACT_TEXT, NO_INDEX, None)
-    assert any("fakturadatum" in reason for reason in assessment.reasons)
+    assert any("invoice date" in reason for reason in assessment.reasons)
 
 
 def test_start_year_must_appear_in_the_contract() -> None:
@@ -130,7 +130,7 @@ def test_supplier_must_be_the_counterparty() -> None:
     own = price_terms(supplier_name="Fastighets AB Exempelgården", supplier_org_number=None)
     bill = invoice([invoice_line("14500.00")], supplier_name="Fastighets AB Exempelgården", supplier_org_number=None)
     assessment = assess(extracted(), own, bill, CONTRACT_TEXT, NO_INDEX, None)
-    assert any("motpart" in reason for reason in assessment.reasons)
+    assert any("counterparty" in reason for reason in assessment.reasons)
 
 
 def test_kpif_clause_without_extracted_indexation_needs_review() -> None:
@@ -185,7 +185,7 @@ def test_yearly_fee_billed_in_arrears_is_not_flagged_by_the_invoice_date() -> No
     bill = invoice([invoice_line("174000.00")], start=date(2025, 1, 1), end=date(2025, 12, 31),
                    invoice_date=date(2026, 1, 15))
     assessment = assess(extracted(), yearly, bill, text, NO_INDEX, None)
-    assert not any("fakturadatum" in reason for reason in assessment.reasons)
+    assert not any("invoice date" in reason for reason in assessment.reasons)
 
 
 def test_short_table_cell_quote_is_accepted() -> None:
@@ -199,17 +199,17 @@ def test_first_adjustment_year_must_appear_in_the_contract() -> None:
     text = CONTRACT_TEXT + f"\n\n{index_quote}"
     terms = price_terms(index=indexation(first_adjustment_date=date(2027, 1, 1), quote=index_quote))
     assessment = assess(extracted(), terms, invoice([invoice_line("14500.00")]), text, FakeIndex({}), None)
-    assert any("första justeringsår 2027" in reason for reason in assessment.reasons)
+    assert any("first adjustment year 2027" in reason for reason in assessment.reasons)
 
 
 def test_too_short_quote_gets_its_own_reason() -> None:
     terms = price_terms(lines=[price_line(quote="14 500")])
     reasons = assess(extracted(), terms, invoice([invoice_line("14500.00")]), CONTRACT_TEXT + " 14 500", NO_INDEX, None).reasons
-    assert "citatet \"14 500\" är för kort för att kontrolleras" in reasons
-    assert not any("finns inte ordagrant" in reason for reason in reasons)
+    assert "the quote \"14 500\" is too short to verify" in reasons
+    assert not any("not in the contract word for word" in reason for reason in reasons)
 
 
 def test_quote_missing_from_the_contract_keeps_the_not_found_reason() -> None:
     terms = price_terms(lines=[price_line(quote="Avgiften är 14 500 kronor i månaden, ungefär.")])
     reasons = assess(extracted(), terms, invoice([invoice_line("14500.00")]), CONTRACT_TEXT, NO_INDEX, None).reasons
-    assert any("finns inte ordagrant" in reason for reason in reasons)
+    assert any("not in the contract word for word" in reason for reason in reasons)

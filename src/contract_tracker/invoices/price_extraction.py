@@ -67,11 +67,11 @@ Rules:
 - Use ambiguities only for the cases above or when the contract leaves price amounts, units, currency or
   indexation unclear or contradictory.
 - extraction_confidence is your honest probability that every field is correct.
-- Write ambiguities and notes in Swedish, because they are shown to the customer."""
+- Write ambiguities and notes in English, because they are shown to the customer."""
 
 
 def build_price_content(contract_text: str) -> str:
-    return f"=== AVTAL ===\n{contract_text}"
+    return f"=== CONTRACT ===\n{contract_text}"
 
 
 class PriceExtractor:

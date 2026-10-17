@@ -61,9 +61,9 @@ class PriceTerms(BaseModel):
     price_lines: list[PriceLine] = Field(description="Recurring fees and agreed unit prices. Empty if none are stated.")
     indexation: Indexation | None = Field(description="Price adjustment by a published index. Null if none.")
     ambiguities: list[str] = Field(
-        description="Price terms needed to check invoices that the contract leaves unclear, contradictory or not expressible in these fields, in Swedish."
+        description="Price terms needed to check invoices that the contract leaves unclear, contradictory or not expressible in these fields, in English."
     )
-    notes: list[str] = Field(description="At most three short notes in Swedish on matters that are not ambiguities, such as payment terms.")
+    notes: list[str] = Field(description="At most three short notes in English on matters that are not ambiguities, such as payment terms.")
     extraction_confidence: float = Field(ge=0, le=1, description="Your confidence that every field is correct.")
 
 
@@ -88,6 +88,6 @@ class InvoiceData(BaseModel):
     currency: str | None = Field(description="ISO 4217 currency code of the invoice amounts.")
     lines: list[InvoiceLine] = Field(description="Charged lines, without VAT, rounding or total lines.")
     ambiguities: list[str] = Field(
-        description="Places where the invoice leaves the period, amounts or supplier unclear or contradictory, in Swedish."
+        description="Places where the invoice leaves the period, amounts or supplier unclear or contradictory, in English."
     )
     extraction_confidence: float = Field(ge=0, le=1, description="Your confidence that every field is correct.")

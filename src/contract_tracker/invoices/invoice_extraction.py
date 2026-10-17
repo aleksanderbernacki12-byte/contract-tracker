@@ -6,7 +6,7 @@ from contract_tracker.invoices.price_models import InvoiceData, PriceTerms
 from contract_tracker.review_gate import normalize_whitespace
 
 INVOICE_SYSTEM_PROMPT = """You read a supplier invoice so that it can be checked against the contract it was issued
-under. You get the contract's price lines as "Avtalsrad N", each with the contract text it comes from, followed by
+under. You get the contract's price lines as "Contract line N", each with the contract text it comes from, followed by
 the invoice.
 
 Rules:
@@ -23,7 +23,7 @@ Rules:
   another period than period_start to period_end, describe it in ambiguities.
 - If the document is a credit note (kreditfaktura) or credits an earlier invoice, describe it in ambiguities.
 - Give quantity and unit_price when the invoice states them. amount is the line total excluding VAT.
-- contract_line is the number N of the "Avtalsrad N" that the invoice line charges for. Match by what is charged,
+- contract_line is the number N of the "Contract line N" that the invoice line charges for. Match by what is charged,
   not by price: the invoiced price may differ from the contract price because of indexation or overcharging, and
   a different price is never a reason to answer null or to set match_certain to false.
 - Answer null for contract_line only when no price line could cover the invoice line, for example a product the
@@ -35,26 +35,26 @@ Rules:
 - supplier_name and supplier_org_number belong to the issuer of the invoice. currency is the ISO 4217 code of the
   invoice amounts.
 - Use ambiguities only for the cases above or when the invoice leaves the period, the amounts or the supplier
-  unclear or contradictory. Write them in Swedish.
+  unclear or contradictory. Write them in English.
 - extraction_confidence is your honest probability that every field is correct."""
 
 UNIT_LABELS = {
-    "month": "per månad",
-    "quarter": "per kvartal",
-    "year": "per år",
-    "hour": "per timme",
-    "item": "per styck",
-    "one_off": "engångsbelopp",
+    "month": "per month",
+    "quarter": "per quarter",
+    "year": "per year",
+    "hour": "per hour",
+    "item": "per item",
+    "one_off": "one-off amount",
 }
 
 
 def build_invoice_content(invoice_text: str, price_terms: PriceTerms) -> str:
     contract_lines = "\n".join(
-        f"Avtalsrad {number}: {line.description} — {line.amount} {line.currency} {UNIT_LABELS[line.unit]}. "
-        f"Avtalstext: \"{normalize_whitespace(line.quote)}\""
+        f"Contract line {number}: {line.description} — {line.amount} {line.currency} {UNIT_LABELS[line.unit]}. "
+        f"Contract text: \"{normalize_whitespace(line.quote)}\""
         for number, line in enumerate(price_terms.price_lines)
-    ) or "(avtalet anger inga prisrader)"
-    return f"=== AVTALETS PRISRADER ===\n{contract_lines}\n\n=== FAKTURA ===\n{invoice_text}"
+    ) or "(the contract states no price lines)"
+    return f"=== CONTRACT PRICE LINES ===\n{contract_lines}\n\n=== INVOICE ===\n{invoice_text}"
 
 
 class InvoiceExtractor:

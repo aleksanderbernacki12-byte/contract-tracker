@@ -55,22 +55,22 @@ def test_other_index_cannot_be_decided() -> None:
 
 
 def test_missing_comparison_month_cannot_be_decided() -> None:
-    with pytest.raises(CannotDecide, match="jämförelsemånad"):
+    with pytest.raises(CannotDecide, match="comparison month"):
         allowed_unit_price(LINE, indexation(comparison_month=None), YEARLY, date(2026, 1, 1))
 
 
 def test_from_base_without_base_month_cannot_be_decided() -> None:
-    with pytest.raises(CannotDecide, match="basmånad"):
+    with pytest.raises(CannotDecide, match="base month"):
         allowed_unit_price(LINE, indexation(method="from_base"), YEARLY, date(2026, 1, 1))
 
 
 def test_missing_first_adjustment_cannot_be_decided() -> None:
-    with pytest.raises(CannotDecide, match="första justeringsdag"):
+    with pytest.raises(CannotDecide, match="first adjustment date"):
         adjustment_dates(indexation(first_adjustment_date=None), date(2026, 1, 1))
 
 
 def test_comparison_month_must_precede_the_adjustment() -> None:
-    with pytest.raises(CannotDecide, match="före justeringen"):
+    with pytest.raises(CannotDecide, match="before the adjustment"):
         allowed_unit_price(LINE, indexation(comparison_year_offset=0), YEARLY, date(2026, 1, 1))
 
 
@@ -82,12 +82,12 @@ def test_same_year_comparison_before_an_april_adjustment_is_valid() -> None:
 
 def test_from_base_base_month_must_precede_the_first_comparison() -> None:
     late_base = indexation(method="from_base", base_year=2024, base_month=11, comparison_month=11)
-    with pytest.raises(CannotDecide, match="basmånaden"):
+    with pytest.raises(CannotDecide, match="base month"):
         allowed_unit_price(LINE, late_base, YEARLY, date(2026, 2, 1))
 
 
 def test_stepwise_with_a_conflicting_base_month_cannot_be_decided() -> None:
-    with pytest.raises(CannotDecide, match="basmånad"):
+    with pytest.raises(CannotDecide, match="base month"):
         allowed_unit_price(LINE, indexation(base_year=2024, base_month=3), YEARLY, date(2026, 1, 1))
 
 
@@ -97,12 +97,12 @@ def test_stepwise_with_the_matching_base_month_is_accepted() -> None:
 
 
 def test_cap_below_floor_cannot_be_decided() -> None:
-    with pytest.raises(CannotDecide, match="tak och golv"):
+    with pytest.raises(CannotDecide, match="cap and floor"):
         allowed_unit_price(LINE, indexation(cap_percent="1", floor_percent="3"), YEARLY, date(2026, 1, 1))
 
 
 def test_negative_cap_cannot_be_decided() -> None:
-    with pytest.raises(CannotDecide, match="tak och golv"):
+    with pytest.raises(CannotDecide, match="cap and floor"):
         allowed_unit_price(LINE, indexation(cap_percent="-5"), YEARLY, date(2026, 1, 1))
 
 
@@ -142,7 +142,7 @@ def test_missing_base_value_cannot_be_decided() -> None:
 
 
 def test_missing_comparison_offset_cannot_be_decided() -> None:
-    with pytest.raises(CannotDecide, match="jämförelsemånad"):
+    with pytest.raises(CannotDecide, match="comparison month"):
         allowed_unit_price(LINE, indexation(comparison_year_offset=None), YEARLY, date(2026, 1, 1))
 
 
@@ -154,5 +154,5 @@ def test_february_29_adjustments_do_not_drift() -> None:
 
 
 def test_series_without_any_data_is_not_supported_yet() -> None:
-    with pytest.raises(CannotDecide, match="indexserien SE_KPIF stöds inte än"):
+    with pytest.raises(CannotDecide, match="the index series SE_KPIF is not supported yet"):
         allowed_unit_price(LINE, indexation(series="SE_KPIF"), YEARLY, date(2026, 1, 1))
