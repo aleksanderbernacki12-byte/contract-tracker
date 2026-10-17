@@ -11,23 +11,21 @@ date and amount, and a review gate decides what a person must check before anyth
 | Date engine | `src/contract_tracker/date_engine.py` | Computes deadlines; no AI involved |
 | Mailbot | `src/contract_tracker/mailbot/` | Polls Gmail, answers, stores state in SQLite |
 | Invoice check | `src/contract_tracker/invoices/` | Compares an invoice against its contract (spike) |
-| Website | `web/` | Next.js marketing site and pilot request form (Neon Postgres) |
 
 ## Set up
 
-Python 3.12 or later, [uv](https://docs.astral.sh/uv/) and pnpm.
+Python 3.12 or later and [uv](https://docs.astral.sh/uv/). The Forwardly website lives in its own repository, `forwardly-web`.
 
 ```sh
 uv venv .venv
 uv pip install --python .venv/bin/python -r requirements.lock
 uv pip install --python .venv/bin/python --no-deps -e .
-(cd web && pnpm install)
 ```
 
 ## Check
 
 ```sh
-scripts/check.sh   # Python tests, mypy, web tests, tsc, ESLint
+scripts/check.sh   # Python tests and mypy
 ```
 
 ## Run the mailbot
