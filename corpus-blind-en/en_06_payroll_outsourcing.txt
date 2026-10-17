@@ -1,0 +1,101 @@
+PAYLINE NORDIC - ORDER FORM
+
+Order Form No.: PN-FI-2025-0219
+Order Form Date: 11 August 2025
+
+Supplier: PAYLINE NORDIC AS, org. no. 921 554 307, Dronning Eufemias gate 16, 0191 Oslo, Norway
+
+Customer: SAIMAA ROBOTICS OY, business ID 3148822-5, Teknologiapuisto 4, 53850 Lappeenranta, Finland
+
+Services ordered:
+- Payroll Processing (Finland), up to 260 employees, monthly payroll cycle
+- Statutory reporting to the Finnish Incomes Register (Tulorekisteri)
+- Employee self-service portal and electronic payslips
+- Annual year-end reporting and pension insurance (TyEL) reporting
+- HR Core module (employee records, absence management)
+
+Service Start Date: 1 September 2025
+Initial Term: 24 months from the Service Start Date
+Renewal: automatic, 12 months per renewal
+Notice period: as per Master Terms
+Fees: EUR 11.40 per payslip per month, minimum monthly fee EUR 2,450; HR Core module EUR 1,900 per month
+Implementation fee: EUR 18,000 (one-off), invoiced 50% on signature and 50% on first live payroll
+Invoicing: monthly in arrears, payment term 21 days net
+
+This Order Form is governed by and incorporates the Payline Nordic Master Services Terms version 4.2 (the "Master Terms") attached hereto. Capitalised terms not defined in this Order Form have the meaning given in the Master Terms.
+
+PAYLINE NORDIC MASTER SERVICES TERMS (version 4.2) - EXTRACT OF RELEVANT CLAUSES
+
+1. Definitions
+
+"Agreement" means the Order Form together with these Master Terms and any Data Processing Agreement concluded between the Parties.
+
+"Customer Data" means all payroll, personnel and other data supplied by the Customer or its employees to the Supplier.
+
+"Payroll Cut-off" means the date in each month, set out in the Service Description, by which the Customer must deliver final payroll input.
+
+2. Services
+
+2.1 The Supplier shall provide the Services set out in the Order Form in accordance with the Service Description and the Service Levels in Appendix 2.
+
+2.2 The Customer shall deliver complete and accurate payroll input by the Payroll Cut-off. The Supplier shall not be responsible for errors or delays caused by late or inaccurate input.
+
+2.3 The Supplier shall ensure that salary payment files are delivered to the Customer's bank no later than two (2) Banking Days before each pay date, provided input was received by the Payroll Cut-off.
+
+3. Customer Responsibilities
+
+3.1 The Customer remains the employer and is responsible for all decisions regarding salaries, benefits, tax cards and deductions, and for the payment of salaries, withholding taxes and social security contributions.
+
+4. Fees, Invoicing and Price Adjustment
+
+4.1 Fees are set out in the Order Form. All fees are exclusive of VAT.
+
+4.2 Invoices shall be paid within the payment term stated in the Order Form. Late payment interest shall accrue in accordance with the Finnish Interest Act (633/1982).
+
+4.3 The Supplier may adjust the fees once per calendar year with effect from 1 April, for the first time on 1 April 2026, in line with the change in the Statistics Finland Index of Wage and Salary Earnings, by giving at least sixty (60) days' prior written notice.
+
+5. Data Protection and Retention
+
+5.1 The Supplier processes personal data as a processor on behalf of the Customer in accordance with the Data Processing Agreement.
+
+5.2 Payroll records shall be retained by the Supplier on behalf of the Customer for the periods required by the Finnish Accounting Act, currently ten (10) years for payroll ledgers and six (6) years for supporting documentation, unless the Customer instructs that the records be transferred to it or to a successor supplier.
+
+6. Service Levels and Credits
+
+6.1 If the Supplier fails to deliver a payroll on time for reasons attributable to the Supplier, the Customer shall be entitled to a service credit of 20% of the monthly fee for the affected month. Service credits are capped at 50% of the monthly fee in any month.
+
+7. Liability
+
+7.1 Each Party's total liability under the Agreement shall be limited to an amount equal to the fees paid by the Customer in the twelve (12) months preceding the event giving rise to the claim. Neither Party is liable for indirect or consequential loss, including loss of profit or loss of data, except in the case of wilful misconduct or gross negligence.
+
+8. Confidentiality
+
+8.1 Each Party shall keep confidential all information received from the other Party. This obligation survives the termination of the Agreement for five (5) years.
+
+9. Term and Termination
+
+9.1 The Agreement enters into force when the Order Form has been signed by both Parties and the Services shall be provided from the Service Start Date for the Initial Term.
+
+9.2 Upon expiry of the Initial Term, the Agreement shall automatically continue for successive renewal periods as stated in the Order Form, unless terminated by either Party by written notice of non-renewal given within the notice period specified in the Order Form.
+
+9.3 Either Party may terminate the Agreement with immediate effect if the other Party materially breaches the Agreement and fails to remedy the breach within thirty (30) days of written notice, or if the other Party becomes insolvent or is placed into bankruptcy or restructuring proceedings.
+
+9.4 Upon termination, the Supplier shall provide reasonable assistance for the transfer of the Services and Customer Data to the Customer or a new supplier for a period of up to three (3) months, at the Supplier's then-current hourly rates.
+
+10. Governing Law and Disputes
+
+10.1 The Agreement is governed by the laws of Finland. Any dispute shall be finally settled by arbitration in accordance with the Arbitration Rules of the Finland Chamber of Commerce by a sole arbitrator. The seat of arbitration is Helsinki and the language of the proceedings English.
+
+SIGNATURES
+
+For PAYLINE NORDIC AS
+Name: Ingrid Solheim
+Title: Sales Director, Finland & Baltics
+Date: 11 August 2025
+Signature: Ingrid Solheim (e-signed)
+
+For SAIMAA ROBOTICS OY
+Name: Mikko Laaksonen
+Title: CFO
+Date: 13 August 2025
+Signature: Mikko Laaksonen (e-signed)

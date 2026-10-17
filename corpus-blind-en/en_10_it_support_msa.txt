@@ -1,0 +1,102 @@
+MASTER SERVICES AGREEMENT
+FOR MANAGED IT SUPPORT SERVICES
+
+THIS AGREEMENT is made on 4 November 2024
+
+BETWEEN
+
+(1) TESSELLATE IT SERVICES LTD, incorporated and registered in England and Wales with company number 08156602 whose registered office is at Bridgewater House, 58 Whitworth Street, Manchester M1 6LT ("Tessellate"); and
+
+(2) ASHCOMBE DENTAL GROUP LIMITED, incorporated and registered in England and Wales with company number 10933047 whose registered office is at 3 Queen Square, Bristol BS1 4JQ (the "Client").
+
+1. INTERPRETATION
+
+1.1 The following definitions apply in this Agreement:
+
+"Business Day": a day other than a Saturday, Sunday or public holiday in England.
+
+"Services Commencement Date": 1 January 2025.
+
+"Statement of Work" or "SOW": a statement of work agreed under this Agreement in the form set out in Schedule 2, describing specific services, deliverables and charges.
+
+"Managed Services": the service desk, remote and on-site support, device management, patching, Microsoft 365 administration and backup monitoring services described in Schedule 1, covering the Client's 27 practice sites and head office.
+
+"Service Levels": the service levels set out in Schedule 3.
+
+1.2 In the case of conflict between the clauses of this Agreement and any SOW, the clauses of this Agreement shall prevail unless the SOW expressly states otherwise.
+
+2. COMMENCEMENT AND DURATION
+
+2.1 This Agreement shall take effect on the date of signature for the purpose of transition planning. The Managed Services shall be provided from the Services Commencement Date.
+
+2.2 The Managed Services shall be provided for an initial term of two (2) years commencing on the Services Commencement Date (the "Initial Term"), and this Agreement shall thereafter continue for successive periods of twelve (12) months (each a "Renewal Period") unless either party gives the other not less than twelve (12) weeks' written notice to terminate expiring at the end of the Initial Term or at the end of any Renewal Period.
+
+2.3 Each SOW shall have the duration stated in it. Expiry or termination of an SOW shall not affect this Agreement.
+
+3. TRANSITION
+
+3.1 During the period from the date of this Agreement until the Services Commencement Date, Tessellate shall carry out the onboarding activities set out in the Transition Plan in Schedule 4, including discovery, documentation and the deployment of its remote monitoring agents. The transition charge of GBP 12,800 is payable in two equal instalments on signature and on the Services Commencement Date.
+
+4. SERVICE LEVELS AND SERVICE CREDITS
+
+4.1 Tessellate shall meet or exceed the Service Levels. Priority 1 incidents shall be responded to within fifteen (15) minutes and resolved or worked around within four (4) hours.
+
+4.2 If Tessellate fails to meet a Service Level, service credits shall apply as calculated in Schedule 3. Service credits shall not in aggregate exceed 12% of the monthly Managed Services charges.
+
+4.3 If Tessellate fails to meet the Priority 1 resolution Service Level in three (3) or more months in any rolling six (6) month period, this shall constitute a material breach for the purposes of clause 10.2.
+
+5. CHARGES AND PAYMENT
+
+5.1 The Client shall pay the monthly Managed Services charge of GBP 23,400 plus VAT, invoiced monthly in advance.
+
+5.2 On 1 April of each year, commencing 1 April 2026, Tessellate may increase the charges by the percentage increase in the Retail Prices Index (RPI) for the twelve (12) months ending on the preceding January, capped at 7%.
+
+5.3 Invoices are payable within thirty (30) days of receipt. Tessellate may charge interest on late payments under the Late Payment of Commercial Debts (Interest) Act 1998.
+
+6. CLIENT RESPONSIBILITIES
+
+6.1 The Client shall provide Tessellate with reasonable access to its premises, systems and personnel, and shall ensure that its practice managers follow the incident logging process in Schedule 1.
+
+7. DATA PROTECTION
+
+7.1 The Client is the controller and Tessellate is the processor of personal data processed under this Agreement, which may include special category health data relating to patients. The parties shall comply with the Data Processing Schedule in Schedule 5.
+
+7.2 Tessellate shall retain service desk tickets and logs for twenty-four (24) months, and shall securely delete or return all Client data within thirty (30) days following termination, save for one archival copy of configuration documentation provided to the Client.
+
+8. CONFIDENTIALITY
+
+8.1 Each party undertakes that it shall not at any time during this Agreement, and for a period of five (5) years after termination, disclose to any person any confidential information concerning the business, affairs, patients, customers, clients or suppliers of the other party.
+
+9. LIMITATION OF LIABILITY
+
+9.1 Nothing in this Agreement limits any liability which cannot legally be limited.
+
+9.2 Subject to clause 9.1, Tessellate's total liability to the Client in respect of all losses arising under or in connection with this Agreement in any contract year shall not exceed the greater of GBP 500,000 and 150% of the charges paid in that contract year. Neither party shall be liable for loss of profits or any indirect or consequential loss.
+
+10. TERMINATION
+
+10.1 After the first twelve (12) months of the Initial Term, the Client may terminate this Agreement for convenience on not less than thirty (30) days' written notice, subject to payment of an early termination charge equal to three (3) months' Managed Services charges.
+
+10.2 Either party may terminate this Agreement with immediate effect by written notice if the other party commits a material breach which is irremediable or, if remediable, is not remedied within twenty (20) Business Days of written notice requiring it to be remedied.
+
+10.3 Either party may terminate this Agreement on written notice if the other party becomes insolvent or ceases to carry on business.
+
+10.4 On termination or expiry, Tessellate shall provide the exit services described in Schedule 6 for up to sixty (60) days, chargeable at the rates in Schedule 2.
+
+11. NON-SOLICITATION
+
+11.1 Neither party shall, for the duration of this Agreement and for twelve (12) months afterwards, solicit or employ any person who has been engaged in the provision of the Services without the other party's prior written consent.
+
+12. GOVERNING LAW AND JURISDICTION
+
+12.1 This Agreement and any dispute or claim (including non-contractual disputes or claims) arising out of or in connection with it shall be governed by and construed in accordance with the law of England and Wales. Each party irrevocably agrees that the courts of England and Wales shall have exclusive jurisdiction.
+
+This Agreement has been entered into on the date stated at the beginning of it.
+
+Signed by Priya Raman, Managing Director, for and on behalf of TESSELLATE IT SERVICES LTD
+Signature: Priya Raman
+Date: 4 November 2024
+
+Signed by Thomas Whitcombe, Chief Financial Officer, for and on behalf of ASHCOMBE DENTAL GROUP LIMITED
+Signature: Thomas Whitcombe
+Date: 4 November 2024

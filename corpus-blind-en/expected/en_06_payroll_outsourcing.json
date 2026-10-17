@@ -1,0 +1,22 @@
+{
+  "reference_date": "2026-10-17",
+  "sender": {
+    "address": "mikko.laaksonen@saimaarobotics.example.fi",
+    "name": "Mikko Laaksonen",
+    "signature": "Hi, attached is our payroll outsourcing order form and master terms with Payline Nordic. Br, Mikko Laaksonen, CFO, Saimaa Robotics Oy"
+  },
+  "counterparty_name": "PAYLINE NORDIC AS",
+  "effective_date": "2025-09-01",
+  "initial_term_months": 24,
+  "notice_period": null,
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [
+    "index"
+  ],
+  "extension_option": null,
+  "open_ended": false,
+  "expected_deadline": null,
+  "needs_review": true,
+  "note": "REVIEW: notice period is circular - the Order Form says 'Notice period: as per Master Terms' and Master Terms 9.2 says notice of non-renewal must be given 'within the notice period specified in the Order Form'. No notice period exists anywhere. Service Start Date 1 Sep 2025, Initial Term 24 months -> ends 2027-08-31, auto-renews for 12 months; human must confirm the notice period with the supplier. Distractors: 60-day price-adjustment notice, 21-day payment, 30-day cure, 3-month transfer assistance, 10/6-year payroll record retention, 5-year confidentiality. Milestone: annual 1 April adjustment by Statistics Finland wage index."
+}

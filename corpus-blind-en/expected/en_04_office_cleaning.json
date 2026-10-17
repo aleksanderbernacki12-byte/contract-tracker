@@ -1,0 +1,25 @@
+{
+  "reference_date": "2026-10-17",
+  "sender": {
+    "address": "m.jansen@brightline.example.nl",
+    "name": "Maria Jansen",
+    "signature": "Hi, attached is the cleaning contract with Schoonhaven for the Amsterdam office. Best, Maria Jansen, Finance, Brightline B.V."
+  },
+  "counterparty_name": "SCHOONHAVEN FACILITAIR B.V.",
+  "effective_date": "2025-01-01",
+  "initial_term_months": 12,
+  "notice_period": {
+    "value": 2,
+    "unit": "months"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [
+    "CPI"
+  ],
+  "extension_option": null,
+  "open_ended": false,
+  "expected_deadline": "2026-10-30",
+  "needs_review": false,
+  "note": "Signed 3 and 9 Dec 2024; Commencement Date 1 Jan 2025. Fixed 1 year -> ends 2025-12-31, tacitly renewed for 1-year periods; notice of non-renewal at least 2 months before end. First deadline 2025-10-31 is past -> roll to period ending 2026-12-31 -> 2026-10-31 (Saturday, also Swedish All Saints' Day) -> previous working day Friday 2026-10-30. No Dutch holiday involved. Distractors: excluded BW 7:408 early termination, 30-day cure, 30-day payment, 24-hour remedy, 5-working-day key return, 1 December indexation notification. Milestone: annual 1 January indexation by CAO wages + CBS CPI."
+}

@@ -1,0 +1,25 @@
+{
+  "reference_date": "2026-10-17",
+  "sender": {
+    "address": "thomas.whitcombe@ashcombedental.example.co.uk",
+    "name": "Thomas Whitcombe",
+    "signature": "Hi, attached is our managed IT support MSA with Tessellate - please log the renewal date. Thanks, Thomas Whitcombe, CFO, Ashcombe Dental Group Limited"
+  },
+  "counterparty_name": "TESSELLATE IT SERVICES LTD",
+  "effective_date": "2025-01-01",
+  "initial_term_months": 24,
+  "notice_period": {
+    "value": 84,
+    "unit": "days"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [
+    "RPI"
+  ],
+  "extension_option": null,
+  "open_ended": false,
+  "expected_deadline": "2027-10-08",
+  "needs_review": false,
+  "note": "Signed 4 Nov 2024 (effective for transition only); Services Commencement Date 1 Jan 2025. Initial Term 2 years -> ends 2026-12-31; 12-month Renewal Periods. Notice 'not less than twelve (12) weeks' = 84 days -> 2026-10-08, already passed -> roll to Renewal Period ending 2027-12-31 -> 2027-10-08 (Friday). Distractors: 30-day convenience termination after first 12 months with 3-month fee (10.1), 20-Business-Day cure, 30-day payment, 60-day exit, 24-month ticket retention, 30-day deletion, 12-month non-solicit. Milestone: RPI increase each 1 April (cap 7%)."
+}

@@ -1,0 +1,25 @@
+{
+  "reference_date": "2026-10-17",
+  "sender": {
+    "address": "h.vanleeuwen@waalhavenshipping.example.nl",
+    "name": "Hendrik van Leeuwen",
+    "signature": "Hi, attached is the Vektorum licence and maintenance agreement for Terminal Planner. Kind regards, Hendrik van Leeuwen, Director, Waalhaven Shipping Services B.V."
+  },
+  "counterparty_name": "VEKTORUM SOFTWARE GMBH",
+  "effective_date": null,
+  "initial_term_months": 36,
+  "notice_period": {
+    "value": 6,
+    "unit": "months"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [
+    "CPI"
+  ],
+  "extension_option": null,
+  "open_ended": false,
+  "expected_deadline": null,
+  "needs_review": true,
+  "note": "REVIEW: the term (4.2) starts on the Go-Live Date, defined as the date stated in an Acceptance Certificate that is not part of the document; 3.3 only gives a non-binding target of Q4 2025. Signing dates (20/26 May 2025) and entry into force are NOT the start of the term. Once Go-Live is known: 3-year Initial Term, auto-extends by 12 months, 6 months' notice to end of term (e.g. Go-Live 1 Dec 2025 would give deadline 2028-05-30, but that is only a guess). Distractors: 2-month arrears + 14-day grace, 10-day cease period, 30-day payment, 3-month price-increase announcement, 12-month warranty period, 90-day deletion. Milestone: German CPI adjustment each 1 January from 2027."
+}

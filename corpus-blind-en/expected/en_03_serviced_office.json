@@ -1,0 +1,25 @@
+{
+  "reference_date": "2026-10-17",
+  "sender": {
+    "address": "declan.moran@corribdatalabs.example.ie",
+    "name": "Declan Moran",
+    "signature": "Hi, attached is the signed serviced office agreement for the Dublin suite at the Ledger Building. Best, Declan Moran, COO, Corrib Data Labs Limited"
+  },
+  "counterparty_name": "SPENCER DOCK WORKSPACE LIMITED",
+  "effective_date": "2025-05-01",
+  "initial_term_months": null,
+  "notice_period": {
+    "value": 3,
+    "unit": "months"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [
+    "3.5%"
+  ],
+  "extension_option": null,
+  "open_ended": false,
+  "expected_deadline": null,
+  "needs_review": true,
+  "note": "REVIEW: Particulars (Part A) state 'Minimum Term: 36 months from the Start Date' while clause 3.1 says the Initial Term is 24 months; clause 1.1 makes both parts one agreement with no precedence rule. Under 24 months: term ends 2027-04-30, 3 months' notice -> 2027-01-30 (Sat) -> 2027-01-29. Under 36 months: ends 2028-04-30 -> 2028-01-30 (Sun) -> 2028-01-28. A human must decide which applies. Start Date 1 May 2025 (signed 14 Apr 2025), auto-renews 12 months, 3 months' notice are clear. Distractors: 14-day relocation notice, 4-month fee-revision notice on renewal, 45-day deposit return, 10/14-day breach periods, 30-day CCTV/12-month access log retention. Milestone: fixed 3.5% increase on each anniversary."
+}

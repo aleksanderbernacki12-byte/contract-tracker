@@ -1,0 +1,105 @@
+SOFTWARE LICENCE AND MAINTENANCE AGREEMENT
+
+Contract ID: VKT-LIC-2025-044
+
+between
+
+VEKTORUM SOFTWARE GMBH, Theresienhöhe 28, 80339 Munich, Germany, registered with the commercial register of the Local Court of Munich under HRB 241876, represented by its managing director Florian Brandt
+(the "Licensor")
+
+and
+
+WAALHAVEN SHIPPING SERVICES B.V., Waalhaven Oostzijde 85, 3087 BM Rotterdam, the Netherlands, registered with the Dutch Chamber of Commerce under number 24331907, represented by its statutory director Hendrik van Leeuwen
+(the "Licensee")
+
+1. Subject Matter
+
+1.1 The Licensor grants the Licensee a licence to use the software "VEKTORUM Terminal Planner" in the modules Yard Planning, Berth Scheduling and Gate Automation, in the version current at the time of delivery (the "Software"), together with the associated documentation, on the terms of this Agreement.
+
+1.2 In addition, the Licensor shall provide maintenance and support services for the Software in accordance with Annex 3 (Service Level Agreement) (the "Maintenance Services").
+
+1.3 Implementation services are the subject of a separate implementation statement of work dated the same date as this Agreement (the "Implementation SOW").
+
+2. Scope of Licence
+
+2.1 The licence is non-exclusive, non-transferable and limited to the term of this Agreement. The Software may be used by up to 150 named users and for the operation of the Licensee's terminals at Rotterdam Waalhaven and Moerdijk.
+
+2.2 The Licensee may make backup copies as necessary for secure operation. Decompilation is permitted only to the extent mandatorily permitted by law (Section 69e of the German Copyright Act).
+
+2.3 Use of the Software for the benefit of third parties, including affiliated companies not listed in Annex 1, requires the prior written consent of the Licensor.
+
+3. Delivery, Implementation and Go-Live
+
+3.1 The Licensor shall make the Software available for download and shall install it in the Licensee's test environment in accordance with the Implementation SOW.
+
+3.2 Upon completion of the implementation, the Software shall undergo acceptance testing in accordance with the Implementation SOW. If the acceptance tests are passed, the Parties shall sign an acceptance certificate (the "Acceptance Certificate"). The date of productive use stated in the Acceptance Certificate is the "Go-Live Date".
+
+3.3 The Parties currently anticipate that the Go-Live Date will fall in the fourth quarter of 2025. This target date is non-binding and does not constitute a fixed deadline within the meaning of Section 286 (2) BGB.
+
+4. Term and Termination
+
+4.1 This Agreement enters into force upon signature by both Parties.
+
+4.2 The licence term and the Maintenance Services begin on the Go-Live Date and run for an initial period of three (3) years (the "Initial Term").
+
+4.3 After the end of the Initial Term, the Agreement shall automatically be extended by a further twelve (12) months in each case, unless it is terminated by either Party with a notice period of six (6) months to the end of the Initial Term or of the respective extension period.
+
+4.4 The right of either Party to terminate for good cause remains unaffected. Good cause for the Licensor exists in particular if the Licensee is in arrears with payment of the licence fees for more than two (2) months despite a reminder and a grace period of fourteen (14) days, or if the Licensee uses the Software in material breach of Section 2 and does not cease such use within ten (10) days of written notice.
+
+4.5 Any notice of termination must be made in writing (Section 126 BGB); notice by email is not sufficient.
+
+5. Remuneration
+
+5.1 The annual licence fee amounts to EUR 186,000 plus VAT. The annual maintenance fee amounts to 20% of the annual licence fee.
+
+5.2 Licence and maintenance fees are invoiced annually in advance, for the first time on the Go-Live Date. Invoices are payable within thirty (30) days of receipt without deduction.
+
+5.3 The Licensor may adjust the licence and maintenance fees with effect from 1 January of each year, for the first time on 1 January 2027, in proportion to the change in the Consumer Price Index for Germany (CPI) published by the Federal Statistical Office (Destatis), compared with the index value for the month in which the last adjustment took place. Any increase shall be announced at least three (3) months in advance.
+
+5.4 Implementation services are remunerated in accordance with the Implementation SOW on a time-and-materials basis.
+
+6. Warranty
+
+6.1 The Licensor warrants that the Software substantially conforms to the documentation. Defects shall be remedied within the response and resolution times set out in Annex 3.
+
+6.2 The limitation period for claims for defects is twelve (12) months from the Go-Live Date, except in cases of intent or fraudulent concealment.
+
+7. Liability
+
+7.1 The Licensor shall be liable without limitation for damage resulting from injury to life, body or health, for intent and gross negligence, and under the German Product Liability Act.
+
+7.2 In the case of slightly negligent breach of a material contractual obligation, liability is limited to the typical foreseeable damage, and in any case to an amount of EUR 400,000 per contract year.
+
+7.3 The Licensor shall only be liable for loss of data to the extent that such loss would not have been avoided by appropriate data backup measures on the part of the Licensee.
+
+8. Data Protection and Confidentiality
+
+8.1 To the extent the Licensor accesses personal data during support activities, it acts as a processor pursuant to Art. 28 GDPR on the basis of the data processing agreement attached as Annex 4.
+
+8.2 After the end of the Agreement the Licensor shall delete all Licensee data in its possession within ninety (90) days, unless statutory retention obligations apply.
+
+8.3 The Parties undertake to keep confidential all business and trade secrets of the other Party which become known to them in the course of this Agreement, for the term of the Agreement and for three (3) years thereafter.
+
+9. Final Provisions
+
+9.1 This Agreement is governed by the laws of the Federal Republic of Germany, excluding its conflict-of-laws rules and the UN Convention on Contracts for the International Sale of Goods.
+
+9.2 The exclusive place of jurisdiction for all disputes arising out of or in connection with this Agreement is Munich.
+
+9.3 Amendments must be made in writing. Should any provision of this Agreement be invalid, the remaining provisions shall remain unaffected.
+
+Annexes:
+Annex 1 - Licensed modules and sites
+Annex 2 - Price list
+Annex 3 - Service Level Agreement
+Annex 4 - Data Processing Agreement
+
+Munich, 20 May 2025
+VEKTORUM SOFTWARE GMBH
+Florian Brandt, Managing Director
+(signed)
+
+Rotterdam, 26 May 2025
+WAALHAVEN SHIPPING SERVICES B.V.
+Hendrik van Leeuwen, Statutory Director
+(signed)

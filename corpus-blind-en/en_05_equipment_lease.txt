@@ -1,0 +1,100 @@
+EQUIPMENT LEASE AGREEMENT
+(Operating Lease - English Language Version)
+
+Lease No. RWL-23-04471
+
+between
+
+RHEINWERK LEASING GMBH, Kaiser-Wilhelm-Ring 17, 50672 Cologne, Germany, registered in the commercial register of the Local Court (Amtsgericht) of Cologne under HRB 88214, represented by its managing directors Dr. Stefan Albers and Katrin Wolff
+- hereinafter the "Lessor" -
+
+and
+
+NORDLICHT DRUCK GMBH, Billbrookdeich 210, 22113 Hamburg, Germany, registered in the commercial register of the Local Court of Hamburg under HRB 145902, represented by its managing director Jens Petersen
+- hereinafter the "Lessee" -
+
+Preamble
+
+The Lessee operates an industrial printing facility in Hamburg. At the Lessee's request, the Lessor has acquired the equipment described in § 1 from the supplier selected by the Lessee, Heidegger Druckmaschinen AG (the "Supplier"), in order to lease it to the Lessee on the following terms.
+
+§ 1 Leased Equipment
+
+1.1 The object of the lease is one (1) sheet-fed offset printing press, model HDA Speedline 106-5+L, serial number SL106-22-0931, including inline colour measurement system, coating unit and the accessories listed in Annex 1 (the "Equipment").
+
+1.2 The Lessor remains the owner of the Equipment. The Lessee shall affix the ownership plate provided by the Lessor in a clearly visible position.
+
+§ 2 Delivery, Acceptance and Commencement
+
+2.1 The Equipment was delivered to the Lessee's premises by the Supplier and installed. The Lessee inspected the Equipment and confirmed its acceptance by signing the handover protocol on 1 July 2023.
+
+2.2 The lease term begins on 1 July 2023 (the "Lease Commencement Date").
+
+§ 3 Lease Term
+
+3.1 The lease is concluded for a fixed basic lease term of forty-eight (48) months from the Lease Commencement Date. During the basic lease term, ordinary termination by either party is excluded.
+
+3.2 The lease ends upon expiry of the basic lease term without the need for notice. Section 545 of the German Civil Code (BGB) (tacit extension upon continued use) shall not apply.
+
+3.3 Extension option: The Lessee has the right to extend the lease once by a further twelve (12) months on the terms then applicable, at a monthly lease instalment of 45% of the instalment set out in § 4.1. The option shall be exercised by written declaration received by the Lessor not later than six (6) months before the expiry of the basic lease term.
+
+3.4 Purchase offer: Instead of exercising the extension option, the Lessee may request a purchase offer for the Equipment at the end of the basic lease term. Such request must be received by the Lessor not later than one (1) month before the end of the basic lease term. The Lessor is not obliged to sell.
+
+§ 4 Lease Instalments and Payment
+
+4.1 The monthly lease instalment amounts to EUR 21,480.00 plus statutory VAT. A special initial payment of EUR 60,000.00 plus VAT was due on the Lease Commencement Date.
+
+4.2 Lease instalments are payable monthly in advance on the third working day of each month by SEPA direct debit. The Lessee shall issue a SEPA B2B mandate.
+
+4.3 In the event of default in payment, the Lessor is entitled to default interest of nine (9) percentage points above the base interest rate pursuant to Section 288 (2) BGB.
+
+4.4 The lease instalments are fixed for the basic lease term and are not subject to indexation.
+
+§ 5 Use, Maintenance and Insurance
+
+5.1 The Lessee shall use the Equipment only at its Hamburg premises and in accordance with the Supplier's operating instructions. Relocation requires the Lessor's prior written consent.
+
+5.2 The Lessee shall at its own expense keep the Equipment in good working order and shall maintain a full service contract with the Supplier or a service provider approved by the Lessor for the entire lease term.
+
+5.3 The Lessee shall insure the Equipment at replacement value against fire, water, theft, machine breakage and electronic damage and shall assign the claims under the insurance to the Lessor. Proof of insurance shall be provided annually.
+
+§ 6 Warranty
+
+6.1 The Lessor's liability for defects is excluded. In return, the Lessor assigns to the Lessee all warranty claims against the Supplier under the purchase agreement. The Lessee shall assert such claims at its own expense.
+
+§ 7 Extraordinary Termination
+
+7.1 Each party's right to terminate for good cause (wichtiger Grund) remains unaffected.
+
+7.2 Good cause for the Lessor exists in particular if the Lessee (a) is in default with two consecutive lease instalments or with an amount equal to two instalments, and fails to pay within fourteen (14) days of a reminder threatening termination; (b) files for insolvency or insolvency proceedings are opened over its assets; or (c) materially breaches its obligations under § 5 and does not remedy the breach within thirty (30) days of written notice.
+
+7.3 In the event of termination for good cause by the Lessor, the Lessee shall pay compensation equal to the outstanding instalments discounted at 3% per annum plus the calculated residual value.
+
+§ 8 Return of the Equipment
+
+8.1 At the end of the lease, the Lessee shall return the Equipment at its own expense to a location in Germany designated by the Lessor within fourteen (14) days, in a condition corresponding to normal wear and tear.
+
+8.2 The Lessee shall delete all data stored on the Equipment's control units before return.
+
+§ 9 Liability
+
+9.1 The Lessor shall be liable without limitation for intent and gross negligence. In cases of simple negligence, the Lessor shall only be liable for breach of a material contractual obligation, limited to the foreseeable damage typical of the contract.
+
+§ 10 Final Provisions
+
+10.1 Amendments and additions to this Agreement must be made in writing. This also applies to any waiver of the written form requirement.
+
+10.2 Should any provision of this Agreement be or become invalid, the validity of the remaining provisions shall not be affected.
+
+10.3 This Agreement is governed by the laws of the Federal Republic of Germany, excluding the UN Convention on Contracts for the International Sale of Goods. Place of jurisdiction is Cologne.
+
+10.4 This Agreement has been prepared in German and English. In case of discrepancies the German version shall prevail.
+
+Cologne, 12 June 2023
+RHEINWERK LEASING GMBH
+Dr. Stefan Albers, Managing Director   /   Katrin Wolff, Managing Director
+(signed)
+
+Hamburg, 12 June 2023
+NORDLICHT DRUCK GMBH
+Jens Petersen, Managing Director
+(signed)

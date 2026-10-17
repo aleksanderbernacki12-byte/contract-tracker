@@ -1,0 +1,753 @@
+[
+  {
+    "name": "en_01_saas_subscription",
+    "run": 1,
+    "extracted": {
+      "counterparty_name": "CLOUDMERE SOFTWARE LIMITED",
+      "effective_date": "2024-03-01",
+      "initial_term_months": 36,
+      "notice_period": {
+        "value": 90,
+        "unit": "days"
+      },
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "termination_clause_quote": "5.1 This Agreement shall come into force on the date set out above and the Subscription Term shall commence on the Commencement Date. The Agreement shall continue for the Initial Subscription Term and thereafter shall automatically renew for successive Renewal Periods, unless:\n\n(a) either party notifies the other party of termination, in writing, not less than ninety (90) days prior to the expiry of the then-current term, in which case this Agreement shall terminate upon the expiry of the applicable Initial Subscription Term or Renewal Period; or\n\n(b) otherwise terminated in accordance with the provisions of this Agreement.",
+      "financial_milestones": [
+        {
+          "description": "Leverantören får höja abonnemangsavgiften med högst ökningen i RPI (Retail Prices Index) under föregående 12 månader, från 1 mars 2025 och därefter varje 1 mars.",
+          "due_date": "2025-03-01"
+        },
+        {
+          "description": "Engångsavgift för onboarding på 4 500 GBP exkl. moms (inget förfallodatum angivet).",
+          "due_date": null
+        }
+      ],
+      "extension_option": null,
+      "open_ended": false,
+      "ambiguities": [],
+      "notes": [
+        "Kunden får inte säga upp avtalet av bekvämlighetsskäl under den initiala abonnemangsperioden (punkt 6.2); förskottsbetalda avgifter återbetalas inte utom vid uppsägning enligt punkt 6.1.",
+        "Uppsägning ska ske skriftligen till legal@cloudmere.example.co.uk; ett mejl anses mottaget kl. 9.00 nästa arbetsdag efter att det skickats (punkt 10.1).",
+        "Kunddata finns tillgänglig för export i 60 dagar efter att avtalet upphört och kan därefter raderas (punkt 3.3)."
+      ],
+      "extraction_confidence": 0.93
+    },
+    "needs_review": false,
+    "reasons": [],
+    "deadline": "2026-11-30",
+    "field_matches": {
+      "effective_date": true,
+      "initial_term_months": true,
+      "notice_period": true,
+      "auto_renews": true,
+      "renewal_term_months": true,
+      "extension_option": true,
+      "open_ended": true,
+      "counterparty_name": true,
+      "milestone_keywords": true
+    },
+    "key": {
+      "reference_date": "2026-10-17",
+      "sender": {
+        "address": "rachel.hollingworth@hollingworth-packaging.example.co.uk",
+        "name": "Rachel Hollingworth",
+        "signature": "Hi, attached is our Cloudmere Stock subscription agreement - please add it to the tracker so we don't miss the renewal window. Thanks, Rachel Hollingworth, Managing Director, Hollingworth Packaging Ltd"
+      },
+      "counterparty_name": "CLOUDMERE SOFTWARE LIMITED",
+      "effective_date": "2024-03-01",
+      "initial_term_months": 36,
+      "notice_period": {
+        "value": 90,
+        "unit": "days"
+      },
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "milestone_keywords": [
+        "RPI"
+      ],
+      "extension_option": null,
+      "open_ended": false,
+      "expected_deadline": "2026-11-30",
+      "needs_review": false,
+      "note": "Signed 12 Feb 2024 but Commencement Date 1 Mar 2024 (clause 1.1). 36 months -> last day 2027-02-28. Clause 5.1(a): not less than 90 days prior -> 2027-02-28 minus 90 days = 2026-11-30 (Monday, working day; St Andrew's Day is Scottish only, contract is English law). Distractors: 30-day cure (6.1a), no convenience termination (6.2), 60/90-day data export/backup retention (3.3), 30/14-day payment terms, 90-day force majeure, 5-year confidentiality survival. Milestone: RPI increase each 1 March from 2025."
+    }
+  },
+  {
+    "name": "en_02_cloud_hosting",
+    "run": 1,
+    "extracted": {
+      "counterparty_name": "EMERALD CLOUD SERVICES DESIGNATED ACTIVITY COMPANY",
+      "effective_date": "2023-01-16",
+      "initial_term_months": 24,
+      "notice_period": {
+        "value": 3,
+        "unit": "months"
+      },
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "termination_clause_quote": "2.2 Upon expiry of the Initial Term, this Agreement shall automatically renew for successive periods of twelve (12) months each (each a \"Renewal Term\"), unless either Party serves three (3) calendar months' written notice on the other Party prior to the end of the Initial Term or the then-current Renewal Term of its intention not to renew.",
+      "financial_milestones": [
+        {
+          "description": "Årlig KPI-justering av avgifterna den 1 januari varje år (från och med 1 januari 2024) enligt Irlands CSO-index för föregående november, lägst 0 % och högst 6 %.",
+          "due_date": "2024-01-01"
+        }
+      ],
+      "extension_option": null,
+      "open_ended": false,
+      "ambiguities": [],
+      "notes": [
+        "Leverantören får säga upp avtalet utan särskilt skäl med minst 12 månaders skriftligt varsel, dock inte så att uppsägningen löper ut under den initiala avtalsperioden (punkt 2.3).",
+        "Uppsägning ska skickas med rekommenderat brev eller e-post med mottagningsbekräftelse till kontaktpersonerna i Schedule C (punkt 10.3).",
+        "Schedule A, B och D är inte bifogade; Schedule C finns bara som utdrag."
+      ],
+      "extraction_confidence": 0.93
+    },
+    "needs_review": false,
+    "reasons": [],
+    "deadline": "2027-10-15",
+    "field_matches": {
+      "effective_date": true,
+      "initial_term_months": true,
+      "notice_period": true,
+      "auto_renews": true,
+      "renewal_term_months": true,
+      "extension_option": true,
+      "open_ended": true,
+      "counterparty_name": true,
+      "milestone_keywords": false
+    },
+    "key": {
+      "reference_date": "2026-10-17",
+      "sender": {
+        "address": "aoife.brennan@kestrel-analytics.example.ie",
+        "name": "Aoife Brennan",
+        "signature": "Hi, forwarding our managed hosting agreement with Emerald Cloud for the contract register. Kind regards, Aoife Brennan, CFO, Kestrel Analytics Limited"
+      },
+      "counterparty_name": "EMERALD CLOUD SERVICES DESIGNATED ACTIVITY COMPANY",
+      "effective_date": "2023-01-16",
+      "initial_term_months": 24,
+      "notice_period": {
+        "value": 3,
+        "unit": "months"
+      },
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "milestone_keywords": [
+        "CPI"
+      ],
+      "extension_option": null,
+      "open_ended": false,
+      "expected_deadline": "2027-10-15",
+      "needs_review": false,
+      "note": "Effective Date = signing date 16 Jan 2023. Initial Term 2 years -> ends 2025-01-15; 12-month Renewal Terms end 2026-01-15, 2027-01-15, 2028-01-15. Three calendar months' notice: for term ending 2027-01-15 the deadline was 2026-10-15, two days BEFORE the reference date, so roll forward to term ending 2028-01-15 -> 2027-10-15 (Friday). Distractors: Provider's 12-month convenience termination (2.3, provider-only), 21-day cure, 45-day payment, 35-day backup / 30-day deletion, 60-day suspension, 90-day exit assistance. Milestone: CPI adjustment each 1 January."
+    }
+  },
+  {
+    "name": "en_03_serviced_office",
+    "run": 1,
+    "extracted": {
+      "counterparty_name": "SPENCER DOCK WORKSPACE LIMITED",
+      "effective_date": "2025-05-01",
+      "initial_term_months": null,
+      "notice_period": {
+        "value": 3,
+        "unit": "months"
+      },
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "termination_clause_quote": "3.3 Either party may terminate this Agreement with effect from the end of the Initial Term or the end of any Renewal Period by giving not less than three (3) months' written notice to the other party.",
+      "financial_milestones": [
+        {
+          "description": "Månadsavgiften (Monthly Office Fee) höjs med 3,5 % vid varje årsdag av startdagen (1 maj).",
+          "due_date": null
+        },
+        {
+          "description": "Vid förnyelse kan leverantören i stället föreslå en ny månadsavgift med minst fyra (4) månaders varsel före förnyelsedagen.",
+          "due_date": null
+        },
+        {
+          "description": "Deposition motsvarande två månadsavgifter, EUR 35 200; återbetalas inom 45 dagar efter avtalets slut med avdrag för förfallna belopp.",
+          "due_date": null
+        },
+        {
+          "description": "Standardavgift vid utflyttning på EUR 1 150 för återställning och städning av lokalen.",
+          "due_date": null
+        }
+      ],
+      "extension_option": null,
+      "open_ended": false,
+      "ambiguities": [
+        "Den initiala avtalstiden anges olika på två ställen och avtalet säger inte vilket som har företräde. I Part A står \"Minimum Term: 36 months from the Start Date\", men i klausul 3.1 står \"shall continue for an initial term of twenty-four (24) months (the \"Initial Term\")\". Enligt klausul 1.1 utgör Particulars och Terms and Conditions tillsammans avtalet. Därför är det oklart om den första möjliga uppsägningstidpunkten är efter 24 eller 36 månader."
+      ],
+      "notes": [
+        "Leverantören får säga upp avtalet omedelbart om en betalning är mer än 10 dagar försenad eller vid annat väsentligt avtalsbrott som inte rättas inom 14 dagar. Kunden får säga upp avtalet om lokalen är oanvändbar i mer än 30 dagar i följd och ingen ersättningslokal erbjuds."
+      ],
+      "extraction_confidence": 0.8
+    },
+    "needs_review": true,
+    "reasons": [
+      "ambiguity reported: Den initiala avtalstiden anges olika på två ställen och avtalet säger inte vilket som har företräde. I Part A står \"Minimum Term: 36 months from the Start Date\", men i klausul 3.1 står \"shall continue for an initial term of twenty-four (24) months (the \"Initial Term\")\". Enligt klausul 1.1 utgör Particulars och Terms and Conditions tillsammans avtalet. Därför är det oklart om den första möjliga uppsägningstidpunkten är efter 24 eller 36 månader.",
+      "extraction_confidence 0.8 below 0.85",
+      "terms: Value error, a contract that is not open-ended needs initial_term_months"
+    ],
+    "deadline": null,
+    "field_matches": {
+      "effective_date": true,
+      "initial_term_months": true,
+      "notice_period": true,
+      "auto_renews": true,
+      "renewal_term_months": true,
+      "extension_option": true,
+      "open_ended": true,
+      "counterparty_name": true,
+      "milestone_keywords": false
+    },
+    "key": {
+      "reference_date": "2026-10-17",
+      "sender": {
+        "address": "declan.moran@corribdatalabs.example.ie",
+        "name": "Declan Moran",
+        "signature": "Hi, attached is the signed serviced office agreement for the Dublin suite at the Ledger Building. Best, Declan Moran, COO, Corrib Data Labs Limited"
+      },
+      "counterparty_name": "SPENCER DOCK WORKSPACE LIMITED",
+      "effective_date": "2025-05-01",
+      "initial_term_months": null,
+      "notice_period": {
+        "value": 3,
+        "unit": "months"
+      },
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "milestone_keywords": [
+        "3.5%"
+      ],
+      "extension_option": null,
+      "open_ended": false,
+      "expected_deadline": null,
+      "needs_review": true,
+      "note": "REVIEW: Particulars (Part A) state 'Minimum Term: 36 months from the Start Date' while clause 3.1 says the Initial Term is 24 months; clause 1.1 makes both parts one agreement with no precedence rule. Under 24 months: term ends 2027-04-30, 3 months' notice -> 2027-01-30 (Sat) -> 2027-01-29. Under 36 months: ends 2028-04-30 -> 2028-01-30 (Sun) -> 2028-01-28. A human must decide which applies. Start Date 1 May 2025 (signed 14 Apr 2025), auto-renews 12 months, 3 months' notice are clear. Distractors: 14-day relocation notice, 4-month fee-revision notice on renewal, 45-day deposit return, 10/14-day breach periods, 30-day CCTV/12-month access log retention. Milestone: fixed 3.5% increase on each anniversary."
+    }
+  },
+  {
+    "name": "en_04_office_cleaning",
+    "run": 1,
+    "extracted": {
+      "counterparty_name": "SCHOONHAVEN FACILITAIR B.V.",
+      "effective_date": "2025-01-01",
+      "initial_term_months": 12,
+      "notice_period": {
+        "value": 2,
+        "unit": "months"
+      },
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "termination_clause_quote": "2.2 This Agreement is entered into for a fixed period of one (1) year from the Commencement Date. Thereafter the Agreement shall be tacitly renewed each time for a further period of one (1) year, unless one of the Parties has sent the other Party a notice of non-renewal by registered letter or by email confirmed by the receiving Party at least two (2) months before the end of the then current contract period.",
+      "financial_milestones": [
+        {
+          "description": "Årlig indexering av avgifterna den 1 januari (80 % lönekomponent enligt städbranschens kollektivavtal (CAO), 20 % KPI enligt CBS), första gången 1 januari 2026. Leverantören ska meddela de indexerade priserna senast 1 december föregående år.",
+          "due_date": "2026-01-01"
+        }
+      ],
+      "extension_option": null,
+      "open_ended": false,
+      "ambiguities": [],
+      "notes": [
+        "Uppsägning om att avtalet inte ska förnyas måste ske med rekommenderat brev eller med e-post som mottagaren bekräftar.",
+        "Rätten till förtida uppsägning enligt artiklarna 7:408 och 7:411 i nederländska civillagen är uttryckligen undantagen. Avtalet kan endast sägas upp i förtid vid väsentligt avtalsbrott (efter 30 dagars rättelsefrist) eller vid konkurs, betalningsinställelse eller upphörd verksamhet."
+      ],
+      "extraction_confidence": 0.93
+    },
+    "needs_review": false,
+    "reasons": [],
+    "deadline": "2026-10-30",
+    "field_matches": {
+      "effective_date": true,
+      "initial_term_months": true,
+      "notice_period": true,
+      "auto_renews": true,
+      "renewal_term_months": true,
+      "extension_option": true,
+      "open_ended": true,
+      "counterparty_name": true,
+      "milestone_keywords": false
+    },
+    "key": {
+      "reference_date": "2026-10-17",
+      "sender": {
+        "address": "m.jansen@brightline.example.nl",
+        "name": "Maria Jansen",
+        "signature": "Hi, attached is the cleaning contract with Schoonhaven for the Amsterdam office. Best, Maria Jansen, Finance, Brightline B.V."
+      },
+      "counterparty_name": "SCHOONHAVEN FACILITAIR B.V.",
+      "effective_date": "2025-01-01",
+      "initial_term_months": 12,
+      "notice_period": {
+        "value": 2,
+        "unit": "months"
+      },
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "milestone_keywords": [
+        "CPI"
+      ],
+      "extension_option": null,
+      "open_ended": false,
+      "expected_deadline": "2026-10-30",
+      "needs_review": false,
+      "note": "Signed 3 and 9 Dec 2024; Commencement Date 1 Jan 2025. Fixed 1 year -> ends 2025-12-31, tacitly renewed for 1-year periods; notice of non-renewal at least 2 months before end. First deadline 2025-10-31 is past -> roll to period ending 2026-12-31 -> 2026-10-31 (Saturday, also Swedish All Saints' Day) -> previous working day Friday 2026-10-30. No Dutch holiday involved. Distractors: excluded BW 7:408 early termination, 30-day cure, 30-day payment, 24-hour remedy, 5-working-day key return, 1 December indexation notification. Milestone: annual 1 January indexation by CAO wages + CBS CPI."
+    }
+  },
+  {
+    "name": "en_05_equipment_lease",
+    "run": 1,
+    "extracted": {
+      "counterparty_name": "Rheinwerk Leasing GmbH",
+      "effective_date": "2023-07-01",
+      "initial_term_months": 48,
+      "notice_period": null,
+      "auto_renews": false,
+      "renewal_term_months": null,
+      "termination_clause_quote": "3.1 The lease is concluded for a fixed basic lease term of forty-eight (48) months from the Lease Commencement Date. During the basic lease term, ordinary termination by either party is excluded.\n\n3.2 The lease ends upon expiry of the basic lease term without the need for notice. Section 545 of the German Civil Code (BGB) (tacit extension upon continued use) shall not apply.\n\n3.3 Extension option: The Lessee has the right to extend the lease once by a further twelve (12) months on the terms then applicable, at a monthly lease instalment of 45% of the instalment set out in § 4.1. The option shall be exercised by written declaration received by the Lessor not later than six (6) months before the expiry of the basic lease term.",
+      "financial_milestones": [
+        {
+          "description": "Särskild initial leasingavgift om 60 000,00 EUR plus moms, förfallen på leasingstartdagen.",
+          "due_date": "2023-07-01"
+        },
+        {
+          "description": "Om förlängningsoptionen utnyttjas sänks den månatliga leasingavgiften under förlängningsåret till 45 % av 21 480,00 EUR plus moms.",
+          "due_date": null
+        }
+      ],
+      "extension_option": {
+        "holder": "us",
+        "extension_months": 12,
+        "notice": {
+          "value": 6,
+          "unit": "months"
+        }
+      },
+      "open_ended": false,
+      "ambiguities": [],
+      "notes": [
+        "Avtalet löper ut automatiskt vid grundhyrestidens slut utan uppsägning; § 545 BGB (tyst förlängning vid fortsatt användning) gäller inte.",
+        "I stället för förlängning kan leasetagaren begära ett köpeerbjudande senast en månad före grundhyrestidens slut; leasegivaren är inte skyldig att sälja.",
+        "Avtalet finns på tyska och engelska, och vid avvikelser har den tyska versionen företräde. Endast den engelska versionen har bifogats."
+      ],
+      "extraction_confidence": 0.93
+    },
+    "needs_review": false,
+    "reasons": [],
+    "deadline": "2026-12-30",
+    "field_matches": {
+      "effective_date": true,
+      "initial_term_months": true,
+      "notice_period": true,
+      "auto_renews": true,
+      "renewal_term_months": true,
+      "extension_option": true,
+      "open_ended": true,
+      "counterparty_name": true,
+      "milestone_keywords": true
+    },
+    "key": {
+      "reference_date": "2026-10-17",
+      "sender": {
+        "address": "jens.petersen@nordlicht-druck.example.de",
+        "name": "Jens Petersen",
+        "signature": "Hi, please find attached the lease for the Speedline 106 press - we need to decide on the extension option in time. Best regards, Jens Petersen, Managing Director, Nordlicht Druck GmbH"
+      },
+      "counterparty_name": "RHEINWERK LEASING GMBH",
+      "effective_date": "2023-07-01",
+      "initial_term_months": 48,
+      "notice_period": null,
+      "auto_renews": false,
+      "renewal_term_months": null,
+      "milestone_keywords": [],
+      "extension_option": {
+        "holder": "us",
+        "extension_months": 12,
+        "notice": {
+          "value": 6,
+          "unit": "months"
+        }
+      },
+      "open_ended": false,
+      "expected_deadline": "2026-12-30",
+      "needs_review": false,
+      "note": "Signed 12 Jun 2023; Lease Commencement Date 1 Jul 2023 (handover). Fixed 48 months -> ends 2027-06-30 without notice; BGB 545 tacit extension excluded, so no auto-renewal. Lessee (us) holds a one-time 12-month extension option, exercisable no later than 6 months before expiry -> 2026-12-30 (Wednesday, working day; no German holiday issue). Distractors: purchase-offer request 1 month before end (3.4), 14-day reminder / 30-day cure, 14-day return, 9 pp default interest, 3% discount rate. Instalments explicitly not indexed -> no milestones."
+    }
+  },
+  {
+    "name": "en_06_payroll_outsourcing",
+    "run": 1,
+    "extracted": {
+      "counterparty_name": "PAYLINE NORDIC AS",
+      "effective_date": "2025-09-01",
+      "initial_term_months": 24,
+      "notice_period": null,
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "termination_clause_quote": "9.2 Upon expiry of the Initial Term, the Agreement shall automatically continue for successive renewal periods as stated in the Order Form, unless terminated by either Party by written notice of non-renewal given within the notice period specified in the Order Form.",
+      "financial_milestones": [
+        {
+          "description": "Implementeringsavgift EUR 18 000 (engångsbelopp): 50 % faktureras vid undertecknande (avtalet undertecknat av båda parter 13 augusti 2025).",
+          "due_date": "2025-08-13"
+        },
+        {
+          "description": "Implementeringsavgift EUR 18 000: resterande 50 % faktureras vid första skarpa lönekörningen (datum ej angivet).",
+          "due_date": null
+        },
+        {
+          "description": "Leverantören får justera avgifterna en gång per kalenderår med verkan från 1 april, första gången 1 april 2026, enligt Statistikcentralens förtjänstnivåindex, med minst 60 dagars skriftligt förhandsbesked.",
+          "due_date": "2026-04-01"
+        }
+      ],
+      "extension_option": null,
+      "open_ended": false,
+      "ambiguities": [
+        "Uppsägningstiden saknas: Order Form anger \"Notice period: as per Master Terms\", medan Master Terms punkt 9.2 hänvisar tillbaka till \"the notice period specified in the Order Form\". Hänvisningarna pekar på varandra och ingen uppsägningstid anges någonstans."
+      ],
+      "notes": [
+        "Endera parten får säga upp avtalet med omedelbar verkan vid väsentligt avtalsbrott som inte rättats inom 30 dagar, eller vid insolvens, konkurs eller företagssanering (punkt 9.3).",
+        "Efter avtalets upphörande ger leverantören överföringsstöd i upp till 3 månader till gällande timpriser (punkt 9.4)."
+      ],
+      "extraction_confidence": 0.85
+    },
+    "needs_review": true,
+    "reasons": [
+      "ambiguity reported: Uppsägningstiden saknas: Order Form anger \"Notice period: as per Master Terms\", medan Master Terms punkt 9.2 hänvisar tillbaka till \"the notice period specified in the Order Form\". Hänvisningarna pekar på varandra och ingen uppsägningstid anges någonstans.",
+      "terms: Value error, auto-renewing contract needs notice_period and renewal_term_months"
+    ],
+    "deadline": null,
+    "field_matches": {
+      "effective_date": true,
+      "initial_term_months": true,
+      "notice_period": true,
+      "auto_renews": true,
+      "renewal_term_months": true,
+      "extension_option": true,
+      "open_ended": true,
+      "counterparty_name": true,
+      "milestone_keywords": true
+    },
+    "key": {
+      "reference_date": "2026-10-17",
+      "sender": {
+        "address": "mikko.laaksonen@saimaarobotics.example.fi",
+        "name": "Mikko Laaksonen",
+        "signature": "Hi, attached is our payroll outsourcing order form and master terms with Payline Nordic. Br, Mikko Laaksonen, CFO, Saimaa Robotics Oy"
+      },
+      "counterparty_name": "PAYLINE NORDIC AS",
+      "effective_date": "2025-09-01",
+      "initial_term_months": 24,
+      "notice_period": null,
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "milestone_keywords": [
+        "index"
+      ],
+      "extension_option": null,
+      "open_ended": false,
+      "expected_deadline": null,
+      "needs_review": true,
+      "note": "REVIEW: notice period is circular - the Order Form says 'Notice period: as per Master Terms' and Master Terms 9.2 says notice of non-renewal must be given 'within the notice period specified in the Order Form'. No notice period exists anywhere. Service Start Date 1 Sep 2025, Initial Term 24 months -> ends 2027-08-31, auto-renews for 12 months; human must confirm the notice period with the supplier. Distractors: 60-day price-adjustment notice, 21-day payment, 30-day cure, 3-month transfer assistance, 10/6-year payroll record retention, 5-year confidentiality. Milestone: annual 1 April adjustment by Statistics Finland wage index."
+    }
+  },
+  {
+    "name": "en_07_warehousing_logistics",
+    "run": 1,
+    "extracted": {
+      "counterparty_name": "MIDLAND FREIGHT & FULFILLMENT LLC",
+      "effective_date": "2025-04-01",
+      "initial_term_months": 24,
+      "notice_period": {
+        "value": 60,
+        "unit": "days"
+      },
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "termination_clause_quote": "3.2 Renewal. Upon expiration of the Initial Term, this Agreement shall automatically renew for successive one (1) year periods (each, a \"Renewal Term\" and, together with the Initial Term, the \"Term\"), unless either party provides the other party with written notice of non-renewal at least sixty (60) days prior to the expiration of the then-current Initial Term or Renewal Term.",
+      "financial_milestones": [
+        {
+          "description": "Alla priser i prisbilagan höjs med 3 % från första årsdagen av Effective Date (1 april 2025) och därefter på varje årsdag.",
+          "due_date": "2026-04-01"
+        }
+      ],
+      "extension_option": null,
+      "open_ended": false,
+      "ambiguities": [],
+      "notes": [
+        "Efter de första 12 månaderna av den initiala perioden får båda parter säga upp avtalet utan skäl med 180 dagars skriftligt varsel (avsnitt 4.1). Om ni säger upp på det sättet ska ni betala en avgift för förtida uppsägning motsvarande två månaders genomsnittliga lageravgifter.",
+        "Vid avtalets slut måste varorna vara bortforslade inom 45 dagar, och lageravgifter löper tills allt är bortforslat (avsnitt 4.3).",
+        "Prisbilagan (Exhibit A) och arbetsbeskrivningen (Exhibit B) finns inte med i det bifogade dokumentet."
+      ],
+      "extraction_confidence": 0.9
+    },
+    "needs_review": false,
+    "reasons": [],
+    "deadline": "2027-01-29",
+    "field_matches": {
+      "effective_date": true,
+      "initial_term_months": true,
+      "notice_period": true,
+      "auto_renews": true,
+      "renewal_term_months": true,
+      "extension_option": true,
+      "open_ended": true,
+      "counterparty_name": true,
+      "milestone_keywords": false
+    },
+    "key": {
+      "reference_date": "2026-10-17",
+      "sender": {
+        "address": "samantha.reyes@harborviewoutdoor.example.com",
+        "name": "Samantha Reyes",
+        "signature": "Hi, attached is the signed fulfillment agreement with Midland Freight & Fulfillment. Thanks, Samantha Reyes, Director of Operations, Harborview Outdoor Supply, Inc."
+      },
+      "counterparty_name": "MIDLAND FREIGHT & FULFILLMENT LLC",
+      "effective_date": "2025-04-01",
+      "initial_term_months": 24,
+      "notice_period": {
+        "value": 60,
+        "unit": "days"
+      },
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "milestone_keywords": [
+        "3%"
+      ],
+      "extension_option": null,
+      "open_ended": false,
+      "expected_deadline": "2027-01-29",
+      "needs_review": false,
+      "note": "Dated as of March 18, 2025 but 'Effective Date' defined as April 1, 2025 (1.1). Initial Term 24 months -> ends 2027-03-31; one-year Renewal Terms; non-renewal notice at least 60 days prior -> 2027-01-30 (Saturday) -> Friday 2027-01-29. No US federal holiday involved. Distractors: 180-day convenience termination after first 12 months (4.1), 30-day / 10-day cure, 45-day goods removal, net 30, 60-day claims notice, 12-month order data retention. Milestone: fixed 3% rate increase on each anniversary (plus fuel surcharge pass-through)."
+    }
+  },
+  {
+    "name": "en_08_marketing_retainer",
+    "run": 1,
+    "extracted": {
+      "counterparty_name": "KOBBERHOLM KOMMUNIKATION ApS",
+      "effective_date": "2026-03-01",
+      "initial_term_months": 12,
+      "notice_period": {
+        "value": 3,
+        "unit": "months"
+      },
+      "auto_renews": false,
+      "renewal_term_months": null,
+      "termination_clause_quote": "3.2 The Agreement is entered into for an indefinite period, subject to a minimum period of twelve (12) months from the Start Date (the \"Minimum Period\").\n\n3.3 Either Party may terminate the Agreement by giving three (3) months' written notice. Notice may be given to expire at the end of the Minimum Period or at any time thereafter, but may not take effect before the end of the Minimum Period.",
+      "financial_milestones": [
+        {
+          "description": "Årlig indexering av retainerarvode och timpriser enligt danska konsumentprisindex (CPI, Danmarks Statistik) den 1 mars varje år, första gången 1 mars 2027.",
+          "due_date": "2027-03-01"
+        }
+      ],
+      "extension_option": null,
+      "open_ended": true,
+      "ambiguities": [],
+      "notes": [
+        "Vardera parten får säga upp avtalet med omedelbar verkan vid väsentligt avtalsbrott som inte rättats inom 15 arbetsdagar efter skriftligt meddelande (punkt 3.4).",
+        "Pågående Project Briefs ska slutföras och faktureras enligt sina villkor även efter uppsägning (punkt 3.5).",
+        "Bilaga 1 (timpriser) är inte bifogad."
+      ],
+      "extraction_confidence": 0.93
+    },
+    "needs_review": false,
+    "reasons": [],
+    "deadline": "2026-11-27",
+    "field_matches": {
+      "effective_date": true,
+      "initial_term_months": true,
+      "notice_period": true,
+      "auto_renews": true,
+      "renewal_term_months": true,
+      "extension_option": true,
+      "open_ended": true,
+      "counterparty_name": true,
+      "milestone_keywords": true
+    },
+    "key": {
+      "reference_date": "2026-10-17",
+      "sender": {
+        "address": "johanna.strom@fjallvikoutdoor.example.se",
+        "name": "Johanna Ström",
+        "signature": "Hi, attached is the new retainer agreement with Kobberholm for Nordic marketing. Best regards, Johanna Ström, CFO, Fjällvik Outdoor AB"
+      },
+      "counterparty_name": "KOBBERHOLM KOMMUNIKATION ApS",
+      "effective_date": "2026-03-01",
+      "initial_term_months": 12,
+      "notice_period": {
+        "value": 3,
+        "unit": "months"
+      },
+      "auto_renews": false,
+      "renewal_term_months": null,
+      "milestone_keywords": [
+        "CPI"
+      ],
+      "extension_option": null,
+      "open_ended": true,
+      "expected_deadline": "2026-11-27",
+      "needs_review": false,
+      "note": "Signed 10 Feb 2026; Start Date 1 Mar 2026. Indefinite agreement with 12-month Minimum Period -> minimum ends 2027-02-28; 3 months' notice, which may expire at end of Minimum Period -> latest notice 2026-11-28 (Saturday) -> Friday 2026-11-27. Minimum term not yet ended at reference date. Distractors: 15-working-day cure, 5-working-day media prepayment, 30-day invoices, 30-day audience-file deletion, 3-year confidentiality, 6-month non-solicit. Milestone: Danish CPI adjustment on 1 March from 2027."
+    }
+  },
+  {
+    "name": "en_09_software_licence",
+    "run": 1,
+    "extracted": {
+      "counterparty_name": "VEKTORUM SOFTWARE GMBH",
+      "effective_date": null,
+      "initial_term_months": 36,
+      "notice_period": {
+        "value": 6,
+        "unit": "months"
+      },
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "termination_clause_quote": "4.3 After the end of the Initial Term, the Agreement shall automatically be extended by a further twelve (12) months in each case, unless it is terminated by either Party with a notice period of six (6) months to the end of the Initial Term or of the respective extension period.",
+      "financial_milestones": [
+        {
+          "description": "Licensgivaren får justera licens- och underhållsavgifterna efter tyska konsumentprisindex (KPI, Destatis) med verkan från den 1 januari varje år, första gången den 1 januari 2027. Höjningar ska aviseras minst tre månader i förväg.",
+          "due_date": "2027-01-01"
+        },
+        {
+          "description": "Licens- och underhållsavgifter faktureras årsvis i förskott, första gången på Go-Live-datumet (datum ej angivet i avtalet).",
+          "due_date": null
+        }
+      ],
+      "extension_option": null,
+      "open_ended": false,
+      "ambiguities": [
+        "Startdatumet för avtalstiden är inte angivet. Enligt punkt 4.2 börjar licenstiden och underhållet \"on the Go-Live Date\", som enligt punkt 3.2 är \"The date of productive use stated in the Acceptance Certificate\". Acceptansprotokollet finns inte med, och punkt 3.3 anger bara ett icke-bindande mål: \"fourth quarter of 2025\". Startdatumet och därmed slutet på den initiala perioden och uppsägningsfristen kan inte fastställas förrän Go-Live-datumet är känt."
+      ],
+      "notes": [
+        "Uppsägning måste ske skriftligen enligt § 126 BGB (med egenhändig underskrift). Uppsägning per e-post räcker inte (punkt 4.5).",
+        "Båda parter har rätt att säga upp avtalet i förtid av synnerliga skäl, t.ex. vid betalningsdröjsmål på mer än två månader eller väsentligt brott mot licensvillkoren (punkt 4.4)."
+      ],
+      "extraction_confidence": 0.85
+    },
+    "needs_review": true,
+    "reasons": [
+      "ambiguity reported: Startdatumet för avtalstiden är inte angivet. Enligt punkt 4.2 börjar licenstiden och underhållet \"on the Go-Live Date\", som enligt punkt 3.2 är \"The date of productive use stated in the Acceptance Certificate\". Acceptansprotokollet finns inte med, och punkt 3.3 anger bara ett icke-bindande mål: \"fourth quarter of 2025\". Startdatumet och därmed slutet på den initiala perioden och uppsägningsfristen kan inte fastställas förrän Go-Live-datumet är känt.",
+      "effective_date: Input should be a valid date"
+    ],
+    "deadline": null,
+    "field_matches": {
+      "effective_date": true,
+      "initial_term_months": true,
+      "notice_period": true,
+      "auto_renews": true,
+      "renewal_term_months": true,
+      "extension_option": true,
+      "open_ended": true,
+      "counterparty_name": true,
+      "milestone_keywords": false
+    },
+    "key": {
+      "reference_date": "2026-10-17",
+      "sender": {
+        "address": "h.vanleeuwen@waalhavenshipping.example.nl",
+        "name": "Hendrik van Leeuwen",
+        "signature": "Hi, attached is the Vektorum licence and maintenance agreement for Terminal Planner. Kind regards, Hendrik van Leeuwen, Director, Waalhaven Shipping Services B.V."
+      },
+      "counterparty_name": "VEKTORUM SOFTWARE GMBH",
+      "effective_date": null,
+      "initial_term_months": 36,
+      "notice_period": {
+        "value": 6,
+        "unit": "months"
+      },
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "milestone_keywords": [
+        "CPI"
+      ],
+      "extension_option": null,
+      "open_ended": false,
+      "expected_deadline": null,
+      "needs_review": true,
+      "note": "REVIEW: the term (4.2) starts on the Go-Live Date, defined as the date stated in an Acceptance Certificate that is not part of the document; 3.3 only gives a non-binding target of Q4 2025. Signing dates (20/26 May 2025) and entry into force are NOT the start of the term. Once Go-Live is known: 3-year Initial Term, auto-extends by 12 months, 6 months' notice to end of term (e.g. Go-Live 1 Dec 2025 would give deadline 2028-05-30, but that is only a guess). Distractors: 2-month arrears + 14-day grace, 10-day cease period, 30-day payment, 3-month price-increase announcement, 12-month warranty period, 90-day deletion. Milestone: German CPI adjustment each 1 January from 2027."
+    }
+  },
+  {
+    "name": "en_10_it_support_msa",
+    "run": 1,
+    "extracted": {
+      "counterparty_name": "TESSELLATE IT SERVICES LTD",
+      "effective_date": "2025-01-01",
+      "initial_term_months": 24,
+      "notice_period": {
+        "value": 84,
+        "unit": "days"
+      },
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "termination_clause_quote": "2.2 The Managed Services shall be provided for an initial term of two (2) years commencing on the Services Commencement Date (the \"Initial Term\"), and this Agreement shall thereafter continue for successive periods of twelve (12) months (each a \"Renewal Period\") unless either party gives the other not less than twelve (12) weeks' written notice to terminate expiring at the end of the Initial Term or at the end of any Renewal Period.",
+      "financial_milestones": [
+        {
+          "description": "Transitionsavgift GBP 12 800, första delbetalningen (50 %) vid undertecknande",
+          "due_date": "2024-11-04"
+        },
+        {
+          "description": "Transitionsavgift GBP 12 800, andra delbetalningen (50 %) på Services Commencement Date",
+          "due_date": "2025-01-01"
+        },
+        {
+          "description": "Årlig möjlig prishöjning den 1 april enligt RPI (12 månader till föregående januari), högst 7 %, första gången 1 april 2026",
+          "due_date": "2026-04-01"
+        }
+      ],
+      "extension_option": null,
+      "open_ended": false,
+      "ambiguities": [],
+      "notes": [
+        "Efter de första 12 månaderna av den initiala perioden får kunden säga upp avtalet utan särskild anledning med minst 30 dagars skriftligt varsel mot en avgift motsvarande tre månaders serviceavgifter (punkt 10.1).",
+        "Avtalet gäller från undertecknandet (4 november 2024) för planering av övergången, men den initiala perioden räknas från Services Commencement Date den 1 januari 2025.",
+        "Utträdestjänster i upp till 60 dagar efter att avtalet upphört, debiteras enligt Schedule 2 (punkt 10.4)."
+      ],
+      "extraction_confidence": 0.92
+    },
+    "needs_review": false,
+    "reasons": [],
+    "deadline": "2027-10-08",
+    "field_matches": {
+      "effective_date": true,
+      "initial_term_months": true,
+      "notice_period": true,
+      "auto_renews": true,
+      "renewal_term_months": true,
+      "extension_option": true,
+      "open_ended": true,
+      "counterparty_name": true,
+      "milestone_keywords": true
+    },
+    "key": {
+      "reference_date": "2026-10-17",
+      "sender": {
+        "address": "thomas.whitcombe@ashcombedental.example.co.uk",
+        "name": "Thomas Whitcombe",
+        "signature": "Hi, attached is our managed IT support MSA with Tessellate - please log the renewal date. Thanks, Thomas Whitcombe, CFO, Ashcombe Dental Group Limited"
+      },
+      "counterparty_name": "TESSELLATE IT SERVICES LTD",
+      "effective_date": "2025-01-01",
+      "initial_term_months": 24,
+      "notice_period": {
+        "value": 84,
+        "unit": "days"
+      },
+      "auto_renews": true,
+      "renewal_term_months": 12,
+      "milestone_keywords": [
+        "RPI"
+      ],
+      "extension_option": null,
+      "open_ended": false,
+      "expected_deadline": "2027-10-08",
+      "needs_review": false,
+      "note": "Signed 4 Nov 2024 (effective for transition only); Services Commencement Date 1 Jan 2025. Initial Term 2 years -> ends 2026-12-31; 12-month Renewal Periods. Notice 'not less than twelve (12) weeks' = 84 days -> 2026-10-08, already passed -> roll to Renewal Period ending 2027-12-31 -> 2027-10-08 (Friday). Distractors: 30-day convenience termination after first 12 months with 3-month fee (10.1), 20-Business-Day cure, 30-day payment, 60-day exit, 24-month ticket retention, 30-day deletion, 12-month non-solicit. Milestone: RPI increase each 1 April (cap 7%)."
+    }
+  }
+]

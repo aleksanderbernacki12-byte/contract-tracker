@@ -1,0 +1,113 @@
+SERVICED OFFICE SERVICES AGREEMENT
+
+Spencer Dock Workspace - Agreement Reference SDW/0425/118
+
+PART A - PARTICULARS
+
+Date of Agreement: 14 April 2025
+
+Provider: SPENCER DOCK WORKSPACE LIMITED, company number 655410, registered office at 2 North Wall Quay, Dublin 1, D01 K8P2, Ireland
+
+Client: CORRIB DATA LABS LIMITED, company number 701388, registered office at Unit 3, Galway Technology Park, Parkmore, Galway, H91 T2C6, Ireland
+
+Building: The Ledger Building, 30 North Wall Quay, Dublin 1
+
+Accommodation: Suite 4.07 (private office, 22 workstations) together with shared use of the Business Lounge, kitchen and meeting rooms in accordance with the Services Schedule
+
+Start Date: 1 May 2025
+
+Minimum Term: 36 months from the Start Date
+
+Monthly Office Fee: EUR 17,600 plus VAT
+
+Deposit: equal to two (2) months' Monthly Office Fee, EUR 35,200
+
+Meeting room allowance: 20 hours per month included
+
+Notice address for the Client: facilities@corribdatalabs.example.ie
+
+PART B - TERMS AND CONDITIONS
+
+1. INTERPRETATION
+
+1.1 In this Agreement, the Particulars in Part A and these Terms and Conditions together form the agreement between the Provider and the Client. Words defined in the Particulars have the same meaning when used in these Terms and Conditions.
+
+1.2 "Business Day" means a day other than a Saturday, Sunday or public holiday in Ireland.
+
+2. NATURE OF THE AGREEMENT
+
+2.1 This Agreement is a contract for the provision of serviced office services. It does not create a tenancy or any interest in land and the Client shall not be entitled to the protection of the Landlord and Tenant (Amendment) Act 1980. The Provider retains possession and control of the Building and the Accommodation.
+
+2.2 The Provider may, on giving not less than fourteen (14) days' notice, require the Client to relocate to alternative accommodation of a reasonably similar size and standard within the Building.
+
+3. TERM AND RENEWAL
+
+3.1 This Agreement shall commence on the Start Date and shall continue for an initial term of twenty-four (24) months (the "Initial Term").
+
+3.2 At the end of the Initial Term this Agreement will automatically renew for further periods of twelve (12) months each (each a "Renewal Period") on the same terms, save that the Monthly Office Fee shall be reviewed in accordance with clause 5.3.
+
+3.3 Either party may terminate this Agreement with effect from the end of the Initial Term or the end of any Renewal Period by giving not less than three (3) months' written notice to the other party.
+
+3.4 The Client may not terminate this Agreement before the end of the Initial Term except in accordance with clause 9.
+
+4. SERVICES
+
+4.1 The Provider shall provide the services described in the Services Schedule, including reception, mail handling, cleaning of the Accommodation each Business Day, heating, lighting, air conditioning, Wi-Fi and access to printing facilities.
+
+4.2 Additional services requested by the Client shall be charged at the Provider's published rates and invoiced monthly in arrears.
+
+5. FEES AND PAYMENT
+
+5.1 The Client shall pay the Monthly Office Fee monthly in advance on the first day of each month by direct debit.
+
+5.2 Additional service charges are payable within fourteen (14) days of the invoice date. Any sum not paid when due shall carry interest at 8% per annum above the European Central Bank main refinancing rate.
+
+5.3 The Monthly Office Fee shall be increased on each anniversary of the Start Date by three and a half percent (3.5%). On any renewal the Provider may instead propose a revised Monthly Office Fee by giving not less than four (4) months' notice before the renewal date.
+
+5.4 The Deposit shall be held by the Provider as security for the Client's obligations and shall be returned within forty-five (45) days after the end of this Agreement, less any amounts properly due.
+
+6. USE AND CONDUCT
+
+6.1 The Client shall use the Accommodation only as offices for its business and shall not make any alterations, install any cabling, or affix any signage without the Provider's prior written consent.
+
+6.2 The Client shall comply with the Building Rules and with all fire safety and health and safety instructions issued by the Provider.
+
+7. INSURANCE AND LIABILITY
+
+7.1 The Client is responsible for insuring its own property in the Accommodation and shall maintain public liability insurance with a limit of not less than EUR 6,500,000 for any one occurrence.
+
+7.2 The Provider shall not be liable for any loss of business, loss of profits or loss of data, or for any failure or interruption of services caused by matters outside its reasonable control. The Provider's total liability in any year shall be limited to the Monthly Office Fees paid in that year.
+
+8. CONFIDENTIALITY AND DATA
+
+8.1 Each party shall keep confidential the terms of this Agreement and any information about the other's business obtained in connection with it.
+
+8.2 Visitor logs and CCTV footage are retained by the Provider for thirty (30) days and access card records for twelve (12) months, in accordance with the Provider's privacy notice.
+
+9. TERMINATION FOR BREACH
+
+9.1 The Provider may terminate this Agreement immediately by notice if the Client fails to pay any sum within ten (10) days of its due date, or commits any other material breach which is not remedied within fourteen (14) days of written notice.
+
+9.2 The Client may terminate this Agreement by notice if the Accommodation is rendered unusable for more than thirty (30) consecutive days and the Provider has not offered suitable alternative accommodation.
+
+10. END OF THE AGREEMENT
+
+10.1 On the termination date the Client shall vacate the Accommodation, remove its property and return all access cards. The Provider may charge a standard exit fee equal to EUR 1,150 for the reinstatement and cleaning of the Accommodation.
+
+11. GENERAL
+
+11.1 The Client may not assign, sublet or share the Accommodation.
+
+11.2 This Agreement is governed by the laws of Ireland and the parties submit to the exclusive jurisdiction of the courts of Ireland.
+
+SIGNED for and on behalf of SPENCER DOCK WORKSPACE LIMITED
+Name: Niamh Gallagher
+Position: Head of Sales
+Signature: N. Gallagher
+Date: 14 April 2025
+
+SIGNED for and on behalf of CORRIB DATA LABS LIMITED
+Name: Declan Moran
+Position: Chief Operating Officer
+Signature: D. Moran
+Date: 14 April 2025

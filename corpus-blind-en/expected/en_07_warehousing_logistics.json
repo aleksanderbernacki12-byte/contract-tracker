@@ -1,0 +1,25 @@
+{
+  "reference_date": "2026-10-17",
+  "sender": {
+    "address": "samantha.reyes@harborviewoutdoor.example.com",
+    "name": "Samantha Reyes",
+    "signature": "Hi, attached is the signed fulfillment agreement with Midland Freight & Fulfillment. Thanks, Samantha Reyes, Director of Operations, Harborview Outdoor Supply, Inc."
+  },
+  "counterparty_name": "MIDLAND FREIGHT & FULFILLMENT LLC",
+  "effective_date": "2025-04-01",
+  "initial_term_months": 24,
+  "notice_period": {
+    "value": 60,
+    "unit": "days"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [
+    "3%"
+  ],
+  "extension_option": null,
+  "open_ended": false,
+  "expected_deadline": "2027-01-29",
+  "needs_review": false,
+  "note": "Dated as of March 18, 2025 but 'Effective Date' defined as April 1, 2025 (1.1). Initial Term 24 months -> ends 2027-03-31; one-year Renewal Terms; non-renewal notice at least 60 days prior -> 2027-01-30 (Saturday) -> Friday 2027-01-29. No US federal holiday involved. Distractors: 180-day convenience termination after first 12 months (4.1), 30-day / 10-day cure, 45-day goods removal, net 30, 60-day claims notice, 12-month order data retention. Milestone: fixed 3% rate increase on each anniversary (plus fuel surcharge pass-through)."
+}

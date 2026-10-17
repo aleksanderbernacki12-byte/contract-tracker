@@ -1,0 +1,25 @@
+{
+  "reference_date": "2026-10-17",
+  "sender": {
+    "address": "aoife.brennan@kestrel-analytics.example.ie",
+    "name": "Aoife Brennan",
+    "signature": "Hi, forwarding our managed hosting agreement with Emerald Cloud for the contract register. Kind regards, Aoife Brennan, CFO, Kestrel Analytics Limited"
+  },
+  "counterparty_name": "EMERALD CLOUD SERVICES DESIGNATED ACTIVITY COMPANY",
+  "effective_date": "2023-01-16",
+  "initial_term_months": 24,
+  "notice_period": {
+    "value": 3,
+    "unit": "months"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [
+    "CPI"
+  ],
+  "extension_option": null,
+  "open_ended": false,
+  "expected_deadline": "2027-10-15",
+  "needs_review": false,
+  "note": "Effective Date = signing date 16 Jan 2023. Initial Term 2 years -> ends 2025-01-15; 12-month Renewal Terms end 2026-01-15, 2027-01-15, 2028-01-15. Three calendar months' notice: for term ending 2027-01-15 the deadline was 2026-10-15, two days BEFORE the reference date, so roll forward to term ending 2028-01-15 -> 2027-10-15 (Friday). Distractors: Provider's 12-month convenience termination (2.3, provider-only), 21-day cure, 45-day payment, 35-day backup / 30-day deletion, 60-day suspension, 90-day exit assistance. Milestone: CPI adjustment each 1 January."
+}

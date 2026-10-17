@@ -1,0 +1,129 @@
+SOFTWARE-AS-A-SERVICE SUBSCRIPTION AGREEMENT
+
+THIS AGREEMENT is dated 12 February 2024
+
+PARTIES
+
+(1) CLOUDMERE SOFTWARE LIMITED, a company incorporated in England and Wales with company number 09812345, whose registered office is at 4th Floor, 21 Finsbury Square, London EC2A 1DX (the "Supplier"); and
+
+(2) HOLLINGWORTH PACKAGING LTD, a company incorporated in England and Wales with company number 04477120, whose registered office is at Unit 7, Tame Valley Industrial Estate, Tamworth B77 5DQ (the "Customer").
+
+BACKGROUND
+
+(A) The Supplier provides a cloud-based warehouse and inventory planning platform known as "Cloudmere Stock" on a software-as-a-service basis.
+
+(B) The Customer wishes to subscribe to the platform for use in its business on the terms of this Agreement.
+
+AGREED TERMS
+
+1. DEFINITIONS AND INTERPRETATION
+
+1.1 In this Agreement:
+
+"Commencement Date" means 1 March 2024;
+
+"Initial Subscription Term" means the period of thirty-six (36) months from and including the Commencement Date;
+
+"Renewal Period" means each successive period of twelve (12) months following the Initial Subscription Term;
+
+"Subscription Term" means the Initial Subscription Term together with any Renewal Periods;
+
+"Subscription Fees" means the fees set out in Schedule 1;
+
+"Customer Data" means the data inputted by the Customer, its Authorised Users, or the Supplier on the Customer's behalf for the purpose of using the Services.
+
+1.2 Clause and Schedule headings shall not affect the interpretation of this Agreement.
+
+2. SUBSCRIPTION
+
+2.1 Subject to the Customer paying the Subscription Fees, the Supplier hereby grants to the Customer a non-exclusive, non-transferable right to permit up to forty-five (45) Authorised Users to use the Services during the Subscription Term solely for the Customer's internal business operations.
+
+2.2 The Supplier shall use commercially reasonable endeavours to make the Services available 99.5% of the time in any calendar month, excluding planned maintenance notified at least 48 hours in advance.
+
+3. CUSTOMER DATA
+
+3.1 The Customer shall own all rights, title and interest in and to all of the Customer Data.
+
+3.2 Each party shall comply with its obligations under the UK GDPR and the Data Protection Act 2018. The Supplier shall act as processor in respect of personal data contained in the Customer Data.
+
+3.3 On termination or expiry of this Agreement the Supplier shall make the Customer Data available for export for a period of sixty (60) days, after which the Supplier may destroy or otherwise dispose of any Customer Data in its possession. Backups shall be overwritten within a further ninety (90) days.
+
+4. CHARGES AND PAYMENT
+
+4.1 The Customer shall pay the Subscription Fees annually in advance. The Supplier shall invoice the Customer on the Commencement Date and on each anniversary thereof.
+
+4.2 Invoices are payable within thirty (30) days of the date of invoice. If the Supplier has not received payment within fourteen (14) days after the due date, the Supplier may, on giving written notice, suspend access to the Services.
+
+4.3 Interest shall accrue on overdue sums at 4% per annum above the Bank of England's base rate from time to time.
+
+4.4 With effect from 1 March 2025 and on each 1 March thereafter, the Supplier may increase the Subscription Fees by a percentage not exceeding the percentage increase in the Retail Prices Index (RPI) published by the Office for National Statistics over the preceding twelve (12) months.
+
+5. TERM
+
+5.1 This Agreement shall come into force on the date set out above and the Subscription Term shall commence on the Commencement Date. The Agreement shall continue for the Initial Subscription Term and thereafter shall automatically renew for successive Renewal Periods, unless:
+
+(a) either party notifies the other party of termination, in writing, not less than ninety (90) days prior to the expiry of the then-current term, in which case this Agreement shall terminate upon the expiry of the applicable Initial Subscription Term or Renewal Period; or
+
+(b) otherwise terminated in accordance with the provisions of this Agreement.
+
+6. TERMINATION
+
+6.1 Without affecting any other right or remedy available to it, either party may terminate this Agreement with immediate effect by giving written notice to the other party if:
+
+(a) the other party commits a material breach of any term of this Agreement which breach is irremediable or (if such breach is remediable) fails to remedy that breach within a period of thirty (30) days after being notified in writing to do so;
+
+(b) the other party suspends, or threatens to suspend, payment of its debts or is unable to pay its debts as they fall due; or
+
+(c) the other party ceases, or threatens to cease, to carry on all or a substantial part of its business.
+
+6.2 The Customer may not terminate this Agreement for convenience during the Initial Subscription Term. Fees paid in advance are non-refundable save where the Customer terminates under clause 6.1.
+
+6.3 On termination of this Agreement for any reason all licences granted under this Agreement shall immediately terminate and clause 3.3 shall apply.
+
+7. CONFIDENTIALITY
+
+7.1 Each party shall hold the other's Confidential Information in confidence and shall not make it available to any third party, or use it for any purpose other than the implementation of this Agreement. This clause 7 shall survive termination for a period of five (5) years.
+
+8. LIMITATION OF LIABILITY
+
+8.1 Nothing in this Agreement excludes the liability of either party for death or personal injury caused by its negligence or for fraud or fraudulent misrepresentation.
+
+8.2 Subject to clause 8.1, neither party shall be liable for any loss of profits, loss of business, depletion of goodwill or any indirect or consequential loss, and each party's total aggregate liability in contract, tort (including negligence), breach of statutory duty or otherwise shall be limited to the total Subscription Fees paid during the twelve (12) months immediately preceding the date on which the claim arose.
+
+9. FORCE MAJEURE
+
+9.1 Neither party shall be in breach of this Agreement nor liable for delay in performing its obligations if such delay results from events beyond its reasonable control. If the period of delay continues for ninety (90) days, the party not affected may terminate this Agreement by giving fourteen (14) days' written notice.
+
+10. NOTICES
+
+10.1 Any notice given under this Agreement shall be in writing and delivered by hand, by pre-paid first-class post or by email to the addresses set out in Schedule 1. A notice sent by email shall be deemed received at 9.00 am on the next Business Day after transmission.
+
+11. GENERAL
+
+11.1 This Agreement constitutes the entire agreement between the parties. No variation shall be effective unless in writing and signed by the parties.
+
+11.2 A person who is not a party to this Agreement shall not have any rights under the Contracts (Rights of Third Parties) Act 1999.
+
+12. GOVERNING LAW AND JURISDICTION
+
+12.1 This Agreement and any dispute or claim arising out of it shall be governed by the law of England and Wales, and the courts of England and Wales shall have exclusive jurisdiction.
+
+SCHEDULE 1 - FEES AND CONTACTS
+
+Plan: Cloudmere Stock Professional, 45 Authorised Users
+Annual Subscription Fee (Year 1): GBP 38,700 excluding VAT
+Onboarding fee (one-off): GBP 4,500 excluding VAT
+Supplier notice address: legal@cloudmere.example.co.uk
+Customer notice address: finance@hollingworth-packaging.example.co.uk
+
+This Agreement has been entered into on the date stated at the beginning of it.
+
+Signed by James Okafor, Chief Revenue Officer
+for and on behalf of CLOUDMERE SOFTWARE LIMITED
+Signature: J. Okafor
+Date: 12 February 2024
+
+Signed by Rachel Hollingworth, Managing Director
+for and on behalf of HOLLINGWORTH PACKAGING LTD
+Signature: R. Hollingworth
+Date: 12 February 2024

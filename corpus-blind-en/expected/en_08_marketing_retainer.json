@@ -1,0 +1,25 @@
+{
+  "reference_date": "2026-10-17",
+  "sender": {
+    "address": "johanna.strom@fjallvikoutdoor.example.se",
+    "name": "Johanna Ström",
+    "signature": "Hi, attached is the new retainer agreement with Kobberholm for Nordic marketing. Best regards, Johanna Ström, CFO, Fjällvik Outdoor AB"
+  },
+  "counterparty_name": "KOBBERHOLM KOMMUNIKATION ApS",
+  "effective_date": "2026-03-01",
+  "initial_term_months": 12,
+  "notice_period": {
+    "value": 3,
+    "unit": "months"
+  },
+  "auto_renews": false,
+  "renewal_term_months": null,
+  "milestone_keywords": [
+    "CPI"
+  ],
+  "extension_option": null,
+  "open_ended": true,
+  "expected_deadline": "2026-11-27",
+  "needs_review": false,
+  "note": "Signed 10 Feb 2026; Start Date 1 Mar 2026. Indefinite agreement with 12-month Minimum Period -> minimum ends 2027-02-28; 3 months' notice, which may expire at end of Minimum Period -> latest notice 2026-11-28 (Saturday) -> Friday 2026-11-27. Minimum term not yet ended at reference date. Distractors: 15-working-day cure, 5-working-day media prepayment, 30-day invoices, 30-day audience-file deletion, 3-year confidentiality, 6-month non-solicit. Milestone: Danish CPI adjustment on 1 March from 2027."
+}

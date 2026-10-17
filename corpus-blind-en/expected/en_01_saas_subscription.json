@@ -1,0 +1,25 @@
+{
+  "reference_date": "2026-10-17",
+  "sender": {
+    "address": "rachel.hollingworth@hollingworth-packaging.example.co.uk",
+    "name": "Rachel Hollingworth",
+    "signature": "Hi, attached is our Cloudmere Stock subscription agreement - please add it to the tracker so we don't miss the renewal window. Thanks, Rachel Hollingworth, Managing Director, Hollingworth Packaging Ltd"
+  },
+  "counterparty_name": "CLOUDMERE SOFTWARE LIMITED",
+  "effective_date": "2024-03-01",
+  "initial_term_months": 36,
+  "notice_period": {
+    "value": 90,
+    "unit": "days"
+  },
+  "auto_renews": true,
+  "renewal_term_months": 12,
+  "milestone_keywords": [
+    "RPI"
+  ],
+  "extension_option": null,
+  "open_ended": false,
+  "expected_deadline": "2026-11-30",
+  "needs_review": false,
+  "note": "Signed 12 Feb 2024 but Commencement Date 1 Mar 2024 (clause 1.1). 36 months -> last day 2027-02-28. Clause 5.1(a): not less than 90 days prior -> 2027-02-28 minus 90 days = 2026-11-30 (Monday, working day; St Andrew's Day is Scottish only, contract is English law). Distractors: 30-day cure (6.1a), no convenience termination (6.2), 60/90-day data export/backup retention (3.3), 30/14-day payment terms, 90-day force majeure, 5-year confidentiality survival. Milestone: RPI increase each 1 March from 2025."
+}

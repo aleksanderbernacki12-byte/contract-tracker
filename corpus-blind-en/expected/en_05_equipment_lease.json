@@ -1,0 +1,27 @@
+{
+  "reference_date": "2026-10-17",
+  "sender": {
+    "address": "jens.petersen@nordlicht-druck.example.de",
+    "name": "Jens Petersen",
+    "signature": "Hi, please find attached the lease for the Speedline 106 press - we need to decide on the extension option in time. Best regards, Jens Petersen, Managing Director, Nordlicht Druck GmbH"
+  },
+  "counterparty_name": "RHEINWERK LEASING GMBH",
+  "effective_date": "2023-07-01",
+  "initial_term_months": 48,
+  "notice_period": null,
+  "auto_renews": false,
+  "renewal_term_months": null,
+  "milestone_keywords": [],
+  "extension_option": {
+    "holder": "us",
+    "extension_months": 12,
+    "notice": {
+      "value": 6,
+      "unit": "months"
+    }
+  },
+  "open_ended": false,
+  "expected_deadline": "2026-12-30",
+  "needs_review": false,
+  "note": "Signed 12 Jun 2023; Lease Commencement Date 1 Jul 2023 (handover). Fixed 48 months -> ends 2027-06-30 without notice; BGB 545 tacit extension excluded, so no auto-renewal. Lessee (us) holds a one-time 12-month extension option, exercisable no later than 6 months before expiry -> 2026-12-30 (Wednesday, working day; no German holiday issue). Distractors: purchase-offer request 1 month before end (3.4), 14-day reminder / 30-day cure, 14-day return, 9 pp default interest, 3% discount rate. Instalments explicitly not indexed -> no milestones."
+}

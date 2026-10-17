@@ -1,0 +1,99 @@
+WAREHOUSING AND FULFILLMENT SERVICES AGREEMENT
+
+This Warehousing and Fulfillment Services Agreement (this "Agreement") is entered into as of March 18, 2025, by and between MIDLAND FREIGHT & FULFILLMENT LLC, an Ohio limited liability company with its principal place of business at 4400 Port Columbus Parkway, Columbus, Ohio 43219 ("Provider"), and HARBORVIEW OUTDOOR SUPPLY, INC., a Delaware corporation with its principal place of business at 120 Commercial Street, Portland, Maine 04101 ("Customer").
+
+RECITALS
+
+WHEREAS, Provider operates public warehouse and e-commerce fulfillment facilities and is in the business of receiving, storing, picking, packing and shipping goods for its customers; and
+
+WHEREAS, Customer desires to engage Provider to provide such services for Customer's camping and outdoor products, and Provider desires to provide such services, on the terms and conditions set forth herein.
+
+NOW, THEREFORE, in consideration of the mutual covenants contained herein, the parties agree as follows:
+
+1. DEFINITIONS
+
+1.1 "Effective Date" means April 1, 2025, being the date on which Provider shall begin receiving Customer's inventory at the Facility.
+
+1.2 "Facility" means Provider's warehouse located at 4400 Port Columbus Parkway, Columbus, Ohio, or such other facility as the parties may agree in writing.
+
+1.3 "Goods" means Customer's products tendered to Provider for storage and handling under this Agreement.
+
+1.4 "Rate Schedule" means the schedule of rates attached as Exhibit A.
+
+2. SERVICES
+
+2.1 Provider shall provide inbound receiving, storage, inventory management, order fulfillment, kitting, returns processing and outbound shipment coordination for the Goods as described in the Statement of Work attached as Exhibit B (the "Services").
+
+2.2 Provider shall ship 99.0% of orders received before 2:00 p.m. Eastern Time on the same business day and shall maintain inventory accuracy of at least 99.5%, measured by quarterly cycle counts.
+
+2.3 Provider shall act as a warehouse operator and not as a carrier. Transportation shall be performed by carriers selected by Customer or, at Customer's request, arranged by Provider as Customer's agent.
+
+3. TERM
+
+3.1 Initial Term. The initial term of this Agreement shall begin on the Effective Date and continue for a period of twenty-four (24) months (the "Initial Term").
+
+3.2 Renewal. Upon expiration of the Initial Term, this Agreement shall automatically renew for successive one (1) year periods (each, a "Renewal Term" and, together with the Initial Term, the "Term"), unless either party provides the other party with written notice of non-renewal at least sixty (60) days prior to the expiration of the then-current Initial Term or Renewal Term.
+
+4. TERMINATION
+
+4.1 Termination for Convenience. At any time after the first twelve (12) months of the Initial Term, either party may terminate this Agreement for any reason or no reason upon one hundred eighty (180) days' prior written notice to the other party. If Customer terminates under this Section 4.1, Customer shall pay a one-time early termination fee equal to two (2) months of the average monthly storage charges billed during the preceding six (6) months.
+
+4.2 Termination for Cause. Either party may terminate this Agreement upon written notice if the other party materially breaches this Agreement and fails to cure such breach within thirty (30) days after receipt of written notice describing the breach in reasonable detail; provided, however, that the cure period for any failure to pay undisputed amounts shall be ten (10) days.
+
+4.3 Transition. Upon expiration or termination, Provider shall cooperate in the orderly removal of the Goods, which Customer shall complete within forty-five (45) days. Storage charges continue to accrue until all Goods have been removed.
+
+5. RATES AND PAYMENT
+
+5.1 Customer shall pay Provider the rates set forth in the Rate Schedule.
+
+5.2 Rate Adjustment. Commencing on the first anniversary of the Effective Date, and on each anniversary thereafter, all rates in the Rate Schedule shall increase by three percent (3%). In addition, Provider may pass through documented increases in carrier fuel surcharges and accessorial fees at cost.
+
+5.3 Provider shall invoice storage charges monthly in advance and handling charges weekly in arrears. All invoices are due and payable net thirty (30) days from the invoice date. Late amounts shall bear interest at the lesser of one and one-half percent (1.5%) per month or the maximum rate permitted by law.
+
+6. WAREHOUSE RECEIPTS; LIABILITY FOR GOODS
+
+6.1 This Agreement shall constitute a warehouse receipt for purposes of Article 7 of the Uniform Commercial Code as enacted in Ohio.
+
+6.2 Provider shall be liable for loss of or damage to the Goods caused by its failure to exercise such care as a reasonably careful person would exercise under like circumstances, provided that Provider's liability shall be limited to the lesser of Customer's landed cost of the Goods or $0.50 per pound per item, unless Customer declares a higher value in writing and pays the excess valuation charge set forth in the Rate Schedule.
+
+6.3 Customer must provide written notice of any claim within sixty (60) days after Customer learns, or reasonably should have learned, of the loss or damage.
+
+7. LIEN
+
+7.1 Provider shall have a warehouse lien on the Goods for all lawful charges for storage and handling, as provided in UCC Section 7-209.
+
+8. INSURANCE
+
+8.1 Provider shall maintain warehouse legal liability insurance of not less than $2,000,000 per occurrence, commercial general liability insurance of not less than $1,000,000 per occurrence, and workers' compensation insurance as required by law. Customer shall insure the Goods against all risks of physical loss at full replacement value.
+
+9. CONFIDENTIALITY
+
+9.1 Each party shall hold the other party's Confidential Information in strict confidence and use it solely to perform or receive the Services. Order and customer data received through Customer's e-commerce platform shall be retained by Provider for no longer than twelve (12) months after the order date, except as required by law.
+
+10. LIMITATION OF LIABILITY
+
+10.1 EXCEPT FOR BREACH OF SECTION 9 OR A PARTY'S INDEMNIFICATION OBLIGATIONS, IN NO EVENT SHALL EITHER PARTY BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, OR LOST PROFITS, ARISING OUT OF THIS AGREEMENT.
+
+11. MISCELLANEOUS
+
+11.1 Notices. All notices under this Agreement shall be in writing and delivered by nationally recognized overnight courier or by email with confirmation of transmission, to the addresses set forth below the parties' signatures.
+
+11.2 Governing Law. This Agreement shall be governed by the laws of the State of Ohio, without regard to its conflict of laws principles. Each party consents to the exclusive jurisdiction of the state and federal courts located in Franklin County, Ohio.
+
+11.3 Entire Agreement. This Agreement, including its Exhibits, constitutes the entire agreement of the parties and supersedes all prior agreements regarding its subject matter. This Agreement may be executed in counterparts, including by electronic signature.
+
+IN WITNESS WHEREOF, the parties have executed this Agreement as of the date first written above.
+
+MIDLAND FREIGHT & FULFILLMENT LLC
+By: Derek A. Lindqvist
+Name: Derek A. Lindqvist
+Title: Vice President, Business Development
+Date: March 18, 2025
+Notice address: contracts@midlandff.example.com
+
+HARBORVIEW OUTDOOR SUPPLY, INC.
+By: Samantha Reyes
+Name: Samantha Reyes
+Title: Director of Operations
+Date: March 18, 2025
+Notice address: legal@harborviewoutdoor.example.com

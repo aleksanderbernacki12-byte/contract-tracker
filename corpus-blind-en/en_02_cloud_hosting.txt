@@ -1,0 +1,111 @@
+MANAGED CLOUD HOSTING SERVICES AGREEMENT
+
+Agreement No. ECS-2023-0117
+
+This Managed Cloud Hosting Services Agreement (the "Agreement") is made on 16 January 2023 (the "Effective Date")
+
+BETWEEN:
+
+EMERALD CLOUD SERVICES DESIGNATED ACTIVITY COMPANY, a company registered in Ireland under company number 612934, having its registered office at Block C, Grand Canal Quay, Dublin 2, D02 X576, Ireland ("Emerald" or the "Provider"); and
+
+KESTREL ANALYTICS LIMITED, a company registered in Ireland under company number 587201, having its registered office at 14 Lapps Quay, Cork, T12 RW7D, Ireland (the "Client").
+
+Each a "Party" and together the "Parties".
+
+1. SERVICES
+
+1.1 The Provider shall provide the managed hosting, monitoring, backup and patch management services described in the Service Description attached as Schedule A (the "Services") from its data centres located in Dublin and Amsterdam.
+
+1.2 The Provider shall meet the service levels set out in Schedule B. Where the Provider fails to meet a service level, the Client shall be entitled to the service credits set out in Schedule B, which shall be the Client's sole financial remedy for such failure, provided that service credits in any month shall not exceed 15% of the monthly fees.
+
+2. DURATION
+
+2.1 This Agreement shall commence on the Effective Date and shall continue in force for an initial period of two (2) years (the "Initial Term").
+
+2.2 Upon expiry of the Initial Term, this Agreement shall automatically renew for successive periods of twelve (12) months each (each a "Renewal Term"), unless either Party serves three (3) calendar months' written notice on the other Party prior to the end of the Initial Term or the then-current Renewal Term of its intention not to renew.
+
+2.3 The Provider may terminate this Agreement for convenience by giving the Client not less than twelve (12) months' written notice, provided that such notice may not expire during the Initial Term.
+
+3. FEES AND PAYMENT
+
+3.1 The Client shall pay the monthly fees set out in Schedule C, invoiced monthly in advance.
+
+3.2 All invoices shall be paid within forty-five (45) days of the invoice date by bank transfer to the account nominated by the Provider. Late payments shall bear interest in accordance with the European Communities (Late Payment in Commercial Transactions) Regulations 2012.
+
+3.3 On 1 January of each calendar year, commencing 1 January 2024, the fees shall be adjusted in line with the annual change in the Consumer Price Index (CPI) published by the Central Statistics Office of Ireland for the preceding November, subject to a minimum adjustment of 0% and a maximum of 6%.
+
+3.4 Additional resources (vCPU, storage, bandwidth) consumed above the committed volumes in Schedule C shall be charged monthly in arrears at the rates in Schedule C.
+
+4. CLIENT OBLIGATIONS
+
+4.1 The Client shall be responsible for the content of all data, applications and software deployed on the hosting environment and shall ensure it holds all necessary licences.
+
+4.2 The Client shall not use the Services in breach of the Provider's Acceptable Use Policy as amended from time to time and notified to the Client.
+
+5. DATA PROTECTION AND SECURITY
+
+5.1 To the extent the Provider processes personal data on behalf of the Client, the Parties shall comply with the Data Processing Addendum in Schedule D, which forms part of this Agreement.
+
+5.2 The Provider shall maintain ISO/IEC 27001 certification throughout the term.
+
+5.3 Backup data shall be retained on a rolling thirty-five (35) day basis. Following expiry or termination, the Provider shall, at the Client's option, return or delete all Client Data within thirty (30) days.
+
+6. TERMINATION FOR CAUSE
+
+6.1 Either Party may terminate this Agreement by written notice with immediate effect if the other Party:
+
+(a) commits a material breach and, where capable of remedy, fails to remedy it within twenty-one (21) days of written notice requiring it to do so; or
+
+(b) becomes insolvent, has an examiner, receiver or liquidator appointed, or enters into any arrangement with its creditors.
+
+6.2 The Provider may suspend the Services if any undisputed invoice remains unpaid for more than sixty (60) days after its due date, on giving ten (10) days' prior written notice.
+
+7. EXIT ASSISTANCE
+
+7.1 For a period of up to ninety (90) days following notice of termination or non-renewal, the Provider shall provide reasonable exit assistance at its then-current professional services rates.
+
+8. LIABILITY
+
+8.1 Neither Party limits its liability for death or personal injury caused by negligence, fraud, or any liability which cannot be limited by law.
+
+8.2 Subject to clause 8.1, each Party's aggregate liability arising under or in connection with this Agreement in any contract year shall not exceed one hundred and twenty-five percent (125%) of the fees paid or payable in that contract year.
+
+8.3 Neither Party shall be liable for any indirect, special or consequential loss, or for loss of profit, revenue, data or goodwill.
+
+9. CONFIDENTIALITY
+
+9.1 Each Party shall keep confidential all information disclosed to it by the other Party which is marked as confidential or which would reasonably be regarded as confidential, and shall use it only for the purposes of this Agreement.
+
+10. GENERAL
+
+10.1 Neither Party may assign this Agreement without the prior written consent of the other, such consent not to be unreasonably withheld, save that the Provider may assign to an affiliate.
+
+10.2 This Agreement, together with its Schedules, constitutes the entire agreement between the Parties relating to its subject matter.
+
+10.3 Notices shall be sent by registered post or by email with confirmation of receipt to the contacts listed in Schedule C.
+
+11. GOVERNING LAW
+
+11.1 This Agreement shall be governed by and construed in accordance with the laws of Ireland and the Parties submit to the exclusive jurisdiction of the Irish courts.
+
+SCHEDULE C (EXTRACT) - FEES
+
+Committed environment: 64 vCPU / 512 GB RAM / 20 TB block storage, two availability zones
+Monthly fee: EUR 14,250 excluding VAT
+Overage: EUR 38 per vCPU per month; EUR 0.06 per GB storage per month
+Provider contact: contracts@emeraldcloud.example.ie
+Client contact: procurement@kestrel-analytics.example.ie
+
+IN WITNESS WHEREOF the Parties have executed this Agreement on the date first written above.
+
+For and on behalf of EMERALD CLOUD SERVICES DESIGNATED ACTIVITY COMPANY
+Name: Ciarán Doyle
+Title: Director
+Signature: C. Doyle
+Date: 16 January 2023
+
+For and on behalf of KESTREL ANALYTICS LIMITED
+Name: Aoife Brennan
+Title: Chief Financial Officer
+Signature: A. Brennan
+Date: 16 January 2023
