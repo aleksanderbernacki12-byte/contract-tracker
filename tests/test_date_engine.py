@@ -32,12 +32,12 @@ def test_base_case_deadline_is_last_valid_day_minus_notice_moved_off_saturday() 
         CalendarEvent(
             date=date(2028, 9, 15),
             kind="warning",
-            title="Om 14 dagar: sista dagen att säga upp avtal med Städbolaget AB",
+            title="In 14 days: last day to give notice on the agreement with Städbolaget AB",
         ),
         CalendarEvent(
             date=date(2028, 9, 29),
             kind="deadline",
-            title="Sista dagen att säga upp avtal med Städbolaget AB",
+            title="Last day to give notice on the agreement with Städbolaget AB",
         ),
     ]
 
@@ -75,7 +75,7 @@ def test_start_on_leap_day_ends_day_before_clipped_anniversary() -> None:
 def test_fixed_term_contract_gives_only_end_event() -> None:
     terms = make_terms(auto_renews=False, notice_period=None, renewal_term_months=None)
     assert calendar_events(terms, BEFORE_START) == [
-        CalendarEvent(date=date(2028, 12, 31), kind="end", title="Avtal med Städbolaget AB löper ut")
+        CalendarEvent(date=date(2028, 12, 31), kind="end", title="Agreement with Städbolaget AB expires")
     ]
 
 
@@ -162,21 +162,21 @@ def test_extension_option_gives_option_deadline_and_end() -> None:
         CalendarEvent(
             date=date(2028, 9, 15),
             kind="warning",
-            title="Om 14 dagar: sista dagen att meddela förlängning av avtal med Städbolaget AB",
+            title="In 14 days: last day to give notice of extending the agreement with Städbolaget AB",
         ),
         CalendarEvent(
             date=date(2028, 9, 29),
             kind="option_deadline",
-            title="Sista dagen att meddela förlängning av avtal med Städbolaget AB",
+            title="Last day to give notice of extending the agreement with Städbolaget AB",
         ),
-        CalendarEvent(date=date(2028, 12, 31), kind="end", title="Avtal med Städbolaget AB löper ut"),
+        CalendarEvent(date=date(2028, 12, 31), kind="end", title="Agreement with Städbolaget AB expires"),
     ]
 
 
 def test_counterparty_option_names_who_decides() -> None:
     events = calendar_events(make_option_terms("counterparty"), BEFORE_START)
     [option] = [event for event in events if event.kind == "option_deadline"]
-    assert option.title == "Sista dagen för Städbolaget AB att meddela förlängning av avtalet"
+    assert option.title == "Last day for Städbolaget AB to give notice of extending the agreement"
 
 
 def test_option_deadline_is_not_rolled_forward() -> None:

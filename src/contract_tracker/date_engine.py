@@ -23,9 +23,9 @@ UPCOMING_PERIODS = 2
 # DE_FACTO adds midsommarafton, julafton and nyårsafton, which Swedish businesses treat as days off.
 SWEDISH_DAYS_OFF = Sweden(categories=(PUBLIC, DE_FACTO))
 OPTION_TITLES = {
-    "us": "Sista dagen att meddela förlängning av avtal med {counterparty}",
-    "counterparty": "Sista dagen för {counterparty} att meddela förlängning av avtalet",
-    "both": "Sista dagen för förlängning av avtal med {counterparty} (båda parter har option)",
+    "us": "Last day to give notice of extending the agreement with {counterparty}",
+    "counterparty": "Last day for {counterparty} to give notice of extending the agreement",
+    "both": "Last day to extend the agreement with {counterparty} (both parties hold an option)",
 }
 
 
@@ -37,7 +37,7 @@ def calendar_events(terms: ContractTerms, today: date) -> list[CalendarEvent]:
     assert terms.initial_term_months is not None
     if not terms.auto_renews:
         end = last_valid_day(terms.effective_date, terms.initial_term_months)
-        end_event = CalendarEvent(date=end, kind="end", title=f"Avtal med {counterparty} löper ut")
+        end_event = CalendarEvent(date=end, kind="end", title=f"Agreement with {counterparty} expires")
         option = terms.extension_option
         if option is None:
             return [end_event]
@@ -66,7 +66,7 @@ def calendar_events(terms: ContractTerms, today: date) -> list[CalendarEvent]:
     for period in range(first_period, first_period + UPCOMING_PERIODS):
         deadline = deadline_after(elapsed_months)
         elapsed_months += terms.renewal_term_months
-        title = f"Sista dagen att säga upp avtal med {counterparty}"
+        title = f"Last day to give notice on the agreement with {counterparty}"
         events.append(warning(deadline, title, period))
         events.append(CalendarEvent(date=deadline, kind="deadline", title=title, period=period))
     return events
@@ -95,7 +95,7 @@ def open_ended_events(terms: ContractTerms, today: date) -> list[CalendarEvent]:
         raise ValueError("notice period is not shorter than the initial term")
     if deadline < today:
         return []
-    title = f"Sista dagen att säga upp avtal med {terms.counterparty_name}"
+    title = f"Last day to give notice on the agreement with {terms.counterparty_name}"
     return [warning(deadline, title), CalendarEvent(date=deadline, kind="deadline", title=title)]
 
 
@@ -104,5 +104,5 @@ def as_relativedelta(notice: NoticePeriod) -> relativedelta:
 
 
 def warning(deadline: date, deadline_title: str, period: int = 0) -> CalendarEvent:
-    title = f"Om {WARNING_DAYS} dagar: {deadline_title[0].lower()}{deadline_title[1:]}"
+    title = f"In {WARNING_DAYS} days: {deadline_title[0].lower()}{deadline_title[1:]}"
     return CalendarEvent(date=deadline - timedelta(days=WARNING_DAYS), kind="warning", title=title, period=period)

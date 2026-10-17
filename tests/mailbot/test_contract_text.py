@@ -46,7 +46,7 @@ def test_unsupported_format_is_unreadable() -> None:
 def test_pdf_without_text_layer_is_unreadable() -> None:
     result = contract_text([Attachment("skannat.pdf", blank_pdf())])
     assert isinstance(result, Unreadable)
-    assert "inskannad" in result.reason
+    assert "scanned" in result.reason
 
 
 def test_unsupported_files_next_to_a_contract_are_reported_as_omitted() -> None:
@@ -64,19 +64,19 @@ def test_scanned_appendix_next_to_a_readable_contract_is_reported_as_omitted() -
 def test_corrupt_pdf_is_unreadable_instead_of_crashing() -> None:
     result = contract_text([Attachment("avtal.pdf", b"%PDF-1.4 truncated")])
     assert isinstance(result, Unreadable)
-    assert "gick inte att öppna" in result.reason
+    assert "could not be opened" in result.reason
 
 
 def test_attachments_over_the_size_limit_are_not_read() -> None:
     result = contract_text([Attachment("avtal.txt", b"x" * (MAX_ATTACHMENT_BYTES + 1))])
-    assert isinstance(result, Unreadable) and "för stort" in result.reason
+    assert isinstance(result, Unreadable) and "too large" in result.reason
 
 
 def test_pdfs_over_the_page_limit_are_not_read() -> None:
     result = contract_text([Attachment("avtal.pdf", blank_pdf(MAX_PAGES + 1))])
-    assert isinstance(result, Unreadable) and "för stort" in result.reason
+    assert isinstance(result, Unreadable) and "too large" in result.reason
 
 
 def test_text_over_the_character_limit_is_not_sent_on() -> None:
     result = contract_text([Attachment("avtal.txt", b"x" * (MAX_TEXT_CHARACTERS + 1))])
-    assert isinstance(result, Unreadable) and "för stort" in result.reason
+    assert isinstance(result, Unreadable) and "too large" in result.reason

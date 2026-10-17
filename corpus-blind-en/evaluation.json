@@ -15,11 +15,11 @@
       "termination_clause_quote": "5.1 This Agreement shall come into force on the date set out above and the Subscription Term shall commence on the Commencement Date. The Agreement shall continue for the Initial Subscription Term and thereafter shall automatically renew for successive Renewal Periods, unless:\n\n(a) either party notifies the other party of termination, in writing, not less than ninety (90) days prior to the expiry of the then-current term, in which case this Agreement shall terminate upon the expiry of the applicable Initial Subscription Term or Renewal Period; or\n\n(b) otherwise terminated in accordance with the provisions of this Agreement.",
       "financial_milestones": [
         {
-          "description": "Leverantören får höja abonnemangsavgiften med högst ökningen i RPI (Retail Prices Index) under föregående 12 månader, från 1 mars 2025 och därefter varje 1 mars.",
+          "description": "Supplier may increase Subscription Fees by up to the RPI increase over the preceding 12 months, effective 1 March 2025 and each 1 March thereafter.",
           "due_date": "2025-03-01"
         },
         {
-          "description": "Engångsavgift för onboarding på 4 500 GBP exkl. moms (inget förfallodatum angivet).",
+          "description": "One-off onboarding fee of GBP 4,500 excluding VAT (no due date stated).",
           "due_date": null
         }
       ],
@@ -27,11 +27,10 @@
       "open_ended": false,
       "ambiguities": [],
       "notes": [
-        "Kunden får inte säga upp avtalet av bekvämlighetsskäl under den initiala abonnemangsperioden (punkt 6.2); förskottsbetalda avgifter återbetalas inte utom vid uppsägning enligt punkt 6.1.",
-        "Uppsägning ska ske skriftligen till legal@cloudmere.example.co.uk; ett mejl anses mottaget kl. 9.00 nästa arbetsdag efter att det skickats (punkt 10.1).",
-        "Kunddata finns tillgänglig för export i 60 dagar efter att avtalet upphört och kan därefter raderas (punkt 3.3)."
+        "Notice of termination must be in writing to legal@cloudmere.example.co.uk (or by hand/post); email notices are deemed received at 9.00 am on the next Business Day, so allow extra time before the 90-day deadline.",
+        "Either party may terminate immediately for uncured material breach (30-day cure period), insolvency or cessation of business; the Customer cannot terminate for convenience during the Initial Subscription Term."
       ],
-      "extraction_confidence": 0.93
+      "extraction_confidence": 0.94
     },
     "needs_review": false,
     "reasons": [],
@@ -89,7 +88,7 @@
       "termination_clause_quote": "2.2 Upon expiry of the Initial Term, this Agreement shall automatically renew for successive periods of twelve (12) months each (each a \"Renewal Term\"), unless either Party serves three (3) calendar months' written notice on the other Party prior to the end of the Initial Term or the then-current Renewal Term of its intention not to renew.",
       "financial_milestones": [
         {
-          "description": "Årlig KPI-justering av avgifterna den 1 januari varje år (från och med 1 januari 2024) enligt Irlands CSO-index för föregående november, lägst 0 % och högst 6 %.",
+          "description": "Annual fee adjustment every 1 January in line with Irish CPI (CSO, preceding November), minimum 0%, maximum 6%, starting 1 January 2024.",
           "due_date": "2024-01-01"
         }
       ],
@@ -97,9 +96,9 @@
       "open_ended": false,
       "ambiguities": [],
       "notes": [
-        "Leverantören får säga upp avtalet utan särskilt skäl med minst 12 månaders skriftligt varsel, dock inte så att uppsägningen löper ut under den initiala avtalsperioden (punkt 2.3).",
-        "Uppsägning ska skickas med rekommenderat brev eller e-post med mottagningsbekräftelse till kontaktpersonerna i Schedule C (punkt 10.3).",
-        "Schedule A, B och D är inte bifogade; Schedule C finns bara som utdrag."
+        "The Provider may terminate for convenience on at least 12 months' written notice, but that notice may not expire during the Initial Term (clause 2.3).",
+        "Notices must be sent by registered post or by email with confirmation of receipt to the contacts in Schedule C (contracts@emeraldcloud.example.ie).",
+        "Up to 90 days of exit assistance after notice of termination or non-renewal, charged at the Provider's professional services rates (clause 7.1)."
       ],
       "extraction_confidence": 0.93
     },
@@ -115,7 +114,7 @@
       "extension_option": true,
       "open_ended": true,
       "counterparty_name": true,
-      "milestone_keywords": false
+      "milestone_keywords": true
     },
     "key": {
       "reference_date": "2026-10-17",
@@ -156,39 +155,36 @@
       },
       "auto_renews": true,
       "renewal_term_months": 12,
-      "termination_clause_quote": "3.3 Either party may terminate this Agreement with effect from the end of the Initial Term or the end of any Renewal Period by giving not less than three (3) months' written notice to the other party.",
+      "termination_clause_quote": "3.1 This Agreement shall commence on the Start Date and shall continue for an initial term of twenty-four (24) months (the \"Initial Term\").\n\n3.2 At the end of the Initial Term this Agreement will automatically renew for further periods of twelve (12) months each (each a \"Renewal Period\") on the same terms, save that the Monthly Office Fee shall be reviewed in accordance with clause 5.3.\n\n3.3 Either party may terminate this Agreement with effect from the end of the Initial Term or the end of any Renewal Period by giving not less than three (3) months' written notice to the other party.",
       "financial_milestones": [
         {
-          "description": "Månadsavgiften (Monthly Office Fee) höjs med 3,5 % vid varje årsdag av startdagen (1 maj).",
+          "description": "Monthly Office Fee increases by 3.5% on each anniversary of the Start Date (1 May), first on the first anniversary",
+          "due_date": "2026-05-01"
+        },
+        {
+          "description": "On any renewal the Provider may instead propose a revised Monthly Office Fee by giving at least 4 months' notice before the renewal date",
           "due_date": null
         },
         {
-          "description": "Vid förnyelse kan leverantören i stället föreslå en ny månadsavgift med minst fyra (4) månaders varsel före förnyelsedagen.",
-          "due_date": null
-        },
-        {
-          "description": "Deposition motsvarande två månadsavgifter, EUR 35 200; återbetalas inom 45 dagar efter avtalets slut med avdrag för förfallna belopp.",
-          "due_date": null
-        },
-        {
-          "description": "Standardavgift vid utflyttning på EUR 1 150 för återställning och städning av lokalen.",
+          "description": "Standard exit fee of EUR 1,150 for reinstatement and cleaning may be charged on the termination date",
           "due_date": null
         }
       ],
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [
-        "Den initiala avtalstiden anges olika på två ställen och avtalet säger inte vilket som har företräde. I Part A står \"Minimum Term: 36 months from the Start Date\", men i klausul 3.1 står \"shall continue for an initial term of twenty-four (24) months (the \"Initial Term\")\". Enligt klausul 1.1 utgör Particulars och Terms and Conditions tillsammans avtalet. Därför är det oklart om den första möjliga uppsägningstidpunkten är efter 24 eller 36 månader."
+        "The initial term is stated inconsistently and no order of precedence is given (clause 1.1 says the Particulars and the Terms and Conditions together form the agreement). Part A says \"Minimum Term: 36 months from the Start Date\", while clause 3.1 says the Agreement \"shall continue for an initial term of twenty-four (24) months (the \"Initial Term\")\". So the first date the agreement can be terminated may be 1 May 2027 or 1 May 2028, and the renewal and notice deadlines depend on which is correct."
       ],
       "notes": [
-        "Leverantören får säga upp avtalet omedelbart om en betalning är mer än 10 dagar försenad eller vid annat väsentligt avtalsbrott som inte rättas inom 14 dagar. Kunden får säga upp avtalet om lokalen är oanvändbar i mer än 30 dagar i följd och ingen ersättningslokal erbjuds."
+        "The Provider may relocate the Client to similar accommodation within the Building on 14 days' notice (clause 2.2).",
+        "The Client may terminate if the Accommodation is unusable for more than 30 consecutive days and no suitable alternative is offered (clause 9.2). The Provider may terminate immediately for non-payment or unremedied material breach (clause 9.1)."
       ],
-      "extraction_confidence": 0.8
+      "extraction_confidence": 0.6
     },
     "needs_review": true,
     "reasons": [
-      "ambiguity reported: Den initiala avtalstiden anges olika på två ställen och avtalet säger inte vilket som har företräde. I Part A står \"Minimum Term: 36 months from the Start Date\", men i klausul 3.1 står \"shall continue for an initial term of twenty-four (24) months (the \"Initial Term\")\". Enligt klausul 1.1 utgör Particulars och Terms and Conditions tillsammans avtalet. Därför är det oklart om den första möjliga uppsägningstidpunkten är efter 24 eller 36 månader.",
-      "extraction_confidence 0.8 below 0.85",
+      "ambiguity reported: The initial term is stated inconsistently and no order of precedence is given (clause 1.1 says the Particulars and the Terms and Conditions together form the agreement). Part A says \"Minimum Term: 36 months from the Start Date\", while clause 3.1 says the Agreement \"shall continue for an initial term of twenty-four (24) months (the \"Initial Term\")\". So the first date the agreement can be terminated may be 1 May 2027 or 1 May 2028, and the renewal and notice deadlines depend on which is correct.",
+      "extraction_confidence 0.6 below 0.85",
       "terms: Value error, a contract that is not open-ended needs initial_term_months"
     ],
     "deadline": null,
@@ -201,7 +197,7 @@
       "extension_option": true,
       "open_ended": true,
       "counterparty_name": true,
-      "milestone_keywords": false
+      "milestone_keywords": true
     },
     "key": {
       "reference_date": "2026-10-17",
@@ -245,7 +241,7 @@
       "termination_clause_quote": "2.2 This Agreement is entered into for a fixed period of one (1) year from the Commencement Date. Thereafter the Agreement shall be tacitly renewed each time for a further period of one (1) year, unless one of the Parties has sent the other Party a notice of non-renewal by registered letter or by email confirmed by the receiving Party at least two (2) months before the end of the then current contract period.",
       "financial_milestones": [
         {
-          "description": "Årlig indexering av avgifterna den 1 januari (80 % lönekomponent enligt städbranschens kollektivavtal (CAO), 20 % KPI enligt CBS), första gången 1 januari 2026. Leverantören ska meddela de indexerade priserna senast 1 december föregående år.",
+          "description": "Annual fee indexation on 1 January (80% cleaning-industry CAO wages, 20% CBS CPI), first time on 1 January 2026; Contractor must notify the indexed rates by 1 December of the preceding year.",
           "due_date": "2026-01-01"
         }
       ],
@@ -253,10 +249,10 @@
       "open_ended": false,
       "ambiguities": [],
       "notes": [
-        "Uppsägning om att avtalet inte ska förnyas måste ske med rekommenderat brev eller med e-post som mottagaren bekräftar.",
-        "Rätten till förtida uppsägning enligt artiklarna 7:408 och 7:411 i nederländska civillagen är uttryckligen undantagen. Avtalet kan endast sägas upp i förtid vid väsentligt avtalsbrott (efter 30 dagars rättelsefrist) eller vid konkurs, betalningsinställelse eller upphörd verksamhet."
+        "Non-renewal notice must be sent by registered letter, or by email only if the receiving Party confirms it.",
+        "Statutory early termination rights (Articles 7:408 and 7:411 Dutch Civil Code) are expressly excluded; the only early exits are for uncured material breach (30-day cure period) or the other party's bankruptcy, suspension of payments or cessation of business."
       ],
-      "extraction_confidence": 0.93
+      "extraction_confidence": 0.95
     },
     "needs_review": false,
     "reasons": [],
@@ -270,7 +266,7 @@
       "extension_option": true,
       "open_ended": true,
       "counterparty_name": true,
-      "milestone_keywords": false
+      "milestone_keywords": true
     },
     "key": {
       "reference_date": "2026-10-17",
@@ -311,11 +307,11 @@
       "termination_clause_quote": "3.1 The lease is concluded for a fixed basic lease term of forty-eight (48) months from the Lease Commencement Date. During the basic lease term, ordinary termination by either party is excluded.\n\n3.2 The lease ends upon expiry of the basic lease term without the need for notice. Section 545 of the German Civil Code (BGB) (tacit extension upon continued use) shall not apply.\n\n3.3 Extension option: The Lessee has the right to extend the lease once by a further twelve (12) months on the terms then applicable, at a monthly lease instalment of 45% of the instalment set out in § 4.1. The option shall be exercised by written declaration received by the Lessor not later than six (6) months before the expiry of the basic lease term.",
       "financial_milestones": [
         {
-          "description": "Särskild initial leasingavgift om 60 000,00 EUR plus moms, förfallen på leasingstartdagen.",
+          "description": "Special initial payment of EUR 60,000.00 plus VAT due on the Lease Commencement Date.",
           "due_date": "2023-07-01"
         },
         {
-          "description": "Om förlängningsoptionen utnyttjas sänks den månatliga leasingavgiften under förlängningsåret till 45 % av 21 480,00 EUR plus moms.",
+          "description": "If the extension option is exercised, the monthly instalment drops to 45% of EUR 21,480.00 (plus VAT) for the 12-month extension period.",
           "due_date": null
         }
       ],
@@ -330,11 +326,11 @@
       "open_ended": false,
       "ambiguities": [],
       "notes": [
-        "Avtalet löper ut automatiskt vid grundhyrestidens slut utan uppsägning; § 545 BGB (tyst förlängning vid fortsatt användning) gäller inte.",
-        "I stället för förlängning kan leasetagaren begära ett köpeerbjudande senast en månad före grundhyrestidens slut; leasegivaren är inte skyldig att sälja.",
-        "Avtalet finns på tyska och engelska, och vid avvikelser har den tyska versionen företräde. Endast den engelska versionen har bifogats."
+        "Instead of extending, the Lessee may ask for a purchase offer; the Lessor must receive the request no later than one month before the basic lease term ends, and the Lessor does not have to sell (§ 3.4).",
+        "The agreement exists in German and English, and the German version prevails if they differ (§ 10.4). Only the English version was provided.",
+        "The Lessor may terminate early for good cause, such as payment default, insolvency or an unremedied breach of § 5. The Lessee would then owe compensation for the outstanding instalments plus the residual value (§ 7)."
       ],
-      "extraction_confidence": 0.93
+      "extraction_confidence": 0.92
     },
     "needs_review": false,
     "reasons": [],
@@ -391,32 +387,32 @@
       "termination_clause_quote": "9.2 Upon expiry of the Initial Term, the Agreement shall automatically continue for successive renewal periods as stated in the Order Form, unless terminated by either Party by written notice of non-renewal given within the notice period specified in the Order Form.",
       "financial_milestones": [
         {
-          "description": "Implementeringsavgift EUR 18 000 (engångsbelopp): 50 % faktureras vid undertecknande (avtalet undertecknat av båda parter 13 augusti 2025).",
+          "description": "Implementation fee EUR 18,000: first 50% (EUR 9,000) invoiced on signature (Order Form signed by both parties, last signature dated 13 August 2025)",
           "due_date": "2025-08-13"
         },
         {
-          "description": "Implementeringsavgift EUR 18 000: resterande 50 % faktureras vid första skarpa lönekörningen (datum ej angivet).",
+          "description": "Implementation fee EUR 18,000: remaining 50% (EUR 9,000) invoiced on first live payroll (date not stated)",
           "due_date": null
         },
         {
-          "description": "Leverantören får justera avgifterna en gång per kalenderår med verkan från 1 april, första gången 1 april 2026, enligt Statistikcentralens förtjänstnivåindex, med minst 60 dagars skriftligt förhandsbesked.",
+          "description": "Supplier may adjust fees once per calendar year with effect from 1 April, first time 1 April 2026, in line with the Statistics Finland Index of Wage and Salary Earnings, with at least 60 days' prior written notice",
           "due_date": "2026-04-01"
         }
       ],
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [
-        "Uppsägningstiden saknas: Order Form anger \"Notice period: as per Master Terms\", medan Master Terms punkt 9.2 hänvisar tillbaka till \"the notice period specified in the Order Form\". Hänvisningarna pekar på varandra och ingen uppsägningstid anges någonstans."
+        "The notice period for non-renewal is not stated anywhere. The Order Form says \"Notice period: as per Master Terms\", while Master Terms clause 9.2 says the notice must be \"given within the notice period specified in the Order Form\". Each document points to the other, so no notice period is actually given. Please confirm the notice period with Payline Nordic."
       ],
       "notes": [
-        "Endera parten får säga upp avtalet med omedelbar verkan vid väsentligt avtalsbrott som inte rättats inom 30 dagar, eller vid insolvens, konkurs eller företagssanering (punkt 9.3).",
-        "Efter avtalets upphörande ger leverantören överföringsstöd i upp till 3 månader till gällande timpriser (punkt 9.4)."
+        "Either party may terminate with immediate effect for a material breach that is not remedied within 30 days of written notice, or if the other party becomes insolvent (clause 9.3).",
+        "Appendix 2 (Service Levels), the Service Description and the Data Processing Agreement are referred to but not attached. The Master Terms are included only as an extract of relevant clauses."
       ],
       "extraction_confidence": 0.85
     },
     "needs_review": true,
     "reasons": [
-      "ambiguity reported: Uppsägningstiden saknas: Order Form anger \"Notice period: as per Master Terms\", medan Master Terms punkt 9.2 hänvisar tillbaka till \"the notice period specified in the Order Form\". Hänvisningarna pekar på varandra och ingen uppsägningstid anges någonstans.",
+      "ambiguity reported: The notice period for non-renewal is not stated anywhere. The Order Form says \"Notice period: as per Master Terms\", while Master Terms clause 9.2 says the notice must be \"given within the notice period specified in the Order Form\". Each document points to the other, so no notice period is actually given. Please confirm the notice period with Payline Nordic.",
       "terms: Value error, auto-renewing contract needs notice_period and renewal_term_months"
     ],
     "deadline": null,
@@ -470,7 +466,7 @@
       "termination_clause_quote": "3.2 Renewal. Upon expiration of the Initial Term, this Agreement shall automatically renew for successive one (1) year periods (each, a \"Renewal Term\" and, together with the Initial Term, the \"Term\"), unless either party provides the other party with written notice of non-renewal at least sixty (60) days prior to the expiration of the then-current Initial Term or Renewal Term.",
       "financial_milestones": [
         {
-          "description": "Alla priser i prisbilagan höjs med 3 % från första årsdagen av Effective Date (1 april 2025) och därefter på varje årsdag.",
+          "description": "All Rate Schedule rates increase by 3% on the first anniversary of the Effective Date and on each anniversary after that.",
           "due_date": "2026-04-01"
         }
       ],
@@ -478,11 +474,11 @@
       "open_ended": false,
       "ambiguities": [],
       "notes": [
-        "Efter de första 12 månaderna av den initiala perioden får båda parter säga upp avtalet utan skäl med 180 dagars skriftligt varsel (avsnitt 4.1). Om ni säger upp på det sättet ska ni betala en avgift för förtida uppsägning motsvarande två månaders genomsnittliga lageravgifter.",
-        "Vid avtalets slut måste varorna vara bortforslade inom 45 dagar, och lageravgifter löper tills allt är bortforslat (avsnitt 4.3).",
-        "Prisbilagan (Exhibit A) och arbetsbeskrivningen (Exhibit B) finns inte med i det bifogade dokumentet."
+        "Section 4.1: after the first 12 months of the Initial Term, either party may terminate for convenience on 180 days' written notice. If Harborview does this, it owes an early termination fee equal to two months of average storage charges.",
+        "After expiration or termination, all Goods must be removed within 45 days. Storage charges keep accruing until removal is complete.",
+        "Exhibits A (Rate Schedule) and B (Statement of Work) are referred to but were not attached."
       ],
-      "extraction_confidence": 0.9
+      "extraction_confidence": 0.88
     },
     "needs_review": false,
     "reasons": [],
@@ -496,7 +492,7 @@
       "extension_option": true,
       "open_ended": true,
       "counterparty_name": true,
-      "milestone_keywords": false
+      "milestone_keywords": true
     },
     "key": {
       "reference_date": "2026-10-17",
@@ -540,7 +536,7 @@
       "termination_clause_quote": "3.2 The Agreement is entered into for an indefinite period, subject to a minimum period of twelve (12) months from the Start Date (the \"Minimum Period\").\n\n3.3 Either Party may terminate the Agreement by giving three (3) months' written notice. Notice may be given to expire at the end of the Minimum Period or at any time thereafter, but may not take effect before the end of the Minimum Period.",
       "financial_milestones": [
         {
-          "description": "Årlig indexering av retainerarvode och timpriser enligt danska konsumentprisindex (CPI, Danmarks Statistik) den 1 mars varje år, första gången 1 mars 2027.",
+          "description": "Annual adjustment of the retainer fee and hourly rates on 1 March each year, in line with the Danish Consumer Price Index (Statistics Denmark) for the preceding twelve months. The first adjustment is on 1 March 2027.",
           "due_date": "2027-03-01"
         }
       ],
@@ -548,9 +544,8 @@
       "open_ended": true,
       "ambiguities": [],
       "notes": [
-        "Vardera parten får säga upp avtalet med omedelbar verkan vid väsentligt avtalsbrott som inte rättats inom 15 arbetsdagar efter skriftligt meddelande (punkt 3.4).",
-        "Pågående Project Briefs ska slutföras och faktureras enligt sina villkor även efter uppsägning (punkt 3.5).",
-        "Bilaga 1 (timpriser) är inte bifogad."
+        "Either party may terminate with immediate effect for a material breach that is not remedied within 15 working days of written notice (clause 3.4).",
+        "Project Briefs still in progress when the agreement ends are completed and invoiced on their own terms unless the parties agree otherwise (clause 3.5)."
       ],
       "extraction_confidence": 0.93
     },
@@ -566,7 +561,7 @@
       "extension_option": true,
       "open_ended": true,
       "counterparty_name": true,
-      "milestone_keywords": true
+      "milestone_keywords": false
     },
     "key": {
       "reference_date": "2026-10-17",
@@ -610,28 +605,29 @@
       "termination_clause_quote": "4.3 After the end of the Initial Term, the Agreement shall automatically be extended by a further twelve (12) months in each case, unless it is terminated by either Party with a notice period of six (6) months to the end of the Initial Term or of the respective extension period.",
       "financial_milestones": [
         {
-          "description": "Licensgivaren får justera licens- och underhållsavgifterna efter tyska konsumentprisindex (KPI, Destatis) med verkan från den 1 januari varje år, första gången den 1 januari 2027. Höjningar ska aviseras minst tre månader i förväg.",
+          "description": "Licensor may adjust licence and maintenance fees in line with the German CPI (Destatis) with effect from 1 January each year, first on 1 January 2027; any increase must be announced at least 3 months in advance.",
           "due_date": "2027-01-01"
         },
         {
-          "description": "Licens- och underhållsavgifter faktureras årsvis i förskott, första gången på Go-Live-datumet (datum ej angivet i avtalet).",
+          "description": "First annual advance invoice of licence and maintenance fees is issued on the Go-Live Date (date not yet fixed).",
           "due_date": null
         }
       ],
       "extension_option": null,
       "open_ended": false,
       "ambiguities": [
-        "Startdatumet för avtalstiden är inte angivet. Enligt punkt 4.2 börjar licenstiden och underhållet \"on the Go-Live Date\", som enligt punkt 3.2 är \"The date of productive use stated in the Acceptance Certificate\". Acceptansprotokollet finns inte med, och punkt 3.3 anger bara ett icke-bindande mål: \"fourth quarter of 2025\". Startdatumet och därmed slutet på den initiala perioden och uppsägningsfristen kan inte fastställas förrän Go-Live-datumet är känt."
+        "Start date depends on an event with no stated date: \"The licence term and the Maintenance Services begin on the Go-Live Date and run for an initial period of three (3) years\" (4.2). The Go-Live Date is \"The date of productive use stated in the Acceptance Certificate\" (3.2), and the contract only gives a non-binding target: \"the Go-Live Date will fall in the fourth quarter of 2025\" (3.3). The Acceptance Certificate is needed to fix the start of the term."
       ],
       "notes": [
-        "Uppsägning måste ske skriftligen enligt § 126 BGB (med egenhändig underskrift). Uppsägning per e-post räcker inte (punkt 4.5).",
-        "Båda parter har rätt att säga upp avtalet i förtid av synnerliga skäl, t.ex. vid betalningsdröjsmål på mer än två månader eller väsentligt brott mot licensvillkoren (punkt 4.4)."
+        "Termination notices must be in written form under Section 126 BGB (signed in wet ink). Notice by email is not valid.",
+        "Either party may terminate for good cause, for example if the Licensee is more than 2 months behind on payment or materially breaches the licence scope (4.4).",
+        "Annexes 1-4 (modules and sites, price list, SLA, data processing agreement) are referred to but not attached."
       ],
-      "extraction_confidence": 0.85
+      "extraction_confidence": 0.88
     },
     "needs_review": true,
     "reasons": [
-      "ambiguity reported: Startdatumet för avtalstiden är inte angivet. Enligt punkt 4.2 börjar licenstiden och underhållet \"on the Go-Live Date\", som enligt punkt 3.2 är \"The date of productive use stated in the Acceptance Certificate\". Acceptansprotokollet finns inte med, och punkt 3.3 anger bara ett icke-bindande mål: \"fourth quarter of 2025\". Startdatumet och därmed slutet på den initiala perioden och uppsägningsfristen kan inte fastställas förrän Go-Live-datumet är känt.",
+      "ambiguity reported: Start date depends on an event with no stated date: \"The licence term and the Maintenance Services begin on the Go-Live Date and run for an initial period of three (3) years\" (4.2). The Go-Live Date is \"The date of productive use stated in the Acceptance Certificate\" (3.2), and the contract only gives a non-binding target: \"the Go-Live Date will fall in the fourth quarter of 2025\" (3.3). The Acceptance Certificate is needed to fix the start of the term.",
       "effective_date: Input should be a valid date"
     ],
     "deadline": null,
@@ -644,7 +640,7 @@
       "extension_option": true,
       "open_ended": true,
       "counterparty_name": true,
-      "milestone_keywords": false
+      "milestone_keywords": true
     },
     "key": {
       "reference_date": "2026-10-17",
@@ -688,15 +684,15 @@
       "termination_clause_quote": "2.2 The Managed Services shall be provided for an initial term of two (2) years commencing on the Services Commencement Date (the \"Initial Term\"), and this Agreement shall thereafter continue for successive periods of twelve (12) months (each a \"Renewal Period\") unless either party gives the other not less than twelve (12) weeks' written notice to terminate expiring at the end of the Initial Term or at the end of any Renewal Period.",
       "financial_milestones": [
         {
-          "description": "Transitionsavgift GBP 12 800, första delbetalningen (50 %) vid undertecknande",
+          "description": "First instalment of the transition charge (half of GBP 12,800, i.e. GBP 6,400), payable on signature",
           "due_date": "2024-11-04"
         },
         {
-          "description": "Transitionsavgift GBP 12 800, andra delbetalningen (50 %) på Services Commencement Date",
+          "description": "Second instalment of the transition charge (half of GBP 12,800, i.e. GBP 6,400), payable on the Services Commencement Date",
           "due_date": "2025-01-01"
         },
         {
-          "description": "Årlig möjlig prishöjning den 1 april enligt RPI (12 månader till föregående januari), högst 7 %, första gången 1 april 2026",
+          "description": "Annual RPI price increase on 1 April each year, starting 1 April 2026, based on RPI for the 12 months to the preceding January, capped at 7%",
           "due_date": "2026-04-01"
         }
       ],
@@ -704,11 +700,11 @@
       "open_ended": false,
       "ambiguities": [],
       "notes": [
-        "Efter de första 12 månaderna av den initiala perioden får kunden säga upp avtalet utan särskild anledning med minst 30 dagars skriftligt varsel mot en avgift motsvarande tre månaders serviceavgifter (punkt 10.1).",
-        "Avtalet gäller från undertecknandet (4 november 2024) för planering av övergången, men den initiala perioden räknas från Services Commencement Date den 1 januari 2025.",
-        "Utträdestjänster i upp till 60 dagar efter att avtalet upphört, debiteras enligt Schedule 2 (punkt 10.4)."
+        "After the first 12 months of the Initial Term, Ashcombe may terminate for convenience on 30 days' written notice, but must pay an early termination charge equal to three months' Managed Services charges (clause 10.1).",
+        "The Agreement takes effect on signature (4 November 2024) for transition planning only. The Initial Term runs from the Services Commencement Date, 1 January 2025.",
+        "After termination or expiry, Tessellate provides chargeable exit services for up to 60 days (Schedule 6). The schedules are referred to but were not attached."
       ],
-      "extraction_confidence": 0.92
+      "extraction_confidence": 0.93
     },
     "needs_review": false,
     "reasons": [],

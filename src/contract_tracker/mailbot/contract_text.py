@@ -25,8 +25,8 @@ class Unreadable:
 
 
 TOO_LARGE = Unreadable(
-    "Avtalet är för stort för att läsas automatiskt. Skicka huvudavtalet och de bilagor som styr avtalstid,"
-    " uppsägning och pris."
+    "The agreement is too large to read automatically. Send the main agreement and the appendices that govern"
+    " the term, termination and price."
 )
 
 
@@ -42,7 +42,7 @@ def contract_text(attachments: list[Attachment]) -> ContractText | Unreadable:
         return Unreadable("Mejlet saknade bilaga. Skicka avtalet som PDF-bilaga.")
     supported = [item for item in attachments if PurePath(item.filename).suffix.lower() in SUPPORTED_SUFFIXES]
     if not supported:
-        return Unreadable("Bilagan har ett format vi inte läser än. Skicka avtalet som PDF.")
+        return Unreadable("The attachment is in a format we do not read yet. Send the agreement as a PDF.")
     if sum(len(item.content) for item in supported) > MAX_ATTACHMENT_BYTES:
         return TOO_LARGE
     # Main contract and appendices often arrive as separate files but must be read as one contract.
@@ -52,10 +52,10 @@ def contract_text(attachments: list[Attachment]) -> ContractText | Unreadable:
             return TOO_LARGE
         sections = [(item.filename, attachment_text(item, reader)) for item, reader in opened]
     except PyPdfError:
-        return Unreadable("PDF:en gick inte att öppna. Exportera den på nytt och skicka igen.")
+        return Unreadable("The PDF could not be opened. Export it again and resend it.")
     readable = [(filename, text) for filename, text in sections if text.strip()]
     if not readable:
-        return Unreadable("PDF:en saknar text och verkar vara inskannad. Skicka en PDF med sökbar text.")
+        return Unreadable("The PDF has no text and seems to be scanned. Send a PDF with searchable text.")
     omitted = [f"{item.filename}: format not read" for item in attachments if item not in supported]
     omitted += [f"{filename}: no readable text" for filename, text in sections if not text.strip()]
     text = "\n\n".join(f"=== {filename} ===\n{text}" for filename, text in readable)

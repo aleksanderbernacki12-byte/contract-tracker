@@ -111,7 +111,7 @@ def test_missing_attachment_gets_unreadable_reply_without_extraction(tmp_path: P
     bot, sender = make_bot(tmp_path, extractor)
     bot.process(replace(MAIL, attachments=[]))
     assert extractor.calls == 0
-    assert "kunde inte läsa" in sender.sent[0].body
+    assert "could not read" in sender.sent[0].body
 
 
 def test_failed_extraction_is_retried_then_reported(tmp_path: Path) -> None:
@@ -119,7 +119,7 @@ def test_failed_extraction_is_retried_then_reported(tmp_path: Path) -> None:
     for _ in range(MAX_ATTEMPTS):
         bot.process(MAIL)
     [reply] = sender.sent
-    assert "tekniskt fel" in reply.body
+    assert "technical error" in reply.body
     assert bot.store.message_status(MAIL.message_id) == "failed"
 
 
@@ -186,7 +186,7 @@ def test_pilot_holds_a_clear_contract_and_only_acknowledges(tmp_path: Path) -> N
     bot.process(MAIL)
     [acknowledgement] = sender.sent
     assert acknowledgement.invite is None
-    assert "går en person igenom" in acknowledgement.body
+    assert "a person checks every answer" in acknowledgement.body
     assert acknowledgement.bcc == "op@example.com"
     [waiting] = bot.store.awaiting_review()
     assert waiting.reasons == [PILOT_REVIEW_REASON]
@@ -236,7 +236,7 @@ def test_a_mail_that_keeps_crashing_is_reported_and_given_up(tmp_path: Path) -> 
     for _ in range(MAX_ATTEMPTS + 1):
         bot.run_once()
     [reply] = sender.sent
-    assert "tekniskt fel" in reply.body
+    assert "technical error" in reply.body
     assert bot.store.message_status(broken.message_id) == "failed"
 
 
@@ -337,7 +337,7 @@ def test_a_retry_resumes_the_first_reading_instead_of_asking_the_model_again(tmp
     bot.run_once()
     assert extractor.calls == 1
     summary, *invites = sender.sent
-    assert "3 månader" in summary.body
+    assert "3 months" in summary.body
     assert len(invites) == 2
 
 

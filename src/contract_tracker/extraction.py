@@ -52,7 +52,7 @@ Rules:
   and indexation terms; unfilled party names when you can still tell which party the sender represents.
 - Use notes, at most three, for the most important of those matters, or when the contract states a date but a
   later event could change it. Never use notes to restate terms, parties or the sender.
-- Write ambiguities, notes and financial milestone descriptions in Swedish, because they are shown to the customer."""
+- Write ambiguities, notes and financial milestone descriptions in English, because they are shown to the customer."""
 
 
 class ExtractionError(Exception):
@@ -78,9 +78,9 @@ def read_contract_text(path: Path) -> str:
 
 def build_user_content(contract_text: str, sender: SenderContext) -> str:
     return (
-        f"Avsändare: {sender.name} <{sender.address}>\n"
-        f"Mejltext:\n{sender.signature}\n\n"
-        f"=== AVTAL ===\n{contract_text}"
+        f"Sender: {sender.name} <{sender.address}>\n"
+        f"Email text:\n{sender.signature}\n\n"
+        f"=== CONTRACT ===\n{contract_text}"
     )
 
 

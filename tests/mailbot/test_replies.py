@@ -8,7 +8,7 @@ from contract_tracker.mailbot.replies import (
     invite_mails,
     result_reply,
     review_reply,
-    swedish_reason,
+    reason_text,
     technical_error_reply,
     unreadable_reply,
 )
@@ -42,15 +42,15 @@ def test_result_reply_summarises_terms_dates_and_quote() -> None:
     assert mail.subject == "Re: Fwd: Avtal städ"
     assert mail.in_reply_to == "<abc@kund.se>"
     assert "Städbolaget Glans AB" in mail.body
-    assert "3 månader" in mail.body
-    assert "29 september 2028" in mail.body
+    assert "3 months" in mail.body
+    assert "29 September 2028" in mail.body
     assert "Avtalet löper i 36 månader." in mail.body
 
 
 def test_open_ended_contract_says_there_is_nothing_to_guard() -> None:
     contract = terms(open_ended=True, initial_term_months=None, auto_renews=False, renewal_term_months=None)
     mail = result_reply(THREAD, contract, calendar_events(contract, TODAY), [])
-    assert "Inget datum att bevaka" in mail.body
+    assert "No date to watch" in mail.body
 
 
 def test_actionable_events_skip_warnings_and_end_when_a_deadline_exists() -> None:
@@ -80,26 +80,26 @@ def test_review_reply_lists_reasons_in_swedish_and_copies_operator() -> None:
 
 
 def test_gate_reasons_are_translated() -> None:
-    assert swedish_reason("termination_clause_quote not found verbatim in source text").startswith("Citatet")
-    assert "säkra" in swedish_reason("extraction_confidence 0.6 below 0.85")
-    assert "startdatum" in swedish_reason("effective_date: Input should be a valid date").lower()
-    assert "hänger inte ihop" in swedish_reason("terms: Value error, auto-renewing contract needs notice_period")
-    assert "passerat" in swedish_reason("first deadline 2025-01-01 has already passed")
+    assert reason_text("termination_clause_quote not found verbatim in source text").startswith("The quote")
+    assert "not sure enough" in reason_text("extraction_confidence 0.6 below 0.85")
+    assert "start date" in reason_text("effective_date: Input should be a valid date").lower()
+    assert "do not fit together" in reason_text("terms: Value error, auto-renewing contract needs notice_period")
+    assert "already passed" in reason_text("first deadline 2025-01-01 has already passed")
 
 
 def test_unreadable_and_technical_error_replies() -> None:
     assert "saknade bilaga" in unreadable_reply(THREAD, "Mejlet saknade bilaga.").body
     error = technical_error_reply(THREAD, "op@example.com")
-    assert error.bcc == "op@example.com" and "tekniskt fel" in error.body
+    assert error.bcc == "op@example.com" and "technical error" in error.body
 
 
 def test_result_reply_includes_notes() -> None:
     contract = terms()
     mail = result_reply(THREAD, contract, calendar_events(contract, TODAY), ["Go-Live kan flytta startdatumet."])
-    assert "Att notera" in mail.body
+    assert "Worth noting" in mail.body
     assert "Go-Live kan flytta startdatumet." in mail.body
 
 
 def test_result_reply_without_notes_has_no_notes_section() -> None:
     contract = terms()
-    assert "Att notera" not in result_reply(THREAD, contract, calendar_events(contract, TODAY), []).body
+    assert "Worth noting" not in result_reply(THREAD, contract, calendar_events(contract, TODAY), []).body
