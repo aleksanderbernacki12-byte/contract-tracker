@@ -13,19 +13,10 @@ jobs:
       - uses: astral-sh/setup-uv@v10.2.0
         with:
           python-version: "3.14"
-      - uses: pnpm/action-setup@v6.1.0
-        with:
-          package_json_file: web/package.json
-      - uses: actions/setup-node@v7.1.0
-        with:
-          node-version: 25
-          cache: pnpm
-          cache-dependency-path: web/pnpm-lock.yaml
       - name: Install
         run: |
           uv venv .venv
           uv pip install --python .venv/bin/python -r requirements.lock
           uv pip install --python .venv/bin/python --no-deps -e .
-          cd web && pnpm install --frozen-lockfile
       - name: Check
         run: scripts/check.sh
