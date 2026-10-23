@@ -84,6 +84,14 @@ def previous_working_day(day: date) -> date:
     return day
 
 
+def add_working_days(day: date, count: int) -> date:
+    for _ in range(count):
+        day += timedelta(days=1)
+        while not SWEDISH_DAYS_OFF.is_working_day(day):
+            day += timedelta(days=1)
+    return day
+
+
 def open_ended_events(terms: ContractTerms, today: date) -> list[CalendarEvent]:
     # After the minimum term the contract can be terminated any day, so there is no date to guard.
     if terms.initial_term_months is None:

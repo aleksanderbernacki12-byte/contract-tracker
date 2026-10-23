@@ -9,7 +9,7 @@ from contract_tracker.mailbot.config import GMAIL_KEYCHAIN_SERVICE, MailbotConfi
 from contract_tracker.mailbot.mail_archive import ImapMailArchive
 from contract_tracker.mailbot.mail_sender import SmtpMailSender
 from contract_tracker.mailbot.mail_source import ImapMailSource
-from contract_tracker.mailbot.operator import approve, parse_overrides
+from contract_tracker.mailbot.operator import approve, parse_overrides, reply_due
 from contract_tracker.mailbot.purge import RETENTION, purge
 from contract_tracker.mailbot.store import Store
 
@@ -72,7 +72,7 @@ def main() -> None:
         bot.run_once()
     elif arguments.command == "list":
         for contract in bot.store.awaiting_review():
-            print(f"ct-{contract.id}  {contract.sender_address}  {contract.subject}")
+            print(f"ct-{contract.id}  {contract.sender_address}  {contract.subject}  reply by {reply_due(contract.created_at)}")
             for reason in contract.reasons:
                 print(f"    - {reason}")
         for contract in bot.store.undelivered():

@@ -41,6 +41,7 @@ def test_contract_round_trip_and_review_queue(tmp_path: Path) -> None:
     [waiting] = store.awaiting_review()
     assert waiting.id == contract_id
     assert waiting.reasons == ["Oklart"]
+    assert waiting.created_at.startswith(str(date.today().year))
     store.set_contract_status(contract_id, "approved")
     assert store.awaiting_review() == []
     assert store.contract(contract_id).status == "approved"

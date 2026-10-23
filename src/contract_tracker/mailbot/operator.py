@@ -1,11 +1,22 @@
 import json
+from datetime import date, datetime
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from pydantic import ValidationError
 
+from contract_tracker.date_engine import add_working_days
 from contract_tracker.mailbot.bot import Bot
 from contract_tracker.mailbot.mail_source import Thread
 from contract_tracker.models import ContractTerms
+
+
+REPLY_WORKING_DAYS = 2
+
+
+def reply_due(created_at: str) -> date:
+    received = datetime.fromisoformat(created_at).astimezone(ZoneInfo("Europe/Stockholm")).date()
+    return add_working_days(received, REPLY_WORKING_DAYS)
 
 
 def parse_overrides(assignments: list[str]) -> dict[str, Any]:

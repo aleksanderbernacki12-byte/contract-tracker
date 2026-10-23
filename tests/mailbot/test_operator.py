@@ -6,7 +6,7 @@ import pytest
 
 from contract_tracker.mailbot.bot import Bot
 from contract_tracker.mailbot.config import MailbotConfig
-from contract_tracker.mailbot.operator import approve, parse_overrides
+from contract_tracker.mailbot.operator import approve, parse_overrides, reply_due
 from contract_tracker.mailbot.store import Store
 from tests.mailbot.test_bot import GOOD_TERMS, FakeExtractor, FakeSender, FakeSource
 
@@ -62,3 +62,8 @@ def test_approval_stores_the_corrected_terms_and_the_corrections(tmp_path: Path)
     assert json.loads(stored.approved_json)["notice_period"] == {"value": 6, "unit": "months"}
     assert json.loads(stored.overrides_json or "") == {"notice_period": {"value": 6, "unit": "months"}}
     assert stored.replied_at is not None
+
+
+def test_reply_is_due_two_working_days_after_the_local_receipt_date() -> None:
+    # 22:30 UTC on Thursday is already Friday in Sweden, so the weekend pushes the reply to Tuesday.
+    assert reply_due("2026-10-22T22:30:00+00:00") == date(2026, 10, 27)

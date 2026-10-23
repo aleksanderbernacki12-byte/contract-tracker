@@ -3,7 +3,7 @@ from typing import Any
 
 import pytest
 
-from contract_tracker.date_engine import CalendarEvent, calendar_events
+from contract_tracker.date_engine import CalendarEvent, add_working_days, calendar_events
 from contract_tracker.models import ContractTerms
 
 BEFORE_START = date(2025, 1, 1)
@@ -214,3 +214,13 @@ def test_open_ended_after_minimum_term_has_no_events() -> None:
 def test_periods_are_numbered_from_effective_date_when_rolling() -> None:
     events = calendar_events(make_terms(), date(2028, 10, 1))
     assert [event.period for event in events if event.kind == "deadline"] == [1, 2]
+
+
+def test_working_days_skip_the_weekend() -> None:
+    # 2026-10-23 is a Friday.
+    assert add_working_days(date(2026, 10, 23), 2) == date(2026, 10, 27)
+
+
+def test_working_days_skip_public_holidays() -> None:
+    # 2026-12-24 to 2026-12-26 are days off, 2026-12-27 is a Sunday.
+    assert add_working_days(date(2026, 12, 23), 2) == date(2026, 12, 29)

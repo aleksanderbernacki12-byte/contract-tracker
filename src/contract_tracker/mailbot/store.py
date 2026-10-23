@@ -58,7 +58,7 @@ ADDED_CONTRACT_COLUMNS = (
 )
 CONTRACT_COLUMNS = (
     "id, message_id, sender_address, subject, extracted_json, decision, reasons_json, status,"
-    " replied_at, approved_json, overrides_json, approved_at, planned_events_json, delivered_at"
+    " replied_at, approved_json, overrides_json, approved_at, planned_events_json, delivered_at, created_at"
 )
 
 
@@ -78,6 +78,7 @@ class StoredContract:
     approved_at: str | None
     planned_events_json: str | None
     delivered_at: str | None
+    created_at: str
 
 
 def now() -> str:
