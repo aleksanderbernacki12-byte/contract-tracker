@@ -88,7 +88,7 @@ Kontrollkörning, 1 × 13 avtal: **0 tysta fel**, 11/11 exakt rätt deadline och
 
 ## Uppföljning 2026-10-01: tills vidare-avtal
 
-avtal A:s §3.1 ("continue unless and until terminated") och vanliga svenska formuleringar som "gäller tills vidare med tre månaders ömsesidig uppsägning" har ingen periodgräns. Det finns alltså inget datum att bevaka.
+Avtal A:s §3.1 ("continue unless and until terminated") och vanliga svenska formuleringar som "gäller tills vidare med tre månaders ömsesidig uppsägning" har ingen periodgräns. Det finns alltså inget datum att bevaka.
 
 - **Schemat:** fältet `open_ended` anger om avtalet kan sägas upp vilken dag som helst, eventuellt efter en bindningstid i `initial_term_months`. Ett avtal som löper tills vidare kan inte samtidigt förlängas automatiskt eller ha en förlängningsoption. Ett avtal som inte löper tills vidare måste ha en avtalstid.
 - **Motorn:** ett rent tills vidare-avtal ger inga händelser. Med bindningstid ges en deadline före bindningstidens slut. När den har passerat finns inget kvar att bevaka.
@@ -141,7 +141,7 @@ Klarades: option som motparten har, tilläggsavtal som bara ändrar en klausul, 
 
 ## Uppföljning 2026-10-01: riktiga avtal och samlad promptomgång
 
-**Riktiga avtal, före ändringen** (`corpus-real/`, gitignorerad, 5 avtal: avtal A (MSA) och NDA, avtal C (transport), avtal D (nyttjanderätt), avtal E (betalkort)): **0 tysta fel**, 3/3 exakt rätt deadline, recall 2/2, precision 2/4. Två fel i facit rättades (motpartens namn i NDA:n står bara i filnamnet; "Limited" mot "Ltd"). avtal C och avtal D gick till granskning för uppsägning i förtid vid en händelse, tomma underskriftsfält och bilagor som saknas.
+**Riktiga avtal, före ändringen** (`corpus-real/`, gitignorerad, 5 avtal: avtal A (MSA) och avtal B (NDA), avtal C (transport), avtal D (nyttjanderätt), avtal E (betalkort)): **0 tysta fel**, 3/3 exakt rätt deadline, recall 2/2, precision 2/4. Två fel i facit rättades (motpartens namn i NDA:n står bara i filnamnet; "Limited" mot "Ltd"). Avtal C och avtal D gick till granskning för uppsägning i förtid vid en händelse, tomma underskriftsfält och bilagor som saknas.
 
 **Ändringar i prompten:**
 - En tvetydighet gäller bara villkoren som deadlines räknas fram från (startdatum, avtalstid, förlängning, uppsägningstid, option) eller att avsändarens part inte kan avgöras.
@@ -162,7 +162,7 @@ Den första versionen av startdatumsregeln ("även när händelsens datum står 
 
 Den enda onödiga granskningen i blind 2 är fordonsleasingen med framräknat startdatum, alltså avsiktligt. Telekomavtalet (veckor) och konsultavtalet (prisvillkor) går nu igenom. Blind 2 har därmed styrt ändringar och är inte längre blind. De riktiga avtalen ska köras om efter ändringen.
 
-**Riktiga avtal efter ändringen:** **0 tysta fel**, 3/3 exakt rätt deadline, **precision 2/2**, recall 2/2. avtal C och avtal D går nu igenom grinden med säkerhet 0,88 respektive 0,85, och förtida uppsägning, saknade bilagor och förhandlingsklausulen hamnar i anteckningar. avtal A (MSA) (startdatum saknas, §3.1 mot §3.2) och avtal B (NDA) (ingen avtalstid) går fortfarande till granskning. De tre fältavvikelserna gäller alla avtal A (MSA), som granskas ändå: 11 månader och `open_ended=false` där facit har `null`, samt "Ltd" mot "Limited" (båda formerna står i avtalet).
+**Riktiga avtal efter ändringen:** **0 tysta fel**, 3/3 exakt rätt deadline, **precision 2/2**, recall 2/2. Avtal C och avtal D går nu igenom grinden med säkerhet 0,88 respektive 0,85, och förtida uppsägning, saknade bilagor och förhandlingsklausulen hamnar i anteckningar. Avtal A (MSA) (startdatum saknas, §3.1 mot §3.2) och avtal B (NDA) (ingen avtalstid) går fortfarande till granskning. De tre fältavvikelserna gäller alla avtal A (MSA), som granskas ändå: 11 månader och `open_ended=false` där facit har `null`, samt "Ltd" mot "Limited" (båda formerna står i avtalet).
 
 ## Mejldemo 2026-10-01: provet från början till slut
 
