@@ -11,6 +11,7 @@ from contract_tracker.date_engine import calendar_events
 from contract_tracker.extraction import ExtractionError, Extractor, SenderContext
 from contract_tracker.mailbot.config import MailbotConfig, is_allowed
 from contract_tracker.mailbot.contract_text import Unreadable, contract_text
+from contract_tracker.mailbot.health import Health
 from contract_tracker.mailbot.mail_sender import MailSender
 from contract_tracker.mailbot.mail_source import IncomingMail, MailSource, Thread
 from contract_tracker.mailbot.replies import (
@@ -43,9 +44,18 @@ class Bot:
     store: Store
     today: Callable[[], date] = field(default=date.today)
 
-    def run_forever(self) -> None:
+    def run_forever(self, health: Health | None = None) -> None:
         while True:
-            self.run_once()
+            # A failed poll (network, Gmail login) used to kill the process; now it is counted and the loop goes on.
+            try:
+                self.run_once()
+            except Exception as error:
+                logger.exception("poll failed")
+                if health is not None:
+                    health.failure(error)
+            else:
+                if health is not None:
+                    health.success()
             time.sleep(self.config.poll_interval_seconds)
 
     @contextmanager

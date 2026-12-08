@@ -1,5 +1,6 @@
 import json
 import subprocess
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
@@ -8,6 +9,7 @@ from pydantic import BaseModel, ValidationError
 from pypdf import PdfReader
 
 from contract_tracker.models import ExtractedTerms
+from contract_tracker.usage_log import record_failure, record_from_cli_result, write_usage
 
 MODEL = "opus"
 CLI_TIMEOUT_SECONDS = 600
@@ -91,6 +93,7 @@ class ClaudeCliExtractor:
 
 
 def run_claude_cli[SchemaT: BaseModel](system_prompt: str, user_content: str, schema: type[SchemaT]) -> SchemaT:
+    started = time.monotonic()
     try:
         completed = subprocess.run(
             [
@@ -111,10 +114,32 @@ def run_claude_cli[SchemaT: BaseModel](system_prompt: str, user_content: str, sc
             check=True,
             timeout=CLI_TIMEOUT_SECONDS,
         )
-        return parse_structured_output(completed.stdout, schema)
-    except (subprocess.CalledProcessError, subprocess.TimeoutExpired, RuntimeError, ValidationError,
-            json.JSONDecodeError, KeyError) as error:
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
+        write_usage(record_failure("cli", schema.__name__, MODEL, f"{type(error).__name__}: {error}", _elapsed_ms(started)))
         raise ExtractionError(str(error)) from error
+    try:
+        parsed = parse_structured_output(completed.stdout, schema)
+    except (RuntimeError, ValidationError, json.JSONDecodeError, KeyError) as error:
+        _log_cli_usage(completed.stdout, schema.__name__, started, ok=False, error=f"{type(error).__name__}: {error}")
+        raise ExtractionError(str(error)) from error
+    _log_cli_usage(completed.stdout, schema.__name__, started, ok=True)
+    return parsed
+
+
+def _elapsed_ms(started: float) -> int:
+    return round((time.monotonic() - started) * 1000)
+
+
+def _log_cli_usage(stdout: str, schema: str, started: float, ok: bool, error: str | None = None) -> None:
+    # The CLI's JSON result carries total_cost_usd and token usage; keep them before the result is discarded.
+    try:
+        result = json.loads(stdout)
+    except json.JSONDecodeError:
+        result = None
+    if isinstance(result, dict):
+        write_usage(record_from_cli_result(result, schema, MODEL, ok, error[:300] if error else None))
+    else:
+        write_usage(record_failure("cli", schema, MODEL, error or "unreadable CLI output", _elapsed_ms(started)))
 
 
 def parse_claude_output(stdout: str) -> ExtractedTerms:

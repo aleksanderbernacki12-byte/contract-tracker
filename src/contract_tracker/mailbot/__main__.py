@@ -1,17 +1,22 @@
 import argparse
 import fcntl
+import logging
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
 from contract_tracker.extraction import ClaudeCliExtractor, Extractor
 from contract_tracker.mailbot.bot import Bot
 from contract_tracker.mailbot.config import GMAIL_KEYCHAIN_SERVICE, MailbotConfig, keychain_secret, load_config
+from contract_tracker.mailbot.health import Alert, Health, combined, health_path, notify_mac
 from contract_tracker.mailbot.mail_archive import ImapMailArchive
-from contract_tracker.mailbot.mail_sender import SmtpMailSender
+from contract_tracker.mailbot.mail_sender import OutgoingMail, SmtpMailSender
 from contract_tracker.mailbot.mail_source import ImapMailSource
 from contract_tracker.mailbot.operator import approve, parse_overrides, reply_due
 from contract_tracker.mailbot.purge import RETENTION, purge
 from contract_tracker.mailbot.store import Store
+
+logger = logging.getLogger("contract_tracker.mailbot")
 
 
 def build_extractor(config: MailbotConfig) -> Extractor:
@@ -32,6 +37,31 @@ def build_bot(config: MailbotConfig) -> Bot:
         SmtpMailSender(config.bot_address, config.login_address, password),
         store,
     )
+
+
+def email_operator(config: MailbotConfig) -> Alert:
+    def alert(title: str, body: str) -> None:
+        # Looked up per alert: when the Gmail password is what is missing, this channel fails and the notification
+        # still goes out.
+        password = keychain_secret(GMAIL_KEYCHAIN_SERVICE, config.login_address)
+        SmtpMailSender(config.bot_address, config.login_address, password).send(
+            OutgoingMail(to=config.operator_address, subject=title, body=body)
+        )
+    return alert
+
+
+def run_supervised(config: MailbotConfig) -> None:
+    health = Health(health_path(config.database_path), combined(notify_mac, email_operator(config)))
+    try:
+        bot = build_bot(config)
+    except Exception as error:
+        # A start-up failure (missing Keychain entry, broken environment) is counted like a failed poll. Waiting one
+        # poll interval before exiting keeps launchd's KeepAlive from restarting the bot every ten seconds.
+        logger.exception("could not start the mailbot")
+        health.failure(error)
+        time.sleep(config.poll_interval_seconds)
+        raise SystemExit(1) from error
+    bot.run_forever(health)
 
 
 def run_purge(config: MailbotConfig, confirm: bool) -> None:
@@ -62,13 +92,14 @@ def main() -> None:
     arguments = parser.parse_args()
 
     config = load_config(arguments.config)
+    if arguments.command == "run":
+        run_supervised(config)
+        return
     if arguments.command == "purge":
         run_purge(config, arguments.confirm)
         return
     bot = build_bot(config)
-    if arguments.command == "run":
-        bot.run_forever()
-    elif arguments.command == "once":
+    if arguments.command == "once":
         bot.run_once()
     elif arguments.command == "list":
         for contract in bot.store.awaiting_review():

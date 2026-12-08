@@ -20,3 +20,9 @@ logs/
 
 # Real invoices and contracts from concierge: never commit
 corpus-invoices-real/
+
+# Mailbot health state (failure count for alerts)
+*.health.json
+
+# MCP kill switch (local operator state)
+mcp.disabled
