@@ -15,6 +15,8 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8", "mypy>=1.11", "types-python-dateutil"]
 mcp = ["mcp>=2.3"]
+# Local embedding and reranking models for contract search; without it the search is keyword-only.
+rag = ["fastembed>=0.9"]
 
 [build-system]
 requires = ["setuptools>=69"]

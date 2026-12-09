@@ -26,3 +26,6 @@ corpus-invoices-real/
 
 # MCP kill switch (local operator state)
 mcp.disabled
+
+# macOS Finder metadata
+.DS_Store

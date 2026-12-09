@@ -148,3 +148,32 @@ def test_the_agent_is_told_why_a_call_was_refused(tmp_path: Path) -> None:
     (tmp_path / KILL_SWITCH_FILE).unlink()
     with pytest.raises(ToolError, match="no contract ct-9"):
         asyncio.run(server.call_tool("contract", {"contract_id": "ct-9"}))
+
+
+def test_search_contracts_returns_clauses_from_the_read_only_index(tmp_path: Path) -> None:
+    from contract_tracker.rag.index import build_index
+    from tests.rag.helpers import ELEVATOR
+
+    folder = tmp_path / "avtal"
+    folder.mkdir()
+    (folder / "hiss.txt").write_text(ELEVATOR, encoding="utf-8")
+    build_index(tmp_path / "rag.sqlite3", [folder], None)
+    tracker = make_tracker(tmp_path)
+    before = (tmp_path / "rag.sqlite3").read_bytes()
+
+    found = tracker.guarded(tracker.search_contracts)(query="försäkringsbelopp hiss", k=2)
+
+    assert found["search"] == "lexical"
+    assert found["note"]  # the agent learns that only keyword search ran
+    assert "10 000 000 kr" in found["results"][0]["text"]
+    assert found["results"][0]["contract"] == "SERVICEAVTAL – HISSAR"
+    assert (tmp_path / "rag.sqlite3").read_bytes() == before
+    assert audit_entries(tracker)[-1]["tool"] == "search_contracts"
+    with pytest.raises(ValueError):
+        tracker.search_contracts(query="  ")
+
+
+def test_search_contracts_explains_a_missing_index(tmp_path: Path) -> None:
+    tracker = make_tracker(tmp_path)
+    with pytest.raises(FileNotFoundError, match="contract_tracker.rag index"):
+        tracker.search_contracts(query="garanti")
